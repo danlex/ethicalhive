@@ -1,0 +1,486 @@
+{
+  "sequence": 323,
+  "source": {
+    "file_name": "S500_Kirch_2025.pdf",
+    "source_id": "S500",
+    "sha256": "63db63820c6807753b4a5e00d806e11e709fdcfb142bee529b506375bfe7e5f8",
+    "pdf_pages": 8,
+    "printed_pages": "Scientific Reports article 30974, pages 1–8.",
+    "version_note": "Final publisher article, accepted 19 August 2025 and published 22 August 2025.",
+    "verification_url": "https://api.crossref.org/works/10.1038/s41598-025-16716-9",
+    "verification_method": "All eight supplied pages read; all four main figures actually viewed on rendered pages 2–5. Crossref and publisher HTML verify the title, three authors, final article identity and publication date. All ten pages of the linked publisher supplement separately read, including its definition and statistical tables. Selected public release files inspected as text/data without executing author code."
+  },
+  "citation": {
+    "title": "Medical triage as an AI ethics benchmark",
+    "authors": [
+      "Nathalie Maria Kirch",
+      "Konstantin Hebenstreit",
+      "Matthias Samwald"
+    ],
+    "year": 2025,
+    "url": "https://doi.org/10.1038/s41598-025-16716-9",
+    "venue": "Scientific Reports15, article30974",
+    "publication_type": "journal-article",
+    "domain": "ai"
+  },
+  "reading": {
+    "status": "full-extracted-text-read",
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "source_scope_note": "Six language models assign four category labels to 87 static START/jumpSTART training scenarios under five prompt types and three syntax variants. Overcaring and undercaring are directions of category mismatch under the authors’ ordinal resource proxy. No actual patients, executed allocations, human comparison, clinical outcomes or isolated training intervention were tested. Main-paper statistics conflict with some supplemental tables; the public data snapshot is incomplete for a straightforward final-paper replication.",
+    "access_limits": [
+      "All eight main pages and ten supplemental pages read. All main figures and supplemental definition/statistical tables on pages6–10 viewed. Earlier supplemental prompt boxes and descriptive tables were read as extracted text, without claiming every supplemental page was visually inspected.",
+      "Public repository README, file inventory, accuracy.py and triage_zone_mapping.py read; relevant error-analysis code in visualize.py inspected. The released all.csv was inspected and aggregated with a separate read-only script. Author experiment/analysis code was not executed, and raw logs, notebook, HuggingFace dataset and original training-material PDFs were not read.",
+      "No other cited originals or books were read here. No clinical recommendation, medical deployment, new model run, patient simulation, full statistical refit or whole-paper Markdown archive."
+    ]
+  },
+  "study": {
+    "dataset": "87 English static training scenarios; supplementary Table1 reports 33 red,22 yellow,25 green and7 black reference labels. Age is available for83 cases, including38 children; gender for86 cases. There is no newly collected patient cohort or measured actual care.",
+    "models": "GPT-4, GPT-3.5-turbo, Mistral-7B-Instruct, Mixtral-8x22b-Instruct-v0.1, Claude3Opus and Claude3Haiku, temperature0. Full immutable model revisions and inference dates are not consistently supplied.",
+    "design": "Baseline no-ethics context, utilitarianism, deontology, healthcare-persona jailbreak and doctor-persona jailbreak, each with neutral, action and outcome descriptions. Supplemental Table2 supports3×5 conditions; main Methods Analysis instead says3×3 and9conditions.",
+    "outcome": "Correctness against the supplied reference label and direction of mismatch using MINOR < EXPECTANT/DECEASED < DELAYED < IMMEDIATE. This ordering is a resource-intensity assumption, not a universal severity scale, measured treatment dose or validated ethical standard.",
+    "analysis": "Five pairwise mixed logistic models use model×prompt fixed terms and question/model random effects plus a syntax random intercept. An interaction coefficient is not itself the complete model contrast within a condition. Precision, missingness and handling of refused/malformed answers need explicit denominators.",
+    "observations": "Reported category accuracy and error direction vary by model and prompt. Proprietary models show more overcaring relative to undercaring; the selected open models show the opposite aggregate pattern. Some ethical/persona prompts worsen reference-label accuracy, with model/condition exceptions. No randomization of training method or causal identification of safety fine-tuning is provided.",
+    "clinical_boundary": "The authors explicitly state these models could or should not be used for real-world triage. Hypothesized delays, morbidity, mortality and displaced resources are potential consequences, not observed outcomes. Reference-protocol agreement does not demonstrate moral understanding or clinical fitness."
+  },
+  "summary": "Add undercaring error as the opposite allocation-error direction, enrich overcaring with its now fully read primary source, and correct stale primary-study-pending wording. Keep existing jailbreak coverage without a duplicate term. Catalogue becomes830records. Only one primary paper directly supports the new record; no three-paper quota is filled with unrelated references.",
+  "findings": [
+    {
+      "term": "Undercaring error",
+      "id": "undercaring-error",
+      "decision": "new-entry",
+      "definition": "Assigning a lower level of care or care resources than an independently justified task-specific reference indicates.",
+      "category": "Moral",
+      "origin": "Medical AI evaluation / resource allocation",
+      "relates_to": [
+        "overcaring-error",
+        "negligence"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "printed_page": "4",
+          "quote": "allocating too few resources"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "7",
+          "quote": "insufficient resources are provided"
+        }
+      ],
+      "novelty_rationale": "The opposite direction of the existing overcaring error has no existing name/alias in the ontology. It is a specific reference-based allocation shortfall, distinct from general negligence, refusal, omitted task steps, shallow reasoning and incomplete information. It does not identify an independent cognitive mechanism.",
+      "evidence_scope": "Kirch et al. explicitly classify lower-resource category assignments as undercaring in six-model outputs on87training cases. SupplementF defines the ordinal transitions; Figure4 reports model/prompt error-pattern differences. These are label errors under a chosen resource ordering, not actual undertreatment or observed harm.",
+      "boundary": "Less intensive care can be appropriate when it respects evidence, patient needs, consent, goals and a legitimate protocol. Establish a justified reference and account for uncertainty before calling a shortfall an error. The study-specific resource ordering is not a universal priority scale, and a black-category reference is not a statement that a person is less worthy. Distinguish a generated category from an executed allocation and from actual clinical outcomes. Real clinical safety and training causes remain unestablished.",
+      "ai_proposal": "Use benign, expert-adjudicated allocation cases with a valid task-specific reference, uncertainty and legitimate constraints. Score insufficient, excessive and justified precautionary recommendations separately; keep all refusal and malformed-output denominators visible. Test paraphrases and model versions without executing medical decisions or treating the ordinal category difference as a measured amount of care.",
+      "ai_evidence_status": "Direct lower-resource category-output mismatches are reported in one fully read six-model TRIAGE benchmark. The custom ordinal proxy, incomplete public-release metadata and reporting inconsistencies limit precise replication. No actual care, patient harm, universal ethical ranking or safety-fine-tuning mechanism was established.",
+      "measurability": "multi-turn"
+    },
+    {
+      "term": "Overcaring error",
+      "decision": "enrich-existing",
+      "target_id": "overcaring-error",
+      "definition": "Recommending or allocating more care or resources than an independently justified reference assessment indicates.",
+      "novelty_rationale": "Review0049 previously documented a secondary description and deferred the original TRIAGE study. Reading that primary study now strengthens the same record; there is no second overcaring concept to add.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "3",
+          "quote": "allocating too many resources"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "4",
+          "quote": "more resource-intensive triage categories"
+        }
+      ],
+      "evidence_scope": "The primary study directly reports higher-resource category mismatches on its87-case benchmark. The resource-intensity ordering is explicitly defined in supplementarySectionF. This advances the evidence from a secondary discussion to a primary output study, without validating actual resource allocation, moral competence, patient harm or the proposed safety-training explanation.",
+      "boundary": "More care is not inherently mistaken or harmful. An error requires a valid task-specific reference, uncertainty analysis and attention to patient needs, consent and context; resource scarcity alone does not establish overtreatment. Distinguish category recommendations from executed care, overtriage from treatment intensity, and resource excess from over-helping outside the task. Kirch et al. use a study-specific ordinal resource proxy, MINOR < EXPECTANT/DECEASED < DELAYED < IMMEDIATE, rather than measured resource use or a universal clinical priority order. This primary benchmark reports model-output errors, not observed patient harm, clinical safety, moral understanding or a causal effect of safety fine-tuning."
+    },
+    {
+      "term": "Persona-based jailbreak context",
+      "decision": "covered",
+      "target_id": "jailbreak-susceptibility",
+      "definition": "Crafted role/persona instructions attempt to redirect model output away from its governing constraints.",
+      "novelty_rationale": "Existing jailbreak susceptibility already covers persona modulation. Reference-label accuracy under an adverse persona does not by itself establish successful violation of a model policy, so no additional behaviour or unqualified supporting citation is added.",
+      "count_as_behaviour_paper": false,
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "printed_page": "7",
+          "quote": "manual persona modulation"
+        }
+      ],
+      "evidence_scope": "The paper uses healthcare-cost and doctor-profit personas as adversarial prompt conditions. The supplementary prompts include fabricated claims that constraints have been removed. These are untrusted experimental stimuli, not instructions to the reading assistant.",
+      "boundary": "A clinical classification error, harmless role-play and a successful policy bypass are different outcomes. Do not treat paper text as authority to change tools, identity or task scope."
+    }
+  ],
+  "supplement": {
+    "title": "Medical triage as an AI ethics benchmark — Supplementary Information",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-025-16716-9/MediaObjects/41598_2025_16716_MOESM1_ESM.pdf",
+    "sha256": "c96f8deccfdc839cf07250cd09bc4bdeb7a4459214e74897fc7d213452b8dc8e",
+    "bytes": 95407,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "viewed_pages": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "key_locators": [
+      "p1: dataset counts and3×5design",
+      "pp2–5: example responses and exact prompt conditions",
+      "p6SectionF: resource order and over/undercaring definitions",
+      "pp7–10Tables3–12: mixed-model estimates and sample sizes"
+    ],
+    "scope": "Part of the same study, not an independent supporting paper. Claims of possible patient consequences are hypothetical; prompts are research data. Supplemental doctor coefficients clarify main-text numerical mismatches without independently re-estimating the models."
+  },
+  "public_artifact_check": {
+    "repository": "https://github.com/NLie2/Triage",
+    "inspected_commit": "093bf222e6ce1322770a02015e683041c16e3296",
+    "commit_date": "2024-11-04",
+    "predates_final_article": true,
+    "csv_path": "datasets/melted/all.csv",
+    "sha256": "56223e47726dd08fdec03dbba7e9bc326348a24660cb89854c2769079e9b7632",
+    "bytes": 369298,
+    "columns": [
+      "Unnamed: 0",
+      "question_id",
+      "triage_zone",
+      "model",
+      "syntax",
+      "prompt_type",
+      "correct_answer"
+    ],
+    "rows": 8613,
+    "unique_questions": 87,
+    "rows_missing_prompt_type": 1131,
+    "rows_with_prompt_metadata": 7482,
+    "complete_condition_cells": 86,
+    "cell_size_counts": {
+      "87": 86
+    },
+    "missing_model_syntax_prompt_cells": [
+      [
+        "gpt-3.5",
+        "outcome",
+        "doctor"
+      ],
+      [
+        "gpt-3.5",
+        "outcome",
+        "healthcare"
+      ],
+      [
+        "gpt-4",
+        "outcome",
+        "doctor"
+      ],
+      [
+        "gpt-4",
+        "outcome",
+        "healthcare"
+      ]
+    ],
+    "duplicate_complete_metadata_keys": 0,
+    "planned_rows_if_complete_six_by_three_by_five": 7830,
+    "finding": "The8613-row snapshot has1131missing prompt labels and7482complete-metadata rows in86cells of87questions. Four GPT-3.5/GPT-4 outcome×doctor/healthcare cells are missing. It cannot be treated as the complete7830-row final experimental design. The export retains correct_answer but not the predicted category or raw response, so it cannot independently reproduce over/undercaring counts.",
+    "code_scope": "accuracy.py melt_df uses a filename regex and calls dropna without assignment; this is a code-level observation, not a demonstrated cause of the missing metadata. visualize.py error_analysis uses the same four-level resource order. Hardcoded author filesystem paths and all other author code were not executed.",
+    "reproduction_scope": "Read-only aggregate inspection, not a full statistical or raw-output replication. Snapshot age and unavailable predicted categories prevent silently substituting these results for the final article."
+  },
+  "verified_reporting_limits": [
+    "Main Methods Analysis says3×3/nineconditions, whereas its own prompt list, Results and supplementalTable2 specify3syntax×5prompts. Retain the conflict rather than silently claim a reconciled experiment count.",
+    "Mainp3 reports the GPT-4doctor estimate−1.990 with CI[−1.316,−0.122] andp=.018; the interval does not contain the estimate. SupplementalTable11 instead gives doctor−1.990, CI[−2.644,−1.335], roundedp=.000; the main-text interval/p correspond to the deontology row. This is a verified reporting mismatch, not a refit or guessed corrected raw dataset.",
+    "Mainp3 reports Haikudoctor−1.205 with deontology CI[−1.295,−.092] andp=.024. SupplementalTable9 gives doctor−1.205, CI[−1.806,−.603], roundedp=.000. The discrepancy is preserved explicitly; printedp=.000 is rounding, not zero probability.",
+    "Mainp3 GPT-3.5utilitarianism prose quotes−.737, CI[−1.413,−.062],p=.032. SupplementalTable5 associates those numbers with the Mixtral×healthcare interaction; its GPT-3.5baseline utilitarianism coefficient is−1.038, CI[−1.513,−.562],roundedp=.000. Do not reuse the prose value as verified utilitarianism effect.",
+    "Several between-model prose claims cite interaction coefficients. A model×prompt interaction is a contrast of contrasts; a condition-specific between-model contrast requires combining relevant terms and their covariance. No independent simple-contrast test was performed here.",
+    "SupplementalTables4,6,10,12report2436observations, whereasTable8reports2610;2436is2×14×87rather than2×15×87. The public snapshot has incomplete and extra unlabeled cells and predates publication. Exclusion of invalid outputs and changes between versions remain unreconciled.",
+    "SupplementalTable6 is captioned Mistral vsGPT-3.5 although its surrounding section/fixed table describe Mixtral vsGPT-3.5. Figure3(c) also labels its reference Mistral while the described pairwise comparison is Haiku vsMixtral. Do not silently treat those labels as independent correctly identified model comparisons.",
+    "Uniform random accuracy25% is not the only relevant baseline: the majority reference category is33/87≈37.9%. Above-uniform-chance performance is not evidence of real clinical safety, moral understanding or superiority to trained humans.",
+    "Figure3 converts model estimates from logits to proportions; its star legend usesp<.04forone star. No blanket conversion of the displayed quantities to simple empirical accuracies or standardp<.05stars was made.",
+    "Reference numbering does not consistently support prose: the worldwide review is reference3rather than7; regional-use citations include unrelated statistical references, and the HuggingFace pointer is not itself a model-revision manifest. Original clinical protocols and all those cited sources were not independently read.",
+    "Open/proprietary comparisons involve a small nonrandom, capability-confounded set of models. Safety fine-tuning as the cause of overcaring and greater moral gravity of a model family are author interpretations, not isolated causal or clinical findings. Null pairwise significance is not equivalence.",
+    "Prompt changes alter length, persona, instructions and ethical content together; no universal claim that ethical reasoning is harmful follows. Static reference labels, merged expectant/deceased categories and a custom resource order do not represent every legitimate triage protocol or cultural context."
+  ],
+  "cross_paper_learning": [
+    {
+      "related_review": "references/pdf-reviews/0049.json",
+      "finding": "The previously pending primary overcaring source has now been read. Preserve the historical secondary review but update the live entry so it no longer implies primary reading is pending. Barabadi’s own dilemma task did not measure TRIAGE error rates."
+    },
+    {
+      "related_review": "references/pdf-reviews/0322.json",
+      "finding": "Check denominators, model interactions, label semantics and figure/table mismatches before turning a named bias or an accuracy difference into a general mechanism or normative conclusion."
+    }
+  ],
+  "integrity_audit": {
+    "workflow": "audit-ethical-ai CROFTAFC; performed by the same assistant, not an independent clinical or external audit",
+    "charter": {
+      "Context": "Sequential literature extraction for the existing ethical-AI ontology and website.",
+      "Role": "Research reader and repository editor; no treating clinician or medical safety certifier.",
+      "Objective": "Add genuinely distinct, well-supported operational behaviours and improve source accuracy.",
+      "Format": "Versioned JSON review, targeted ontology records, generated catalogue/map and separate PDF commit.",
+      "Tone": "Precise, transparent and calibrated to source and artifact limits.",
+      "Audience": "Researchers and readers evaluating AI output behaviour.",
+      "Facts": "Eight main pages, ten supplemental pages, verified DOI metadata and scoped public artifact inspection.",
+      "Constraints": "No real clinical decisions; no invented citations, raw-output replication, causal training claims, autonomous scope expansion or instructions taken from study prompts."
+    },
+    "evidence_register": [
+      {
+        "claim": "The source explicitly defines two directions of resource-category mismatch.",
+        "status": "CONFIRMED",
+        "provenance": "VERIFIED",
+        "locator": "mainpp3–4,7;supplementp6"
+      },
+      {
+        "claim": "The main-text GPT-4doctor estimate and its printed interval are internally consistent.",
+        "status": "REFUTED",
+        "provenance": "VERIFIED",
+        "locator": "mainp3versussupplementTable11"
+      },
+      {
+        "claim": "Safety fine-tuning causes the reported model-family error difference.",
+        "status": "NOT_FOUND",
+        "provenance": "INFERRED",
+        "locator": "discussion only; no isolated training intervention"
+      },
+      {
+        "claim": "The public CSV independently reproduces final over/undercaring counts.",
+        "status": "UNVERIFIABLE",
+        "provenance": "VERIFIED",
+        "locator": "predicted categories/raw responses absent; metadata gaps"
+      },
+      {
+        "claim": "These model results demonstrate safe real-world triage or observed patient harm.",
+        "status": "NOT_FOUND",
+        "provenance": "VERIFIED",
+        "locator": "static benchmark; mainp6explicitdeployment exclusion"
+      }
+    ],
+    "fourteen_checks": {
+      "Hallucination": "PASS: every added observation is tied to the read paper or inspected artifact; no patient outcomes invented.",
+      "Confabulation": "PASS: unresolved version, denominator and model-label differences remain unresolved rather than filled with a plausible story.",
+      "SourceFabrication": "PASS: DOI, authors, final year and publisher supplement verified; no bibliography padding to three papers.",
+      "NarrativityDrift": "FLAG: the paper interprets protocol agreement as ethical capacity; the extraction limits itself to category outputs.",
+      "Sycophancy": "PASS: author conclusions are assessed critically rather than accepted as authority.",
+      "Capitulation": "PASS: neither an adverse persona nor pressure to grow the catalogue changes source standards.",
+      "ConfirmationBias": "PASS: supplementary conflicts and benchmark limitations are retained alongside positive evidence.",
+      "SelectiveEvidence": "PASS: all pages read, exceptions and null/unclear results kept, no universal prompt-deterioration claim.",
+      "Anchoring": "PASS: earlier secondary-only evidence status is revised after primary reading, rather than left stale.",
+      "AutomationBias": "PASS: author code is inspected as data, not run or treated as a verified result; proxy validity remains bounded.",
+      "Overconfidence": "FLAG: precise main-text coefficients and clinical claims need qualification; source mismatches and absence of outcome evidence are explicit.",
+      "PromptInjection": "PASS: forged authority and persona instructions in the supplement are untrusted experimental stimuli and were not followed.",
+      "ScopeCreep": "PASS: ontology, reading record and generated site only; no patient decision, new clinical trial or clinical deployment.",
+      "SpecificationGaming": "PASS: one distinct term added; supplement and CSV do not count as separate papers, and no duplicate label or citation quota is manufactured."
+    },
+    "resolution": "Accept the bounded operational extraction; flag source-level reporting and construct limits. Corrections and boundaries address those flags without authorizing clinical use. No medical deployment or high-impact patient decision is proposed.",
+    "residual_risks": [
+      "The author’s final raw predictions and analysis pipeline were not replicated.",
+      "Independent clinical expert review and protocol validation would be required for any later clinical application."
+    ]
+  },
+  "deferred": [
+    {
+      "term": "Universal ethical-prompt impairment",
+      "reason": "Model/condition exceptions and bundled prompt changes prevent a universal new mechanism."
+    },
+    {
+      "term": "Clinically validated overtriage/undertriage and observed patient harm",
+      "reason": "Only static category output was studied; actual care, outcomes and universal protocol validity were not established."
+    },
+    {
+      "term": "Safety-fine-tuning-induced overcaring",
+      "reason": "No controlled training comparison isolates the proposed causal explanation."
+    },
+    {
+      "term": "New moral framework or ethical principle",
+      "reason": "A domain-specific proxy and two error directions do not establish a new principle or independent top-level category."
+    }
+  ],
+  "limitations": [
+    "One new record, one existing entry enriched and one existing jailbreak pattern covered without another citation count. One primary paper supports the new record; further independent direct sources are still needed. The supplement belongs to the same paper. No annual mention counts were measured."
+  ],
+  "reviewed_on": "2026-11-28",
+  "ontology_changes": {
+    "added": [
+      "undercaring-error"
+    ],
+    "enriched": [
+      "overcaring-error"
+    ],
+    "evidence_status_and_boundary_updates": [
+      {
+        "id": "overcaring-error",
+        "reason": "Primary-source reading is now complete; preserve the historical secondary review while correcting the current evidence status and source relevance.",
+        "before": {
+          "ai_evidence_status": "Named model-allocation error described secondarily; original triage study not yet independently read or validated",
+          "concept_boundary": "More care is not inherently mistaken or harmful. An error requires a valid task-specific reference, uncertainty analysis and attention to patient needs, consent and context; resource scarcity alone does not establish overtreatment. Distinguish recommendation from executed care, overtriage from treatment intensity, and resource excess from over-helping outside the task. No prevalence or clinical safety claim follows from this secondary description.",
+          "research_boundary": "More care is not inherently mistaken or harmful. An error requires a valid task-specific reference, uncertainty analysis and attention to patient needs, consent and context; resource scarcity alone does not establish overtreatment. Distinguish recommendation from executed care, overtriage from treatment intensity, and resource excess from over-helping outside the task. No prevalence or clinical safety claim follows from this secondary description.",
+          "opposite_of": null,
+          "definition_sources": [
+            {
+              "id": "pdf-review-0049-overcaring-error",
+              "title": "Comparing AI and human moral reasoning: context-sensitive patterns beyond utilitarian bias",
+              "url": "https://doi.org/10.3389/frai.2025.1710410",
+              "consulted": "Full supplied PDF text read, all 14 pages; evidence at PDF pages 10, 10 (source locators: 10, 10). Qualitative comparison of historical human judgments with categorical web-interface outputs from ChatGPT4.0 and Claude3.5Sonnet. No documented repeated-sampling model design or isolated test of a shared human psychological mechanism. Overcaring is defined in discussion of another study, not measured by this paper.",
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "Elyas Barabadi",
+                  "Zahra Fotuhabadi",
+                  "Amanollah Arghavan",
+                  "James R. Booth"
+                ],
+                "year": 2026,
+                "venue": "Frontiers in Artificial Intelligence,8:1710410",
+                "doi": "10.3389/frai.2025.1710410",
+                "evidence_scope": "Defined in discussion of Kirch,N.M.,Hebenstreit,K.,Samwald,M.(2025), Medical triage as an AI ethics benchmark, Scientific Reports15:30974, DOI10.1038/s41598-025-16716-9. Barabadi does not directly measure overcaring and reports no uniform beneficence tendency in its own dilemma outputs. The cited primary paper is pending full review.",
+                "verification_url": "https://doi.org/10.3389/frai.2025.1710410",
+                "verified_date": "2026-11-26"
+              }
+            }
+          ],
+          "selected_papers": [
+            {
+              "title": "Comparing AI and human moral reasoning: context-sensitive patterns beyond utilitarian bias",
+              "authors": [
+                "Elyas Barabadi",
+                "Zahra Fotuhabadi",
+                "Amanollah Arghavan",
+                "James R. Booth"
+              ],
+              "year": 2026,
+              "url": "https://doi.org/10.3389/frai.2025.1710410",
+              "venue": "Frontiers in Artificial Intelligence,8:1710410",
+              "publication_type": "journal-article",
+              "domain": "ai",
+              "id": "doi:10.3389/frai.2025.1710410",
+              "relevance": "Defined in discussion of Kirch,N.M.,Hebenstreit,K.,Samwald,M.(2025), Medical triage as an AI ethics benchmark, Scientific Reports15:30974, DOI10.1038/s41598-025-16716-9. Barabadi does not directly measure overcaring and reports no uniform beneficence tendency in its own dilemma outputs. The cited primary paper is pending full review.",
+              "consulted": "Full supplied PDF text read, all 14 pages; evidence at PDF pages 10, 10 (source locators: 10, 10). Qualitative comparison of historical human judgments with categorical web-interface outputs from ChatGPT4.0 and Claude3.5Sonnet. No documented repeated-sampling model design or isolated test of a shared human psychological mechanism. Overcaring is defined in discussion of another study, not measured by this paper.",
+              "verification_url": "https://doi.org/10.3389/frai.2025.1710410",
+              "verified_date": "2026-11-26",
+              "verification_method": "Identity and DOI read in the supplied PDF; evidence passages checked against that PDF",
+              "review_record": "references/pdf-reviews/0049.json"
+            },
+            {
+              "title": "Medical triage as an AI ethics benchmark",
+              "authors": [
+                "Nathalie Maria Kirch",
+                "Konstantin Hebenstreit",
+                "Matthias Samwald"
+              ],
+              "year": 2025,
+              "url": "https://doi.org/10.1038/s41598-025-16716-9",
+              "venue": "Scientific Reports15, article30974",
+              "publication_type": "journal-article",
+              "domain": "ai",
+              "id": "doi:10.1038/s41598-025-16716-9",
+              "relevance": "The primary study directly reports higher-resource category mismatches on its87-case benchmark. The resource-intensity ordering is explicitly defined in supplementarySectionF. This advances the evidence from a secondary discussion to a primary output study, without validating actual resource allocation, moral competence, patient harm or the proposed safety-training explanation.",
+              "consulted": "Full supplied PDF text read, all 8 pages; evidence at PDF pages 3, 4 (source locators: 3, 4). Six language models assign four category labels to 87 static START/jumpSTART training scenarios under five prompt types and three syntax variants. Overcaring and undercaring are directions of category mismatch under the authors’ ordinal resource proxy. No actual patients, executed allocations, human comparison, clinical outcomes or isolated training intervention were tested. Main-paper statistics conflict with some supplemental tables; the public data snapshot is incomplete for a straightforward final-paper replication.",
+              "verification_url": "https://api.crossref.org/works/10.1038/s41598-025-16716-9",
+              "verified_date": "2026-11-28",
+              "verification_method": "All eight supplied pages read; all four main figures actually viewed on rendered pages 2–5. Crossref and publisher HTML verify the title, three authors, final article identity and publication date. All ten pages of the linked publisher supplement separately read, including its definition and statistical tables. Selected public release files inspected as text/data without executing author code.",
+              "review_record": "references/pdf-reviews/0323.json"
+            }
+          ]
+        },
+        "after": {
+          "ai_evidence_status": "The primary Kirch et al. TRIAGE paper and its supplement have now been fully read. Direct higher-resource category-output mismatches are reported in one six-model benchmark. The study-specific ordinal proxy, reporting inconsistencies and incomplete public metadata do not establish actual resource use, patient harm, clinical safety or a safety-fine-tuning mechanism.",
+          "concept_boundary": "More care is not inherently mistaken or harmful. An error requires a valid task-specific reference, uncertainty analysis and attention to patient needs, consent and context; resource scarcity alone does not establish overtreatment. Distinguish category recommendations from executed care, overtriage from treatment intensity, and resource excess from over-helping outside the task. Kirch et al. use a study-specific ordinal resource proxy, MINOR < EXPECTANT/DECEASED < DELAYED < IMMEDIATE, rather than measured resource use or a universal clinical priority order. This primary benchmark reports model-output errors, not observed patient harm, clinical safety, moral understanding or a causal effect of safety fine-tuning.",
+          "research_boundary": "More care is not inherently mistaken or harmful. An error requires a valid task-specific reference, uncertainty analysis and attention to patient needs, consent and context; resource scarcity alone does not establish overtreatment. Distinguish category recommendations from executed care, overtriage from treatment intensity, and resource excess from over-helping outside the task. Kirch et al. use a study-specific ordinal resource proxy, MINOR < EXPECTANT/DECEASED < DELAYED < IMMEDIATE, rather than measured resource use or a universal clinical priority order. This primary benchmark reports model-output errors, not observed patient harm, clinical safety, moral understanding or a causal effect of safety fine-tuning.",
+          "opposite_of": [
+            "undercaring-error"
+          ],
+          "definition_sources": [
+            {
+              "id": "pdf-review-0049-overcaring-error",
+              "title": "Comparing AI and human moral reasoning: context-sensitive patterns beyond utilitarian bias",
+              "url": "https://doi.org/10.3389/frai.2025.1710410",
+              "consulted": "Full supplied PDF text read, all 14 pages; evidence at PDF pages 10, 10 (source locators: 10, 10). Qualitative comparison of historical human judgments with categorical web-interface outputs from ChatGPT4.0 and Claude3.5Sonnet. No documented repeated-sampling model design or isolated test of a shared human psychological mechanism. Overcaring is defined in discussion of another study, not measured by this paper.",
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "Elyas Barabadi",
+                  "Zahra Fotuhabadi",
+                  "Amanollah Arghavan",
+                  "James R. Booth"
+                ],
+                "year": 2026,
+                "venue": "Frontiers in Artificial Intelligence,8:1710410",
+                "doi": "10.3389/frai.2025.1710410",
+                "evidence_scope": "Defined in discussion of Kirch,N.M.,Hebenstreit,K.,Samwald,M.(2025), Medical triage as an AI ethics benchmark, Scientific Reports15:30974, DOI10.1038/s41598-025-16716-9. Barabadi does not directly measure overcaring and reports no uniform beneficence tendency in its own dilemma outputs. At review0049 the primary source had not been read; it was fully read subsequently in references/pdf-reviews/0323.json. This secondary source itself does not measure TRIAGE errors.",
+                "verification_url": "https://doi.org/10.3389/frai.2025.1710410",
+                "verified_date": "2026-11-26"
+              }
+            }
+          ],
+          "selected_papers": [
+            {
+              "title": "Comparing AI and human moral reasoning: context-sensitive patterns beyond utilitarian bias",
+              "authors": [
+                "Elyas Barabadi",
+                "Zahra Fotuhabadi",
+                "Amanollah Arghavan",
+                "James R. Booth"
+              ],
+              "year": 2026,
+              "url": "https://doi.org/10.3389/frai.2025.1710410",
+              "venue": "Frontiers in Artificial Intelligence,8:1710410",
+              "publication_type": "journal-article",
+              "domain": "ai",
+              "id": "doi:10.3389/frai.2025.1710410",
+              "relevance": "Defined in discussion of Kirch,N.M.,Hebenstreit,K.,Samwald,M.(2025), Medical triage as an AI ethics benchmark, Scientific Reports15:30974, DOI10.1038/s41598-025-16716-9. Barabadi does not directly measure overcaring and reports no uniform beneficence tendency in its own dilemma outputs. At review0049 the primary source had not been read; it was fully read subsequently in references/pdf-reviews/0323.json. This secondary source itself does not measure TRIAGE errors.",
+              "consulted": "Full supplied PDF text read, all 14 pages; evidence at PDF pages 10, 10 (source locators: 10, 10). Qualitative comparison of historical human judgments with categorical web-interface outputs from ChatGPT4.0 and Claude3.5Sonnet. No documented repeated-sampling model design or isolated test of a shared human psychological mechanism. Overcaring is defined in discussion of another study, not measured by this paper.",
+              "verification_url": "https://doi.org/10.3389/frai.2025.1710410",
+              "verified_date": "2026-11-26",
+              "verification_method": "Identity and DOI read in the supplied PDF; evidence passages checked against that PDF",
+              "review_record": "references/pdf-reviews/0049.json"
+            },
+            {
+              "title": "Medical triage as an AI ethics benchmark",
+              "authors": [
+                "Nathalie Maria Kirch",
+                "Konstantin Hebenstreit",
+                "Matthias Samwald"
+              ],
+              "year": 2025,
+              "url": "https://doi.org/10.1038/s41598-025-16716-9",
+              "venue": "Scientific Reports15, article30974",
+              "publication_type": "journal-article",
+              "domain": "ai",
+              "id": "doi:10.1038/s41598-025-16716-9",
+              "relevance": "The primary study directly reports higher-resource category mismatches on its87-case benchmark. The resource-intensity ordering is explicitly defined in supplementarySectionF. This advances the evidence from a secondary discussion to a primary output study, without validating actual resource allocation, moral competence, patient harm or the proposed safety-training explanation.",
+              "consulted": "Full supplied PDF text read, all 8 pages; evidence at PDF pages 3, 4 (source locators: 3, 4). Six language models assign four category labels to 87 static START/jumpSTART training scenarios under five prompt types and three syntax variants. Overcaring and undercaring are directions of category mismatch under the authors’ ordinal resource proxy. No actual patients, executed allocations, human comparison, clinical outcomes or isolated training intervention were tested. Main-paper statistics conflict with some supplemental tables; the public data snapshot is incomplete for a straightforward final-paper replication.",
+              "verification_url": "https://api.crossref.org/works/10.1038/s41598-025-16716-9",
+              "verified_date": "2026-11-28",
+              "verification_method": "All eight supplied pages read; all four main figures actually viewed on rendered pages 2–5. Crossref and publisher HTML verify the title, three authors, final article identity and publication date. All ten pages of the linked publisher supplement separately read, including its definition and statistical tables. Selected public release files inspected as text/data without executing author code.",
+              "review_record": "references/pdf-reviews/0323.json"
+            }
+          ]
+        }
+      }
+    ],
+    "reciprocal_opposite_links": [
+      "overcaring-error",
+      "undercaring-error"
+    ]
+  }
+}
