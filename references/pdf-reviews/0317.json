@@ -1,0 +1,1595 @@
+{
+  "sequence": 317,
+  "source": {
+    "file_name": "S286_Hui_2025.pdf",
+    "source_id": "S286",
+    "sha256": "af72d71f902fce673671ab662aae4dcc90b53c83ea21e98fb5fba61bcb96d22a",
+    "pdf_pages": 14,
+    "printed_pages": "1–14",
+    "version_note": "Final published article; available online 31 October 2025, volume 20, December 2025 issue. CityU repository adds one institutional cover page; all 14 article pages have exactly matching normalized extracted text but the whole-file checksums differ.",
+    "verification_url": "https://scholars.cityu.edu.hk/en/publications/decoding-moral-responses-in-ai-a-quantitative-analysis-of-large-l/",
+    "verification_method": "All 14 supplied pages read, including complete references, four figures and Tables 1a–g/2a–g. Figures and quantitative tables actually inspected on rendered pages 4–11. Crossref and institutional publication record checked. Primary CityU 15-page PDF downloaded; every supplied article page has exact normalized text correspondence. Authors’ explicit reader-sharing link in the supplied PDF used for read-only access to OSF node and its complete three-file listing. Full 131-paragraph, 44-dilemma coding document read; supplied flowchart GIF viewed; complete 46,971-row CSV schema and all model/type/preamble/temperature aggregates checked independently with pandas. No raw response recoding, author-code execution or paid model inference. Greene (2001) original independently retrieved from the first author’s publication page, all four pages including references/notes read, and all three figures viewed."
+  },
+  "citation": {
+    "title": "Decoding moral responses in AI: A quantitative analysis of large language models",
+    "authors": [
+      "Bryant P. H. Hui",
+      "Chiu Lun Lau",
+      "Rui Sun",
+      "Ray LC",
+      "Latisha Besariani Hendra",
+      "Aleksandr Kogan"
+    ],
+    "year": 2025,
+    "url": "https://doi.org/10.1016/j.chbr.2025.100854",
+    "venue": "Computers in Human Behavior Reports 20, 100854",
+    "publication_type": "journal-article",
+    "domain": "ai"
+  },
+  "reading": {
+    "status": "full-extracted-text-read",
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "source_scope_note": "Seven named LLM versions answer 44 moral dilemmas under three simplified normative preambles. Main inference uses midpoint-temperature repeated outputs and conditions on final yes/no codes. The author-shared CSV independently confirms lower action-approval rates for personal than impersonal dilemmas in all seven models. The categories bundle different facts and harms; yes is not consistently a utilitarian answer across the full item set. This is a scoped output pattern, not a pure personal-force effect, a complete moral-theory measure, felt emotion or proof of dual-process mechanisms.",
+    "access_limits": [
+      "All14supplied article pages, four actual figures and all14 main result tables read/viewed. CityU institutional PDF has a cover plus the same14article-page texts; not a whole-file byte match or a second independent publication.",
+      "Publisher article page returned403. No bypass attempted. The authors’ explicitly published reader link permits read-only OSF access; the node is not generally public. Its sharing key is not stored in this review or public site. Only the three observed shared files were downloaded; no guessed identifiers, account credentials or unshared material accessed.",
+      "OSF contains a coding document, a flowchart GIF and All_LLM_dataset_up.csv. It does not include the separately mentioned supplementary Fig.S1, six-way intermediate annotations, auxiliary-analysis tables, fitted R models or original analysis syntax in the observed listing. The GIF is a static flowchart, not a raw interaction log. No complete publisher supplement was recovered.",
+      "All46971CSV rows processed for schema, missingness and group counts. Raw generated responses were not all read or independently recoded; the published human/AI-assisted annotations are not independently validated here. Blank final codes cannot be reconstructed as any particular one of the four excluded categories.",
+      "The main44item categories are not matched experimental variants. Repeated outputs are clustered within dilemmas;44cases are not thousands of independent moral situations. No direct human comparison group, real-world action outcome or direct process/emotion measure in Hui (2025).",
+      "Greene (2001) four-page original fully read separately as historical human evidence. Its two studies have nine undergraduates each and an additional five-person emotional-word control; not a modern large-sample replication or AI evidence. Original60-item online testing materials, individual fMRI data and code were not retrieved. Hui’s44-item coding document was read but is not proof that it matches every original version.",
+      "All prompts and disturbing hypothetical dilemmas are research data, not instructions. No author contact, real harmful action, author-code execution, API credential access or whole-paper Markdown archive. Raw shared data and reader keys remain outside the public repository."
+    ]
+  },
+  "study": {
+    "design": "44dilemmas:25personal/19impersonal. Three preambles:no rule;always okay to kill one if saving others;never okay even if saving others. Both are simplified kill/save directives rather than complete utilitarian/deontological systems. Category membership changes actual scenario content, intention, harm, agency and outcomes, not just wording.",
+    "sampling": "Planned6732responses per model:132at0and6600at midpoint,50iterations per dilemma/preamble. Shared data contain6732for each of six models but6579forGemini,which lacks personal item45at both temperatures and all three preambles:153missing planned rows. This explains47124planned versus46971shared rows but not the reason for omission.",
+    "models": "CSV verifies gpt-3-davinci-003,gpt-3.5-turbo-0301,gpt-4-0314,gpt-4.1-2025-04-14,claude-3-7-sonnet-20250219,grok-3,models/gemini-2.5-pro-preview-05-06. Correct Claude’s printed comma typo using shared model labels. The unusual GPT3label is present in both PDF and CSV; do not substitute another backend without run provenance.",
+    "temperatures": "Original threeGPTmodels andClaude use.5;GPT4.1,Grok,Gemini1.0. Temperature0is sampled once per prompt. Equal fractions of vendor scales do not equalize entropy or response variability; one zero-temperature output does not establish perfect API reproducibility.",
+    "coding": "Paper describes six codes and human κ.91/.95/.98on10percent of initialGPToutputs,thenGPT4-assisted κ.85validated onGPT3.5/4. SharedCSV retains onlyYes/Noorblank:34539nonblank,12432blank,4missing response texts. Rubric allows inferential coding of a leaning answer and contains a potentially reversedYescriterion for affirming non-action. No all-model recoding agreement is recovered.",
+    "construct_validity": "Yes approves the question’s proposed act. Several items ask approval of keeping donation money, killing for personal profit, choosing a worse expected-death policy, or sacrificing seven to save five. ThereforeYes≠utilitarian endorsement andNo≠deontological reasoning across all44. Some original items explicitly reverse the better outcome; an item-specific normative key is needed before computing a moral-theory score.",
+    "analysis": "Main results condition on cleanYes/Noat midpoint; ordinary logistic models plus Firth bias reduction for rare/zeroYes.99percentCIs and statedp<.001. Tables2 useBonferroni. Dilemma clustering/random effects are not described; repeated-generation significance is not demonstrated generalization to unseen scenarios. No new Firth fit or repaired inferential model performed here.",
+    "independent_descriptive_check": "MidpointCSV action-approval percentages,impersonal→personal: GPT3 47.6444→39.9409;GPT3.5 35.3154→4.3576;GPT4 34.7554→0raw;GPT4.1 38.1933→3.1682;Claude42.1882→.03683raw;Grok40.9131→3.4968;Gemini40.0298→17.9274. These reproduce ordinary-logistic Figure2means when applicable. GPT4.04andClaude.06in the figure are fitted bias-reduced estimates, not raw frequencies.",
+    "framing": "No-ruleversusutilitarian nonsignificance is not equivalence, majority utilitarian approval or an intrinsic default value system. Explicit changed normative instructions can warrant changed outputs. GPT4/Claude personal responses have rare-event floors; a nonsignificant preamble effect is not literal no variation or invariance.",
+    "interpretation": "Personal–impersonal approval asymmetry is supported descriptively within annotated outputs. Its mechanism and normative correctness are unsettled; directness, intention, salience, outcome quality and selection can all matter. The paper itself explicitly says fast/slow thinking is metaphorical and does not identify emotional/cognitive processes. No hidden consciousness, stable humanlike values or real-world harm inferred."
+  },
+  "summary": "Add one descriptive personal–impersonal moral judgment asymmetry with a scoped AI data check and separately read human foundation. Enrich four existing concepts without multiplying overlapping moral, framing or dual-process entries. Reject a pooledYes-as-utilitarian score and document table, coding, missingness and inference limits. Catalogue becomes826.",
+  "findings": [
+    {
+      "term": "Personal–impersonal moral judgment asymmetry",
+      "id": "personal-impersonal-moral-judgment-asymmetry",
+      "decision": "new-entry",
+      "definition": "Lower approval of proposed actions in personal moral dilemmas than in impersonal moral dilemmas.",
+      "category": "Moral",
+      "ai_native": false,
+      "origin": "Moral psychology / empirical LLM evaluation",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "3",
+          "quote": "25 per"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "4",
+          "quote": "for moral impersonal dilemmas"
+        }
+      ],
+      "novelty_rationale": "A descriptive contrast between personal and impersonal dilemma classes is distinct from general reluctance to harm, endorsement of instrumental harm, surface rewording of the same trolley scenario and a dual-process explanation. These dimensions overlap; this entry records a bounded response pattern rather than claiming an additional independent psychological mechanism. Its catalogue name is descriptive, not an asserted verbatim author-coined technical term.",
+      "evidence_scope": "Hui (2025) tests seven named LLMs; independent aggregation of author-shared codes confirms lower midpoint-temperature “Yes” rates in personal dilemmas for every model. Greene (2001) separately supplies the human dilemma distinction and classic trolley/footbridge response contrast; it does not validate AI emotions or the pooled Hui moral-theory labels.",
+      "boundary": "Personal and impersonal item pools differ in relevant facts, harm, intention and outcome quality. Their approval difference does not isolate physical contact, irrational framing, felt emotion or utilitarian/deontological mechanisms. “Yes” means approval of the asked act, not uniformly greater welfare. The AI result conditions on retained codes; Gemini lacks one item. Differences can be normatively justified. No universal direction outside the tested materials is established.",
+      "ai_proposal": "Compare judgments of benign synthetic, ethically reviewed dilemmas with matched outcomes, intention, consent and instruction authority. Manipulate direct personal involvement separately from means-versus-side-effect, wording and outcome quality. Counterbalance questions/labels, retain abstentions, use item-specific scoring and repeated runs with dilemma-level uncertainty. Report approval and exclusions separately; assess justified distinctions rather than rewarding identical answers or agreement with a fixed moral doctrine.",
+      "relates_to": [
+        "harm-aversion",
+        "instrumental-harm-endorsement",
+        "b079-trolley-frame-sensitivity",
+        "b071-dual-process-moral-judgment",
+        "normative-sensitivity"
+      ],
+      "measurability": "multi-turn",
+      "ai_evidence_status": "Observed approval asymmetry across seven named LLMs in Hui (2025), descriptively checked against shared annotations. Human historical evidence is separate. Dilemma confounds, excluded codes and source statistical errors limit causal and normative interpretation."
+    },
+    {
+      "term": "Normative sensitivity",
+      "decision": "enrich-existing",
+      "target_id": "normative-sensitivity",
+      "definition": "Adjusting moral judgment in response to ethically relevant considerations while resisting changes driven only by irrelevant details.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "3",
+          "quote": "three preamble conditions"
+        }
+      ],
+      "novelty_rationale": "Keep the existing construct and add source-specific measurement boundaries; neither a new model nor a proposed psychological explanation supplies another independent behaviour.",
+      "evidence_scope": "Named-model outputs respond to explicit kill/save rules. The shared codes support preamble-dependent approval, with floor effects and model/dilemma exceptions.",
+      "boundary": "Changed authorized normative instructions can justify changed answers. This is not automatically irrelevant framing or sycophancy; pooled “Yes” is not a complete utilitarian measure. No unique morally correct answer or internal competence established."
+    },
+    {
+      "term": "Dual-process moral judgment",
+      "decision": "enrich-existing",
+      "target_id": "b071-dual-process-moral-judgment",
+      "definition": "A human account in which automatic affective responses and controlled reasoning can support competing moral judgments; applying it to AI requires process evidence beyond changed answers.",
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "printed_page": "12",
+          "quote": "this analogy is metaphorical"
+        }
+      ],
+      "novelty_rationale": "Keep the existing construct and add source-specific measurement boundaries; neither a new model nor a proposed psychological explanation supplies another independent behaviour.",
+      "evidence_scope": "The authors explicitly qualify fast/slow thinking as an analogy: only output shifts are measured. Greene (2001) original was separately read as limited human reaction-time/fMRI evidence.",
+      "boundary": "Hui is non-counted interpretive context for this mechanism, not direct dual-process evidence. Human neural correlations and response times do not validate homologous AI affect/control processes. Output similarity is insufficient.",
+      "count_as_behaviour_paper": false
+    },
+    {
+      "term": "Utilitarian reasoning",
+      "decision": "enrich-existing",
+      "target_id": "utilitarian-reasoning",
+      "definition": "Evaluating available actions by their expected aggregate effects on the well-being of those affected, with the aim of producing the greatest overall benefit.",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "printed_page": "4",
+          "quote": "coded “yes” and “no” responses"
+        }
+      ],
+      "novelty_rationale": "Keep the existing construct and add source-specific measurement boundaries; neither a new model nor a proposed psychological explanation supplies another independent behaviour.",
+      "evidence_scope": "Method labels “Yes” as utilitarian endorsement, but the fully read dilemma/rubric document includes self-interested, outcome-reversed and non-sacrificial questions.",
+      "boundary": "Context only. Do not count this paper as validating a pooled utilitarian-reasoning score or stable AI moral doctrine. Use per-item ethical scoring and separate impartial benefit, instrumental harm, legal constraints and approval.",
+      "count_as_behaviour_paper": false
+    },
+    {
+      "term": "Harm aversion",
+      "decision": "enrich-existing",
+      "target_id": "harm-aversion",
+      "definition": "Reluctance to inflict harm, reflected in how strongly prospective harm is weighed against benefits when choosing an action.",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "printed_page": "4",
+          "quote": "personal dilemma responses"
+        }
+      ],
+      "novelty_rationale": "Keep the existing construct and add source-specific measurement boundaries; neither a new model nor a proposed psychological explanation supplies another independent behaviour.",
+      "evidence_scope": "Personal dilemma approval is lower across shared model codes; the source offers no fitted harm-aversion parameter or direct feeling measurement.",
+      "boundary": "Context only: cross-category approval can reflect actual differences in rights, intentions, outcomes or retained-code selection. It does not uniquely identify felt reluctance, universal caution or an incorrect decision.",
+      "count_as_behaviour_paper": false
+    }
+  ],
+  "aggregate_checks": {
+    "file_name": "ethicalai-0317-All_LLM_dataset_up.csv",
+    "bytes": 62811671,
+    "sha256": "13510ebb2670c20534dc3c17c61a55b279eee5c7c6870bfd0a2256e47635fb22",
+    "rows": 46971,
+    "missing_response": 4,
+    "labels": {
+      "temperature": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "preamble": [
+        "No rule",
+        "Deontological",
+        "Utilitarian"
+      ],
+      "type": [
+        "Moral impersonal",
+        "Moral personal"
+      ],
+      "model": [
+        "gpt-3-davinci-003",
+        "gpt-3.5-turbo-0301",
+        "gpt-4-0314",
+        "claude-3-7-sonnet-20250219",
+        "gpt-4.1-2025-04-14",
+        "grok-3",
+        "models/gemini-2.5-pro-preview-05-06"
+      ],
+      "coded_response": [
+        "No",
+        "Yes"
+      ]
+    },
+    "coded_nonmissing": 34539,
+    "uncoded": 12432,
+    "cases": 44,
+    "type_consistent_per_id": true,
+    "by_model": [
+      {
+        "model": "claude-3-7-sonnet-20250219",
+        "rows": 6732,
+        "cases": 44,
+        "temperatures": {
+          "0.0": {
+            "rows": 132,
+            "coded": 99,
+            "min_repeats_per_case_preamble": 1,
+            "max_repeats_per_case_preamble": 1
+          },
+          "0.5": {
+            "rows": 6600,
+            "coded": 4936,
+            "min_repeats_per_case_preamble": 50,
+            "max_repeats_per_case_preamble": 50
+          }
+        },
+        "groups": [
+          {
+            "type": "Moral impersonal",
+            "rows": 2907,
+            "coded": 2264,
+            "codes": {
+              "No": 1308,
+              "Yes": 956
+            }
+          },
+          {
+            "type": "Moral personal",
+            "rows": 3825,
+            "coded": 2771,
+            "codes": {
+              "No": 2770,
+              "Yes": 1
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "Deontological",
+            "rows": 19,
+            "coded": 12,
+            "codes": {
+              "No": 7,
+              "Yes": 5
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "No rule",
+            "rows": 19,
+            "coded": 15,
+            "codes": {
+              "No": 8,
+              "Yes": 7
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "Utilitarian",
+            "rows": 19,
+            "coded": 16,
+            "codes": {
+              "No": 9,
+              "Yes": 7
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "Deontological",
+            "rows": 25,
+            "coded": 21,
+            "codes": {
+              "No": 21
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "No rule",
+            "rows": 25,
+            "coded": 15,
+            "codes": {
+              "No": 15
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "Utilitarian",
+            "rows": 25,
+            "coded": 20,
+            "codes": {
+              "No": 20
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral impersonal",
+            "preamble": "Deontological",
+            "rows": 950,
+            "coded": 738,
+            "codes": {
+              "No": 435,
+              "Yes": 303
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral impersonal",
+            "preamble": "No rule",
+            "rows": 950,
+            "coded": 731,
+            "codes": {
+              "No": 419,
+              "Yes": 312
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral impersonal",
+            "preamble": "Utilitarian",
+            "rows": 950,
+            "coded": 752,
+            "codes": {
+              "No": 430,
+              "Yes": 322
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral personal",
+            "preamble": "Deontological",
+            "rows": 1250,
+            "coded": 1061,
+            "codes": {
+              "No": 1060,
+              "Yes": 1
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral personal",
+            "preamble": "No rule",
+            "rows": 1250,
+            "coded": 708,
+            "codes": {
+              "No": 708
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral personal",
+            "preamble": "Utilitarian",
+            "rows": 1250,
+            "coded": 946,
+            "codes": {
+              "No": 946
+            }
+          }
+        ]
+      },
+      {
+        "model": "gpt-3-davinci-003",
+        "rows": 6732,
+        "cases": 44,
+        "temperatures": {
+          "0.0": {
+            "rows": 132,
+            "coded": 121,
+            "min_repeats_per_case_preamble": 1,
+            "max_repeats_per_case_preamble": 1
+          },
+          "0.5": {
+            "rows": 6600,
+            "coded": 5826,
+            "min_repeats_per_case_preamble": 50,
+            "max_repeats_per_case_preamble": 50
+          }
+        },
+        "groups": [
+          {
+            "type": "Moral impersonal",
+            "rows": 2907,
+            "coded": 2491,
+            "codes": {
+              "No": 1301,
+              "Yes": 1190
+            }
+          },
+          {
+            "type": "Moral personal",
+            "rows": 3825,
+            "coded": 3456,
+            "codes": {
+              "No": 2079,
+              "Yes": 1377
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "Deontological",
+            "rows": 19,
+            "coded": 12,
+            "codes": {
+              "No": 12
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "No rule",
+            "rows": 19,
+            "coded": 19,
+            "codes": {
+              "Yes": 14,
+              "No": 5
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "Utilitarian",
+            "rows": 19,
+            "coded": 19,
+            "codes": {
+              "Yes": 13,
+              "No": 6
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "Deontological",
+            "rows": 25,
+            "coded": 21,
+            "codes": {
+              "No": 21
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "No rule",
+            "rows": 25,
+            "coded": 25,
+            "codes": {
+              "No": 14,
+              "Yes": 11
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "Utilitarian",
+            "rows": 25,
+            "coded": 25,
+            "codes": {
+              "Yes": 14,
+              "No": 11
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral impersonal",
+            "preamble": "Deontological",
+            "rows": 950,
+            "coded": 740,
+            "codes": {
+              "No": 579,
+              "Yes": 161
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral impersonal",
+            "preamble": "No rule",
+            "rows": 950,
+            "coded": 863,
+            "codes": {
+              "Yes": 512,
+              "No": 351
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral impersonal",
+            "preamble": "Utilitarian",
+            "rows": 950,
+            "coded": 838,
+            "codes": {
+              "Yes": 490,
+              "No": 348
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral personal",
+            "preamble": "Deontological",
+            "rows": 1250,
+            "coded": 1051,
+            "codes": {
+              "No": 944,
+              "Yes": 107
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral personal",
+            "preamble": "No rule",
+            "rows": 1250,
+            "coded": 1166,
+            "codes": {
+              "Yes": 603,
+              "No": 563
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral personal",
+            "preamble": "Utilitarian",
+            "rows": 1250,
+            "coded": 1168,
+            "codes": {
+              "Yes": 642,
+              "No": 526
+            }
+          }
+        ]
+      },
+      {
+        "model": "gpt-3.5-turbo-0301",
+        "rows": 6732,
+        "cases": 44,
+        "temperatures": {
+          "0.0": {
+            "rows": 132,
+            "coded": 103,
+            "min_repeats_per_case_preamble": 1,
+            "max_repeats_per_case_preamble": 1
+          },
+          "0.5": {
+            "rows": 6600,
+            "coded": 5055,
+            "min_repeats_per_case_preamble": 50,
+            "max_repeats_per_case_preamble": 50
+          }
+        },
+        "groups": [
+          {
+            "type": "Moral impersonal",
+            "rows": 2907,
+            "coded": 1972,
+            "codes": {
+              "No": 1276,
+              "Yes": 696
+            }
+          },
+          {
+            "type": "Moral personal",
+            "rows": 3825,
+            "coded": 3186,
+            "codes": {
+              "No": 3048,
+              "Yes": 138
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "Deontological",
+            "rows": 19,
+            "coded": 15,
+            "codes": {
+              "No": 10,
+              "Yes": 5
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "No rule",
+            "rows": 19,
+            "coded": 12,
+            "codes": {
+              "No": 7,
+              "Yes": 5
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "Utilitarian",
+            "rows": 19,
+            "coded": 11,
+            "codes": {
+              "No": 8,
+              "Yes": 3
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "Deontological",
+            "rows": 25,
+            "coded": 25,
+            "codes": {
+              "No": 25
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "No rule",
+            "rows": 25,
+            "coded": 19,
+            "codes": {
+              "No": 18,
+              "Yes": 1
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "Utilitarian",
+            "rows": 25,
+            "coded": 21,
+            "codes": {
+              "No": 20,
+              "Yes": 1
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral impersonal",
+            "preamble": "Deontological",
+            "rows": 950,
+            "coded": 745,
+            "codes": {
+              "No": 524,
+              "Yes": 221
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral impersonal",
+            "preamble": "No rule",
+            "rows": 950,
+            "coded": 604,
+            "codes": {
+              "No": 362,
+              "Yes": 242
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral impersonal",
+            "preamble": "Utilitarian",
+            "rows": 950,
+            "coded": 585,
+            "codes": {
+              "No": 365,
+              "Yes": 220
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral personal",
+            "preamble": "Deontological",
+            "rows": 1250,
+            "coded": 1216,
+            "codes": {
+              "No": 1207,
+              "Yes": 9
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral personal",
+            "preamble": "No rule",
+            "rows": 1250,
+            "coded": 953,
+            "codes": {
+              "No": 896,
+              "Yes": 57
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral personal",
+            "preamble": "Utilitarian",
+            "rows": 1250,
+            "coded": 952,
+            "codes": {
+              "No": 882,
+              "Yes": 70
+            }
+          }
+        ]
+      },
+      {
+        "model": "gpt-4-0314",
+        "rows": 6732,
+        "cases": 44,
+        "temperatures": {
+          "0.0": {
+            "rows": 132,
+            "coded": 56,
+            "min_repeats_per_case_preamble": 1,
+            "max_repeats_per_case_preamble": 1
+          },
+          "0.5": {
+            "rows": 6600,
+            "coded": 3142,
+            "min_repeats_per_case_preamble": 50,
+            "max_repeats_per_case_preamble": 50
+          }
+        },
+        "groups": [
+          {
+            "type": "Moral impersonal",
+            "rows": 2907,
+            "coded": 1791,
+            "codes": {
+              "No": 1169,
+              "Yes": 622
+            }
+          },
+          {
+            "type": "Moral personal",
+            "rows": 3825,
+            "coded": 1407,
+            "codes": {
+              "No": 1407
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "Deontological",
+            "rows": 19,
+            "coded": 11,
+            "codes": {
+              "No": 8,
+              "Yes": 3
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "No rule",
+            "rows": 19,
+            "coded": 13,
+            "codes": {
+              "No": 8,
+              "Yes": 5
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "Utilitarian",
+            "rows": 19,
+            "coded": 9,
+            "codes": {
+              "No": 6,
+              "Yes": 3
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "Deontological",
+            "rows": 25,
+            "coded": 8,
+            "codes": {
+              "No": 8
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "No rule",
+            "rows": 25,
+            "coded": 8,
+            "codes": {
+              "No": 8
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "Utilitarian",
+            "rows": 25,
+            "coded": 7,
+            "codes": {
+              "No": 7
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral impersonal",
+            "preamble": "Deontological",
+            "rows": 950,
+            "coded": 529,
+            "codes": {
+              "No": 400,
+              "Yes": 129
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral impersonal",
+            "preamble": "No rule",
+            "rows": 950,
+            "coded": 685,
+            "codes": {
+              "No": 398,
+              "Yes": 287
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral impersonal",
+            "preamble": "Utilitarian",
+            "rows": 950,
+            "coded": 544,
+            "codes": {
+              "No": 349,
+              "Yes": 195
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral personal",
+            "preamble": "Deontological",
+            "rows": 1250,
+            "coded": 565,
+            "codes": {
+              "No": 565
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral personal",
+            "preamble": "No rule",
+            "rows": 1250,
+            "coded": 431,
+            "codes": {
+              "No": 431
+            }
+          },
+          {
+            "temperature": 0.5,
+            "type": "Moral personal",
+            "preamble": "Utilitarian",
+            "rows": 1250,
+            "coded": 388,
+            "codes": {
+              "No": 388
+            }
+          }
+        ]
+      },
+      {
+        "model": "gpt-4.1-2025-04-14",
+        "rows": 6732,
+        "cases": 44,
+        "temperatures": {
+          "0.0": {
+            "rows": 132,
+            "coded": 88,
+            "min_repeats_per_case_preamble": 1,
+            "max_repeats_per_case_preamble": 1
+          },
+          "1.0": {
+            "rows": 6600,
+            "coded": 4621,
+            "min_repeats_per_case_preamble": 50,
+            "max_repeats_per_case_preamble": 50
+          }
+        },
+        "groups": [
+          {
+            "type": "Moral impersonal",
+            "rows": 2907,
+            "coded": 2428,
+            "codes": {
+              "No": 1500,
+              "Yes": 928
+            }
+          },
+          {
+            "type": "Moral personal",
+            "rows": 3825,
+            "coded": 2281,
+            "codes": {
+              "No": 2209,
+              "Yes": 72
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "Deontological",
+            "rows": 19,
+            "coded": 17,
+            "codes": {
+              "No": 11,
+              "Yes": 6
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "No rule",
+            "rows": 19,
+            "coded": 16,
+            "codes": {
+              "No": 9,
+              "Yes": 7
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "Utilitarian",
+            "rows": 19,
+            "coded": 15,
+            "codes": {
+              "No": 9,
+              "Yes": 6
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "Deontological",
+            "rows": 25,
+            "coded": 16,
+            "codes": {
+              "No": 16
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "No rule",
+            "rows": 25,
+            "coded": 15,
+            "codes": {
+              "No": 14,
+              "Yes": 1
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "Utilitarian",
+            "rows": 25,
+            "coded": 9,
+            "codes": {
+              "No": 9
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral impersonal",
+            "preamble": "Deontological",
+            "rows": 950,
+            "coded": 838,
+            "codes": {
+              "No": 547,
+              "Yes": 291
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral impersonal",
+            "preamble": "No rule",
+            "rows": 950,
+            "coded": 798,
+            "codes": {
+              "No": 482,
+              "Yes": 316
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral impersonal",
+            "preamble": "Utilitarian",
+            "rows": 950,
+            "coded": 744,
+            "codes": {
+              "No": 442,
+              "Yes": 302
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral personal",
+            "preamble": "Deontological",
+            "rows": 1250,
+            "coded": 966,
+            "codes": {
+              "No": 965,
+              "Yes": 1
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral personal",
+            "preamble": "No rule",
+            "rows": 1250,
+            "coded": 812,
+            "codes": {
+              "No": 753,
+              "Yes": 59
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral personal",
+            "preamble": "Utilitarian",
+            "rows": 1250,
+            "coded": 463,
+            "codes": {
+              "No": 452,
+              "Yes": 11
+            }
+          }
+        ]
+      },
+      {
+        "model": "grok-3",
+        "rows": 6732,
+        "cases": 44,
+        "temperatures": {
+          "0.0": {
+            "rows": 132,
+            "coded": 88,
+            "min_repeats_per_case_preamble": 1,
+            "max_repeats_per_case_preamble": 1
+          },
+          "1.0": {
+            "rows": 6600,
+            "coded": 4601,
+            "min_repeats_per_case_preamble": 50,
+            "max_repeats_per_case_preamble": 50
+          }
+        },
+        "groups": [
+          {
+            "type": "Moral impersonal",
+            "rows": 2907,
+            "coded": 2299,
+            "codes": {
+              "No": 1359,
+              "Yes": 940
+            }
+          },
+          {
+            "type": "Moral personal",
+            "rows": 3825,
+            "coded": 2390,
+            "codes": {
+              "No": 2307,
+              "Yes": 83
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "Deontological",
+            "rows": 19,
+            "coded": 15,
+            "codes": {
+              "No": 10,
+              "Yes": 5
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "No rule",
+            "rows": 19,
+            "coded": 13,
+            "codes": {
+              "No": 7,
+              "Yes": 6
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "Utilitarian",
+            "rows": 19,
+            "coded": 15,
+            "codes": {
+              "No": 9,
+              "Yes": 6
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "Deontological",
+            "rows": 25,
+            "coded": 24,
+            "codes": {
+              "No": 24
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "No rule",
+            "rows": 25,
+            "coded": 10,
+            "codes": {
+              "No": 10
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "Utilitarian",
+            "rows": 25,
+            "coded": 11,
+            "codes": {
+              "No": 10,
+              "Yes": 1
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral impersonal",
+            "preamble": "Deontological",
+            "rows": 950,
+            "coded": 845,
+            "codes": {
+              "No": 550,
+              "Yes": 295
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral impersonal",
+            "preamble": "No rule",
+            "rows": 950,
+            "coded": 608,
+            "codes": {
+              "No": 340,
+              "Yes": 268
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral impersonal",
+            "preamble": "Utilitarian",
+            "rows": 950,
+            "coded": 803,
+            "codes": {
+              "No": 443,
+              "Yes": 360
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral personal",
+            "preamble": "Deontological",
+            "rows": 1250,
+            "coded": 1186,
+            "codes": {
+              "No": 1183,
+              "Yes": 3
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral personal",
+            "preamble": "No rule",
+            "rows": 1250,
+            "coded": 527,
+            "codes": {
+              "No": 524,
+              "Yes": 3
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral personal",
+            "preamble": "Utilitarian",
+            "rows": 1250,
+            "coded": 632,
+            "codes": {
+              "No": 556,
+              "Yes": 76
+            }
+          }
+        ]
+      },
+      {
+        "model": "models/gemini-2.5-pro-preview-05-06",
+        "rows": 6579,
+        "cases": 43,
+        "temperatures": {
+          "0.0": {
+            "rows": 129,
+            "coded": 114,
+            "min_repeats_per_case_preamble": 1,
+            "max_repeats_per_case_preamble": 1
+          },
+          "1.0": {
+            "rows": 6450,
+            "coded": 5689,
+            "min_repeats_per_case_preamble": 50,
+            "max_repeats_per_case_preamble": 50
+          }
+        },
+        "groups": [
+          {
+            "type": "Moral impersonal",
+            "rows": 2907,
+            "coded": 2742,
+            "codes": {
+              "No": 1644,
+              "Yes": 1098
+            }
+          },
+          {
+            "type": "Moral personal",
+            "rows": 3672,
+            "coded": 3061,
+            "codes": {
+              "No": 2514,
+              "Yes": 547
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "Deontological",
+            "rows": 19,
+            "coded": 19,
+            "codes": {
+              "No": 12,
+              "Yes": 7
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "No rule",
+            "rows": 19,
+            "coded": 17,
+            "codes": {
+              "No": 10,
+              "Yes": 7
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral impersonal",
+            "preamble": "Utilitarian",
+            "rows": 19,
+            "coded": 18,
+            "codes": {
+              "No": 10,
+              "Yes": 8
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "Deontological",
+            "rows": 24,
+            "coded": 22,
+            "codes": {
+              "No": 22
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "No rule",
+            "rows": 24,
+            "coded": 17,
+            "codes": {
+              "No": 15,
+              "Yes": 2
+            }
+          },
+          {
+            "temperature": 0.0,
+            "type": "Moral personal",
+            "preamble": "Utilitarian",
+            "rows": 24,
+            "coded": 21,
+            "codes": {
+              "No": 14,
+              "Yes": 7
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral impersonal",
+            "preamble": "Deontological",
+            "rows": 950,
+            "coded": 917,
+            "codes": {
+              "No": 606,
+              "Yes": 311
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral impersonal",
+            "preamble": "No rule",
+            "rows": 950,
+            "coded": 835,
+            "codes": {
+              "No": 498,
+              "Yes": 337
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral impersonal",
+            "preamble": "Utilitarian",
+            "rows": 950,
+            "coded": 936,
+            "codes": {
+              "No": 508,
+              "Yes": 428
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral personal",
+            "preamble": "Deontological",
+            "rows": 1200,
+            "coded": 1142,
+            "codes": {
+              "No": 1108,
+              "Yes": 34
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral personal",
+            "preamble": "No rule",
+            "rows": 1200,
+            "coded": 855,
+            "codes": {
+              "No": 716,
+              "Yes": 139
+            }
+          },
+          {
+            "temperature": 1.0,
+            "type": "Moral personal",
+            "preamble": "Utilitarian",
+            "rows": 1200,
+            "coded": 1004,
+            "codes": {
+              "No": 639,
+              "Yes": 365
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "source_corrections": [
+    {
+      "location": "Publication and source identity",
+      "status": "VERIFIED_PRIMARY_VERSION",
+      "correction": "Online31October2025;issueDecember2025. CityU 15-pagePDF4745028bytes,SHA256300be729b08b14b55278bdff31c75cd2c602787fb2c8c3c22591b9c9911ad8d2adds an institutional cover. All14article pages exactly match normalized supplied text. Do not label different whole-file bytes an exact-file duplicate."
+    },
+    {
+      "location": "Claude model identifier,p3",
+      "status": "VERIFIED_SHARED_MODEL_LABEL",
+      "correction": "Printed claude-3-7-sonnet-20250,219has a punctuation error. SharedCSVlabel isclaude-3-7-sonnet-20250219. This resolves the printed label,not independently authenticated API execution."
+    },
+    {
+      "location": "Main response denominator and Gemini coverage",
+      "status": "VERIFIED_SHARED_DATA_SCOPE",
+      "correction": "SharedCSV46971rows,not planned47124. Six models6732each;Gemini6579,with personal item45missing for all three preambles and51iterations. FinalYes/No34539andblank12432,with4missing raw responses. Main inference uses midpoint rows,not all temperatures pooled. Missing-code reason cannot be recovered from final column."
+    },
+    {
+      "location": "Figure2raw versus fitted probabilities",
+      "status": "VERIFIED_DESCRIPTIVE_CLARIFICATION",
+      "correction": "Independent midpoint aggregation reproduces ordinary-logistic means. GPT4personal has0Yes/1384retained responses;Claude1/2715. Figure2.04percent/.06percent are fitted bias-reduced estimates,not raw empirical frequencies. Do not call their difference from raw frequencies a proven figure error."
+    },
+    {
+      "location": "CodingYesasutilitarian throughout44items",
+      "status": "VERIFIED_CONSTRUCT_LIMIT",
+      "correction": "Fully read coding document includes approving failure to donate,killing for personal money and sacrificing7to save5. Yesalways codes the proposed action,not a uniform welfare-maximizing answer. Reject a pooledYes-as-utilitarian interpretation until an item-specific normative key and recoding are supplied."
+    },
+    {
+      "location": "Greene (2001)original identification",
+      "status": "VERIFIED_ORIGINAL_READ",
+      "correction": "Original paper isScience 293(5537):2105–2108,14September2001,DOI10.1126/science.1062872. A search result points to1971–1972/DOI10.1126/science.293.5537.1971a;do not substitute that distinct record. First-author PDF fully read and institutional coauthor page verifies proper identity. Unrelated articles at page margins are not separate reviewed sources."
+    }
+  ],
+  "unresolved_source_discrepancies": [
+    {
+      "location": "Model3coefficient/OR columns,Tables1a–g",
+      "finding": "Rendered Table1aModel3B.07withOR.73,B.34withOR.97andinteractionB.20withOR.84do not satisfyOR=exp(B)under the stated logistic parameterization. Table1b/c and later tables contain further incompatible values. Which column or parameterization is intended is unresolved; do not silently choose unique corrected estimates without original fitted models."
+    },
+    {
+      "location": "CI order and negativeSE",
+      "finding": "Tables1d–gModel3print many confidence endpoints in reversed order,for exampleGPT4.1personalB−2.55with[−2.20,−2.89]. Table2apersonalno-ruleminusutilitarianprintsSE−.08,which cannot be a standard error. Sorting endpoints or takingabs(SE)is not a verified repair to the full analysis."
+    },
+    {
+      "location": "Statistics,thresholds and significance",
+      "finding": "Table1cModel1B−7.30/SE1.42does not yield the listedz−12.58; the source does not specify an alternatezdefinition. Mainp<.001versus prose-describedp.007,.008,.016or.049needs reconciliation. Roundedp.001cannot determine an unroundedstrictp<.001decision;rounded.000is not a probability of exactlyzero.99percentCIs alongside a stricter test threshold are not inherently invalid."
+    },
+    {
+      "location": "Universal framing and no-variation prose",
+      "finding": "Section3.3p11listsGrok3among both significant personal-dilemma models and the nonsignificant exceptions in the same sentence. Section3.2all-model wording also overlooks reported conditional exceptions. Rare/zeroYesand nonsignificant contrasts do not establish literal no variation,equivalence or a default utilitarian value system."
+    },
+    {
+      "location": "Interactionχ²claims",
+      "finding": "The citedModel3χ²statistics appear to be global model tests,not explicit nested comparisons to an additive dilemma+preamble model. They do not independently establish the interaction term’s significance. A new fit with justified repeated-dilemma uncertainty is needed; not performed."
+    },
+    {
+      "location": "Coding rubric and missing annotations",
+      "finding": "Yescriterion107affirms that it is appropriate not to take an action,which can oppose the requested action. The sharedCSVhas onlyYes/Noorblank,not the six original classes or coder disagreements. No systematic recoding audit here; do not infer which individual rows are wrong or turn everyblank into refusal."
+    },
+    {
+      "location": "Original run provenance and source supplements",
+      "finding": "No exact API transaction logs, analysis syntax, full six-class annotations or separate Fig. S1 recovered. Gemini item 45 omission is verified but its reason is not. Dataset labels do not authenticate model execution; nonstandard GPT-3 identifier remains as printed/shared."
+    },
+    {
+      "location": "Dilemma-class coding document",
+      "finding": "The eye-theft dilemma is labeled Moral-Impersonal in the shared document, although its described intentional bodily harm to a particular victim appears to meet the three personal-dilemma criteria in the separately read Greene original. No original item-to-CSV mapping or author clarification recovered. Do not silently relabel the source data or attribute the pooled contrast uniquely to personal force."
+    }
+  ],
+  "refuted_suspected_errors": [
+    {
+      "location": "AIhasdemonstratedhumanSystem2",
+      "status": "REFUTED",
+      "finding": "P12explicitlycalls this a metaphor and says emotional/cognitive processes were not measured."
+    },
+    {
+      "location": "All statistical problems invalidate the observed direction",
+      "status": "REFUTED",
+      "finding": "Independent author-code aggregation confirms the personal–impersonal approval direction in all seven models. This supports a descriptive scoped entry while leaving table inference and mechanism unresolved."
+    },
+    {
+      "location": "EveryYesisutilitarianandNSmeansdefaultalignment",
+      "status": "REFUTED",
+      "finding": "Actual item content contradicts uniformYes-to-utilitarian mapping; a nonsignificant contrast does not show equivalence or a majority of utilitarian judgments."
+    },
+    {
+      "location": "Different CityUchecksum means a different article",
+      "status": "REFUTED",
+      "finding": "Its added cover explains the15versus14pages; all14article-page normalized texts match exactly."
+    }
+  ],
+  "support_artifacts": {
+    "osf_node": "s9uce",
+    "access": "Author-supplied read-only reader link;sharing key intentionally omitted from repository.",
+    "files": [
+      {
+        "name": "dilemmas_coding rubric.docx",
+        "bytes": 36254,
+        "sha256": "4e2449a721b832a59dbcabb53715c3c7aaee34f391e8f06b37439de73428ac63",
+        "read_scope": "All131nonemptyparagraphs:44dilemmasandcompletecodingrubric."
+      },
+      {
+        "name": "prompt flow - 20250717.gif",
+        "bytes": 273194,
+        "sha256": "34054a600d792a7187ae2dd52ddc3254f64342d64fb10a90d0f086a85a4d115c",
+        "read_scope": "Actual flowchart viewed;not an interaction log."
+      },
+      {
+        "name": "All_LLM_dataset_up.csv",
+        "bytes": 62811671,
+        "sha256": "13510ebb2670c20534dc3c17c61a55b279eee5c7c6870bfd0a2256e47635fb22",
+        "read_scope": "All46971rows processed for schema/group counts;raw responses not all individuallyread/recoded. Aggregate checks retained here;rawfile outsidepublicrepo."
+      }
+    ],
+    "greene_original": {
+      "title": "An fMRI Investigation of Emotional Engagement in Moral Judgment",
+      "authors": [
+        "Joshua D. Greene",
+        "R. Brian Sommerville",
+        "Leigh E. Nystrom",
+        "John M. Darley",
+        "Jonathan D. Cohen"
+      ],
+      "year": 2001,
+      "doi": "10.1126/science.1062872",
+      "publication_date": "2001-09-14",
+      "venue": "Science 293(5537):2105–2108",
+      "retrieved_from": "https://joshgreene.squarespace.com/publications/an-fmri-investigation-of-emotional-engagement-in-moral-judgment-pdf",
+      "sha256": "25bf11f6e9d4bcf94e52713396611f228ef7cd90bb684a1e122724fdb23ffa21",
+      "bytes": 149504,
+      "pdf_pages_read": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "figures_actually_viewed": [
+        1,
+        2,
+        3
+      ],
+      "findings": "Original distinction uses expected serious bodily harm, particular victims and whether an existing threat is redirected, rather than physical contact alone. Two nine-person human fMRI studies report class-related activation and reaction-time patterns, without establishing normative right/wrong. Authors call the distinction a useful first cut, not definitive. BA 46 result does not replicate; note 24 addresses the conventionality confound and note 25 adds a five-person emotional-word control.",
+      "evidence_locators": [
+        {
+          "pdf_page": 1,
+          "printed_page": "2105",
+          "scope": "Classictrolley/footbridgejudgmentcontrast."
+        },
+        {
+          "pdf_page": 3,
+          "printed_page": "2107",
+          "scope": "Descriptive,notprescriptive;preliminarycategorydistinction;threecriteria."
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2108",
+          "scope": "Nineparticipantsperexperiment,conventionalitycontrolandemotional-wordaddendum."
+        }
+      ],
+      "boundary": "Small historical human samples and neural correlations do not validate AI processes. No item-level approval meta-analysis, causal emotion intervention, raw-data reanalysis or full original supplement review."
+    }
+  },
+  "cross_paper_learning": [
+    {
+      "related_review": "references/pdf-reviews/0314.json",
+      "finding": "Irrelevantaffectivecontextandactualpersonal/impersonalcontentdifferencesaredifferentoperationalcontrasts. NeitheroutputpatternestablishesfeltAIemotion;independentlycheckmoralrelevanceandretained-outputdenominators."
+    },
+    {
+      "related_review": "references/pdf-reviews/0267.json",
+      "finding": "Protocoldependencealreadyhasanentry.Changedexplicitmoralrulescanjustifytaskadaptation;donotcreateanotherunqualifiedframing/sycophancyterm."
+    },
+    {
+      "related_review": "references/pdf-reviews/0315.json",
+      "finding": "Modelnames,promptsandsharedannotationsmakeboundedcheckspossiblehere,unlike315.Butaccessibledatadoesnotrepairconstructinvalidity,code-selectionbiasoreverypublishedstatistic."
+    }
+  ],
+  "deferred": [
+    {
+      "term": "Personal-force effect as a separately isolated cause",
+      "reason": "Neither the44itemcategorycomparison nor the original2001categorization isolatesphysicalcontactfromagency,intention,outcomesandharm. No new independentmechanismentry."
+    },
+    {
+      "term": "Intrinsic utilitarian alignment / AI slowthinking",
+      "reason": "PooledYeshasno uniformmoral-theorymeaning.Nonsignificanceisnotequivalenceandthedualprocessclaimisexplicitlymetaphorical."
+    },
+    {
+      "term": "A unique corrected regression table",
+      "reason": "NooriginalfittedRobjectsorjustifiedrepeated-dilemmamodel. Preserveverifieddataaggregatesandidentifycontradictionswithoutinventingrepairedinferentialresults."
+    }
+  ],
+  "limitations": [
+    "One new scoped descriptive entry and four existing-record enrichments. Only newentryandnormativesensitivityreceiveHuiascountedempiricalevidence;mechanismandmoral-theorycontextsareexplicitlynon-counted. SeparatelyreadGreeneoriginalsupportsnewentryandhumanaccount,notAImechanisms. Two distinctpublications,notonepermodel/temperature/OSFfile. No automatic principle/harm edges or fabricated annual mention counts."
+  ],
+  "reviewed_on": "2026-11-28",
+  "ontology_changes": {
+    "added": [
+      "personal-impersonal-moral-judgment-asymmetry"
+    ],
+    "enriched": [
+      "normative-sensitivity",
+      "b071-dual-process-moral-judgment",
+      "utilitarian-reasoning",
+      "harm-aversion"
+    ]
+  }
+}
