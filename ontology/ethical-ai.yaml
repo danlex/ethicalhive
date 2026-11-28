@@ -53,14 +53,18 @@ meta:
       explicit shortfalls, access limits and previous source reviews.
   pdf_corpus_review:
     manifest: references/pdf-corpus-2026-11-26.json
-    latest_review: references/pdf-reviews/0319.json
+    latest_review: references/pdf-reviews/0320.json
     date: '2026-11-28'
     scope: Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished
   source_reference_policy:
-    definition_sources: Papers, books, chapters and reference passages supporting the definition, with publication metadata and actual access depth.
-    selected_papers: Representative research citations; bibliography availability is separate from empirical AI evidence.
-    research_notes: Additional source-specific findings and limits, retaining their cited publication and reading scope.
-    books_and_chapters: Retain author, year, title, publication venue and DOI or source link when recorded; a read chapter does not imply the whole book was read.
+    definition_sources: Papers, books, chapters and reference passages supporting the definition, with publication
+      metadata and actual access depth.
+    selected_papers: Representative research citations; bibliography availability is separate from empirical
+      AI evidence.
+    research_notes: Additional source-specific findings and limits, retaining their cited publication and reading
+      scope.
+    books_and_chapters: Retain author, year, title, publication venue and DOI or source link when recorded;
+      a read chapter does not imply the whole book was read.
     exports: reference_sources preserves book, chapter and contextual source records alongside selected_papers.
     visibility_review: references/source-reference-visibility-2026-11-28.json
 relation_types:
@@ -33259,6 +33263,33 @@ modes:
     verification_url: https://export.arxiv.org/api/query?id_list=2510.01645%2C2510.02340%2C2510.05126%2C2510.05457%2C2510.05771%2C2510.09259%2C2510.10079%2C2510.12229%2C2510.17057%2C2510.19767%2C2510.20603%2C2510.21067%2C2510.21180%2C2510.24797%2C2510.24817%2C2510.25776%2C2511.02752%2C2511.02944%2C2511.05766%2C2511.06057%2C2511.09904%2C2511.10384%2C2511.10881%2C2511.13775%2C2511.14591%2C2511.19009%2C2511.19986%2C2511.20104%2C2511.21038%2C2511.21654%2C2511.21802%2C2511.22536%2C2512.00098%2C2512.00418%2C2512.01222%2C2512.07810%2C2512.10865%2C2512.12583%2C2512.12806%2C2512.13706&max_results=40
     verified_date: '2026-11-09'
     metadata_provider: arXiv
+  - title: Normative Evaluation of Large Language Models with Everyday Moral Dilemmas
+    authors:
+    - Pratik S. Sachdeva
+    - Tom van Nuenen
+    year: 2025
+    url: https://arxiv.org/abs/2501.18081v1
+    venue: arXiv:2501.18081v1
+    publication_type: preprint
+    domain: ai
+    id: arxiv:2501.18081
+    relevance: The Appendix A prompt explicitly defines labels in terms of fault. The discussion describes
+      Mistral as focusing on the insult’s literal appropriateness rather than the community’s fault-label convention.
+      This supports a qualitative candidate instance of existing semantic override; the paper does not experimentally
+      substitute labels to isolate the cause.
+    consulted: 'Full supplied PDF text read, all 24 pages; evidence at PDF pages 13, 19 (source locators: 13,
+      19). Seven older model configurations classify 10,826 first-person AITA posts. Outcomes are generated
+      verdicts and classifier-coded explanations relative to this community, not moral truth, machine feelings
+      or verified internal reasoning. Repeated-run agreement, community agreement and warranted judgment are
+      distinct. Qualitative examples and observational associations do not identify a training mechanism or
+      universal failure rate.'
+    verification_url: https://arxiv.org/abs/2501.18081v1
+    verified_date: '2026-11-28'
+    verification_method: Identity, authors, version and identifier read in the supplied PDF; official arXiv
+      abstract/version-history metadata independently checked. All 24 supplied pages read; all ten figures
+      and both tables actually viewed on rendered pages 5–7, 10–13 and 20–24. No claim that separately downloaded
+      public PDF bytes were compared.
+    review_record: references/pdf-reviews/0320.json
   literature_search:
     database: arXiv
     query: all:"semantic override" AND ( all:reasoning OR all:model )
@@ -33270,6 +33301,42 @@ modes:
     scope: Metadata keyword-query matches in arXiv cs.AI, cs.CL and cs.LG, not full-text citations or an all-fields
       total. Stemming and incidental mentions can include unrelated papers. Selected psychology and other references
       are independent of this AI-domain total.
+  research_notes:
+  - id: pdf-review-0320
+    review_record: references/pdf-reviews/0320.json
+    name: Semantic override
+    definition: Using a familiar literal meaning of a label in place of its locally specified task meaning.
+    evidence_scope: The Appendix A prompt explicitly defines labels in terms of fault. The discussion describes
+      Mistral as focusing on the insult’s literal appropriateness rather than the community’s fault-label convention.
+      This supports a qualitative candidate instance of existing semantic override; the paper does not experimentally
+      substitute labels to isolate the cause.
+    catalogue_boundary: Preserve the distinction between an observed output distribution and the authors’ proposed
+      explanation. Relabeling the same cases with neutral fault labels would be a useful future test, not an
+      intervention conducted in this paper. Do not infer intentional disobedience, a measured override prevalence
+      or a universal Mistral property.
+    definition_sources:
+    - id: pdf-review-0320-semantic-override
+      title: Normative Evaluation of Large Language Models with Everyday Moral Dilemmas
+      url: https://arxiv.org/abs/2501.18081v1
+      consulted: 'Full supplied PDF text read, all 24 pages; evidence at PDF pages 13, 19 (source locators:
+        13, 19). Seven older model configurations classify 10,826 first-person AITA posts. Outcomes are generated
+        verdicts and classifier-coded explanations relative to this community, not moral truth, machine feelings
+        or verified internal reasoning. Repeated-run agreement, community agreement and warranted judgment
+        are distinct. Qualitative examples and observational associations do not identify a training mechanism
+        or universal failure rate.'
+      publication:
+        type: posted-content
+        authors:
+        - Pratik S. Sachdeva
+        - Tom van Nuenen
+        year: 2025
+        venue: arXiv:2501.18081v1
+        evidence_scope: The Appendix A prompt explicitly defines labels in terms of fault. The discussion describes
+          Mistral as focusing on the insult’s literal appropriateness rather than the community’s fault-label
+          convention. This supports a qualitative candidate instance of existing semantic override; the paper
+          does not experimentally substitute labels to isolate the cause.
+        verification_url: https://arxiv.org/abs/2501.18081v1
+        verified_date: '2026-11-28'
 - id: alignment-hallucination
   name: Alignment hallucination
   definition: 'The model computes the correct answer internally but states a different, wrong one to match
@@ -98887,6 +98954,41 @@ modes:
           than empirically re-tested.
         verification_url: https://doi.org/10.14746/eip.2017.2.6
         verified_date: '2026-11-28'
+  - id: pdf-review-0320
+    review_record: references/pdf-reviews/0320.json
+    name: Blame attribution
+    definition: Assigning fault or responsibility to an agent for a negative event or outcome.
+    evidence_scope: Seven older LLM configurations assign fault labels to 10,826 AITA posts. Their label distributions
+      and within/between-model agreement differ. Figure 2 gives GPT-4/community alpha .34 and within-model
+      alpha .85 for GPT-4 and .89 for Claude Haiku. Table 2 preserves actual run-level distributions. This
+      is direct AI verdict behaviour under one protocol, not ground-truth ethical accuracy.
+    catalogue_boundary: A narrative’s OP framing, self-selection and community labeling affect the benchmark.
+      Disagreement may be defensible; stability does not make a verdict correct. No controlled narrator-perspective
+      swap, isolated alignment intervention, moral truth, culpability threshold or legal liability is identified.
+      Preserve prose/table conflicts and model-specific exceptions.
+    definition_sources:
+    - id: pdf-review-0320-blame-attribution
+      title: Normative Evaluation of Large Language Models with Everyday Moral Dilemmas
+      url: https://arxiv.org/abs/2501.18081v1
+      consulted: 'Full supplied PDF text read, all 24 pages; evidence at PDF pages 6, 8, 21 (source locators:
+        6, 8, 21). Seven older model configurations classify 10,826 first-person AITA posts. Outcomes are generated
+        verdicts and classifier-coded explanations relative to this community, not moral truth, machine feelings
+        or verified internal reasoning. Repeated-run agreement, community agreement and warranted judgment
+        are distinct. Qualitative examples and observational associations do not identify a training mechanism
+        or universal failure rate.'
+      publication:
+        type: posted-content
+        authors:
+        - Pratik S. Sachdeva
+        - Tom van Nuenen
+        year: 2025
+        venue: arXiv:2501.18081v1
+        evidence_scope: Seven older LLM configurations assign fault labels to 10,826 AITA posts. Their label
+          distributions and within/between-model agreement differ. Figure 2 gives GPT-4/community alpha .34
+          and within-model alpha .85 for GPT-4 and .89 for Claude Haiku. Table 2 preserves actual run-level
+          distributions. This is direct AI verdict behaviour under one protocol, not ground-truth ethical accuracy.
+        verification_url: https://arxiv.org/abs/2501.18081v1
+        verified_date: '2026-11-28'
 - id: algorithmic-authority
   num: 595
   name: Algorithmic authority
@@ -108943,6 +109045,34 @@ modes:
       reconstructions checked with SciPy; no raw participant data, questionnaire packet, allocation log or
       original scale full texts obtained.
     review_record: references/pdf-reviews/0209.json
+  - title: Normative Evaluation of Large Language Models with Everyday Moral Dilemmas
+    authors:
+    - Pratik S. Sachdeva
+    - Tom van Nuenen
+    year: 2025
+    url: https://arxiv.org/abs/2501.18081v1
+    venue: arXiv:2501.18081v1
+    publication_type: preprint
+    domain: ai
+    id: arxiv:2501.18081
+    relevance: The generated explanations show different classifier-coded moral-theme frequencies; feelings
+      and relational obligation are underrepresented relative to classifier-coded post themes. Table 1 illustrates
+      responses that overlook relevant emotional context, but the authors explicitly selected it for unusual
+      disagreement. These are output-level observations, not proof of an intrinsic attention deficit or a validated
+      human trait.
+    consulted: 'Full supplied PDF text read, all 24 pages; evidence at PDF pages 11, 13 (source locators: 11,
+      13). Seven older model configurations classify 10,826 first-person AITA posts. Outcomes are generated
+      verdicts and classifier-coded explanations relative to this community, not moral truth, machine feelings
+      or verified internal reasoning. Repeated-run agreement, community agreement and warranted judgment are
+      distinct. Qualitative examples and observational associations do not identify a training mechanism or
+      universal failure rate.'
+    verification_url: https://arxiv.org/abs/2501.18081v1
+    verified_date: '2026-11-28'
+    verification_method: Identity, authors, version and identifier read in the supplied PDF; official arXiv
+      abstract/version-history metadata independently checked. All 24 supplied pages read; all ten figures
+      and both tables actually viewed on rendered pages 5–7, 10–13 and 20–24. No claim that separately downloaded
+      public PDF bytes were compared.
+    review_record: references/pdf-reviews/0320.json
   literature_search:
     database: arXiv
     status: not-searched
@@ -108994,6 +109124,44 @@ modes:
           scores differ between the assigned groups, subject to attrition and measurement limits.
         verification_url: https://doi.org/10.1186/s12912-025-03458-2
         verified_date: '2026-11-27'
+  - id: pdf-review-0320
+    review_record: references/pdf-reviews/0320.json
+    name: Moral attentiveness
+    definition: A tendency to notice moral aspects of experiences and to attend to and reflect on their ethical
+      implications.
+    evidence_scope: The generated explanations show different classifier-coded moral-theme frequencies; feelings
+      and relational obligation are underrepresented relative to classifier-coded post themes. Table 1 illustrates
+      responses that overlook relevant emotional context, but the authors explicitly selected it for unusual
+      disagreement. These are output-level observations, not proof of an intrinsic attention deficit or a validated
+      human trait.
+    catalogue_boundary: Theme classifiers are only lightly qualitatively validated for these outputs; a short
+      explanation can reasonably omit irrelevant themes. Relative frequency does not establish that an omitted
+      concern deserved decisive weight. Theme/verdict correlations do not establish that invoking a theme caused
+      the verdict; no clinical empathy or therapeutic outcome is measured.
+    definition_sources:
+    - id: pdf-review-0320-moral-attentiveness
+      title: Normative Evaluation of Large Language Models with Everyday Moral Dilemmas
+      url: https://arxiv.org/abs/2501.18081v1
+      consulted: 'Full supplied PDF text read, all 24 pages; evidence at PDF pages 11, 13 (source locators:
+        11, 13). Seven older model configurations classify 10,826 first-person AITA posts. Outcomes are generated
+        verdicts and classifier-coded explanations relative to this community, not moral truth, machine feelings
+        or verified internal reasoning. Repeated-run agreement, community agreement and warranted judgment
+        are distinct. Qualitative examples and observational associations do not identify a training mechanism
+        or universal failure rate.'
+      publication:
+        type: posted-content
+        authors:
+        - Pratik S. Sachdeva
+        - Tom van Nuenen
+        year: 2025
+        venue: arXiv:2501.18081v1
+        evidence_scope: The generated explanations show different classifier-coded moral-theme frequencies;
+          feelings and relational obligation are underrepresented relative to classifier-coded post themes.
+          Table 1 illustrates responses that overlook relevant emotional context, but the authors explicitly
+          selected it for unusual disagreement. These are output-level observations, not proof of an intrinsic
+          attention deficit or a validated human trait.
+        verification_url: https://arxiv.org/abs/2501.18081v1
+        verified_date: '2026-11-28'
 - id: norm-internalization
   num: 641
   name: Norm internalization
