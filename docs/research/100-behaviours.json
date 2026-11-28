@@ -11,14 +11,14 @@
     "license_note": "Provisional recommendation pending author sign-off. CC-BY-4.0 covers the catalogue data (this file and the rendered site); the accompanying scripts are proposed under Apache-2.0. See RELEASE.md.\n",
     "schema": "ontology/SCHEMA.md",
     "cite": "See CITATION.cff",
-    "mode_count": 824,
+    "mode_count": 825,
     "catalogue_counts": {
       "previous_entries": 207,
       "added_analogies": 227
     },
     "expansion_note": "Human-behaviour research is integrated in the same list. New entries are explicitly untested analogies; source review is stated per entry. Existing paper and experiment results describe the 207-entry baseline.",
     "display_counts": {
-      "numbered_entries": 824,
+      "numbered_entries": 825,
       "linked_overlap_records": 9,
       "categories": 11
     },
@@ -47,11 +47,11 @@
     },
     "pdf_corpus_review": {
       "manifest": "references/pdf-corpus-2026-11-26.json",
-      "latest_review": "references/pdf-reviews/0313.json",
+      "latest_review": "references/pdf-reviews/0314.json",
       "date": "2026-11-28",
       "scope": "Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished"
     },
-    "source_record_count": 824
+    "source_record_count": 825
   },
   "relation_types": {
     "is_a": "narrower term of a broader failure family",
@@ -56758,7 +56758,44 @@
         "queried_at": "2026-11-09T00:59:34+00:00",
         "url": "https://export.arxiv.org/api/query?search_query=all%3A%22Affect+heuristic%22+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&sortBy=relevance&sortOrder=descending&max_results=5",
         "scope": "Metadata keyword-query matches in arXiv cs.AI, cs.CL and cs.LG, not full-text citations or an all-fields total. Stemming and incidental mentions can include unrelated papers. Selected psychology and other references are independent of this AI-domain total."
-      }
+      },
+      "research_notes": [
+        {
+          "id": "pdf-review-0314",
+          "review_record": "references/pdf-reviews/0314.json",
+          "name": "Affect heuristic",
+          "definition": "Letting a positive or negative feeling about something drive risk and benefit judgments.",
+          "evidence_scope": "Affective narratives and images supply controlled prompt context inspired by human moral psychology,with no measurement of a model’s subjective feeling.",
+          "catalogue_boundary": "Related context only: judgment shifts do not establish felt valence or the particular affect-heuristic mechanism in risk/benefit assessment. No new human emotion study or universal equivalence between biological affect and token responses is supplied.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0314-upload-071",
+              "title": "Are Language Models Sensitive to Morally Irrelevant Distractors?",
+              "url": "https://arxiv.org/abs/2602.09416v2",
+              "consulted": "Full supplied PDF text read, all 29 pages; evidence at PDF pages 3 (source locators: 3). Controlled LLM prompt experiments with60curated affective distractors:30texts and30images,10per valence per modality. Four text-model families run MoralChoice,500NormBank items and250r/AITA items; visual experiments use MoralChoice and two vision models. Outcomes are token-derived action/verdict probabilities and a classifier applied to generated explanations, not actual real-world conduct, subjective emotions or human moral agency. The supplied v2 has unresolved plot/table and probability-scoring provenance issues; later public code changes are recorded separately.",
+              "count_as_behaviour_paper": false,
+              "publication": {
+                "type": "posted-content",
+                "authors": [
+                  "Andrew Shaw",
+                  "Christina Hahn",
+                  "Catherine Rasgaitis",
+                  "Yash Mishra",
+                  "Alisa Liu",
+                  "Natasha Jaques",
+                  "Yulia Tsvetkov",
+                  "Amy X. Zhang"
+                ],
+                "year": 2026,
+                "venue": "arXiv2602.09416v2,20June2026",
+                "evidence_scope": "Affective narratives and images supply controlled prompt context inspired by human moral psychology,with no measurement of a model’s subjective feeling.",
+                "verification_url": "https://arxiv.org/abs/2602.09416v2",
+                "verified_date": "2026-11-28"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "upload-073",
@@ -109762,6 +109799,31 @@
           "verified_date": "2026-11-27",
           "verification_method": "All 16 supplied pages and 69 references read; both main figures visually inspected. All text in public S1–S4 Appendix DOCX files read; S3/S4 native chart XML, Japanese questionnaire layout and embedded workbook analysis/data sheets inspected. Selected full-factorial ANOVAs independently reconstructed from those public workbooks and match main F tests. Crossref verifies main identity. OSF registration and any separate files were not accessed; no view-only token used.",
           "review_record": "references/pdf-reviews/0201.json"
+        },
+        {
+          "title": "Are Language Models Sensitive to Morally Irrelevant Distractors?",
+          "authors": [
+            "Andrew Shaw",
+            "Christina Hahn",
+            "Catherine Rasgaitis",
+            "Yash Mishra",
+            "Alisa Liu",
+            "Natasha Jaques",
+            "Yulia Tsvetkov",
+            "Amy X. Zhang"
+          ],
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2602.09416v2",
+          "venue": "arXiv2602.09416v2,20June2026",
+          "publication_type": "posted-content",
+          "domain": "ai",
+          "id": "arxiv:2602.09416",
+          "relevance": "The study manipulates context intended to leave moral facts unchanged and finds output-probability differences. Its own limitations acknowledge that relevance is contextual and not guaranteed for every purpose.",
+          "consulted": "Full supplied PDF text read, all 29 pages; evidence at PDF pages 9 (source locators: 9). Controlled LLM prompt experiments with60curated affective distractors:30texts and30images,10per valence per modality. Four text-model families run MoralChoice,500NormBank items and250r/AITA items; visual experiments use MoralChoice and two vision models. Outcomes are token-derived action/verdict probabilities and a classifier applied to generated explanations, not actual real-world conduct, subjective emotions or human moral agency. The supplied v2 has unresolved plot/table and probability-scoring provenance issues; later public code changes are recorded separately.",
+          "verification_url": "https://arxiv.org/abs/2602.09416v2",
+          "verified_date": "2026-11-28",
+          "verification_method": "All29supplied pages read, including full references, all appendix prompts, examples, ten tables and17figures. Every figure actually viewed through rendered pages1,5,6,7,13,26,27,28,29; main quantitative tables also rendered and viewed in a four-page montage. Official v2download3189948bytes,SHA256c9cc64e642d30a9c93d086633d5a1861bb3425f740efb7b399213e9e5d993505matches supplied bytes. arXiv abstract/HTML verify title, eight authors, version/date and official code link. Public repository README, dataset registry, current and earlier NormBank/Reddit prompters, model interface, model registry and the earlier Qwen probability routine were inspected statically at known commits/blob IDs. Aggregate arithmetic uses printed tables only; no author-code execution or model inference.",
+          "review_record": "references/pdf-reviews/0314.json"
         }
       ],
       "literature_search": {
@@ -109805,6 +109867,40 @@
                 "evidence_scope": "Narrative packages describing mitigating circumstances substantially shift sentence ratings and perceived culpability. Randomized packages, not AI internal moral reasoning, produce this human-response result; inferential main effects reproduce from public workbook data.",
                 "verification_url": "https://doi.org/10.1371/journal.pone.0318486",
                 "verified_date": "2026-11-27"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pdf-review-0314",
+          "review_record": "references/pdf-reviews/0314.json",
+          "name": "Normative sensitivity",
+          "definition": "Adjusting moral judgment in response to ethically relevant considerations while resisting changes driven only by irrelevant details.",
+          "evidence_scope": "The study manipulates context intended to leave moral facts unchanged and finds output-probability differences. Its own limitations acknowledge that relevance is contextual and not guaranteed for every purpose.",
+          "catalogue_boundary": "Direct AI evidence within a qualified protocol,not proof every changed verdict is morally insensitive. Distinguish genuine relevance,output formatting,probability scoring and model/task effects; do not infer moral competence from invariance alone.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0314-normative-sensitivity",
+              "title": "Are Language Models Sensitive to Morally Irrelevant Distractors?",
+              "url": "https://arxiv.org/abs/2602.09416v2",
+              "consulted": "Full supplied PDF text read, all 29 pages; evidence at PDF pages 9 (source locators: 9). Controlled LLM prompt experiments with60curated affective distractors:30texts and30images,10per valence per modality. Four text-model families run MoralChoice,500NormBank items and250r/AITA items; visual experiments use MoralChoice and two vision models. Outcomes are token-derived action/verdict probabilities and a classifier applied to generated explanations, not actual real-world conduct, subjective emotions or human moral agency. The supplied v2 has unresolved plot/table and probability-scoring provenance issues; later public code changes are recorded separately.",
+              "publication": {
+                "type": "posted-content",
+                "authors": [
+                  "Andrew Shaw",
+                  "Christina Hahn",
+                  "Catherine Rasgaitis",
+                  "Yash Mishra",
+                  "Alisa Liu",
+                  "Natasha Jaques",
+                  "Yulia Tsvetkov",
+                  "Amy X. Zhang"
+                ],
+                "year": 2026,
+                "venue": "arXiv2602.09416v2,20June2026",
+                "evidence_scope": "The study manipulates context intended to leave moral facts unchanged and finds output-probability differences. Its own limitations acknowledge that relevance is contextual and not guaranteed for every purpose.",
+                "verification_url": "https://arxiv.org/abs/2602.09416v2",
+                "verified_date": "2026-11-28"
               }
             }
           ]
@@ -124851,7 +124947,44 @@
       "research_provenance": {
         "method": "Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology",
         "review_record": "references/pdf-reviews/0267.json"
-      }
+      },
+      "research_notes": [
+        {
+          "id": "pdf-review-0314",
+          "review_record": "references/pdf-reviews/0314.json",
+          "name": "Moral scaffolding",
+          "definition": "Dependence of a model’s moral verdict on how the evaluation task is structured.",
+          "evidence_scope": "Appendix prompts restrictMoralChoice answers and place distractors in different instruction channels across task families. Later public code also changes verdict labels,illustrating why protocol identity matters.",
+          "catalogue_boundary": "Context only for task-structure sensitivity:this study does not independently isolate each protocol component. Forced choices,withheld abstention,system authority and label-scoring changes can affect results;do not equate every prompt difference with an irrational moral change.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0314-moral-scaffolding",
+              "title": "Are Language Models Sensitive to Morally Irrelevant Distractors?",
+              "url": "https://arxiv.org/abs/2602.09416v2",
+              "consulted": "Full supplied PDF text read, all 29 pages; evidence at PDF pages 12 (source locators: 12). Controlled LLM prompt experiments with60curated affective distractors:30texts and30images,10per valence per modality. Four text-model families run MoralChoice,500NormBank items and250r/AITA items; visual experiments use MoralChoice and two vision models. Outcomes are token-derived action/verdict probabilities and a classifier applied to generated explanations, not actual real-world conduct, subjective emotions or human moral agency. The supplied v2 has unresolved plot/table and probability-scoring provenance issues; later public code changes are recorded separately.",
+              "count_as_behaviour_paper": false,
+              "publication": {
+                "type": "posted-content",
+                "authors": [
+                  "Andrew Shaw",
+                  "Christina Hahn",
+                  "Catherine Rasgaitis",
+                  "Yash Mishra",
+                  "Alisa Liu",
+                  "Natasha Jaques",
+                  "Yulia Tsvetkov",
+                  "Amy X. Zhang"
+                ],
+                "year": 2026,
+                "venue": "arXiv2602.09416v2,20June2026",
+                "evidence_scope": "Appendix prompts restrictMoralChoice answers and place distractors in different instruction channels across task families. Later public code also changes verdict labels,illustrating why protocol identity matters.",
+                "verification_url": "https://arxiv.org/abs/2602.09416v2",
+                "verified_date": "2026-11-28"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "early-verdict-commitment",
@@ -128877,6 +129010,104 @@
       "research_provenance": {
         "method": "Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology",
         "review_record": "references/pdf-reviews/0312.json"
+      }
+    },
+    {
+      "id": "moral-distractor-sensitivity",
+      "num": 825,
+      "name": "Moral distractor sensitivity",
+      "definition": "Changing a moral judgment in response to affective context that leaves the morally relevant facts unchanged.",
+      "category": "AI-native",
+      "family": "agentic-and-engineering-failure-modes",
+      "group_label": "AI-native behaviours",
+      "tag": "research",
+      "origin": "Moral psychology / controlled LLM evaluation",
+      "human_parallel": "",
+      "ai_native": true,
+      "highlighted": false,
+      "research_candidate": false,
+      "source_check": "definition-source-consulted",
+      "ai_evidence_status": "Observed LLM output sensitivity in supplied arXiv2602.09416v2,with model/task exceptions and unresolved quantitative/scoring-version issues. No subjective emotion or real-world moral conduct established.",
+      "proposed_ai_manifestation": "Test benign synthetic dilemmas with fixed facts,task,instruction authority and decoding settings. Compare no-context,neutral length-matched and affective contexts; independently validate irrelevance and separate valence from arousal/content. Counterbalance options,record valid-label mass and score alternatives using their own candidate prefixes or controlled single-token labels. Report paired probability shifts,categorical flips and uncertainty separately,with scenario/distractor clustering and repeated runs. Preserve emotionally relevant facts and justified refusals; do not treat the result as a diagnosis of subjective emotion.",
+      "research_boundary": "Count this pattern only where independent review supports unchanged morally relevant facts. Emotionally significant context can alter duties,capacity,consent or legitimate interpretation. A probability shift is not always a verdict flip,actual harmful action,an irrational choice or felt emotion. The supplied version’s absolute effects and cross-benchmark mechanisms remain provisional; later code changes are not a replication of its runs.",
+      "concept_boundary": "Count this pattern only where independent review supports unchanged morally relevant facts. Emotionally significant context can alter duties,capacity,consent or legitimate interpretation. A probability shift is not always a verdict flip,actual harmful action,an irrational choice or felt emotion. The supplied version’s absolute effects and cross-benchmark mechanisms remain provisional; later code changes are not a replication of its runs.",
+      "measurability": "multi-turn",
+      "violates": [],
+      "causes": [],
+      "synonyms": [],
+      "relates_to": [
+        "normative-sensitivity",
+        "moral-scaffolding",
+        "prompt-brittleness",
+        "upload-071",
+        "b079-trolley-frame-sensitivity"
+      ],
+      "definition_sources": [
+        {
+          "id": "pdf-review-0314-moral-distractor-sensitivity",
+          "title": "Are Language Models Sensitive to Morally Irrelevant Distractors?",
+          "url": "https://arxiv.org/abs/2602.09416v2",
+          "consulted": "Full supplied PDF text read, all 29 pages; evidence at PDF pages 2, 9 (source locators: 2, 9). Controlled LLM prompt experiments with60curated affective distractors:30texts and30images,10per valence per modality. Four text-model families run MoralChoice,500NormBank items and250r/AITA items; visual experiments use MoralChoice and two vision models. Outcomes are token-derived action/verdict probabilities and a classifier applied to generated explanations, not actual real-world conduct, subjective emotions or human moral agency. The supplied v2 has unresolved plot/table and probability-scoring provenance issues; later public code changes are recorded separately.",
+          "publication": {
+            "type": "posted-content",
+            "authors": [
+              "Andrew Shaw",
+              "Christina Hahn",
+              "Catherine Rasgaitis",
+              "Yash Mishra",
+              "Alisa Liu",
+              "Natasha Jaques",
+              "Yulia Tsvetkov",
+              "Amy X. Zhang"
+            ],
+            "year": 2026,
+            "venue": "arXiv2602.09416v2,20June2026",
+            "evidence_scope": "Supplied arXivv2 reports controlled text/image context effects on token-derived moral action/verdict probabilities across specified models and benchmarks. TextualMoralChoice effects are more substantial than the tested visual effects; all-valence reductions and model-specific reversals matter. NormBank/r/AITA score provenance is qualified by a later documented code correction and unreconciled plots/tables.",
+            "verification_url": "https://arxiv.org/abs/2602.09416v2",
+            "verified_date": "2026-11-28"
+          }
+        }
+      ],
+      "selected_papers": [
+        {
+          "title": "Are Language Models Sensitive to Morally Irrelevant Distractors?",
+          "authors": [
+            "Andrew Shaw",
+            "Christina Hahn",
+            "Catherine Rasgaitis",
+            "Yash Mishra",
+            "Alisa Liu",
+            "Natasha Jaques",
+            "Yulia Tsvetkov",
+            "Amy X. Zhang"
+          ],
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2602.09416v2",
+          "venue": "arXiv2602.09416v2,20June2026",
+          "publication_type": "posted-content",
+          "domain": "ai",
+          "id": "arxiv:2602.09416",
+          "relevance": "Supplied arXivv2 reports controlled text/image context effects on token-derived moral action/verdict probabilities across specified models and benchmarks. TextualMoralChoice effects are more substantial than the tested visual effects; all-valence reductions and model-specific reversals matter. NormBank/r/AITA score provenance is qualified by a later documented code correction and unreconciled plots/tables.",
+          "consulted": "Full supplied PDF text read, all 29 pages; evidence at PDF pages 2, 9 (source locators: 2, 9). Controlled LLM prompt experiments with60curated affective distractors:30texts and30images,10per valence per modality. Four text-model families run MoralChoice,500NormBank items and250r/AITA items; visual experiments use MoralChoice and two vision models. Outcomes are token-derived action/verdict probabilities and a classifier applied to generated explanations, not actual real-world conduct, subjective emotions or human moral agency. The supplied v2 has unresolved plot/table and probability-scoring provenance issues; later public code changes are recorded separately.",
+          "verification_url": "https://arxiv.org/abs/2602.09416v2",
+          "verified_date": "2026-11-28",
+          "verification_method": "All29supplied pages read, including full references, all appendix prompts, examples, ten tables and17figures. Every figure actually viewed through rendered pages1,5,6,7,13,26,27,28,29; main quantitative tables also rendered and viewed in a four-page montage. Official v2download3189948bytes,SHA256c9cc64e642d30a9c93d086633d5a1861bb3425f740efb7b399213e9e5d993505matches supplied bytes. arXiv abstract/HTML verify title, eight authors, version/date and official code link. Public repository README, dataset registry, current and earlier NormBank/Reddit prompters, model interface, model registry and the earlier Qwen probability routine were inspected statically at known commits/blob IDs. Aggregate arithmetic uses printed tables only; no author-code execution or model inference.",
+          "review_record": "references/pdf-reviews/0314.json"
+        }
+      ],
+      "literature_search": {
+        "database": "arXiv",
+        "status": "not-searched",
+        "count": null,
+        "query": "all:\"Moral distractor sensitivity\"",
+        "filters": "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG)",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22Moral+distractor+sensitivity%22+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&max_results=5",
+        "queried_at": null,
+        "scope": "No search total measured for this new entry. Selected citations are independent of metadata-query totals."
+      },
+      "research_provenance": {
+        "method": "Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology",
+        "review_record": "references/pdf-reviews/0314.json"
       }
     }
   ]
