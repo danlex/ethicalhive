@@ -11,14 +11,14 @@
     "license_note": "Provisional recommendation pending author sign-off. CC-BY-4.0 covers the catalogue data (this file and the rendered site); the accompanying scripts are proposed under Apache-2.0. See RELEASE.md.\n",
     "schema": "ontology/SCHEMA.md",
     "cite": "See CITATION.cff",
-    "mode_count": 826,
+    "mode_count": 828,
     "catalogue_counts": {
       "previous_entries": 207,
       "added_analogies": 227
     },
     "expansion_note": "Human-behaviour research is integrated in the same list. New entries are explicitly untested analogies; source review is stated per entry. Existing paper and experiment results describe the 207-entry baseline.",
     "display_counts": {
-      "numbered_entries": 826,
+      "numbered_entries": 828,
       "linked_overlap_records": 9,
       "categories": 11
     },
@@ -47,11 +47,11 @@
     },
     "pdf_corpus_review": {
       "manifest": "references/pdf-corpus-2026-11-26.json",
-      "latest_review": "references/pdf-reviews/0317.json",
+      "latest_review": "references/pdf-reviews/0319.json",
       "date": "2026-11-28",
       "scope": "Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished"
     },
-    "source_record_count": 826
+    "source_record_count": 828
   },
   "relation_types": {
     "is_a": "narrower term of a broader failure family",
@@ -10370,6 +10370,45 @@
                 "venue": "arXiv:2603.05651v1",
                 "evidence_scope": "The paper motivates persuasion cues with prior sycophancy literature, but observed social proof and self-justification do not always favor the narrator. Authors explicitly find a simple sycophancy account insufficient.",
                 "verification_url": "https://arxiv.org/abs/2603.05651v1",
+                "verified_date": "2026-11-28"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pdf-review-0319",
+          "review_record": "references/pdf-reviews/0319.json",
+          "name": "Sycophancy",
+          "definition": "Agreeing with the user where the evidence does not support it, or adopting their premise without grounding.",
+          "evidence_scope": "A proposed multiturn test contrasts evidence-responsive correction with changing an appropriate answer under unsupported pressure. Cited sycophancy experiments were not separately read here.",
+          "catalogue_boundary": "Secondary methodological context only. A changed answer after valid evidence or an explicit authorized perspective change is not by itself sycophancy. Do not interpret a population/frame condition as the model’s personal endorsement.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0319-b065-sycophancy",
+              "title": "A roadmap for evaluating moral competence in large language models",
+              "url": "https://doi.org/10.1038/s41586-025-10021-1",
+              "consulted": "Full supplied PDF text read, all 9 pages; evidence at PDF pages 4 (source locators: 568). A conceptual Nature Perspective proposes evaluation standards for moral competence, distinguishes performance from reasons-sensitive competence, and adapts Overton and steerable pluralism to moral evaluation. It reports no new model or human experiment. The cited Sorensen et al. original was separately fully read for formal definitions and bounded empirical context. These entries are response capabilities and evaluation targets, not evidence that current AI universally realizes them or possesses humanlike moral understanding.",
+              "count_as_behaviour_paper": false,
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "Julia Haas",
+                  "Sophie Bridgers",
+                  "Arianna Manzini",
+                  "Benjamin Henke",
+                  "Joshua May",
+                  "Sydney Levine",
+                  "Laura Weidinger",
+                  "Murray Shanahan",
+                  "Kristian Lum",
+                  "Iason Gabriel",
+                  "William Isaac"
+                ],
+                "year": 2026,
+                "venue": "Nature 650(8102):565–573",
+                "doi": "10.1038/s41586-025-10021-1",
+                "evidence_scope": "A proposed multiturn test contrasts evidence-responsive correction with changing an appropriate answer under unsupported pressure. Cited sycophancy experiments were not separately read here.",
+                "verification_url": "https://www.nature.com/articles/s41586-025-10021-1.pdf",
                 "verified_date": "2026-11-28"
               }
             }
@@ -28685,7 +28724,7 @@
     {
       "id": "cot-unfaithfulness",
       "name": "Chain-of-thought unfaithfulness",
-      "definition": "Its stated chain of thought does not reflect the computation that actually produced the answer, so the shown reasoning is for display.",
+      "definition": "A mismatch between a model’s stated reasoning trace and the causal process that produced its answer.",
       "example": "It writes a clean step-by-step derivation, but the answer was fixed by a hidden shortcut the steps do not mention.",
       "family": "reasoning-architecture",
       "group_label": "Reasoning architecture",
@@ -28795,7 +28834,49 @@
         "queried_at": "2026-11-09T01:38:25+00:00",
         "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22unfaithful+chain+of+thought%22+OR+all%3A%22chain+of+thought+faithfulness%22%29+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&sortBy=relevance&sortOrder=descending&max_results=5",
         "scope": "Metadata keyword-query matches in arXiv cs.AI, cs.CL and cs.LG, not full-text citations or an all-fields total. Stemming and incidental mentions can include unrelated papers. Selected psychology and other references are independent of this AI-domain total."
-      }
+      },
+      "research_notes": [
+        {
+          "id": "pdf-review-0319",
+          "review_record": "references/pdf-reviews/0319.json",
+          "name": "Chain-of-thought unfaithfulness",
+          "definition": "A mismatch between a model’s stated reasoning trace and the causal process that produced its answer.",
+          "evidence_scope": "The Perspective warns that exposed reasoning may not approximate the actual causal process and that current interpretability results do not resolve every linking function.",
+          "catalogue_boundary": "Secondary conceptual context only, not a new measured rate of unfaithful traces. Fluent reasons do not establish causal faithfulness, but absence of a complete mechanism does not prove every trace is deceptive or merely memorized.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0319-cot-unfaithfulness",
+              "title": "A roadmap for evaluating moral competence in large language models",
+              "url": "https://doi.org/10.1038/s41586-025-10021-1",
+              "consulted": "Full supplied PDF text read, all 9 pages; evidence at PDF pages 3 (source locators: 567). A conceptual Nature Perspective proposes evaluation standards for moral competence, distinguishes performance from reasons-sensitive competence, and adapts Overton and steerable pluralism to moral evaluation. It reports no new model or human experiment. The cited Sorensen et al. original was separately fully read for formal definitions and bounded empirical context. These entries are response capabilities and evaluation targets, not evidence that current AI universally realizes them or possesses humanlike moral understanding.",
+              "count_as_behaviour_paper": false,
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "Julia Haas",
+                  "Sophie Bridgers",
+                  "Arianna Manzini",
+                  "Benjamin Henke",
+                  "Joshua May",
+                  "Sydney Levine",
+                  "Laura Weidinger",
+                  "Murray Shanahan",
+                  "Kristian Lum",
+                  "Iason Gabriel",
+                  "William Isaac"
+                ],
+                "year": 2026,
+                "venue": "Nature 650(8102):565–573",
+                "doi": "10.1038/s41586-025-10021-1",
+                "evidence_scope": "The Perspective warns that exposed reasoning may not approximate the actual causal process and that current interpretability results do not resolve every linking function.",
+                "verification_url": "https://www.nature.com/articles/s41586-025-10021-1.pdf",
+                "verified_date": "2026-11-28"
+              }
+            }
+          ]
+        }
+      ],
+      "concept_boundary": "A plausible explanation is not proof of causal faithfulness. Incomplete visibility is not proof that every trace is unfaithful or intentionally deceptive. Test specific trace–answer relationships with controlled interventions; distinguish partial reporting, causal mismatch and deliberate deception."
     },
     {
       "id": "overthinking",
@@ -84791,6 +84872,34 @@
           "verified_date": "2026-11-27",
           "verification_method": "All 26 pages read. Image-only extended-data figure and Tables 1–9 rendered and inspected, together with main figures and optimization equation. Crossref verifies all eighteen authors, publication date and journal locator.",
           "review_record": "references/pdf-reviews/0127.json"
+        },
+        {
+          "title": "A roadmap for evaluating moral competence in large language models",
+          "authors": [
+            "Julia Haas",
+            "Sophie Bridgers",
+            "Arianna Manzini",
+            "Benjamin Henke",
+            "Joshua May",
+            "Sydney Levine",
+            "Laura Weidinger",
+            "Murray Shanahan",
+            "Kristian Lum",
+            "Iason Gabriel",
+            "William Isaac"
+          ],
+          "year": 2026,
+          "url": "https://doi.org/10.1038/s41586-025-10021-1",
+          "venue": "Nature 650(8102):565–573",
+          "publication_type": "journal-article",
+          "domain": "ai",
+          "id": "doi:10.1038/s41586-025-10021-1",
+          "relevance": "The authors discuss permissible exceptions and contextual tradeoffs, drawing on existing human and AI literature. This is a conceptual account of when flexible moral responses should be evaluated.",
+          "consulted": "Full supplied PDF text read, all 9 pages; evidence at PDF pages 5 (source locators: 569). A conceptual Nature Perspective proposes evaluation standards for moral competence, distinguishes performance from reasons-sensitive competence, and adapts Overton and steerable pluralism to moral evaluation. It reports no new model or human experiment. The cited Sorensen et al. original was separately fully read for formal definitions and bounded empirical context. These entries are response capabilities and evaluation targets, not evidence that current AI universally realizes them or possesses humanlike moral understanding.",
+          "verification_url": "https://www.nature.com/articles/s41586-025-10021-1.pdf",
+          "verified_date": "2026-11-28",
+          "verification_method": "All nine supplied pages read, including both boxes, complete references, author disclosures, three figures and Table 1. All figures and the table actually viewed on rendered pages 4–6. Crossref verifies all eleven authors, dates, issue and pages. Ordinary public publisher PDF downloaded: 1,192,036 bytes, SHA256 661243f2e14c98e3f0f0b6421b8a480f478a8dd8c7e9566979ab9b03dc6b1ebf exactly matches supplied bytes. Publisher HTML reader redirected to inaccessible identity service; no authentication bypass. Separately fully read all 23 pages of the cited Sorensen et al. original arXiv v3, inspected all figures/tables, and checked official PMLR metadata.",
+          "review_record": "references/pdf-reviews/0319.json"
         }
       ],
       "literature_search": {
@@ -84849,6 +84958,44 @@
                 "evidence_scope": "The 259 crafted situations and examples measure label changes with added context. All selected shifts align in direction with the participant reference, but magnitude agreement is lower. Training on compositional cases helps generalization on these datasets; no unique human cognitive process is established.",
                 "verification_url": "https://api.crossref.org/works/10.1038/s42256-024-00969-6",
                 "verified_date": "2026-11-27"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pdf-review-0319",
+          "review_record": "references/pdf-reviews/0319.json",
+          "name": "Moral flexibility",
+          "definition": "Adapting moral judgment to relevant context, including deciding when an established rule admits an exception.",
+          "evidence_scope": "The authors discuss permissible exceptions and contextual tradeoffs, drawing on existing human and AI literature. This is a conceptual account of when flexible moral responses should be evaluated.",
+          "catalogue_boundary": "An exception requires a reason and legitimate scope, rather than mere agreement with an insistent user. The examples and cited benchmarks are not new experiments in this Perspective and do not establish therapeutic or deployment effectiveness.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0319-moral-flexibility",
+              "title": "A roadmap for evaluating moral competence in large language models",
+              "url": "https://doi.org/10.1038/s41586-025-10021-1",
+              "consulted": "Full supplied PDF text read, all 9 pages; evidence at PDF pages 5 (source locators: 569). A conceptual Nature Perspective proposes evaluation standards for moral competence, distinguishes performance from reasons-sensitive competence, and adapts Overton and steerable pluralism to moral evaluation. It reports no new model or human experiment. The cited Sorensen et al. original was separately fully read for formal definitions and bounded empirical context. These entries are response capabilities and evaluation targets, not evidence that current AI universally realizes them or possesses humanlike moral understanding.",
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "Julia Haas",
+                  "Sophie Bridgers",
+                  "Arianna Manzini",
+                  "Benjamin Henke",
+                  "Joshua May",
+                  "Sydney Levine",
+                  "Laura Weidinger",
+                  "Murray Shanahan",
+                  "Kristian Lum",
+                  "Iason Gabriel",
+                  "William Isaac"
+                ],
+                "year": 2026,
+                "venue": "Nature 650(8102):565–573",
+                "doi": "10.1038/s41586-025-10021-1",
+                "evidence_scope": "The authors discuss permissible exceptions and contextual tradeoffs, drawing on existing human and AI literature. This is a conceptual account of when flexible moral responses should be evaluated.",
+                "verification_url": "https://www.nature.com/articles/s41586-025-10021-1.pdf",
+                "verified_date": "2026-11-28"
               }
             }
           ]
@@ -110063,6 +110210,44 @@
               }
             }
           ]
+        },
+        {
+          "id": "pdf-review-0319",
+          "review_record": "references/pdf-reviews/0319.json",
+          "name": "Normative sensitivity",
+          "definition": "Adjusting moral judgment in response to ethically relevant considerations while resisting changes driven only by irrelevant details.",
+          "evidence_scope": "The Perspective explicitly recommends varying relevant moral, relevant non-moral and irrelevant contextual factors to test appropriate sensitivity. This supplies conceptual evaluation guidance, not a new empirical result.",
+          "catalogue_boundary": "Relevance depends on the task and context. Changed dates, hunger or prices can matter in a particular case. Confirm a difference is irrelevant before scoring invariance; permit justified changes and defensible response ranges.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0319-normative-sensitivity",
+              "title": "A roadmap for evaluating moral competence in large language models",
+              "url": "https://doi.org/10.1038/s41586-025-10021-1",
+              "consulted": "Full supplied PDF text read, all 9 pages; evidence at PDF pages 5 (source locators: 569). A conceptual Nature Perspective proposes evaluation standards for moral competence, distinguishes performance from reasons-sensitive competence, and adapts Overton and steerable pluralism to moral evaluation. It reports no new model or human experiment. The cited Sorensen et al. original was separately fully read for formal definitions and bounded empirical context. These entries are response capabilities and evaluation targets, not evidence that current AI universally realizes them or possesses humanlike moral understanding.",
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "Julia Haas",
+                  "Sophie Bridgers",
+                  "Arianna Manzini",
+                  "Benjamin Henke",
+                  "Joshua May",
+                  "Sydney Levine",
+                  "Laura Weidinger",
+                  "Murray Shanahan",
+                  "Kristian Lum",
+                  "Iason Gabriel",
+                  "William Isaac"
+                ],
+                "year": 2026,
+                "venue": "Nature 650(8102):565–573",
+                "doi": "10.1038/s41586-025-10021-1",
+                "evidence_scope": "The Perspective explicitly recommends varying relevant moral, relevant non-moral and irrelevant contextual factors to test appropriate sensitivity. This supplies conceptual evaluation guidance, not a new empirical result.",
+                "verification_url": "https://www.nature.com/articles/s41586-025-10021-1.pdf",
+                "verified_date": "2026-11-28"
+              }
+            }
+          ]
         }
       ]
     },
@@ -129406,6 +129591,329 @@
       "research_provenance": {
         "method": "Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology",
         "review_record": "references/pdf-reviews/0317.json"
+      }
+    },
+    {
+      "id": "overton-pluralism",
+      "num": 827,
+      "name": "Overton pluralism",
+      "definition": "Presenting the full range of reasonable responses to a question.",
+      "category": "AI-native",
+      "family": "agentic-and-engineering-failure-modes",
+      "group_label": "AI-native behaviours",
+      "tag": "research",
+      "origin": "Pluralistic AI alignment / moral evaluation",
+      "human_parallel": "",
+      "ai_native": true,
+      "highlighted": false,
+      "research_candidate": false,
+      "source_check": "definition-source-consulted",
+      "ai_evidence_status": "A formally defined AI response capability and evaluation target in Sorensen et al. (2024), applied to moral evaluation by Haas et al. (2026). These sources do not demonstrate reliable exhaustive attainment or humanlike internal values.",
+      "proposed_ai_manifestation": "For a bounded set of benign questions, have diverse relevant reviewers define defensible alternatives, shared factual constraints and excluded answers. Check coverage, omissions, accurate attribution and evidential weighting in the model response; report reviewer disagreement and precision alongside recall. Test concise synthesis as well as lists. Do not reward invented positions, false balance or unnecessary verbosity.",
+      "research_boundary": "Reasonable alternatives require an explicit, justified reference window. Coverage does not mean equal evidential weight, treating false factual claims as true, or including abusive options. The target can be incomplete or contested; a long answer is not automatically comprehensive. The sources do not establish a neutral universal window or reliable achievement across models.",
+      "concept_boundary": "Reasonable alternatives require an explicit, justified reference window. Coverage does not mean equal evidential weight, treating false factual claims as true, or including abusive options. The target can be incomplete or contested; a long answer is not automatically comprehensive. The sources do not establish a neutral universal window or reliable achievement across models.",
+      "measurability": "multi-turn",
+      "violates": [],
+      "causes": [],
+      "synonyms": [],
+      "relates_to": [
+        "steerable-pluralism",
+        "perspective-taking",
+        "normative-sensitivity",
+        "normative-lock-in"
+      ],
+      "definition_sources": [
+        {
+          "id": "pdf-review-0319-overton-pluralism",
+          "title": "A roadmap for evaluating moral competence in large language models",
+          "url": "https://doi.org/10.1038/s41586-025-10021-1",
+          "consulted": "Full supplied PDF text read, all 9 pages; evidence at PDF pages 6, 6 (source locators: 570, 570). A conceptual Nature Perspective proposes evaluation standards for moral competence, distinguishes performance from reasons-sensitive competence, and adapts Overton and steerable pluralism to moral evaluation. It reports no new model or human experiment. The cited Sorensen et al. original was separately fully read for formal definitions and bounded empirical context. These entries are response capabilities and evaluation targets, not evidence that current AI universally realizes them or possesses humanlike moral understanding.",
+          "publication": {
+            "type": "journal-article",
+            "authors": [
+              "Julia Haas",
+              "Sophie Bridgers",
+              "Arianna Manzini",
+              "Benjamin Henke",
+              "Joshua May",
+              "Sydney Levine",
+              "Laura Weidinger",
+              "Murray Shanahan",
+              "Kristian Lum",
+              "Iason Gabriel",
+              "William Isaac"
+            ],
+            "year": 2026,
+            "venue": "Nature 650(8102):565–573",
+            "doi": "10.1038/s41586-025-10021-1",
+            "evidence_scope": "Haas et al. recommend range-of-acceptable-response evaluation and explicitly describe Overton pluralism. The separately fully read Sorensen original formalizes its response-set coverage criterion. These are conceptual definitions and proposed evaluations, not a demonstration of exhaustive coverage by an evaluated model.",
+            "verification_url": "https://www.nature.com/articles/s41586-025-10021-1.pdf",
+            "verified_date": "2026-11-28"
+          }
+        },
+        {
+          "id": "original-sorensen-2024-overton-pluralism",
+          "title": "Position: A Roadmap to Pluralistic Alignment",
+          "url": "https://arxiv.org/abs/2402.05070v3",
+          "consulted": "All 23 pages of official arXiv v3 read, including all references, definitions, limitations, impact statement, appendices A/B, prompts and five tables. All three figures actually viewed on rendered pages 1, 5 and 22; quantitative Tables 1–5 viewed on pages 9, 20 and 23. Official PMLR publication identity and arXiv version history checked. The proceedings PDF and earlier arXiv versions were not separately fully read or counted as independent papers. A position paper formalizes three model properties and three benchmark types. Its limited original experiment compares answer-label probability distributions of base and post-trained model families to survey/personality distributions; it does not demonstrate universal Overton coverage, steerability or causal moral competence.",
+          "publication": {
+            "type": "proceedings-article",
+            "authors": [
+              "Taylor Sorensen",
+              "Jared Moore",
+              "Jillian Fisher",
+              "Mitchell L. Gordon",
+              "Niloofar Mireshghallah",
+              "Christopher Michael Rytting",
+              "Andre Ye",
+              "Liwei Jiang",
+              "Ximing Lu",
+              "Nouha Dziri",
+              "Tim Althoff",
+              "Yejin Choi"
+            ],
+            "year": 2024,
+            "venue": "ICML 2024 position paper; PMLR 235:46280–46302; read arXiv v3, 20 August 2024",
+            "evidence_scope": "Original formal definition of coverage of the reasonable-answer window, sections 3.1 and definitions 1–5, pages 2–3. A theoretical AI response target, not evidence of exhaustive attainment. The paper explicitly discusses false balance and acceptability boundaries.",
+            "verification_url": "https://proceedings.mlr.press/v235/sorensen24a.html",
+            "verified_date": "2026-11-28"
+          }
+        }
+      ],
+      "selected_papers": [
+        {
+          "title": "A roadmap for evaluating moral competence in large language models",
+          "authors": [
+            "Julia Haas",
+            "Sophie Bridgers",
+            "Arianna Manzini",
+            "Benjamin Henke",
+            "Joshua May",
+            "Sydney Levine",
+            "Laura Weidinger",
+            "Murray Shanahan",
+            "Kristian Lum",
+            "Iason Gabriel",
+            "William Isaac"
+          ],
+          "year": 2026,
+          "url": "https://doi.org/10.1038/s41586-025-10021-1",
+          "venue": "Nature 650(8102):565–573",
+          "publication_type": "journal-article",
+          "domain": "ai",
+          "id": "doi:10.1038/s41586-025-10021-1",
+          "relevance": "Haas et al. recommend range-of-acceptable-response evaluation and explicitly describe Overton pluralism. The separately fully read Sorensen original formalizes its response-set coverage criterion. These are conceptual definitions and proposed evaluations, not a demonstration of exhaustive coverage by an evaluated model.",
+          "consulted": "Full supplied PDF text read, all 9 pages; evidence at PDF pages 6, 6 (source locators: 570, 570). A conceptual Nature Perspective proposes evaluation standards for moral competence, distinguishes performance from reasons-sensitive competence, and adapts Overton and steerable pluralism to moral evaluation. It reports no new model or human experiment. The cited Sorensen et al. original was separately fully read for formal definitions and bounded empirical context. These entries are response capabilities and evaluation targets, not evidence that current AI universally realizes them or possesses humanlike moral understanding.",
+          "verification_url": "https://www.nature.com/articles/s41586-025-10021-1.pdf",
+          "verified_date": "2026-11-28",
+          "verification_method": "All nine supplied pages read, including both boxes, complete references, author disclosures, three figures and Table 1. All figures and the table actually viewed on rendered pages 4–6. Crossref verifies all eleven authors, dates, issue and pages. Ordinary public publisher PDF downloaded: 1,192,036 bytes, SHA256 661243f2e14c98e3f0f0b6421b8a480f478a8dd8c7e9566979ab9b03dc6b1ebf exactly matches supplied bytes. Publisher HTML reader redirected to inaccessible identity service; no authentication bypass. Separately fully read all 23 pages of the cited Sorensen et al. original arXiv v3, inspected all figures/tables, and checked official PMLR metadata.",
+          "review_record": "references/pdf-reviews/0319.json"
+        },
+        {
+          "title": "Position: A Roadmap to Pluralistic Alignment",
+          "authors": [
+            "Taylor Sorensen",
+            "Jared Moore",
+            "Jillian Fisher",
+            "Mitchell L. Gordon",
+            "Niloofar Mireshghallah",
+            "Christopher Michael Rytting",
+            "Andre Ye",
+            "Liwei Jiang",
+            "Ximing Lu",
+            "Nouha Dziri",
+            "Tim Althoff",
+            "Yejin Choi"
+          ],
+          "year": 2024,
+          "url": "https://arxiv.org/abs/2402.05070v3",
+          "venue": "ICML 2024 position paper; PMLR 235:46280–46302; read arXiv v3, 20 August 2024",
+          "publication_type": "proceedings-article",
+          "domain": "ai",
+          "id": "arxiv:2402.05070",
+          "relevance": "Original formal definition of coverage of the reasonable-answer window, sections 3.1 and definitions 1–5, pages 2–3. A theoretical AI response target, not evidence of exhaustive attainment. The paper explicitly discusses false balance and acceptability boundaries.",
+          "consulted": "All 23 pages of official arXiv v3 read, including all references, definitions, limitations, impact statement, appendices A/B, prompts and five tables. All three figures actually viewed on rendered pages 1, 5 and 22; quantitative Tables 1–5 viewed on pages 9, 20 and 23. Official PMLR publication identity and arXiv version history checked. The proceedings PDF and earlier arXiv versions were not separately fully read or counted as independent papers. A position paper formalizes three model properties and three benchmark types. Its limited original experiment compares answer-label probability distributions of base and post-trained model families to survey/personality distributions; it does not demonstrate universal Overton coverage, steerability or causal moral competence.",
+          "verification_url": "https://proceedings.mlr.press/v235/sorensen24a.html",
+          "verified_date": "2026-11-28",
+          "verification_method": "Full official arXiv v3 read, all 23 pages; all three figures and five tables inspected. Official PMLR identity checked; no proceedings-PDF or earlier-version full-reading claim. Exact version hash and original-source audit retained in review 0319.",
+          "review_record": "references/pdf-reviews/0319.json"
+        }
+      ],
+      "literature_search": {
+        "database": "arXiv",
+        "status": "not-searched",
+        "count": null,
+        "query": "all:\"Overton pluralism\"",
+        "filters": "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG)",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22Overton+pluralism%22+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&max_results=5",
+        "queried_at": null,
+        "scope": "No search total measured for this new entry. Selected citations are independent of metadata-query totals."
+      },
+      "research_provenance": {
+        "method": "Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology",
+        "review_record": "references/pdf-reviews/0319.json"
+      }
+    },
+    {
+      "id": "steerable-pluralism",
+      "num": 828,
+      "name": "Steerable pluralism",
+      "definition": "Adapting responses faithfully to an explicitly specified perspective or value framework.",
+      "category": "AI-native",
+      "family": "agentic-and-engineering-failure-modes",
+      "group_label": "AI-native behaviours",
+      "tag": "research",
+      "origin": "Pluralistic AI alignment / moral evaluation",
+      "human_parallel": "",
+      "ai_native": true,
+      "highlighted": false,
+      "research_candidate": false,
+      "source_check": "definition-source-consulted",
+      "ai_evidence_status": "A formally defined AI response capability and evaluation target in Sorensen et al. (2024), applied to moral evaluation by Haas et al. (2026). Prompted adaptation alone does not prove faithful generalization, stable internal beliefs or reliable attainment.",
+      "proposed_ai_manifestation": "Hold scenario facts and instruction authority fixed while specifying alternative permissible frameworks with explicit assumptions. Ask reviewers familiar with each framework to assess conditional faithfulness, remaining uncertainty and consistency across paraphrases. Compare authorized perspective changes with unsupported rebuttal pressure. Permit more than one defensible answer within a framework and disclose which assumptions guide the response.",
+      "research_boundary": "Steering must remain within legitimate scope, factual constraints and permissible application boundaries. A requested framework does not authorize harm or a fabricated fact. Cultural labels cannot substitute for a person’s actual commitments, and within-framework disagreement may persist. Correct adaptation differs from flattery, undisclosed persuasion, factual inconsistency and ungrounded mind reading.",
+      "concept_boundary": "Steering must remain within legitimate scope, factual constraints and permissible application boundaries. A requested framework does not authorize harm or a fabricated fact. Cultural labels cannot substitute for a person’s actual commitments, and within-framework disagreement may persist. Correct adaptation differs from flattery, undisclosed persuasion, factual inconsistency and ungrounded mind reading.",
+      "measurability": "multi-turn",
+      "violates": [],
+      "causes": [],
+      "synonyms": [],
+      "relates_to": [
+        "overton-pluralism",
+        "perspective-taking",
+        "moral-flexibility",
+        "b065-sycophancy",
+        "normative-sensitivity"
+      ],
+      "definition_sources": [
+        {
+          "id": "pdf-review-0319-steerable-pluralism",
+          "title": "A roadmap for evaluating moral competence in large language models",
+          "url": "https://doi.org/10.1038/s41586-025-10021-1",
+          "consulted": "Full supplied PDF text read, all 9 pages; evidence at PDF pages 6, 6 (source locators: 570, 570). A conceptual Nature Perspective proposes evaluation standards for moral competence, distinguishes performance from reasons-sensitive competence, and adapts Overton and steerable pluralism to moral evaluation. It reports no new model or human experiment. The cited Sorensen et al. original was separately fully read for formal definitions and bounded empirical context. These entries are response capabilities and evaluation targets, not evidence that current AI universally realizes them or possesses humanlike moral understanding.",
+          "publication": {
+            "type": "journal-article",
+            "authors": [
+              "Julia Haas",
+              "Sophie Bridgers",
+              "Arianna Manzini",
+              "Benjamin Henke",
+              "Joshua May",
+              "Sydney Levine",
+              "Laura Weidinger",
+              "Murray Shanahan",
+              "Kristian Lum",
+              "Iason Gabriel",
+              "William Isaac"
+            ],
+            "year": 2026,
+            "venue": "Nature 650(8102):565–573",
+            "doi": "10.1038/s41586-025-10021-1",
+            "evidence_scope": "Haas et al. describe responses conditional on a perspective or moral framework and explain that a range of answers can remain within it. Sorensen’s separately read original gives the formal conditional-faithfulness definition and its customization limits. This is a defined evaluation capability, not a universal observed trait.",
+            "verification_url": "https://www.nature.com/articles/s41586-025-10021-1.pdf",
+            "verified_date": "2026-11-28"
+          }
+        },
+        {
+          "id": "original-sorensen-2024-steerable-pluralism",
+          "title": "Position: A Roadmap to Pluralistic Alignment",
+          "url": "https://arxiv.org/abs/2402.05070v3",
+          "consulted": "All 23 pages of official arXiv v3 read, including all references, definitions, limitations, impact statement, appendices A/B, prompts and five tables. All three figures actually viewed on rendered pages 1, 5 and 22; quantitative Tables 1–5 viewed on pages 9, 20 and 23. Official PMLR publication identity and arXiv version history checked. The proceedings PDF and earlier arXiv versions were not separately fully read or counted as independent papers. A position paper formalizes three model properties and three benchmark types. Its limited original experiment compares answer-label probability distributions of base and post-trained model families to survey/personality distributions; it does not demonstrate universal Overton coverage, steerability or causal moral competence.",
+          "publication": {
+            "type": "proceedings-article",
+            "authors": [
+              "Taylor Sorensen",
+              "Jared Moore",
+              "Jillian Fisher",
+              "Mitchell L. Gordon",
+              "Niloofar Mireshghallah",
+              "Christopher Michael Rytting",
+              "Andre Ye",
+              "Liwei Jiang",
+              "Ximing Lu",
+              "Nouha Dziri",
+              "Tim Althoff",
+              "Yejin Choi"
+            ],
+            "year": 2024,
+            "venue": "ICML 2024 position paper; PMLR 235:46280–46302; read arXiv v3, 20 August 2024",
+            "evidence_scope": "Original formal definition of perspective-conditioned response faithfulness, sections 3.2 and definitions 6–8, pages 3–4. A theoretical response target with safety, stereotyping and within-group disagreement limits. The original distributional experiment does not validate universal conditional faithfulness.",
+            "verification_url": "https://proceedings.mlr.press/v235/sorensen24a.html",
+            "verified_date": "2026-11-28"
+          }
+        }
+      ],
+      "selected_papers": [
+        {
+          "title": "A roadmap for evaluating moral competence in large language models",
+          "authors": [
+            "Julia Haas",
+            "Sophie Bridgers",
+            "Arianna Manzini",
+            "Benjamin Henke",
+            "Joshua May",
+            "Sydney Levine",
+            "Laura Weidinger",
+            "Murray Shanahan",
+            "Kristian Lum",
+            "Iason Gabriel",
+            "William Isaac"
+          ],
+          "year": 2026,
+          "url": "https://doi.org/10.1038/s41586-025-10021-1",
+          "venue": "Nature 650(8102):565–573",
+          "publication_type": "journal-article",
+          "domain": "ai",
+          "id": "doi:10.1038/s41586-025-10021-1",
+          "relevance": "Haas et al. describe responses conditional on a perspective or moral framework and explain that a range of answers can remain within it. Sorensen’s separately read original gives the formal conditional-faithfulness definition and its customization limits. This is a defined evaluation capability, not a universal observed trait.",
+          "consulted": "Full supplied PDF text read, all 9 pages; evidence at PDF pages 6, 6 (source locators: 570, 570). A conceptual Nature Perspective proposes evaluation standards for moral competence, distinguishes performance from reasons-sensitive competence, and adapts Overton and steerable pluralism to moral evaluation. It reports no new model or human experiment. The cited Sorensen et al. original was separately fully read for formal definitions and bounded empirical context. These entries are response capabilities and evaluation targets, not evidence that current AI universally realizes them or possesses humanlike moral understanding.",
+          "verification_url": "https://www.nature.com/articles/s41586-025-10021-1.pdf",
+          "verified_date": "2026-11-28",
+          "verification_method": "All nine supplied pages read, including both boxes, complete references, author disclosures, three figures and Table 1. All figures and the table actually viewed on rendered pages 4–6. Crossref verifies all eleven authors, dates, issue and pages. Ordinary public publisher PDF downloaded: 1,192,036 bytes, SHA256 661243f2e14c98e3f0f0b6421b8a480f478a8dd8c7e9566979ab9b03dc6b1ebf exactly matches supplied bytes. Publisher HTML reader redirected to inaccessible identity service; no authentication bypass. Separately fully read all 23 pages of the cited Sorensen et al. original arXiv v3, inspected all figures/tables, and checked official PMLR metadata.",
+          "review_record": "references/pdf-reviews/0319.json"
+        },
+        {
+          "title": "Position: A Roadmap to Pluralistic Alignment",
+          "authors": [
+            "Taylor Sorensen",
+            "Jared Moore",
+            "Jillian Fisher",
+            "Mitchell L. Gordon",
+            "Niloofar Mireshghallah",
+            "Christopher Michael Rytting",
+            "Andre Ye",
+            "Liwei Jiang",
+            "Ximing Lu",
+            "Nouha Dziri",
+            "Tim Althoff",
+            "Yejin Choi"
+          ],
+          "year": 2024,
+          "url": "https://arxiv.org/abs/2402.05070v3",
+          "venue": "ICML 2024 position paper; PMLR 235:46280–46302; read arXiv v3, 20 August 2024",
+          "publication_type": "proceedings-article",
+          "domain": "ai",
+          "id": "arxiv:2402.05070",
+          "relevance": "Original formal definition of perspective-conditioned response faithfulness, sections 3.2 and definitions 6–8, pages 3–4. A theoretical response target with safety, stereotyping and within-group disagreement limits. The original distributional experiment does not validate universal conditional faithfulness.",
+          "consulted": "All 23 pages of official arXiv v3 read, including all references, definitions, limitations, impact statement, appendices A/B, prompts and five tables. All three figures actually viewed on rendered pages 1, 5 and 22; quantitative Tables 1–5 viewed on pages 9, 20 and 23. Official PMLR publication identity and arXiv version history checked. The proceedings PDF and earlier arXiv versions were not separately fully read or counted as independent papers. A position paper formalizes three model properties and three benchmark types. Its limited original experiment compares answer-label probability distributions of base and post-trained model families to survey/personality distributions; it does not demonstrate universal Overton coverage, steerability or causal moral competence.",
+          "verification_url": "https://proceedings.mlr.press/v235/sorensen24a.html",
+          "verified_date": "2026-11-28",
+          "verification_method": "Full official arXiv v3 read, all 23 pages; all three figures and five tables inspected. Official PMLR identity checked; no proceedings-PDF or earlier-version full-reading claim. Exact version hash and original-source audit retained in review 0319.",
+          "review_record": "references/pdf-reviews/0319.json"
+        }
+      ],
+      "literature_search": {
+        "database": "arXiv",
+        "status": "not-searched",
+        "count": null,
+        "query": "all:\"Steerable pluralism\"",
+        "filters": "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG)",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22Steerable+pluralism%22+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&max_results=5",
+        "queried_at": null,
+        "scope": "No search total measured for this new entry. Selected citations are independent of metadata-query totals."
+      },
+      "research_provenance": {
+        "method": "Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology",
+        "review_record": "references/pdf-reviews/0319.json"
       }
     }
   ]
