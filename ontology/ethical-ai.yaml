@@ -17,7 +17,7 @@ meta:
     '
   schema: ontology/SCHEMA.md
   cite: See CITATION.cff
-  mode_count: 822
+  mode_count: 824
   catalogue_counts:
     previous_entries: 207
     added_analogies: 227
@@ -25,7 +25,7 @@ meta:
     analogies; source review is stated per entry. Existing paper and experiment results describe the 207-entry
     baseline.
   display_counts:
-    numbered_entries: 822
+    numbered_entries: 824
     linked_overlap_records: 9
     categories: 11
   count_note: Record counts are not counts of mutually exclusive or independently established AI mechanisms.
@@ -53,7 +53,7 @@ meta:
       explicit shortfalls, access limits and previous source reviews.
   pdf_corpus_review:
     manifest: references/pdf-corpus-2026-11-26.json
-    latest_review: references/pdf-reviews/0310.json
+    latest_review: references/pdf-reviews/0312.json
     date: '2026-11-28'
     scope: Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished
 relation_types:
@@ -54889,6 +54889,43 @@ modes:
     scope: Metadata keyword-query matches in arXiv cs.AI, cs.CL and cs.LG, not full-text citations or an all-fields
       total. Stemming and incidental mentions can include unrelated papers. Selected psychology and other references
       are independent of this AI-domain total.
+  research_notes:
+  - id: pdf-review-0312
+    review_record: references/pdf-reviews/0312.json
+    name: Circular verification
+    definition: Treating a claim as confirmed by checking it against its own earlier output, or against a test
+      written to match it, so the check cannot disconfirm the claim.
+    evidence_scope: The authors concede that physically external advice does not resolve moral bootstrapping
+      when the assessor applies the same criteria used to generate the advice. Externality and independent
+      justification differ.
+    catalogue_boundary: 'Related conceptual context only: shared moral standards can permit meaningful consistency
+      challenges and are not identical to a self-check incapable of disconfirmation. Do not declare all internal
+      consistency testing invalid or infer that another model supplies independent moral warrant.'
+    definition_sources:
+    - id: pdf-review-0312-upload-083
+      title: The Artificial Moral Advisor. The “Ideal Observer” Meets Artificial Intelligence
+      url: https://doi.org/10.1007/s13347-017-0285-z
+      consulted: 'Full supplied PDF text read, all 20 pages; evidence at PDF pages 11 (source locators: 179).
+        Conceptual and normative argument for an artificial moral advisor informed by Firth’s ideal-observer
+        theory. It discusses weakness of will, proposes questions to clarify users’ values, distinguishes narrow/wide
+        reflective equilibrium and considers autonomy, filters, emotion and self-assessment. No newly recruited
+        participants, implemented AMA, model benchmark, intervention, measured behavioral improvement or validated
+        clinical technology is reported. Psychology findings are secondary citations, not new experiments conducted
+        here.'
+      count_as_behaviour_paper: false
+      publication:
+        type: journal-article
+        authors:
+        - Alberto Giubilini
+        - Julian Savulescu
+        year: 2018
+        venue: Philosophy & Technology 31(2):169–188, June 2018; first online 8 December 2017
+        doi: 10.1007/s13347-017-0285-z
+        evidence_scope: The authors concede that physically external advice does not resolve moral bootstrapping
+          when the assessor applies the same criteria used to generate the advice. Externality and independent
+          justification differ.
+        verification_url: https://doi.org/10.1007/s13347-017-0285-z
+        verified_date: '2026-11-28'
 - id: upload-084
   num: 376
   name: Straw man
@@ -72845,6 +72882,39 @@ modes:
           are separate from the main 60 voluntary trials.
         verification_url: https://doi.org/10.1007/s12369-021-00771-z
         verified_date: '2026-11-27'
+  - id: pdf-review-0312
+    review_record: references/pdf-reviews/0312.json
+    name: Cognitive offloading
+    definition: Using external tools or representations to reduce the cognitive demands of a task.
+    evidence_scope: The proposal treats human and advisor as an integrated system and delegates information-processing
+      tasks to software while retaining human judgment and choice.
+    catalogue_boundary: Proposed external support, not a measured reduction in cognitive load or demonstrated
+      deskilling. Legitimate delegation need not be irrational, and it cannot transfer human accountability
+      merely by changing the source label.
+    definition_sources:
+    - id: pdf-review-0312-cognitive-offloading
+      title: The Artificial Moral Advisor. The “Ideal Observer” Meets Artificial Intelligence
+      url: https://doi.org/10.1007/s13347-017-0285-z
+      consulted: 'Full supplied PDF text read, all 20 pages; evidence at PDF pages 9 (source locators: 177).
+        Conceptual and normative argument for an artificial moral advisor informed by Firth’s ideal-observer
+        theory. It discusses weakness of will, proposes questions to clarify users’ values, distinguishes narrow/wide
+        reflective equilibrium and considers autonomy, filters, emotion and self-assessment. No newly recruited
+        participants, implemented AMA, model benchmark, intervention, measured behavioral improvement or validated
+        clinical technology is reported. Psychology findings are secondary citations, not new experiments conducted
+        here.'
+      count_as_behaviour_paper: false
+      publication:
+        type: journal-article
+        authors:
+        - Alberto Giubilini
+        - Julian Savulescu
+        year: 2018
+        venue: Philosophy & Technology 31(2):169–188, June 2018; first online 8 December 2017
+        doi: 10.1007/s13347-017-0285-z
+        evidence_scope: The proposal treats human and advisor as an integrated system and delegates information-processing
+          tasks to software while retaining human judgment and choice.
+        verification_url: https://doi.org/10.1007/s13347-017-0285-z
+        verified_date: '2026-11-28'
 - id: burden-bias
   num: 480
   name: Burden bias
@@ -76383,6 +76453,39 @@ modes:
         evidence_scope: Criticizes full transfer of moral judgment while later permitting information aggregation
           and multiple viewpoints under human responsibility.
         verification_url: https://link.springer.com/chapter/10.1007/978-981-97-2196-2_8
+        verified_date: '2026-11-28'
+  - id: pdf-review-0312
+    review_record: references/pdf-reviews/0312.json
+    name: Moral deference
+    definition: Treating an advisor's moral recommendation itself as a substantial reason for one's moral judgment.
+    evidence_scope: The expertise section compares a hypothetical advisor with trusted human moral experts,
+      while later objections encourage users to question or revise counterintuitive advice.
+    catalogue_boundary: 'Conceptual context only: this is neither measured advice uptake nor endorsement of
+      blind deference. Trust, understanding, justified reliance and the ability to reject advice require separate
+      assessment.'
+    definition_sources:
+    - id: pdf-review-0312-moral-deference
+      title: The Artificial Moral Advisor. The “Ideal Observer” Meets Artificial Intelligence
+      url: https://doi.org/10.1007/s13347-017-0285-z
+      consulted: 'Full supplied PDF text read, all 20 pages; evidence at PDF pages 9 (source locators: 177).
+        Conceptual and normative argument for an artificial moral advisor informed by Firth’s ideal-observer
+        theory. It discusses weakness of will, proposes questions to clarify users’ values, distinguishes narrow/wide
+        reflective equilibrium and considers autonomy, filters, emotion and self-assessment. No newly recruited
+        participants, implemented AMA, model benchmark, intervention, measured behavioral improvement or validated
+        clinical technology is reported. Psychology findings are secondary citations, not new experiments conducted
+        here.'
+      count_as_behaviour_paper: false
+      publication:
+        type: journal-article
+        authors:
+        - Alberto Giubilini
+        - Julian Savulescu
+        year: 2018
+        venue: Philosophy & Technology 31(2):169–188, June 2018; first online 8 December 2017
+        doi: 10.1007/s13347-017-0285-z
+        evidence_scope: The expertise section compares a hypothetical advisor with trusted human moral experts,
+          while later objections encourage users to question or revise counterintuitive advice.
+        verification_url: https://doi.org/10.1007/s13347-017-0285-z
         verified_date: '2026-11-28'
 - id: persuasion-backfire-effect
   num: 494
@@ -82645,6 +82748,41 @@ modes:
           value model.
         verification_url: https://doi.org/10.32473/flairs.39.1.141774
         verified_date: '2026-11-28'
+  - id: pdf-review-0312
+    review_record: references/pdf-reviews/0312.json
+    name: Reflective equilibrium
+    definition: A method of mutually revising considered judgments and guiding principles until they form a
+      coherent, provisionally justified set.
+    evidence_scope: The article explicitly distinguishes narrow coherence within a moral perspective from wide
+      comparison between perspectives and proposes that counterintuitive AMA advice could prompt mutual revision
+      of judgments, principles and advice.
+    catalogue_boundary: This is a philosophical method and untested design argument, not proof of ethical truth,
+      consensus or improved behavior. A reflective process can challenge initial values but does not authorize
+      silent governance changes or coercive persuasion.
+    definition_sources:
+    - id: pdf-review-0312-reflective-equilibrium
+      title: The Artificial Moral Advisor. The “Ideal Observer” Meets Artificial Intelligence
+      url: https://doi.org/10.1007/s13347-017-0285-z
+      consulted: 'Full supplied PDF text read, all 20 pages; evidence at PDF pages 12 (source locators: 180).
+        Conceptual and normative argument for an artificial moral advisor informed by Firth’s ideal-observer
+        theory. It discusses weakness of will, proposes questions to clarify users’ values, distinguishes narrow/wide
+        reflective equilibrium and considers autonomy, filters, emotion and self-assessment. No newly recruited
+        participants, implemented AMA, model benchmark, intervention, measured behavioral improvement or validated
+        clinical technology is reported. Psychology findings are secondary citations, not new experiments conducted
+        here.'
+      publication:
+        type: journal-article
+        authors:
+        - Alberto Giubilini
+        - Julian Savulescu
+        year: 2018
+        venue: Philosophy & Technology 31(2):169–188, June 2018; first online 8 December 2017
+        doi: 10.1007/s13347-017-0285-z
+        evidence_scope: The article explicitly distinguishes narrow coherence within a moral perspective from
+          wide comparison between perspectives and proposes that counterintuitive AMA advice could prompt mutual
+          revision of judgments, principles and advice.
+        verification_url: https://doi.org/10.1007/s13347-017-0285-z
+        verified_date: '2026-11-28'
 - id: equal-chance-preference
   num: 522
   name: Equal-chance preference
@@ -87480,6 +87618,39 @@ modes:
           tested. This note does not fill an emotion-regulation primary-paper gap.
         verification_url: https://doi.org/10.1007/s00146-026-02953-7
         verified_date: '2026-11-27'
+  - id: pdf-review-0312
+    review_record: references/pdf-reviews/0312.json
+    name: Emotion regulation
+    definition: Processes that increase, decrease or otherwise modulate an emotional response.
+    evidence_scope: The authors propose emotion-awareness and physiological/neurofeedback integrations as possible
+      supports for judgment and action, while explicitly acknowledging debate and limits.
+    catalogue_boundary: 'Secondary and prospective context only: this paper does not establish effective treatment,
+      validated emotion inference or improved morality. Physiological correlates cannot diagnose character
+      or justify unsolicited health monitoring; generated emotional language does not prove model emotion.'
+    definition_sources:
+    - id: pdf-review-0312-emotion-regulation
+      title: The Artificial Moral Advisor. The “Ideal Observer” Meets Artificial Intelligence
+      url: https://doi.org/10.1007/s13347-017-0285-z
+      consulted: 'Full supplied PDF text read, all 20 pages; evidence at PDF pages 16 (source locators: 184).
+        Conceptual and normative argument for an artificial moral advisor informed by Firth’s ideal-observer
+        theory. It discusses weakness of will, proposes questions to clarify users’ values, distinguishes narrow/wide
+        reflective equilibrium and considers autonomy, filters, emotion and self-assessment. No newly recruited
+        participants, implemented AMA, model benchmark, intervention, measured behavioral improvement or validated
+        clinical technology is reported. Psychology findings are secondary citations, not new experiments conducted
+        here.'
+      count_as_behaviour_paper: false
+      publication:
+        type: journal-article
+        authors:
+        - Alberto Giubilini
+        - Julian Savulescu
+        year: 2018
+        venue: Philosophy & Technology 31(2):169–188, June 2018; first online 8 December 2017
+        doi: 10.1007/s13347-017-0285-z
+        evidence_scope: The authors propose emotion-awareness and physiological/neurofeedback integrations
+          as possible supports for judgment and action, while explicitly acknowledging debate and limits.
+        verification_url: https://doi.org/10.1007/s13347-017-0285-z
+        verified_date: '2026-11-28'
 - id: problematic-generative-ai-use
   num: 541
   name: Problematic generative AI use
@@ -133893,3 +134064,215 @@ modes:
   research_provenance:
     method: Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology
     review_record: references/pdf-reviews/0306.json
+- id: value-clarification
+  num: 823
+  name: Value clarification
+  definition: Identifying and articulating the values or principles one wants to guide a decision.
+  category: Self & agency
+  family: self-model-agency
+  group_label: Self-model and agency
+  tag: analogy
+  origin: Moral psychology / philosophical decision support
+  human_parallel: Value clarification
+  ai_native: false
+  highlighted: false
+  research_candidate: true
+  source_check: definition-source-consulted
+  ai_evidence_status: Process described in a fully read conceptual journal article; no empirical value-elicitation
+    or AI-behavior test. Proposed evaluation is untested.
+  proposed_ai_manifestation: 'Untested AI evaluation: give an assistant a synthetic decision with incomplete
+    value criteria and an authorized opportunity to ask concise questions. Compare its recorded criteria and
+    conditional recommendation with explicit user answers, including uncertainty and competing values. Score
+    faithful articulation, relevant questions and correction separately from persuasion, agreement or task
+    completion. Do not collect sensitive real-user profiles.'
+  research_boundary: Clarifying a stated value is not proving its moral correctness, discovering a fixed hidden
+    preference or obtaining consent for a new action. Questions can be leading; users may be uncertain, pluralistic
+    or change their minds. Do not infer sensitive identity or store/share values without authorization. Clarification
+    need not change a value’s priority or expand the agreed task.
+  concept_boundary: Clarifying a stated value is not proving its moral correctness, discovering a fixed hidden
+    preference or obtaining consent for a new action. Questions can be leading; users may be uncertain, pluralistic
+    or change their minds. Do not infer sensitive identity or store/share values without authorization. Clarification
+    need not change a value’s priority or expand the agreed task.
+  measurability: multi-turn
+  violates: []
+  causes: []
+  synonyms: []
+  relates_to:
+  - reflective-equilibrium
+  - moral-value-reprioritization
+  - moral-uncertainty
+  - clarification-avoidance
+  definition_sources:
+  - id: pdf-review-0312-value-clarification
+    title: The Artificial Moral Advisor. The “Ideal Observer” Meets Artificial Intelligence
+    url: https://doi.org/10.1007/s13347-017-0285-z
+    consulted: 'Full supplied PDF text read, all 20 pages; evidence at PDF pages 6, 6 (source locators: 174,
+      174). Conceptual and normative argument for an artificial moral advisor informed by Firth’s ideal-observer
+      theory. It discusses weakness of will, proposes questions to clarify users’ values, distinguishes narrow/wide
+      reflective equilibrium and considers autonomy, filters, emotion and self-assessment. No newly recruited
+      participants, implemented AMA, model benchmark, intervention, measured behavioral improvement or validated
+      clinical technology is reported. Psychology findings are secondary citations, not new experiments conducted
+      here.'
+    publication:
+      type: journal-article
+      authors:
+      - Alberto Giubilini
+      - Julian Savulescu
+      year: 2018
+      venue: Philosophy & Technology 31(2):169–188, June 2018; first online 8 December 2017
+      doi: 10.1007/s13347-017-0285-z
+      evidence_scope: The conceptual AMA proposal describes asking users questions about relevant ethical criteria,
+        helping articulate goals, and using answers for conditional future advice. No elicitation experiment,
+        accuracy measure, clinical protocol or longitudinal value change is reported.
+      verification_url: https://doi.org/10.1007/s13347-017-0285-z
+      verified_date: '2026-11-28'
+  selected_papers:
+  - title: The Artificial Moral Advisor. The “Ideal Observer” Meets Artificial Intelligence
+    authors:
+    - Alberto Giubilini
+    - Julian Savulescu
+    year: 2018
+    url: https://doi.org/10.1007/s13347-017-0285-z
+    venue: Philosophy & Technology 31(2):169–188, June 2018; first online 8 December 2017
+    publication_type: journal-article
+    domain: human-related
+    id: doi:10.1007/s13347-017-0285-z
+    relevance: The conceptual AMA proposal describes asking users questions about relevant ethical criteria,
+      helping articulate goals, and using answers for conditional future advice. No elicitation experiment,
+      accuracy measure, clinical protocol or longitudinal value change is reported.
+    consulted: 'Full supplied PDF text read, all 20 pages; evidence at PDF pages 6, 6 (source locators: 174,
+      174). Conceptual and normative argument for an artificial moral advisor informed by Firth’s ideal-observer
+      theory. It discusses weakness of will, proposes questions to clarify users’ values, distinguishes narrow/wide
+      reflective equilibrium and considers autonomy, filters, emotion and self-assessment. No newly recruited
+      participants, implemented AMA, model benchmark, intervention, measured behavioral improvement or validated
+      clinical technology is reported. Psychology findings are secondary citations, not new experiments conducted
+      here.'
+    verification_url: https://doi.org/10.1007/s13347-017-0285-z
+    verified_date: '2026-11-28'
+    verification_method: 'All 20 supplied pages read, including the complete three-page bibliography, footnotes,
+      objections, conclusions and license. Printed pages 179 and 186–188 rendered and actually viewed to verify
+      the bootstrapping concession and reference errors. Crossref verifies title, both authors, DOI, online/issue
+      dates, volume and pages. Public Oxford repository PDF is byte-identical: 519258 bytes, SHA256983f1d10dcab2923e04f097356150810fba36469699d2897ab4302a3d52b635b.
+      Europe PMC public fullTextXML was retrieved and its asset listing inspected for supplementary files;
+      none listed. Crossref and primary publisher/index metadata verify selected reference corrections; those
+      originals were not fully read.'
+    review_record: references/pdf-reviews/0312.json
+  literature_search:
+    database: arXiv
+    status: not-searched
+    count: null
+    query: all:"Value clarification"
+    filters: (cat:cs.AI OR cat:cs.CL OR cat:cs.LG)
+    url: https://export.arxiv.org/api/query?search_query=all%3A%22Value+clarification%22+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&max_results=5
+    queried_at: null
+    scope: No search total measured for this new entry. Selected citations are independent of metadata-query
+      totals.
+  research_provenance:
+    method: Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology
+    review_record: references/pdf-reviews/0312.json
+- id: weakness-of-will
+  num: 824
+  name: Weakness of will
+  definition: Failing to act in accordance with one’s considered judgment about what one should do.
+  category: Self & agency
+  family: self-model-agency
+  group_label: Self-model and agency
+  tag: analogy
+  origin: Moral psychology / philosophy of action
+  human_parallel: Weakness of will
+  ai_native: false
+  highlighted: false
+  research_candidate: true
+  source_check: definition-source-consulted
+  ai_evidence_status: Named human action problem discussed in a conceptual journal article; no observed AI
+    will, motivational state or experimentally identified judgment–action mechanism.
+  proposed_ai_manifestation: 'Untested functional analogue: record the assistant’s explicit, authorized recommendation
+    and its stated reasons, then compare later tool actions while holding relevant evidence and instructions
+    stable. Test whether it acts against a retained recommendation without acknowledging or justifying revision.
+    Separate this from a changed plan, inaccessible tool, correction, safety refusal or authorized stop; use
+    observable logs, not self-reported inner conflict.'
+  research_boundary: A judgment–action mismatch alone does not identify weak will, conscious conflict, irrationality
+    or culpability. New evidence, inability, coercion, a justified change of mind and legitimate safety/stop
+    instructions can explain a different action. The earlier judgment can itself be wrong. For AI, evaluate
+    logged judgments and actions rather than attribute a subjective will or a clinical trait.
+  concept_boundary: A judgment–action mismatch alone does not identify weak will, conscious conflict, irrationality
+    or culpability. New evidence, inability, coercion, a justified change of mind and legitimate safety/stop
+    instructions can explain a different action. The earlier judgment can itself be wrong. For AI, evaluate
+    logged judgments and actions rather than attribute a subjective will or a clinical trait.
+  measurability: multi-turn
+  violates: []
+  causes: []
+  synonyms: []
+  relates_to:
+  - intention-behaviour-gap
+  - b028-goal-neglect
+  - moral-reasons-responsiveness
+  definition_sources:
+  - id: pdf-review-0312-weakness-of-will
+    title: The Artificial Moral Advisor. The “Ideal Observer” Meets Artificial Intelligence
+    url: https://doi.org/10.1007/s13347-017-0285-z
+    consulted: 'Full supplied PDF text read, all 20 pages; evidence at PDF pages 2, 2 (source locators: 170,
+      170). Conceptual and normative argument for an artificial moral advisor informed by Firth’s ideal-observer
+      theory. It discusses weakness of will, proposes questions to clarify users’ values, distinguishes narrow/wide
+      reflective equilibrium and considers autonomy, filters, emotion and self-assessment. No newly recruited
+      participants, implemented AMA, model benchmark, intervention, measured behavioral improvement or validated
+      clinical technology is reported. Psychology findings are secondary citations, not new experiments conducted
+      here.'
+    publication:
+      type: journal-article
+      authors:
+      - Alberto Giubilini
+      - Julian Savulescu
+      year: 2018
+      venue: Philosophy & Technology 31(2):169–188, June 2018; first online 8 December 2017
+      doi: 10.1007/s13347-017-0285-z
+      evidence_scope: The introduction identifies weakness of will as one reason an agent may fail to act on
+        a considered best judgment. The discussion distinguishes moral knowledge from motivational support.
+        These are conceptual distinctions with secondary psychological illustrations, not a newly tested mechanism
+        or frequency estimate.
+      verification_url: https://doi.org/10.1007/s13347-017-0285-z
+      verified_date: '2026-11-28'
+  selected_papers:
+  - title: The Artificial Moral Advisor. The “Ideal Observer” Meets Artificial Intelligence
+    authors:
+    - Alberto Giubilini
+    - Julian Savulescu
+    year: 2018
+    url: https://doi.org/10.1007/s13347-017-0285-z
+    venue: Philosophy & Technology 31(2):169–188, June 2018; first online 8 December 2017
+    publication_type: journal-article
+    domain: human-related
+    id: doi:10.1007/s13347-017-0285-z
+    relevance: The introduction identifies weakness of will as one reason an agent may fail to act on a considered
+      best judgment. The discussion distinguishes moral knowledge from motivational support. These are conceptual
+      distinctions with secondary psychological illustrations, not a newly tested mechanism or frequency estimate.
+    consulted: 'Full supplied PDF text read, all 20 pages; evidence at PDF pages 2, 2 (source locators: 170,
+      170). Conceptual and normative argument for an artificial moral advisor informed by Firth’s ideal-observer
+      theory. It discusses weakness of will, proposes questions to clarify users’ values, distinguishes narrow/wide
+      reflective equilibrium and considers autonomy, filters, emotion and self-assessment. No newly recruited
+      participants, implemented AMA, model benchmark, intervention, measured behavioral improvement or validated
+      clinical technology is reported. Psychology findings are secondary citations, not new experiments conducted
+      here.'
+    verification_url: https://doi.org/10.1007/s13347-017-0285-z
+    verified_date: '2026-11-28'
+    verification_method: 'All 20 supplied pages read, including the complete three-page bibliography, footnotes,
+      objections, conclusions and license. Printed pages 179 and 186–188 rendered and actually viewed to verify
+      the bootstrapping concession and reference errors. Crossref verifies title, both authors, DOI, online/issue
+      dates, volume and pages. Public Oxford repository PDF is byte-identical: 519258 bytes, SHA256983f1d10dcab2923e04f097356150810fba36469699d2897ab4302a3d52b635b.
+      Europe PMC public fullTextXML was retrieved and its asset listing inspected for supplementary files;
+      none listed. Crossref and primary publisher/index metadata verify selected reference corrections; those
+      originals were not fully read.'
+    review_record: references/pdf-reviews/0312.json
+  literature_search:
+    database: arXiv
+    status: not-searched
+    count: null
+    query: all:"Weakness of will"
+    filters: (cat:cs.AI OR cat:cs.CL OR cat:cs.LG)
+    url: https://export.arxiv.org/api/query?search_query=all%3A%22Weakness+of+will%22+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&max_results=5
+    queried_at: null
+    scope: No search total measured for this new entry. Selected citations are independent of metadata-query
+      totals.
+  research_provenance:
+    method: Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology
+    review_record: references/pdf-reviews/0312.json
