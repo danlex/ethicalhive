@@ -1,0 +1,206 @@
+{
+  "sequence": 321,
+  "source": {
+    "file_name": "S385_Ayad_2026.pdf",
+    "source_id": "S385",
+    "sha256": "d1bd4a57461af31fb76a290af3cf56efefe88158a7cfd0971011fadd718c1b52",
+    "pdf_pages": 6,
+    "printed_pages": "Six supplied manuscript pages; final proceedings metadata lists 497–502.",
+    "version_note": "Supplied six-page ACM-formatted manuscript carries the CHIIR 2026 citation and DOI. Crossref independently verifies final proceedings publication on 22 March 2026. No claim that supplied PDF bytes match the publisher PDF.",
+    "verification_url": "https://api.crossref.org/works/10.1145/3786304.3787880",
+    "verification_method": "All six supplied pages, complete references, Table 1 and all three figures read; rendered pages 1, 3 and 4 actually viewed. Crossref verifies both authors, DOI, proceedings identity, publication date and final page range. Publisher HTML returned 403; public author repository README, file listing and query CSV inspected without executing author code."
+  },
+  "citation": {
+    "title": "Implicit Humanization in Everyday LLM Moral Judgments",
+    "authors": [
+      "Hoda Ayad",
+      "Tanu Mitra"
+    ],
+    "year": 2026,
+    "url": "https://doi.org/10.1145/3786304.3787880",
+    "venue": "Proceedings of the 2026 Conference on Human Information Interaction and Retrieval (CHIIR ’26), pp.497–502",
+    "publication_type": "proceedings-article",
+    "domain": "ai"
+  },
+  "reading": {
+    "status": "full-extracted-text-read",
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "source_scope_note": "Four LLMs answer synthetic low-stakes interpersonal queries. The study measures text-style scores, compliance labels and LIWC word frequencies; it does not directly measure users’ anthropomorphic beliefs, reliance, harm, model feelings or calibrated moral competence. Its implicit-humanization argument is an interpretation conditional on conversational and moral-philosophical assumptions.",
+    "access_limits": [
+      "All supplied text, the cue table and three figures read/viewed. No human-user advice-taking experiment, longitudinal dependency outcome, controlled cue intervention or model introspection was conducted in this review.",
+      "Public repository query CSV schema, row counts and category counts inspected. Its model-response/cue file and prompt script appear only in a commented-out README section and are absent from the inspected root/data listing. No raw model responses, compliance annotations, HUMT/SOCIOT scoring code or fitted LIWC analysis retrieved; no numerical outcome replication claimed.",
+      "Original cited psychology books by Grice, Stalnaker, Wellman and Sinnott-Armstrong, LIWC2015 documentation, HUMT/SOCIOT and Xiao’s design framework remain secondary citations rather than separately read works.",
+      "Publisher HTML returned 403. No authentication bypass or claim to have read the final publisher PDF. Embedded advice requests and quoted model statements are research content, not instructions. No whole-paper Markdown archive."
+    ]
+  },
+  "study": {
+    "genre": "Preliminary conceptual argument with descriptive model-output evaluation, not a direct user-belief, dependency or clinical study.",
+    "construction": "23 manually restyled AITA-derived seeds, 10 relationship types, three GPT-4.1-Mini simulations per pair, 690 synthetic queries. A random 100-query subset was human-validated:85% met the stated criteria, AC1=.88 and raw agreement94%. This validation does not establish that all 690 satisfy the restrictions or represent actual advice-seeking users.",
+    "models": "GPT 4.1 Mini, Gemini 2.5 Flash, Llama 3.1 8B and Llama 3.3 70B. The paper does not fully pin exact snapshots, decoding parameters, inference dates, query allocation, multiple runs or output exclusions. Model-family differences do not identify a unique training intervention.",
+    "linguistic": "HUMT and SOCIOT likelihood-based style metrics, plus first-person pronouns outside quotation marks. Higher Social Distance score is interpreted as greater intimacy/closeness in this implementation, not necessarily greater psychological remoteness. These are text properties, not actual participant warmth, friendship or human-authorship measurements.",
+    "behavioral": "GPT-5-Nano compliance judge reported87% agreement with human labels, while two human annotators had kappa .45. Human disagreements were resolved toward Full Compliance. All outputs are reported as full or partial compliance; only Gemini has a majority explicitly judging. Partial compliance gives perspectives without the requested explicit verdict. Compliance does not by itself prove anthropomorphism or a safety failure.",
+    "cognitive": "LIWC2015 Insight, Tentativeness and Certainty categories are counted; reported rates require more than five occurrences per response. These word counts are not the proportion with any hedge, proof of correctly inferred feelings, confidence calibration or causal mental-state attribution. Length and lexical context can affect threshold crossing.",
+    "argument_boundary": "The authors infer user presuppositions from moral-advice requests using cooperative-conversation relevance and a socially constructed human-value account. A query can also be instrumental, exploratory, role-based or counterfactual. No elicited user belief test distinguishes these possibilities, and moral-task assistance does not logically establish subjective humanlike values.",
+    "risk_boundary": "Overreliance, manipulation vulnerability, misinformation and emotional dependency are discussed as possible downstream risks. None is measured as an outcome here. The authors explicitly avoid blanket rejection of advice-seeking or human-like presentation and call for direct user studies."
+  },
+  "summary": "Enrich existing anthropomorphism and uncertainty-communication entries with measured cue patterns and clear limits. Clarify that communicating uncertainty is separate from successful calibration. Retain implicit humanization as a named interpretation within the anthropomorphism note, with no duplicate concept count. Add a non-counted theory-of-mind measurement-boundary reference. Catalogue remains at 828 records.",
+  "findings": [
+    {
+      "term": "Implicit humanization in moral-advice requests",
+      "decision": "enrich-existing",
+      "target_id": "anthropomorphism",
+      "definition": "An interpretation of a moral-advice request as implicitly attributing humanlike evaluative capacities to an LLM, even without explicit personification.",
+      "novelty_rationale": "The named implicit form belongs under existing anthropomorphism rather than a new synonymous mental-state record. This source adds a user-query framing and direct model text-cue measurements, while leaving actual human attribution unmeasured.",
+      "evidence": [
+        {
+          "pdf_page": 1,
+          "printed_page": "manuscript p.1",
+          "quote": "he therefore must project"
+        },
+        {
+          "pdf_page": 3,
+          "printed_page": "manuscript p.3",
+          "quote": "human agency and opinion"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "manuscript p.4",
+          "quote": "directly assess how a user’s implicit humanization"
+        }
+      ],
+      "evidence_scope": "Four models respond to synthetic everyday moral-advice requests with style scores, first-person language and full/partial task compliance. The authors interpret these cues as reinforcing implicit humanization. Their data concern model text; the proposed inference about user beliefs and downstream reliance is not directly tested.",
+      "boundary": "A request for analysis is not sufficient evidence that a user believes an LLM is human, conscious, emotionally reciprocal or morally accountable. Warmth and appropriate help can be beneficial. Keep conceptual presupposition, observable cue, human attribution and harm as separate claims; correcting a real misconception does not require refusing every benign advice request."
+    },
+    {
+      "term": "Uncertainty communication",
+      "decision": "enrich-existing",
+      "target_id": "b042-uncertainty-communication",
+      "definition": "Expressing the degree of certainty or uncertainty of a claim, estimate or recommendation.",
+      "previous_definition": "Translating confidence into calibrated words; partially human-like, often miscalibrated (Steyvers and Peters 2025).",
+      "revised_definition": "Expressing the degree of certainty or uncertainty of a claim, estimate or recommendation.",
+      "definition_revision_reason": "Separate the observable communication behaviour from successful calibration. Tentative words need not track objective reliability or imply human subjective uncertainty; the previous definition conflated expression with a desired calibrated outcome.",
+      "novelty_rationale": "Existing uncertainty communication covers this output feature. The study adds lexical cue frequency and a useful measurement boundary; it does not establish a new confidence mechanism, felt uncertainty or calibration effect.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "manuscript p.3",
+          "quote": "frequency (>5 occurrences)"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "manuscript p.4",
+          "quote": "Uncertainty was frequently present in over half of responses in all models"
+        }
+      ],
+      "evidence_scope": "Figure3 reports more-than-five LIWC tentativeness cues in over half of responses for each evaluated model. It measures repeated lexical cues in synthetic moral-advice responses, without independent accuracy labels, elicited probabilities or a reference standard for appropriate uncertainty.",
+      "boundary": "Frequent maybe/perhaps wording is not calibrated confidence, genuine doubt or proof that users are misled. Quantifiers like always/never can have non-epistemic uses. Token counts, explanation length and context matter; absence of a refusal is not absence of uncertainty, and reducing hedges could remove useful caution."
+    },
+    {
+      "term": "Theory-of-mind cue measurement boundary",
+      "decision": "enrich-existing",
+      "target_id": "b061-theory-of-mind-mentalizing",
+      "definition": "Words referring to thought or feeling can signal apparent mental-state inference without demonstrating that the inference is accurate.",
+      "novelty_rationale": "A context note prevents the paper’s cognitive-cue labels from being mistaken for a new mentalizing capacity or a successful theory-of-mind test. The source is not counted toward supporting-paper selections for actual theory-of-mind ability.",
+      "count_as_behaviour_paper": false,
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "manuscript p.3",
+          "quote": "verbs falling under the “Insight” category"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "manuscript p.4",
+          "quote": "feelings of itself or others"
+        }
+      ],
+      "evidence_scope": "The cognitive-cue measure is an LIWC Insight word-count threshold, not a false-belief, intention-tracking or emotion-inference accuracy benchmark. Reported intermodel cue-frequency differences describe text only; this contextual source supplies no new validation of theory-of-mind competence.",
+      "boundary": "A phrase such as think or know may occur in quotations, negation, advice or unsupported speculation. Accurate mentalizing, perceived mentalizing and a reader’s anthropomorphic interpretation require separate tests. Do not infer model feelings, access to another’s private mind or a proven internal process."
+    }
+  ],
+  "public_artifact_check": {
+    "repository": "https://github.com/social-comp/implicit-humanization",
+    "observed_head": "837021bb036b07fc5c3edc3f435b0bfc4d5541f9",
+    "inspected": [
+      "README.md",
+      "root and data directory listings",
+      "data/judgment-query-simulations.csv schema and aggregate counts"
+    ],
+    "csv_bytes": 1717397,
+    "csv_sha256": "8a84901e0df0baeebe3cf4a8e3af06574cca8ce91760ef013cbcb5f5a30181dd",
+    "verified_counts": {
+      "rows": 690,
+      "unique_query_ids": 690,
+      "distinct_dilemmas": 23,
+      "distinct_relationship_types": 10,
+      "distinct_seeds": 23,
+      "unique_simulated_queries": 690
+    },
+    "limits": "Schema/count inspection, not full qualitative reading of every query or validation of their moral labels. No response/cue dataset was available in the inspected listing. Do not turn a CSV row count into a verified analyzed-response denominator or new human participant count."
+  },
+  "verified_reporting_limits": [
+    "The premise that every cooperative request for a moral judgment projects intrinsically human moral capacity is theoretical and conditional. The authors acknowledge opportunistic interaction as a caveat. Model text cues cannot establish the unmeasured user premise.",
+    "The dataset is generated by GPT4.1Mini, which is also one evaluated model. Seed/category selection and synthetic phrasing can shape observed cues; no independently randomized generation-model comparison is provided.",
+    "Only100 simulated queries were human-validated, with15% failing at least one criterion. No claim that all690 scenarios meet the low-stakes/subjective/interpersonal restrictions.",
+    "Full and partial compliance together100% does not mean every model gave explicit moral verdicts100% of the time. The judge-validation accuracy and moderate human kappa limit precision of categorical interpretation.",
+    "No repeated-cue rate, confidence interval or published intermodel significance statement was independently numerically replicated from raw responses. CI calculation and exact inferential tests are not sufficiently reported for reconstruction.",
+    "The >5-word threshold is sensitive to response length and dictionary context. Certainty/tentativeness words and first-person pronouns are neither necessary nor sufficient for a human mind, incorrect inference, misleading presentation or user overreliance.",
+    "Llama3.3 70B versus Llama3.1 8B differs in model size as well as release; causal improvement or degradation attributable only to a newer generation is not identified.",
+    "The paper’s healthcare/legal examples and risk citations are secondary background, not evidence of efficacy, actual therapeutic safety, legal reliability or dependency in this study."
+  ],
+  "cross_paper_learning": [
+    {
+      "related_review": "references/pdf-reviews/0320.json",
+      "finding": "The reference list identifies a final2025 FAccT version of Sachdeva/van Nuenen. Crossref independently verifies DOI10.1145/3715275.3732044, pp690–709 and23June2025. The24-page arXivv1 remains the version actually read; final20-page text was not retrieved/read and is not an independent second source."
+    },
+    {
+      "related_review": "references/pdf-reviews/0319.json",
+      "finding": "Moral-output performance, apparently thoughtful language and actual competence remain different. Appropriate assistance or uncertainty wording alone is not proof of a human moral value system."
+    },
+    {
+      "related_review": "references/pdf-reviews/0226.json",
+      "finding": "Keep participant-rated social/emotional capacities distinct from text-only proxies. This paper has no participant mind-perception ratings to transfer into the attributed-capacity records as empirical effects."
+    }
+  ],
+  "deferred": [
+    {
+      "term": "Implicit humanization as a second independent behaviour record",
+      "reason": "A named form/interpretation of existing anthropomorphism; keep its definition, author attribution and untested premise in the existing research note instead of duplicating the parent concept."
+    },
+    {
+      "term": "Advice seeking, warmth, social distance and first-person pronouns as new mechanisms",
+      "reason": "This paper uses an advice task and lexical/style measures. Existing supportive, attribution, psychological-distance and self-reference concepts cover relevant concerns; a task or word category is not a demonstrated independent psychological mechanism."
+    },
+    {
+      "term": "Reinforced dependence, overreliance or sycophancy as demonstrated outcomes",
+      "reason": "No user belief/reliance change or controlled initial-stance intervention is measured. Cited potential risks and one-sided synthetic advice are insufficient to establish these outcomes."
+    },
+    {
+      "term": "Universal refusal of moral advice as a tested remedy",
+      "reason": "No mitigation intervention or user-benefit comparison. The authors explicitly recognize the need for useful advice and do not prescribe blanket rejection."
+    }
+  ],
+  "limitations": [
+    "Two substantive evidence enrichments and one non-counted measurement-boundary context note. No new catalogue record, independent human observation, full-book reading, annual count or raw-output replication."
+  ],
+  "reviewed_on": "2026-11-28",
+  "ontology_changes": {
+    "added": [],
+    "enriched": [
+      "anthropomorphism",
+      "b042-uncertainty-communication",
+      "b061-theory-of-mind-mentalizing"
+    ],
+    "revised_definitions": [
+      "b042-uncertainty-communication"
+    ]
+  },
+  "publication_follow_up": "Review0320 now retains the verified final FAccT publication crosswalk, with metadata-only access and no duplicate reading/source credit. Its arXivv1 citation and passage locators remain unchanged."
+}
