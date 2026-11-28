@@ -1,22 +1,22 @@
 {
   "date": "2026-11-28",
-  "scope": "Expose already stored paper, book, chapter and reference provenance in the ontology map, catalogue and downloads. No new literature reading or newly verified bibliographic identity is claimed.",
+  "scope": "Make already stored paper, book, chapter and reference provenance visible in the ontology map, catalogue and downloads. No new literature reading or newly verified bibliographic identity is claimed.",
   "authoritative_fields": [
     "selected_papers",
     "definition_sources",
     "research_notes[].definition_sources"
   ],
   "findings": [
-    "The latest three catalogue additions already retain their supporting papers in the authoritative YAML. Book/chapter metadata also distinguishes a read chapter from an unread containing book.",
-    "Both map views omitted book/chapter and contextual reference records, and omitted authors, year and venue from selected-paper displays.",
-    "Catalogue book/reference and additional-evidence source displays omitted structured publication details. CSV omitted structured book sources held in research notes."
+    "The latest three catalogue additions already retain their supporting papers in the authoritative YAML. Book/chapter metadata is also stored, including the difference between a read chapter and an unread containing book.",
+    "Both map views previously omitted book/chapter and contextual reference records. Their selected-paper displays also omitted recorded authors, year and publication venue.",
+    "Catalogue book/reference and additional-evidence source displays omitted structured publication details. CSV flattened root definition-source links and omitted structured book sources held in research notes."
   ],
   "changes": [
-    "Add derived reference_sources alongside selected_papers in public JSON/CSV and map details.",
-    "Display stored authors, year, venue, genre, relevance and access scope in both map views and catalogue source notes.",
-    "Scope bibliography styles inside map details to avoid tree indentation/connectors on citations.",
-    "Preserve publication genre and count_as_behaviour_paper flags; books and chapters remain separate from paper selections.",
-    "Document source locations and book/chapter reading semantics in the schema and ontology metadata."
+    "Expose reference_sources as a derived complement to selected_papers in public JSON/CSV and map details.",
+    "Display recorded authors, year, venue, source type, relevance and consulted access scope in both map views and catalogue source notes.",
+    "Scope bibliography list styles inside map details so citations do not inherit tree indentation/connectors; use readable source-list typography in the standalone map.",
+    "Retain genre and count_as_behaviour_paper flags; books and chapters do not fill research-paper selections. Context-only papers and untyped references remain explicitly distinguished.",
+    "Document original source locations and book/chapter semantics in the schema and ontology metadata."
   ],
   "record_count": 828,
   "reference_link_count": 561,
@@ -132,12 +132,16 @@
       "publication_type": "book-chapter"
     }
   ],
-  "validation": {
-    "local": "The original implementation passed ontology/page validators, source/genre/publication-date/corpus checks and paper/chapter browser checks at 393/768/1440 pixels before the workspace disconnected.",
-    "recovery": "The source patch was reconstructed from the repository. A fresh build and final verification of the reconstructed branch remain pending.",
-    "publication": "Not published from this draft."
-  },
   "limits": [
-    "This is a provenance-visibility change, not a fresh paper or book review. Missing bibliography is not inferred and unavailable research totals are not fabricated."
-  ]
+    "This is a provenance-visibility change, not a fresh paper or book review. Missing bibliography is not inferred, selected citations are not replaced, and unavailable research totals are not fabricated."
+  ],
+  "validation": [
+    "Ontology and page validators passed.",
+    "Chapter-source, source-boundary, publication-date, corpus-queue and literature-timeline checks passed.",
+    "All 828 records reconcile across the map, JSON and CSV; the 18 book/chapter links retain bibliography and reading scope outside paper selections.",
+    "Catalogue, inline map and standalone map passed source-link, bibliography, reading-limit, overflow and browser-error checks at 393, 768 and 1440 pixels.",
+    "The catalogue also passed JavaScript-disabled access checks."
+  ],
+  "build_method": "Local generators and checks completed in the restored original workspace; publication uses the ordinary Git/GitHub Pages workflow.",
+  "recovery_cleanup": "The proposed temporary GitHub Actions workflow was never installed or activated. The inactive proposal and recovery script were removed before merge."
 }
