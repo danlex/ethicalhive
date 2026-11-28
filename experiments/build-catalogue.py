@@ -210,6 +210,8 @@ def box(mode):
         ex_html = f'<h4>Example{"s" if len(exs) > 1 else ""}</h4><ul class="examples">{lis}</ul>'
     if proposed:
         ex_html = '<h4>Proposed AI manifestation / test · untested</h4><p>'+esc(mode['proposed_ai_manifestation'])+'</p>'
+    elif mode.get('proposed_ai_manifestation'):
+        ex_html += '<h4>Proposed evaluation</h4><p>'+esc(mode['proposed_ai_manifestation'])+'</p>'
     return (
         f'      <details id="{mode["id"]}" class="{cls}" data-fam="{datafam}" '
         f'data-num="{num}" data-overlap="{esc(related or "")}" data-tag="{tag}" data-papers="{has_papers}" data-paper-total="{cnt if cnt is not None else ""}" data-selected-papers="{len(selected)}" data-candidate="{1 if candidate else 0}" data-has-analogy="{1 if has_analogy else 0}" data-source-status="{review}" data-key="{key}">'
@@ -240,18 +242,26 @@ def overlap_block(mode):
 
 def research_block(mode):
     notes = mode.get('research_notes', [])
-    if not mode.get('research_candidate') and not notes:
+    evidence_status = mode.get('ai_evidence_status')
+    if not mode.get('research_candidate') and not notes and not evidence_status:
         return ''
     out=[]
+    if evidence_status:
+        out.append('<h4>Evidence status</h4><p>'+esc(evidence_status)+'</p>')
+        if not mode.get('research_candidate') and mode.get('research_boundary'):
+            out.append('<p><b>Boundary and limits.</b> '+esc(mode['research_boundary'])+'</p>')
     records=([mode] if mode.get('research_candidate') else [])+notes
     for record in records:
-        out.append('<h4>Human-behaviour research</h4>')
+        out.append('<h4>'+('Human-behaviour research' if record is mode else 'Research evidence')+'</h4>')
         if record is not mode:
             out.append('<p><b>'+esc(record['name'])+'.</b> '+esc(record['definition'])+'</p><p>'+esc(record['catalogue_boundary'])+'</p>')
         if record.get('review_record'):
             for source in record.get('definition_sources',[]):
                 out.append('<p class="pdf-evidence-source"><b>Additional evidence note source:</b> <a href="'+esc(source['url'])+'">'+esc(source['title'])+'</a><br><small>Access: '+esc(source['consulted'])+'</small></p>')
-        out.append('<p class="research-note">Human definitions and AI proposals are separate. The analogy has not been tested in this research; clinical terms do not diagnose AI or establish feelings, unconscious motives or intent. Some conditioning evidence also comes from nonhuman animals.</p>')
+        if record is not mode and record.get('evidence_scope'):
+            out.append('<p class="research-note"><b>Evidence scope.</b> '+esc(record['evidence_scope'])+'</p>')
+        elif not (record is mode and evidence_status):
+            out.append('<p class="research-note">Human definitions and AI proposals are separate. The analogy has not been tested in this research; clinical terms do not diagnose AI or establish feelings, unconscious motives or intent. Some conditioning evidence also comes from nonhuman animals.</p>')
         boundary=record.get('research_boundary',record.get('distinction_and_limits',''))
         if boundary:out.append('<p><b>Boundary and limits.</b> '+esc(boundary)+'</p>')
         record_sources=record.get('definition_sources',[])
