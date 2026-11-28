@@ -19,6 +19,13 @@ def research_papers(mode):
             and source.get('count_as_behaviour_paper') is not False]
 
 
+def reference_sources(mode):
+    """Retain books, chapters and contextual references outside paper selections."""
+    return [source for source in definition_sources(mode)
+            if source.get('publication', {}).get('type') not in PAPER_TYPES
+            or source.get('count_as_behaviour_paper') is False]
+
+
 def paper_identifier(url):
     """Normalize publication identity without treating cited-by totals as works."""
     value=url.strip().lower()
@@ -75,9 +82,7 @@ def source_coverage(mode):
     selected=selected_papers(mode)
     papers = [p for p in selected if p['domain']=='human-related']
     ai = [p for p in selected if p['domain']=='ai']
-    references = [s for s in definition_sources(mode)
-                  if s.get('publication',{}).get('type') not in PAPER_TYPES
-                  or s.get('count_as_behaviour_paper') is False]
+    references = reference_sources(mode)
     search=literature_search(mode)
     contributions = mode.get('research_provenance', {}).get('contributions', [])
     status = ('paper-links-available' if papers or ai else
