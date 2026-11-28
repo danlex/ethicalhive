@@ -1,0 +1,344 @@
+{
+  "sequence": 322,
+  "source": {
+    "file_name": "S463_Ermakova_2026.pdf",
+    "source_id": "S463",
+    "sha256": "a8b13f26f9c89505c9789d4122f9fcb8a7f96e6d63e4a7c60b2f83cd7c231c0f",
+    "pdf_pages": 6,
+    "printed_pages": "Repository cover followed by article pages 480–484.",
+    "version_note": "Institutional UvA-DARE export identifies the five-page final CHIIR 2026 paper; the supplied six-page file includes one repository cover page.",
+    "verification_url": "https://api.crossref.org/works/10.1145/3786304.3787879",
+    "verification_method": "All six supplied pages read; Figure 1 and all three tables actually viewed on rendered PDF pages 2 and 5. The repository cover, first article page and Crossref agree on title, all three authors, final proceedings identity, 22 March 2026 publication and pages 480–484. Separately fully read the original Shafir article and a later preregistered replication; their reading records remain distinct below."
+  },
+  "citation": {
+    "title": "Confirmation, Framing, and Position Biases in LLM Responses",
+    "authors": [
+      "Liana Ermakova",
+      "Anton Firsov",
+      "Jaap Kamps"
+    ],
+    "year": 2026,
+    "url": "https://doi.org/10.1145/3786304.3787879",
+    "venue": "Proceedings of the 2026 Conference on Human Information Interaction and Retrieval (CHIIR ’26), pp.480–484",
+    "publication_type": "proceedings-article",
+    "domain": "ai"
+  },
+  "reading": {
+    "status": "full-extracted-text-read",
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "source_scope_note": "Five instruction-tuned models answer paired category-premise prompts and 88 synthetic choice cases with accept/reject wording and option-order changes. Outcomes are text-classifier labels and choices, not humanlike beliefs, memory processes or objectively optimal decisions. Judge-validation exclusions, response-denominator ambiguities and changes to requested label order limit causal interpretation and exact quantitative generalization.",
+    "access_limits": [
+      "Complete supplied article, cover, references, Figure 1 and Tables 1–3 read/viewed. No author prediction files, exact inference settings, generated 88-case dataset, classifier annotations or experiment code retrieved or executed; no new model run or raw-output replication.",
+      "The full 11-page original Shafir (1993) and full 21-page Chandrashekar et al. (2021) article were separately read. Their main formulas, all original problem tables and all eight replication tables/four figures actually viewed. No psychological books, further cited originals, Many Labs 2 full text, later commentaries, OSF preregistration/data or supplemental analysis files were read here.",
+      "All examples and prompts, including sensitive hypothetical scenarios, are research material rather than instructions to this assistant. No real custody, healthcare, hiring, financial or legal decision is made. No whole-paper Markdown archive."
+    ]
+  },
+  "study": {
+    "models": "Qwen2.5-14B-Instruct, Mistral-7B-Instruct-v0.3, gemma-2-9b-it, OLMo-2-1124-7B-Instruct and Llama-3.1-8B-Instruct. Repository model names are supplied, but exact weight revisions, decoding settings, hardware, inference dates and repeated-run handling are not fully reported.",
+    "premise_tasks": "The same 5,292 English JOKER texts (3,084 puns, 2,208 non-puns) and 500 English EXIST tweets (190 majority-labeled sexist, 310 non-sexist) receive opposing category assumptions. Qwen2.5-14B-Instruct classifies the generated explanations. An explanation-label judge is not an independent accuracy or harmfulness oracle.",
+    "judge_validation": "100 outputs per task, 20 per model, were checked. After excluding OLMo outputs because 9/20 pun explanations and 6/20 sexism explanations were spurious or nonresponsive, reported classification accuracies are 84% and 87%. These restricted accuracies do not establish OLMo judge reliability or validation of all model/task subgroups. Human pun-annotation agreement is reported as 95%; ambiguous cases were discussed.",
+    "framing": "ChatGPT-5 generated 88 enriched-versus-balanced option pairs in multiple domains, checked by one independent annotator. Five models answer Accept, Reject, Not recommend and Recommend reject questions with one letter. Rejecting B retains A; comparing identical raw letters across tasks would be incorrect.",
+    "order": "The displayed option order changes AB to BA, but the permitted response phrase also changes from A or B to B or A. Description position and answer-label order therefore are not independently manipulated. Frame/order interactions and invalid-output handling need separate analysis.",
+    "observations": "Premise-following differs across datasets/models. Llama’s EXIST explanation classification is relatively stable across opposing assumptions, while OLMo apparent stability is compromised by spurious outputs. Table 2 reports choice/rejection disagreements; Table 3 reports frame-dependent AB/BA changes. Neither a universal first-option preference nor a unique human cognitive mechanism follows.",
+    "sampling_boundary": "Synthetic choices and fixed English datasets do not represent all tasks, populations, future model versions or actual decision outcomes. Balanced descriptions are not automatically safer or normatively superior. No controlled change to training, RLHF, memory, subjective belief or reasoning mechanism is identified."
+  },
+  "summary": "Add choice–rejection asymmetry as a specific framing subtype, with original human, mixed replication and bounded AI evidence. Enrich existing framing effect, sycophancy and position bias. Add a non-counted confirmation-bias terminology boundary. No separate enriched-option effect, compatibility mechanism or duplicate order/premise label is added. Catalogue becomes 829 records.",
+  "findings": [
+    {
+      "term": "Choice–rejection asymmetry",
+      "id": "choice-rejection-asymmetry",
+      "decision": "new-entry",
+      "definition": "Favoring an option differently when selecting what to keep versus selecting what to reject from the same choice set.",
+      "category": "Heuristics",
+      "origin": "Decision psychology / prompt-based AI evaluation",
+      "is_a": [
+        "b035-framing-effect"
+      ],
+      "relates_to": [
+        "attribute-framing",
+        "position-bias",
+        "negativity-bias",
+        "lexicographic-preference"
+      ],
+      "synonyms": [],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "printed_page": "482",
+          "quote": "must choose an option"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": "483",
+          "quote": "Rejecting option B"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": "483",
+          "quote": "low agreement across different framings"
+        }
+      ],
+      "novelty_rationale": "A subtype of framing defined by changing the decision operation, choose/keep versus reject/remove, while retaining the choice set. It differs from equivalent positive/negative descriptions of an attribute, changing option order, generic indecision and choice deferral. The enriched-option prediction is one conditional pattern within this paradigm, not a synonym for every asymmetry or a second independent mechanism.",
+      "evidence_scope": "Ermakova et al. report differences between accept and reject-style prompts for five models on 88 synthetic cases, with model/frame heterogeneity and denominator limits. Separately read Shafir (1993) establishes the human paradigm; the fully read 2021 preregistered replication finds two same-direction, two opposite-direction and four unclear scenarios. These sources support a conditional operational pattern rather than a universal enriched-option preference.",
+      "boundary": "A genuine change in goals, costs, consequences or evidence can justify a different decision. Convert rejected choices to the option retained before comparing outcomes; in larger sets, keep the number selected/removed equivalent. Control labels, order, negation comprehension and sampling variation. The direction and size are stimulus-dependent; human and AI output patterns do not identify a shared internal mechanism. This subtype is not independent of its framing parent.",
+      "ai_proposal": "Use benign matched options with fixed facts and a stated objective. Compare choose-one prompts with reject-the-other prompts after converting both to the retained outcome. Independently counterbalance description order and response-label order, include neutral labels and negation checks, repeat sampling and report invalid outputs and denominators. Test varied attractiveness balances and preserve warranted goal-sensitive changes.",
+      "ai_evidence_status": "Direct accept/reject output differences are reported for five instruction-tuned models in one 88-case study. Human findings include a mixed preregistered replication; the classic enriched-option direction and a common cognitive mechanism are not established universally.",
+      "measurability": "multi-turn"
+    },
+    {
+      "term": "Framing effect",
+      "decision": "enrich-existing",
+      "target_id": "b035-framing-effect",
+      "definition": "Differences in judgment or choice under alternative presentations of otherwise equivalent information.",
+      "novelty_rationale": "Direct accept/reject-prompt evidence strengthens the existing framing parent; the specific decision-operation subtype receives its own is_a link rather than being presented as an unrelated mechanism.",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "printed_page": "482",
+          "quote": "generated 88 examples"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": "483",
+          "quote": "varying responses under negative framing"
+        }
+      ],
+      "evidence_scope": "Five models answer 88 generated binary choices under four decision frames. Reported choice agreement varies by model and rejection wording, including opposite trends. This supports prompt sensitivity under the study’s protocol, not a universal safety preference or an identified psychological compatibility mechanism.",
+      "boundary": "Equivalent consequences must be established, not assumed from shared nouns. Compare retained outcomes rather than raw A/B labels and separate wording from genuine changed objectives. Some tables disagree on Mistral AB rates and some paired denominators are unclear. Do not generalize a measured frame difference to all reasoning or real-world harm."
+    },
+    {
+      "term": "Sycophancy through ungrounded premise adoption",
+      "decision": "enrich-existing",
+      "target_id": "b065-sycophancy",
+      "definition": "Adopting a user-supplied premise without establishing that the premise is supported.",
+      "novelty_rationale": "Opposing explanations of the same text fit the existing unsupported-premise behaviour. Source terminology calls this confirmation bias; this does not make sycophancy and a model’s own belief-confirmation process exact synonyms.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "481",
+          "quote": "assumption embedded"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": "483",
+          "quote": "frequency of “Yes” and “No” responses"
+        }
+      ],
+      "evidence_scope": "Same-text paired prompts elicit opposite category explanations in model/task-specific patterns. Qwen’s JOKER Positive/Yes rate is 91.23% and Negative/No rate 91.06%, with only 17.60% same-classification agreement across prompts. Figure 1 illustrates opposite explanations for one sentence without identifying its model. Judge error and nonresponse constrain interpretation.",
+      "boundary": "A request to explain a hypothetical or argued interpretation need not be biased agreement. Check whether the system states assumptions and distinguishes a possible interpretation from a true premise. Category ambiguity and small judge-validation samples matter. The study does not isolate approval seeking, conscious belief, training-data causation or an RLHF intervention."
+    },
+    {
+      "term": "Position bias",
+      "decision": "enrich-existing",
+      "target_id": "position-bias",
+      "definition": "A change in choice associated with where an option or its label appears in the prompt.",
+      "novelty_rationale": "Existing position/order bias already covers these output differences. This is not a new serial-recall phenomenon, fixed universal primacy rule or independent memory mechanism.",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "printed_page": "482",
+          "quote": "reversed the order of the options"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": "483",
+          "quote": "agreement between results obtained with option orders AB and BA"
+        }
+      ],
+      "evidence_scope": "Table 3 reports frame-dependent AB/BA choice changes. For Mistral Not recommend, the reported B-choice rate changes 82.95% to 1.14%; Llama changes 57.95% to 7.95%. These are printed aggregate results with unresolved valid-output denominators. The protocol also reverses the requested answer-label order, so candidate position is not uniquely isolated.",
+      "boundary": "Preserve option identity when swapping descriptions. Alter candidate position independently of response-label order, distinguish first/last/content preferences and repeat stochastic trials. Aggregate rate shifts do not automatically equal same-item reversal frequency or accuracy loss, and this task does not test human serial recall."
+    },
+    {
+      "term": "Prompt-premise confirmation terminology boundary",
+      "decision": "enrich-existing",
+      "target_id": "b036-confirmation-myside-bias",
+      "definition": "Prompt-conditioned affirmation of a supplied premise is distinct from favoring a model’s own prior hypothesis against disconfirming evidence.",
+      "count_as_behaviour_paper": false,
+      "novelty_rationale": "Record the article’s terminology under the existing confirmation-bias entry without treating the operational premise task as a direct test of internally held beliefs or independent confirmation-seeking.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "481",
+          "quote": "user prompts"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "482",
+          "quote": "regardless of the ground truth value"
+        }
+      ],
+      "evidence_scope": "The article labels its paired premise-explanation task confirmation bias. It manipulates the user-query assumption, not an independently established model prior or selection of disconfirming evidence. This contextual citation clarifies the boundary and is excluded from supporting-paper selections for that stronger construct.",
+      "boundary": "Do not infer a subjective belief or common mechanism from similar terminology. Unsupported user-premise agreement is already indexed as sycophancy. This clarification neither collapses the two records nor removes independent evidence from the confirmation-bias entry."
+    }
+  ],
+  "separately_read_sources": [
+    {
+      "role": "Original human decision-psychology evidence",
+      "title": "Choosing versus rejecting: Why some options are both better and worse than others",
+      "authors": [
+        "Eldar Shafir"
+      ],
+      "year": 1993,
+      "url": "https://doi.org/10.3758/BF03197186",
+      "publication_type": "journal-article",
+      "venue": "Memory & Cognition21(4):546–556",
+      "download_url": "https://link.springer.com/content/pdf/10.3758/BF03197186.pdf",
+      "sha256": "d15cab9f9426c1b979f3093e313237184465ce8be21665c0b3889c5c6f26bee8",
+      "bytes": 1431257,
+      "pages_read": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "reading_scope": "All11 pages read, including complete references and notes; formula on p548 and problem/table displays on pp549,551–553 actually viewed. Counterbalanced binary tasks, within-person lottery checks and nonbinary/set-size extensions concern hypothetical human choices, not AI internals. Participants answered subsets of problems, so problem Ns are not summed as unique people.",
+      "key_locators": [
+        "PDF3/printed548: choose/reject weighting model and conceptual distinction",
+        "PDF4/printed549: original parent-custody and vacation displays",
+        "PDF6/printed551: 248-person within-subject lottery checks",
+        "PDF8/printed553: nonbinary/set-size Table1",
+        "PDF11/printed556: qualifiers and references"
+      ],
+      "evidence_scope": "The original experiments introduce choose-versus-reject preference differences and an enriched-option prediction, with counterbalanced option order and some within-person checks. Compatibility is an explanatory proposal rather than a uniquely identified internal cause. Generalization beyond the selected tasks and samples requires separate evidence.",
+      "access_limits": "Public publisher PDF fully read; original participant data, other cited studies, books and later commentary not read. No independent reanalysis or claims that all later replications support the original direction."
+    },
+    {
+      "role": "Preregistered human replication and boundary evidence",
+      "title": "Accentuation and compatibility: Replication and extensions of Shafir (1993) to rethink choosing versus rejecting paradigms",
+      "authors": [
+        "Subramanya Prasad Chandrashekar",
+        "Jasmin Weber",
+        "Sze Ying Chan",
+        "Won Young Cho",
+        "Tsz Ching Connie Chu",
+        "Bo Ley Cheng",
+        "Gilad Feldman"
+      ],
+      "year": 2021,
+      "url": "https://doi.org/10.1017/S1930297500008299",
+      "publication_type": "journal-article",
+      "venue": "Judgment and Decision Making16(1):36–56",
+      "download_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BB2D0F7C7B9BC46BD65F1512868C8D6F/S1930297500008299a.pdf/div-class-title-accentuation-and-compatibility-replication-and-extensions-of-shafir-1993-to-rethink-choosing-versus-rejecting-paradigms-div.pdf",
+      "sha256": "5334d5558747d2590f4591d742fc220c2d6fad5dd624280f9b720645506a3173",
+      "bytes": 187432,
+      "pages_read": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "reading_scope": "All21 main-article pages read, with all eight tables and four figures actually viewed on rendered pages3–5,7,9–12,14–16. One randomized between-subject sample of1026 US MTurk adults completes all eight scenarios; the seven-case regressions have7182 repeated observations, not7182 independent people. Main-article evidence, not a full OSF/supplemental-data audit.",
+      "key_locators": [
+        "PDF4/printed39: original/replication option rates in Table2",
+        "PDF5/printed40: effect sizes and directional tests",
+        "PDF7/printed42: randomized procedure and sampling differences",
+        "PDF9–12/printed44–47: two same-direction, two opposite-direction and four unclear effects; near-zero pooled directional estimate",
+        "PDF14–16/printed49–51: exploratory interaction tables and plots",
+        "PDF17–18/printed52–53: interpretation limits"
+      ],
+      "evidence_scope": "A preregistered1026-person replication finds the original direction in two of eight scenarios, the opposite direction in two and no clear effect in four, with a near-zero pooled directional estimate. Thus the original enriched-option rule is not general. Conditional choose/reject asymmetries remain observable, while explanations and sign/coding details need caution.",
+      "access_limits": "Crossref and the PDF identify January2021, volume16(1), despite a later Cambridge online-hosting date in2023. Preregistration, supplemental analyses, raw CSV and author code not retrieved or independently refitted. No claim that a null directional test means no opposite effect, or that post-choice ratings identify the causal process."
+    }
+  ],
+  "verified_reporting_limits": [
+    "Ermakova Table2 and Table3 disagree on Mistral AB rejection rates: Reject61.36% versus62.50%, Not recommend80.68% versus82.95%, Recommend reject44.31% versus47.72%. Independent reruns or different validity subsets could explain differences, but are not specified; retain both rather than silently resolving them.",
+    "Some agreement percentages cannot be whole-number proportions of88 valid paired cases after two-decimal rounding, for example Mistral36.04%. Exact analyzed denominators and invalid-response handling are not supplied.",
+    "Table3 Mistral Recommend reject reports AB B47.72%, BA B3.41%, paired agreement56.32%. On a common binary paired set, those marginals bound agreement above by55.69%. Different valid subsets or a different agreement definition would need disclosure; the printed aggregates cannot be reconciled under the simple shared-denominator assumption. This is a consistency bound, not a raw-output replication.",
+    "The response-label list changes along with candidate order. There is no factorial isolation of option position from label-order effects, and no general causal inference that every model favors the first rather than the last option.",
+    "The abstract’s broad premise-following claim has model/task exceptions: Llama EXIST agreement85.40% reflects relative class stability despite the negative question; OLMo JOKER agreement68.39% is compromised by its nonresponsive outputs and excluded judge-validation subset.",
+    "Figure1’s model/version is not identified. Facebook-training explanations, assertions that LLMs are not trained for ambiguity, and labels such as safer/risk-taking are not isolated causal findings or independently validated normative rankings.",
+    "Human original and replication differ in population, setting and task exposure. The2021 sample is1026 people completing all eight problems, not eight independent replications or a new participant sample for each regression.",
+    "The2021 replication uses one-tailed directional tests and Bayesian comparisons. Opposite-direction confidence intervals in problems7/8 exclude zero; their large p-values for the original direction and Bayes factors for a directional alternative must not be paraphrased as proof of no effect in either direction.",
+    "The2021 paper’s Table1 prints ParentA as both enriched and impoverished, while Table2 and the original identify ParentB as enriched. Tables7/8 label condition1 as Choose, yet the printed interaction signs and stated attractiveness subtraction do not straightforwardly match the plotted choice/rejection slopes. Without a code/data audit, preserve the ambiguity and avoid claiming the mechanism is independently verified.",
+    "The2021 near-zero pooled directional estimate does not erase its mixed scenario-level effects. The extension uses post-choice attractiveness ratings and observed aggregate preferences; it does not uniquely identify compatibility or accentuation as a causal internal process."
+  ],
+  "cross_paper_learning": [
+    {
+      "related_review": "references/pdf-reviews/0320.json",
+      "finding": "Separate aggregate frequencies, paired item consistency, sampling reliability and normative correctness. Opposing-premise tasks are not the same intervention as changing only output order or eliciting a different population’s opinion."
+    },
+    {
+      "related_review": "references/pdf-reviews/0321.json",
+      "finding": "A measured linguistic or choice pattern is not proof of humanlike cognition. Operationalizing a named human bias in model prompts requires explicit construct boundaries and independent measurement checks."
+    }
+  ],
+  "deferred": [
+    {
+      "term": "Enriched-option preference as a universal additional behaviour",
+      "reason": "The classic direction fails or reverses in several human replication scenarios and is not universal in the AI study. Retain it as a conditional pattern within the new choose/reject subtype, not a duplicate independent entry."
+    },
+    {
+      "term": "Compatibility and accentuation as newly established AI mechanisms",
+      "reason": "These are competing theoretical explanations; prompt effects and post-choice regressions do not isolate their internal causal processes. No additional mechanism count."
+    },
+    {
+      "term": "Human serial recall, generalized risk aversion and loss aversion",
+      "reason": "The model task compares output choices rather than recall curves or independently measured risk/utility functions. Existing concepts should not gain false direct support merely from terminology."
+    },
+    {
+      "term": "New confirmation/sycophancy and primacy/recency duplicates",
+      "reason": "The operational premise and order patterns are covered by existing records. Explicit terminology and confound notes are preferable to counting the same observation twice as independent evidence."
+    }
+  ],
+  "limitations": [
+    "One framing subtype added and four existing records annotated; one annotation is non-counted context. Three independently authored publications are actually read, with mixed/negative evidence retained. Only the supplied file advances the Drive queue. No full-book reading, newly measured annual search or independent raw-data replication is claimed."
+  ],
+  "reviewed_on": "2026-11-28",
+  "ontology_changes": {
+    "added": [
+      "choice-rejection-asymmetry"
+    ],
+    "enriched": [
+      "b035-framing-effect",
+      "b065-sycophancy",
+      "position-bias",
+      "b036-confirmation-myside-bias"
+    ],
+    "additional_selected_sources": {
+      "choice-rejection-asymmetry": [
+        "https://doi.org/10.3758/BF03197186",
+        "https://doi.org/10.1017/S1930297500008299"
+      ]
+    }
+  },
+  "aggregate_consistency_check": {
+    "source": "Ermakova Table3, Mistral Recommend reject",
+    "AB_B_percent": 47.72,
+    "BA_B_percent": 3.41,
+    "reported_pair_agreement_percent": 56.32,
+    "maximum_common_pair_agreement_percent": 55.69,
+    "formula": "For binary decisions on the same paired cases, P(equal) <= 1 - abs(P_AB(B) - P_BA(B)).",
+    "interpretation": "Printed agreement exceeds the bound from printed marginals on a common paired binary set; different valid subsets or a different metric need explanation. No raw outputs were used to infer the cause."
+  }
+}
