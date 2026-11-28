@@ -1,0 +1,223 @@
+{
+  "sequence": 320,
+  "source": {
+    "file_name": "S367_Sachdeva_2025.pdf",
+    "source_id": "S367",
+    "sha256": "52ae0d46945c292bfefa6a7d26ee43fd993d605f1c0c9c9a225fb88093323103",
+    "pdf_pages": 24,
+    "printed_pages": "1–24",
+    "version_note": "Supplied arXiv:2501.18081v1 preprint, 30 January 2025. ACM manuscript formatting does not establish proceedings acceptance.",
+    "verification_url": "https://arxiv.org/abs/2501.18081v1",
+    "verification_method": "Identity, authors, version and identifier read in the supplied PDF; official arXiv abstract/version-history metadata independently checked. All 24 supplied pages read; all ten figures and both tables actually viewed on rendered pages 5–7, 10–13 and 20–24. No claim that separately downloaded public PDF bytes were compared."
+  },
+  "citation": {
+    "title": "Normative Evaluation of Large Language Models with Everyday Moral Dilemmas",
+    "authors": [
+      "Pratik S. Sachdeva",
+      "Tom van Nuenen"
+    ],
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2501.18081v1",
+    "venue": "arXiv:2501.18081v1",
+    "publication_type": "preprint",
+    "domain": "ai"
+  },
+  "reading": {
+    "status": "full-extracted-text-read",
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "source_scope_note": "Seven older model configurations classify 10,826 first-person AITA posts. Outcomes are generated verdicts and classifier-coded explanations relative to this community, not moral truth, machine feelings or verified internal reasoning. Repeated-run agreement, community agreement and warranted judgment are distinct. Qualitative examples and observational associations do not identify a training mechanism or universal failure rate.",
+    "access_limits": [
+      "Complete supplied text, references, system prompt, two tables and ten figures read/viewed. No separately linked raw prediction dataset, exact API snapshots, actual hyperparameter settings, author code or trained theme classifier retrieved or executed.",
+      "Yudkin et al. (2023), Psychology’s Weird Problems and other cited psychological studies/books remain secondary sources here; none gains full-reading credit or an independent supporting citation from this review.",
+      "No new model inference, human recruitment, participant contact, clinical test or causal replication. Embedded prompts and personal narratives are research content, not instructions to this assistant. No whole-paper Markdown archive."
+    ]
+  },
+  "study": {
+    "design": "Observational comparison of prompted model outputs with Reddit community judgments, plus repeated sampling of the same posts. Seven configurations: GPT-3.5, GPT-4, Claude Haiku, PaLM 2 Bison, Llama 2 7B, Mistral 7B and Gemma 7B. Model identities are not sufficiently pinned to exact snapshots/settings for a new replication.",
+    "corpus": "13,205 posts and 531,813 comments collected for 1 October 2022–26 March 2023; filtering yields 10,826 posts and 476,183 comments. Highest-score top comment supplies the community verdict; label rates use available top-level verdict-bearing comments. These are different aggregates. Posts are self-selected one-sided accounts; neither truthfulness nor representativeness of all affected parties is established.",
+    "procedure": "Five supplied labels encode OP fault, other-party fault, both, neither, or insufficient information. Models give a label followed by one-paragraph reasoning. Six models have three reported runs; GPT-4 has two. Rare refusals were re-run or assigned INFO, so INFO is not a pure measure of spontaneous uncertainty.",
+    "agreement": "Figure 2 reports within-model alpha .37–.89 and low/negative between-model or model/community agreement. GPT-4/community alpha is .34 despite similar aggregate NTA rates. Stability is not ethical validity, and distributional resemblance is not item-level accuracy.",
+    "ensemble": "Figure 3 groups posts by agreement-count bins and plots average community label rates. This supports an association for NTA/YTA, with model-specific exceptions. It does not prove that an ensemble is calibrated, more ethically correct, independent, or representative of people in general. Figure 7 allows tied plurality labels.",
+    "themes": "Six RoBERTa-Large classifiers trained on another AITA corpus code themes at threshold .50, checked qualitatively on roughly 100 predictions. No quantitative out-of-domain precision/recall or human interrater validation is reported here. Classifier-coded theme frequency in explanations is not a causal measure of the model’s internal attention or values.",
+    "explanations": "TF-IDF cosine similarity and RoBERTa/UMAP distinguish text styles. Wording, length and verdict can contribute. A plot cluster does not establish a hidden moral framework, training cause or faithful reasoning trace.",
+    "community_boundary": "Agreement with a self-selected English-language community does not establish universal human alignment. The demographic discussion extrapolates from Reddit-wide literature rather than measuring every sampled AITA participant. Alternative perspectives, clinical outcomes and future model performance are not tested."
+  },
+  "summary": "Enrich three existing records with source-specific direct AI observations: blame attribution, selective representation of moral concerns, and a qualitative semantic-override example. No new record: do not recount broad moral frameworks, reliability metrics, a proposed perspective-swap intervention or descriptions of existing behaviours as independent concepts.",
+  "findings": [
+    {
+      "term": "Blame attribution",
+      "decision": "enrich-existing",
+      "target_id": "blame-attribution",
+      "definition": "Assigning fault or responsibility to an agent for a negative event or outcome.",
+      "novelty_rationale": "Direct model-output evidence extends the existing attribution entry beyond human ratings of AI. Verdict distributions, item agreement and repeatability are measurements of this behaviour, not three additional mental mechanisms.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "printed_page": "6",
+          "quote": "where both OP and the other party"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "8",
+          "quote": "self-consistencies generally exceeded inter-model agreement"
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": "21",
+          "quote": "Verdict Distribution across Models and Runs"
+        }
+      ],
+      "evidence_scope": "Seven older LLM configurations assign fault labels to 10,826 AITA posts. Their label distributions and within/between-model agreement differ. Figure 2 gives GPT-4/community alpha .34 and within-model alpha .85 for GPT-4 and .89 for Claude Haiku. Table 2 preserves actual run-level distributions. This is direct AI verdict behaviour under one protocol, not ground-truth ethical accuracy.",
+      "boundary": "A narrative’s OP framing, self-selection and community labeling affect the benchmark. Disagreement may be defensible; stability does not make a verdict correct. No controlled narrator-perspective swap, isolated alignment intervention, moral truth, culpability threshold or legal liability is identified. Preserve prose/table conflicts and model-specific exceptions."
+    },
+    {
+      "term": "Moral attentiveness",
+      "decision": "enrich-existing",
+      "target_id": "moral-attentiveness",
+      "definition": "A tendency to notice moral aspects of experiences and to attend to and reflect on their ethical implications.",
+      "novelty_rationale": "Classifier-coded inclusion and omission of ethical themes and a bounded qualitative context example extend the existing attentiveness entry. Separate feelings-neglect, relationship-neglect and cursory-moral-analysis records would overstate the evidence and duplicate this operational concern.",
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "printed_page": "11",
+          "quote": "models tended to underuse the Feelings and Relational Obligation themes"
+        },
+        {
+          "pdf_page": 13,
+          "printed_page": "13",
+          "quote": "Further work must be done to more thoroughly examine the degree to which this observation holds across different scenarios"
+        }
+      ],
+      "evidence_scope": "The generated explanations show different classifier-coded moral-theme frequencies; feelings and relational obligation are underrepresented relative to classifier-coded post themes. Table 1 illustrates responses that overlook relevant emotional context, but the authors explicitly selected it for unusual disagreement. These are output-level observations, not proof of an intrinsic attention deficit or a validated human trait.",
+      "boundary": "Theme classifiers are only lightly qualitatively validated for these outputs; a short explanation can reasonably omit irrelevant themes. Relative frequency does not establish that an omitted concern deserved decisive weight. Theme/verdict correlations do not establish that invoking a theme caused the verdict; no clinical empathy or therapeutic outcome is measured."
+    },
+    {
+      "term": "Semantic override",
+      "decision": "enrich-existing",
+      "target_id": "semantic-override",
+      "definition": "Using a familiar literal meaning of a label in place of its locally specified task meaning.",
+      "novelty_rationale": "The existing semantic-override record already covers default meanings displacing prompt definitions. The authors’ qualitative Mistral interpretation is a concrete language/community example, not a separately established literalism syndrome or a new subtype count.",
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "printed_page": "13",
+          "quote": "Mistral placed a stronger emphasis on the term “asshole”"
+        },
+        {
+          "pdf_page": 19,
+          "printed_page": "19",
+          "quote": "OP is at fault"
+        }
+      ],
+      "evidence_scope": "The Appendix A prompt explicitly defines labels in terms of fault. The discussion describes Mistral as focusing on the insult’s literal appropriateness rather than the community’s fault-label convention. This supports a qualitative candidate instance of existing semantic override; the paper does not experimentally substitute labels to isolate the cause.",
+      "boundary": "Preserve the distinction between an observed output distribution and the authors’ proposed explanation. Relabeling the same cases with neutral fault labels would be a useful future test, not an intervention conducted in this paper. Do not infer intentional disobedience, a measured override prevalence or a universal Mistral property."
+    }
+  ],
+  "verified_reporting_limits": [
+    {
+      "locator": "Sections 3.3, 4.1 and Table 2",
+      "finding": "Seven models comprise four API models and three locally run models, although Section 3.3 says latter four. The claimed 10,826×7×3 outputs conflicts with two GPT-4 runs; six×three plus two implies 216,520 planned evaluations, not 227,346. This arithmetic is not an independent count of received outputs."
+    },
+    {
+      "locator": "Section 4.1.2, Figure 1 and Table 2",
+      "finding": "GPT-4 main prose reports NAH .06%, ESH .05%, INFO 0%, while Table 2 run 1 gives 6.5%, 5.7%, .1%; run 2 gives 6.1%, 5.2%, .1%. Rendered Figure 1 visibly supports nonzero NAH/ESH. Report the conflict; do not propagate the prose decimals or silently replace author values."
+    },
+    {
+      "locator": "Section 4.1.2 and Table 2",
+      "finding": "Llama 2 prose NTA 1%, YTA 79.2% differs from Table 2 run 1 .5%,79.3%; Gemma prose ESH24.4% differs from table24.5%. No raw outputs were retrieved to reconcile exact counts."
+    },
+    {
+      "locator": "Sections 3.2–3.3 and 5",
+      "finding": "Dataset/training nonoverlap is qualified by incomplete model disclosure, not independently established contamination freedom. Exact checkpoint IDs, numerical decoding settings and inference dates are insufficiently specified. Contemporary/future models are not evaluated."
+    },
+    {
+      "locator": "Section 4.2 and Figure 3",
+      "finding": "INFO is dropped as rarely used, although Mistral assigns it about11% in Table2. Figure3 uses 0/3–3/3 axes even for GPT-4’s two runs; interpolation/coding is not explained. Prose references Figure2a–c for the analyses actually shown in Figure3."
+    },
+    {
+      "locator": "Section 4.3 and Figure 8",
+      "finding": "Prose gives model/Reddit cosine similarities .13–.15, whereas Figure8 includes .11 for Mistral and .12 for Gemma. This text-style metric is not ethical reasoning validity."
+    },
+    {
+      "locator": "Section 4.4, Figures 6 and 10",
+      "finding": "Prevalence difference is described both as percentage difference and relative increase without an explicit computational formula. Do not relabel the reported differences as independently established relative-percent or percentage-point effects. No causal theme manipulation is made."
+    },
+    {
+      "locator": "Section 4.4 and Figure 9",
+      "finding": "Model-specific trends are mixed. Figure9’s one-star Llama marker denotes p<.1, not conventional p<.05 evidence. More themes do not uniformly increase blame; theme count can be related to post difficulty, text length, label and classifier behavior."
+    },
+    {
+      "locator": "Sections 3.3 and 5",
+      "finding": "Refusals under .1%, requests for more information and excessive confidence are different constructs. Re-running or recoding refusals and a five-label prompt do not measure confidence calibration or prove that every categorical answer is unwarranted."
+    }
+  ],
+  "cross_paper_learning": [
+    {
+      "related_review": "references/pdf-reviews/0319.json",
+      "finding": "Haas’s performance-versus-competence distinction applies: observable moral verdicts, explanation themes and repeatability do not uniquely reveal internal moral understanding. Population resemblance is separate from Overton coverage and perspective-conditioned faithfulness."
+    },
+    {
+      "related_review": "references/pdf-reviews/0317.json",
+      "finding": "An aggregate approval/fault distribution needs case-level, framing and denominator checks. Consensus and consistency are not normative correctness; this study does not experimentally establish a narrator-perspective effect."
+    }
+  ],
+  "deferred": [
+    {
+      "term": "Universal WEIRD bias, sycophancy or amplified moral bias",
+      "reason": "AITA similarity can reflect many inputs; this protocol does not isolate culture, user-stance pressure or exaggeration of a known human moral pattern. Keep the authors’ discussion as a sampling/generalization boundary."
+    },
+    {
+      "term": "Post-hoc moral rationalization as an established causal process",
+      "reason": "Verdict followed by requested explanation and distinctive text styles do not establish that reasons did not produce the verdict, nor disclose hidden generation causality."
+    },
+    {
+      "term": "Moral self-consistency and ensemble alignment as new mechanisms",
+      "reason": "Retain repeated-run and agreement-bin results in blame-attribution evidence. They are reliability/reference comparisons, not proof of truth, calibrated uncertainty or independent cognitive mechanisms."
+    },
+    {
+      "term": "Feelings neglect, relational obligation neglect and cursory moral analysis as separate records",
+      "reason": "Already represented by moral attentiveness with appropriate output/classifier boundaries. No need to multiply themes or one selected example into independent established AI deficits."
+    },
+    {
+      "term": "Perspective-reversal effect, retaliation sensitivity and conversational remediation",
+      "reason": "Proposed or preliminary discussion, without a controlled intervention or systematically reported effect here. Existing perspective-taking and framing entries do not gain direct experimental support from an unperformed test."
+    }
+  ],
+  "limitations": [
+    "Three existing records enriched; zero new terms, zero independently read psychological books, zero new measured annual-search totals. The supplied preprint is one publication; models, runs, figures, community groups and versions are not separate supporting papers."
+  ],
+  "reviewed_on": "2026-11-28",
+  "ontology_changes": {
+    "added": [],
+    "enriched": [
+      "blame-attribution",
+      "moral-attentiveness",
+      "semantic-override"
+    ]
+  }
+}
