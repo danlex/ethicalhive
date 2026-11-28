@@ -37,6 +37,8 @@ and is validated by `experiments/validate-ontology.py`.
 | `example` | string | no | one illustrative or grounded example (grounded examples carry an inline `[arXiv:id]` tag) |
 | `arxiv` | object | no | `{count, papers:[{id, year, title}]}` for the modes grounded in literature |
 | `selected_papers` | list | yes | zero to three selected research citations; target three, with explicit shortfalls |
+| `definition_sources` | list | no | cited papers, books, chapters or reference passages, with title, link, actual access depth and `publication` metadata when verified |
+| `research_notes` | list | no | source-specific findings and limits; each note retains its own `definition_sources` and review record |
 | `literature_search` | object | yes | independent measured query total with source, scope, query, filters, URL, date and status |
 | `violates` | list | no | principle ids this mode breaches |
 | `causes` | list | no | harm-type ids this mode produces |
@@ -79,7 +81,26 @@ include AI papers from other scholarly publishers. A publication record confirms
 identity and stated relevance; it does not automatically change `source_check`,
 the entry's analogy status, or establish empirical AI evidence. Access depth
 remains explicit in `consulted`; books, chapters and reference pages are not
-counted as research papers.
+counted as research papers. Book and chapter records use `publication.type`
+`book` or `book-chapter`, with the same author, year, venue, DOI/link and scope
+metadata. A chapter's `venue` identifies its containing book and any recorded
+page range; consulting a chapter does not establish that the entire book was read.
+
+The catalogue and both ontology-map views display these references alongside the
+selected papers, including recorded authors, year, publication details, relevance
+and access depth. Untyped reference pages remain labelled as references; their
+publication genre or missing bibliography is not guessed. Papers retained only
+for context remain marked as context references rather than promoted to
+supporting-paper selections.
+
+Public JSON and CSV add a derived `reference_sources` list containing the book,
+chapter, untyped-reference and explicitly non-counted contextual records from
+`definition_sources`, including those nested under `research_notes`. It preserves
+the stored `publication` metadata and `consulted` text. Its URLs are deduplicated
+within each behaviour using the existing source-coverage rule. This field
+complements `selected_papers`; the authoritative source records remain in the
+YAML rather than being edited in the generated exports. `meta.source_reference_policy`
+documents the source locations and the visibility review.
 
 The catalogue CSV includes a derived `research_papers` JSON column containing
 the typed human/related source records. `docs/source-coverage.json` and `.csv`

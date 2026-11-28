@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 import yaml
-from catalogue_sources import PAPER_TYPES, research_papers, source_coverage, selected_papers, literature_search
+from catalogue_sources import PAPER_TYPES, research_papers, reference_sources, source_coverage, selected_papers, literature_search
 from literature_timeline_ui import timeline_placeholder, timeline_assets
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -45,6 +45,26 @@ def title_amp(text):
 
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def render_source_citation(source):
+    """Show the recorded bibliography and access depth without inferring a genre."""
+    publication = source.get('publication', {})
+    kind = {'book':'Book', 'book-chapter':'Book chapter',
+            'journal-article':'Journal article', 'proceedings-article':'Conference paper',
+            'posted-content':'Preprint'}.get(publication.get('type'), 'Reference')
+    if publication.get('type') in PAPER_TYPES and source.get('count_as_behaviour_paper') is False:
+        kind += ' · context reference'
+    details = ', '.join(publication.get('authors', []))
+    if publication.get('year'):
+        details += (' ' if details else '') + '(' + str(publication['year']) + ').'
+    if publication.get('venue'):
+        details += (' ' if details else '') + publication['venue']
+    out = '<a href="'+esc(source['url'])+'">'+esc(source['title'])+'</a>'
+    out += '<br><small>'+esc(kind + (': ' + details if details else ''))+'</small>'
+    if publication.get('evidence_scope'):
+        out += '<br><small>Relevance: '+esc(publication['evidence_scope'])+'</small>'
+    return out + '<br><small>Access: '+esc(source['consulted'])+'</small>'
 
 
 def render_papers(mode):
@@ -257,7 +277,7 @@ def research_block(mode):
             out.append('<p><b>'+esc(record['name'])+'.</b> '+esc(record['definition'])+'</p><p>'+esc(record['catalogue_boundary'])+'</p>')
         if record.get('review_record'):
             for source in record.get('definition_sources',[]):
-                out.append('<p class="pdf-evidence-source"><b>Additional evidence note source:</b> <a href="'+esc(source['url'])+'">'+esc(source['title'])+'</a><br><small>Access: '+esc(source['consulted'])+'</small></p>')
+                out.append('<p class="pdf-evidence-source"><b>Additional evidence note source:</b> '+render_source_citation(source)+'</p>')
         if record is not mode and record.get('evidence_scope'):
             out.append('<p class="research-note"><b>Evidence scope.</b> '+esc(record['evidence_scope'])+'</p>')
         elif not (record is mode and evidence_status):
@@ -272,7 +292,7 @@ def research_block(mode):
         if sources:
             if any(s.get('publication',{}).get('type') in ('book','book-chapter') for s in sources):
                 out.append('<h4>Book and reference sources</h4>')
-            out.append('<ul class="human-sources">'+''.join('<li><a href="'+esc(s['url'])+'">'+esc(s['title'])+'</a><br><small>Access: '+esc(s['consulted'])+'</small></li>' for s in sources)+'</ul>')
+            out.append('<ul class="human-sources">'+''.join('<li>'+render_source_citation(s)+'</li>' for s in sources)+'</ul>')
         elif not record_sources or record.get('source_check')=='pending-definition-source-check':
             out.append('<p><b>Source check pending.</b> The supplied attribution is a research lead, not a verified definition-source passage.</p>')
         provenance=record.get('research_provenance',record)
@@ -285,17 +305,20 @@ def research_block(mode):
 def export_catalogue(onto):
     public=copy.deepcopy(onto)
     public['modes']=sorted(public['modes'],key=lambda m:m['num'])
+    for mode in public['modes']:
+        mode['reference_sources']=reference_sources(mode)
     public['meta']['source_record_count']=len(onto['modes'])
     public['meta']['mode_count']=len(public['modes'])
     (ROOT/'docs/behaviours.json').write_text(json.dumps(public,ensure_ascii=False,indent=2)+'\n')
     buffer=io.StringIO(newline='')
-    fields=['id','num','name','definition','category','tag','research_candidate','source_check','ai_evidence_status','proposed_ai_manifestation','definition_sources','source_access','research_papers','literature_search','selected_papers','grouped_under','grouping_reason','synonyms','is_a','relates_to','concept_boundary','related_terms','terminology_sources']
+    fields=['id','num','name','definition','category','tag','research_candidate','source_check','ai_evidence_status','proposed_ai_manifestation','definition_sources','source_access','research_papers','reference_sources','literature_search','selected_papers','grouped_under','grouping_reason','synonyms','is_a','relates_to','concept_boundary','related_terms','terminology_sources']
     writer=csv.DictWriter(buffer,fieldnames=fields,lineterminator='\n');writer.writeheader()
     for mode in sorted(onto['modes'],key=lambda m:m['num']):
         row={k:mode.get(k,'') for k in fields}
         row['definition_sources']=' ; '.join(s['url'] for s in mode.get('definition_sources',[]))
         row['source_access']=' ; '.join(s['consulted'] for s in mode.get('definition_sources',[]))
         row['research_papers']=json.dumps(research_papers(mode),ensure_ascii=False)
+        row['reference_sources']=json.dumps(reference_sources(mode),ensure_ascii=False)
         row['literature_search']=json.dumps(literature_search(mode),ensure_ascii=False)
         row['selected_papers']=json.dumps(selected_papers(mode),ensure_ascii=False)
         for key in ('synonyms','is_a','relates_to','related_terms','terminology_sources'):
@@ -316,6 +339,7 @@ def export_catalogue(onto):
     counts['entries_with_three_selected_papers']=sum(r['selected_paper_count']==3 for r in coverage)
     (ROOT/'docs/source-coverage.json').write_text(json.dumps({'date':onto['meta']['updated'],
         'scope':'Linked citations, not counts of proven AI mechanisms. Human/related papers do not establish an AI analogy; metadata-only checks do not validate a definition.',
+        'source_reference_review':onto['meta'].get('source_reference_policy',{}).get('visibility_review'),
         'counts':counts,'records':coverage},ensure_ascii=False,indent=2)+'\n')
     buffer=io.StringIO(newline='')
     writer=csv.DictWriter(buffer,fieldnames=list(coverage[0]),lineterminator='\n');writer.writeheader()

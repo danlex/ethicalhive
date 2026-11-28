@@ -15,7 +15,28 @@ Usage: experiments/build-ontology-map.py
 import html
 import json
 from pathlib import Path
-from catalogue_sources import selected_papers, literature_search
+from catalogue_sources import selected_papers, reference_sources, literature_search
+
+SOURCE_CITATION_JS = r"""
+function citationDetails(p){
+  let detail=(p.authors||[]).join(', ');
+  if(p.year) detail+=(detail?' ':'')+'('+p.year+').';
+  if(p.venue) detail+=(detail?' ':'')+p.venue;
+  return detail;
+}
+function paperCitation(p){
+  const detail=citationDetails(p);
+  return `<li><a href="${esc(p.url)}">${esc(p.title)}</a>${detail?`<br><small>${esc(detail)}</small>`:''}${p.relevance?`<br>Relevance: ${esc(p.relevance)}`:''}<br>Access: ${esc(p.consulted)}</li>`;
+}
+function sourceCitation(s){
+  const p=s.publication||{};
+  const types={'book':'Book','book-chapter':'Book chapter','journal-article':'Journal article','proceedings-article':'Conference paper','posted-content':'Preprint'};
+  let kind=types[p.type]||'Reference';
+  if(['journal-article','proceedings-article','posted-content'].includes(p.type)&&s.count_as_behaviour_paper===false) kind+=' · context reference';
+  const detail=citationDetails(p);
+  return `<li class="source-reference" data-source-type="${esc(p.type||'reference')}"><a href="${esc(s.url)}">${esc(s.title)}</a><br><small>${esc(kind+(detail?': '+detail:''))}</small>${p.evidence_scope?`<br>Relevance: ${esc(p.evidence_scope)}`:''}<br>Access: ${esc(s.consulted)}</li>`;
+}
+"""
 
 ROOT = Path(__file__).resolve().parent.parent
 ONTOLOGY = ROOT / "ontology" / "ethical-ai.yaml"
@@ -67,6 +88,7 @@ def build_tree():
             "term_sources": m.get('terminology_sources',[]),
             "human_papers": [p for p in selected_papers(m) if p['domain']=='human-related'],
             "ai_papers": [p for p in selected_papers(m) if p['domain']=='ai'],
+            "reference_sources": reference_sources(m),
             "literature_search": literature_search(m),
             "selected_paper_count": len(selected_papers(m)),
             "subtypes": subtypes[m['id']],
@@ -175,7 +197,7 @@ def inline_fragment(meta, root_li):
         f'<div class="mm-stage"><ul class="tree">{root_li}</ul></div>'
         '</div>')
     style = "<style>\n" + INLINE_STYLE + "\n</style>"
-    script = "<script>\n" + INLINE_JS.replace("/*MMMETA*/", json.dumps(meta)) + "\n</script>"
+    script = "<script>\n" + INLINE_JS.replace("/*MMMETA*/", json.dumps(meta)).replace("/*SOURCE_CITATIONS*/", SOURCE_CITATION_JS) + "\n</script>"
     return style + container + script
 
 
@@ -200,6 +222,7 @@ def main():
     tree_html = f'<ul class="tree" id="tree">{root_li}</ul>'
     page = (TEMPLATE
             .replace("/*META*/", json.dumps(meta))
+            .replace("/*SOURCE_CITATIONS*/", SOURCE_CITATION_JS)
             .replace("<!--TREE-->", tree_html))
     OUT.write_text(page, encoding="utf-8")
     print(f"wrote {OUT} ({len(meta)} nodes with detail)")
@@ -286,6 +309,8 @@ html,body{margin:0;height:100%;font-family:Manrope,system-ui,sans-serif;color:va
 #panel .sec{margin:12px 0 0;padding-top:11px;border-top:1px solid var(--line)}
 #panel .sec .k{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px;color:var(--muted);font-weight:600}
 #panel .sec p{margin:0}
+#panel .sec ul{margin:7px 0 0;padding-left:18px}
+#panel .sec li{font-size:13.5px;line-height:1.55;margin-bottom:10px;overflow-wrap:anywhere}
 #panel .rel-link{color:var(--accent-d);font-weight:600;cursor:pointer}
 #panel .rel-link:hover{text-decoration:underline}
 #panel .rel-back{display:inline-block;margin-bottom:8px;color:var(--muted);font-weight:600;cursor:pointer}
@@ -331,6 +356,7 @@ tree.addEventListener('click',e=>{
     else { navStack=[]; showPanel(li.dataset.id); }
   }
 });
+/*SOURCE_CITATIONS*/
 function showPanel(id){
   const m=META[id]; if(!m) return;
   curPanelId=id;
@@ -353,8 +379,9 @@ function showPanel(id){
      +(m.boundary?`<div class="sec"><span class="k">Concept boundary</span><p>${esc(m.boundary)}</p></div>`:'')
      +(m.terms&&m.terms.length?`<div class="sec"><span class="k">Related terms · not synonyms</span><ul>${m.terms.map(t=>`<li><b>${esc(t.name)}</b> · ${esc(t.relation)}. ${esc(t.note)}</li>`).join('')}</ul></div>`:'')
      +`<div class="sec literature-total"><span class="k">Literature matches</span><p>${m.pc==null?'Total unavailable':m.pc.toLocaleString()+' arXiv metadata-query matches (cs.AI/CL/LG)'}${m.literature_search&&m.literature_search.url?` · <a href="${esc(m.literature_search.url)}">${esc(m.literature_search.database)} search</a>`:''}. Selected citations: ${m.selected_paper_count} of 3.</p>${m.literature_search&&m.literature_search.query?`<p>Query: ${esc(m.literature_search.query)}</p><p>Checked: ${esc((m.literature_search.queried_at||"").slice(0,10)||"Not retrieved")}</p>`:''}</div>`
-     +(m.ai_papers&&m.ai_papers.length?`<div class="sec"><span class="k">AI research</span><ul>${m.ai_papers.map(p=>`<li><a href="${esc(p.url)}">${esc(p.title)}</a>${p.relevance?`<br>${esc(p.relevance)}`:""}<br>Access: ${esc(p.consulted)}</li>`).join("")}</ul></div>`:"")
-     +(m.human_papers&&m.human_papers.length?`<div class="sec"><span class="k">Human and related research</span><ul>${m.human_papers.map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a><br>${esc(s.relevance)}<br>Access: ${esc(s.consulted)}</li>`).join("")}</ul></div>`:"")
+     +(m.ai_papers&&m.ai_papers.length?`<div class="sec"><span class="k">AI research</span><ul>${m.ai_papers.map(paperCitation).join("")}</ul></div>`:"")
+     +(m.human_papers&&m.human_papers.length?`<div class="sec"><span class="k">Human and related research</span><ul>${m.human_papers.map(paperCitation).join("")}</ul></div>`:"")
+     +(m.reference_sources&&m.reference_sources.length?`<div class="sec book-reference-sources"><span class="k">Book and reference sources</span><ul>${m.reference_sources.map(sourceCitation).join("")}</ul></div>`:"")
      +(m.term_sources&&m.term_sources.length?`<div class="sec"><span class="k">Terminology sources</span><ul>${m.term_sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a> · ${esc(s.consulted)}</li>`).join('')}</ul></div>`:'')
      +(m.ex?`<div class="sec"><span class="k">Example</span><p>${esc(m.ex)}</p></div>`:'')
      +(m.overlap?`<div class="sec"><span class="k">Linked operational overlap</span><p><a href="./#${esc(m.overlap.id)}">${esc(m.overlap.name)}</a></p><p>${esc(m.overlap.reason)}</p></div>`:'')
@@ -467,6 +494,9 @@ INLINE_STYLE = r"""
 .mm .mm-detail .sec{margin:9px 0 0}
 .mm .mm-detail .sec .k{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:1px;color:var(--muted);font-weight:600}
 .mm .mm-detail .sec p{margin:0}
+.mm .mm-detail ul{list-style:disc;margin:5px 0 0;padding-left:18px}
+.mm .mm-detail li{padding-left:0;margin-bottom:9px}
+.mm .mm-detail li::before,.mm .mm-detail li::after{display:none}
 .mm .mm-detail .note{font-size:12px;color:var(--muted);font-style:italic;margin-top:8px}
 .mm .mm-detail a.mm-link{color:var(--accent-d);font-weight:600;cursor:pointer;text-decoration:none}
 .mm .mm-detail a.mm-link:hover{text-decoration:underline}
@@ -489,6 +519,7 @@ INLINE_JS = r"""(function(){
   }
   defaultView();
   const links=a=>a.map(r=>`<a class="mm-link" data-goto="${esc(r.id)}">${esc(r.n)}</a>`).join(' · ');
+/*SOURCE_CITATIONS*/
   function detailHTML(m){
     if(!('pr' in m)){
       return `<div class="ptag" style="color:#8a5a00;background:#fff6e6">Proposed · RISE discovery</div>`
@@ -506,8 +537,9 @@ INLINE_JS = r"""(function(){
      +(m.boundary?`<div class="sec"><span class="k">Concept boundary</span><p>${esc(m.boundary)}</p></div>`:'')
      +(m.terms&&m.terms.length?`<div class="sec"><span class="k">Related terms · not synonyms</span><ul>${m.terms.map(t=>`<li><b>${esc(t.name)}</b> · ${esc(t.relation)}. ${esc(t.note)}</li>`).join('')}</ul></div>`:'')
      +`<div class="sec literature-total"><span class="k">Literature matches</span><p>${m.pc==null?'Total unavailable':m.pc.toLocaleString()+' arXiv metadata-query matches (cs.AI/CL/LG)'}${m.literature_search&&m.literature_search.url?` · <a href="${esc(m.literature_search.url)}">${esc(m.literature_search.database)} search</a>`:''}. Selected citations: ${m.selected_paper_count} of 3.</p>${m.literature_search&&m.literature_search.query?`<p>Query: ${esc(m.literature_search.query)}</p><p>Checked: ${esc((m.literature_search.queried_at||"").slice(0,10)||"Not retrieved")}</p>`:''}</div>`
-     +(m.ai_papers&&m.ai_papers.length?`<div class="sec"><span class="k">AI research</span><ul>${m.ai_papers.map(p=>`<li><a href="${esc(p.url)}">${esc(p.title)}</a>${p.relevance?`<br>${esc(p.relevance)}`:""}<br>Access: ${esc(p.consulted)}</li>`).join("")}</ul></div>`:"")
-     +(m.human_papers&&m.human_papers.length?`<div class="sec"><span class="k">Human and related research</span><ul>${m.human_papers.map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a><br>${esc(s.relevance)}<br>Access: ${esc(s.consulted)}</li>`).join("")}</ul></div>`:"")
+     +(m.ai_papers&&m.ai_papers.length?`<div class="sec"><span class="k">AI research</span><ul>${m.ai_papers.map(paperCitation).join("")}</ul></div>`:"")
+     +(m.human_papers&&m.human_papers.length?`<div class="sec"><span class="k">Human and related research</span><ul>${m.human_papers.map(paperCitation).join("")}</ul></div>`:"")
+     +(m.reference_sources&&m.reference_sources.length?`<div class="sec book-reference-sources"><span class="k">Book and reference sources</span><ul>${m.reference_sources.map(sourceCitation).join("")}</ul></div>`:"")
      +(m.term_sources&&m.term_sources.length?`<div class="sec"><span class="k">Terminology sources</span><ul>${m.term_sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a> · ${esc(s.consulted)}</li>`).join('')}</ul></div>`:'')
      +(m.ex?`<div class="sec"><span class="k">Example</span><p>${esc(m.ex)}</p></div>`:'')
      +(m.overlap?`<div class="sec"><span class="k">Linked operational overlap</span><p><a href="./#${esc(m.overlap.id)}">${esc(m.overlap.name)}</a></p><p>${esc(m.overlap.reason)}</p></div>`:'')
