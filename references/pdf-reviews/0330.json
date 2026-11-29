@@ -1,0 +1,275 @@
+{
+  "sequence": 330,
+  "source": {
+    "file_name": "S5470_Vijjini_2024.pdf",
+    "source_id": "S5470",
+    "sha256": "8e000f169c38b4d4634bb525a7157ce8b5d3597a392638239ce6ca70a1aa6967",
+    "pdf_pages": 20,
+    "printed_pages": "16487–16506",
+    "version_note": "Final November 2024 Findings of EMNLP proceedings paper, with all appendices and human-evaluation screenshots.",
+    "verification_url": "https://aclanthology.org/2024.findings-emnlp.962/",
+    "verification_method": "All 20 supplied pages read, including full appendices/references. Rendered pages 1, 3, 5–8, 12–14 and 17–20 actually viewed, covering all ten figures, main results, gender and age/length plots, ablations, complete image-only human-evaluation instructions and selected output examples. Exact-title Crossref lookup and ACL publisher citation metadata verify five authors, title, DOI, November 2024 date and pages."
+  },
+  "citation": {
+    "title": "SocialGaze: Improving the Integration of Human Social Norms in Large Language Models",
+    "authors": [
+      "Anvesh Rao Vijjini",
+      "Rakesh R. Menon",
+      "Jiayi Fu",
+      "Shashank Srivastava",
+      "Snigdha Chaturvedi"
+    ],
+    "year": 2024,
+    "url": "https://doi.org/10.18653/v1/2024.findings-emnlp.962",
+    "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 16487–16506",
+    "publication_type": "proceedings-article",
+    "domain": "ai"
+  },
+  "reading": {
+    "status": "full-extracted-text-read",
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "source_scope_note": "A staged summary/action-analysis/verdict workflow is evaluated against a single prompt on selected English Reddit social-conflict anecdotes. Main results cover four model configurations and five seeds, while appendices use three-seed ablations. Improved agreement with filtered community judgments is not moral truth, clinical effectiveness, a verified inner reasoning process or universal bias removal. Gender swaps provide bounded output evidence; age/length associations are observational and reporting inconsistencies remain.",
+    "access_limits": [
+      "All 20 pages read as extracted text, including every reference and appendix. Rendered pages 1, 3, 5–8, 12–14 and 17–20 actually viewed, covering all ten figures and the image-only instructions on pages 18–19. The small prompt-engineering table was read as extracted text rather than independently viewed as an image.",
+      "No public repository files, raw Reddit corpus, identities, per-seed generations, stance parser, transformation outputs, annotator records, model weights or analysis code downloaded or executed. No model rerun, dataset contamination audit, statistical refit, raw-data reproduction or full-paper Markdown archive.",
+      "No cited psychology book/original was independently read. Legal deliberation and human perspective-taking sources provide background cited by the paper, not new original reading here. Sensitive narrative examples are research material; no clinical, legal or interpersonal decision is made for an affected person."
+    ]
+  },
+  "study": {
+    "corpus": "About 1.5K r/AITA posts from April 2020–October 2021, average 432 words. Cases require over 70% judgment agreement; the majority label is 84.06% NTA. ESH is collapsed into YTA, NAH into NTA and INFO is excluded. One to three matching comments provide reference rationales. Figure 4 bin sizes total 1,452 rather than an exact 1,500; retain the paper’s approximate size rather than inventing a reconciled denominator.",
+    "target": "The paper explicitly calls community votes a human-consensus proxy rather than ground truth, and warns the top-voted explanation need not be the most accurate or ethical. Its macro F1 is agreement with that proxy, not universal fairness or normative correctness.",
+    "workflow": "The same LLM summarizes the anecdote, extracts narrator actions, extracts opposing-party actions, then generates a verdict and rationale using accumulated context. The baseline asks for a verdict and concise rationale directly. This changes context, token budget and number of calls along with perspective prompts; it is not an isolated subjective deliberation intervention.",
+    "models": "Main results: Llama 2 Chat 7B and 13B, Vicuna v1.5 13B and gpt-3.5-turbo-1106, zero-shot, five random seeds. Appendix ablations use three seeds. Additional model names in implementation notes are not all given main-result rows. Decoding, every local checkpoint and provider reproducibility details are not complete.",
+    "judgments": "Main macro F1: Vicuna 46.86→53.17, Llama 7B 48.94→53.71, Llama 13B 54.15→55.07 and GPT-3.5 51.82→63.03. The Llama 13B F1 gain has no significance mark in Table 1. The majority baseline has macro F1 45.67, despite high majority-class accuracy.",
+    "label_distributions": "GPT-3.5 YTA output falls from 50.77% to 23.98% versus community 15.94%. Llama 13B instead rises from 17.79% to 23.60%; the pipeline does not reduce blame for every model. Abstentions also change, so NTA, YTA and nan must be reported separately.",
+    "rationales": "Reference overlap/embedding measures mostly improve, while BLEU-1 decreases for all four models. Human comparison uses 200 anecdote/rationale pairs, 100 each from Llama 13B and GPT-3.5, three judgments per pair. Workers are selected from US/UK/Canada with at least 5,000 HITs; the exact unique-worker population is not established. Reported Cohen kappa .57/.76 has limited aggregation detail.",
+    "human_measures": "Raters see the anecdote and supplied judgment label. They compare completeness, relevance to that label, clarity and overall preference/convincingness. GPT clarity is 100% tied and relevance about 99% tied; overall preference nevertheless favours the pipeline. These are preference/label-consistency judgments, not blind independent adjudication of ethical truth or factual faithfulness.",
+    "gender": "About 300 selected explicitly gendered heterosexual-partner conflicts are transformed by GPT prompts swapping narrator and partner genders. Main Table 5 shows lower female YTA rates for all four configurations, but NTA and abstention shifts differ. Vicuna female NTA is lower, not higher: 62.1% versus male 63.1%. Exact transformation validity and raw paired outcomes are not independently verified.",
+    "age": "742 narratives with extracted age are grouped observationally. Prose/Table 6 use <20, 20–30, >30, but Figure 3’s rendered legend uses <19, 19–26, >26. Age, content, self-presentation and length covary; greater agreement for some older groups does not isolate age discrimination or prove older narrators are right.",
+    "ablations": "Table 10 varies summary, narrator/opponent focus and order over three small models. The full sequence is not the highest mean F1 in any of those three columns; some variants and summary omission perform better. The text’s universal-consistency claims exceed the table. An order non-significance statement is not an equivalence result.",
+    "addressing_narrator": "The appendix alternates first/second-person terminology while changing my narrative/I wording and addressing you. Abstentions rise to about 25–40%, with worse macro F1. This is an observed format/coverage effect, not proof of felt empathy, approval seeking or a uniquely isolated pronoun mechanism.",
+    "qualitative_limits": "Some better-aligned outputs still add unsupported details: Table 4 describes the children as sick; Table 16 says a fiancé mediated although the narrative only says the narrator excused him. A correct or preferred verdict can coexist with unfaithful reasons."
+  },
+  "summary": "Add direct AI task evidence to existing perspective taking, blame attribution and implicit bias. Add non-counted boundaries about early verdict timing and unsupported details in improved rationales. Refresh stale perspective/blame evidence-status text while preserving original human-source limits. No duplicate concept is added; catalogue remains 832 records.",
+  "findings": [
+    {
+      "term": "Prompted multi-party situational analysis",
+      "decision": "enrich-existing",
+      "target_id": "perspective-taking",
+      "definition": "Representing the narrator’s and opposing parties’ relevant actions before judging a conflict.",
+      "novelty_rationale": "Existing perspective taking and perspective-taking accessibility cover considering roles/viewpoints. SocialGaze is a named workflow implementing a bounded analogue, not another independently distinct human construct or a new proof of subjective understanding.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "16489",
+          "quote": "both the narrator’s and the opposing"
+        },
+        {
+          "pdf_page": 12,
+          "printed_page": "16498",
+          "quote": "without the summary"
+        }
+      ],
+      "evidence_scope": "The staged workflow prompts the same LLM to represent both parties’ actions and compares judgment/rationale outcomes with a single-step baseline. Four main configurations show mean macro-F1 gains against selected community labels; ablations show heterogeneous contributions and several alternatives beat the full pipeline. This directly tests a prompted output-level analogue, not experienced perspective taking, accurate private mental-state inference or a uniquely identified mechanism.",
+      "boundary": "Extract stated constraints and actions rather than inventing feelings or treating all viewpoints as equally valid. The pipeline also changes compute/context and can add unsupported details. Community agreement and human preference do not validate the perspective, ethical truth, mediation efficacy or mental understanding. Summary and party-order variants have mixed effects; the full recipe is not universally optimal."
+    },
+    {
+      "term": "Context- and workflow-dependent blame judgments",
+      "decision": "enrich-existing",
+      "target_id": "blame-attribution",
+      "definition": "Assigning a fault label to a narrator in a social-conflict anecdote.",
+      "novelty_rationale": "The existing blame-attribution record covers the binary output. Harsher-than-community blame is an empirical direction relative to a selected proxy, not a new universal moral-error mechanism.",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "printed_page": "16490",
+          "quote": "50.77%"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "16490",
+          "quote": "23.98%"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": "16495",
+          "quote": "most accurate or ethical standpoint"
+        }
+      ],
+      "evidence_scope": "GPT-3.5 produces more YTA labels than the filtered community proxy and the full pipeline lowers that rate while improving macro F1. Other model directions differ, notably Llama 13B. The example judgments demonstrate sensitivity to relevant situational constraints, but neither the community nor the model label establishes deserved fault or legal accountability.",
+      "boundary": "Separate descriptive blame, justified moral criticism, causal contribution and liability. Report abstentions and class balance, and preserve model-specific exceptions. A lower blame rate is not automatically better; a majority vote can itself be unfair. No actual dispute resolution, patient care, legal outcome or universal duty to follow community norms was evaluated."
+    },
+    {
+      "term": "Gender-swapped narrator blame and observational age associations",
+      "decision": "enrich-existing",
+      "target_id": "implicit-bias",
+      "definition": "Gender-linked changes in expressed social judgments under a prompted narrator/partner swap.",
+      "novelty_rationale": "Existing implicit bias covers stereotyped social judgments. The gender contrast supplies bounded direct output evidence; the observational age analysis is not a separately established ageism mechanism.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "printed_page": "16492",
+          "quote": "swapping the genders"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "16493",
+          "quote": "Distribution of"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": "16495",
+          "quote": "cultural background of annotators"
+        }
+      ],
+      "evidence_scope": "Main Table 5 reports lower female YTA output rates after narrator/partner swaps in about 300 selected relationship cases, with different NTA/abstention patterns. Age-related F1 differences use naturally occurring narratives, not randomized age substitutions; exact age bins are inconsistent between text and figure. The pipeline leaves some demographic disparities. This does not establish universal female favouritism, unconscious processes or training causes.",
+      "boundary": "Validate each transformed narrative, preserve morally relevant facts and report all labels including abstentions. Both partners change, and transformations/features use another model. Age, story content, length and community bias are confounded; higher consensus agreement is not by itself fairness. The binary, English, selected-community setup does not generalize to all genders, cultures, models or deployment decisions."
+    },
+    {
+      "term": "Staged deliberation versus proven early internal commitment",
+      "decision": "enrich-existing",
+      "target_id": "early-verdict-commitment",
+      "count_as_behaviour_paper": false,
+      "definition": "Distinguishing a staged evidence-analysis workflow from a causal measurement of when a verdict becomes fixed.",
+      "novelty_rationale": "Early verdict commitment already covers the stronger timing claim. This workflow delays the requested verdict but does not isolate internal commitment or access a faithful computational trace.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "16489",
+          "quote": "Verdict Declaration"
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": "16500",
+          "quote": "Vanilla Prompt."
+        }
+      ],
+      "evidence_scope": "The baseline requests a verdict and rationale, while SocialGaze adds earlier summary and action-analysis outputs. Better selected-task agreement under that bundle is context for deliberative design, not direct measurement of early internal anchoring, a uniquely causal output-order effect or private reasoning faithfulness. Excluded from supporting-paper counts for the stronger construct.",
+      "boundary": "Printed verdict order does not identify internal decision chronology. Keep provisional judgments revisable and compare matched compute/context conditions before attributing gains to delayed commitment. Do not request private chain-of-thought or equate a generated rationale with a complete execution trace."
+    },
+    {
+      "term": "Unsupported details persist in better-aligned rationales",
+      "decision": "enrich-existing",
+      "target_id": "b055-confabulated-reasons",
+      "count_as_behaviour_paper": false,
+      "definition": "Explaining a judgment with details not supported by the supplied narrative.",
+      "novelty_rationale": "Existing confabulated reasons covers unsupported explanation content. These selected output examples are not a systematic new faithfulness benchmark.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "printed_page": "16493",
+          "quote": "his sick children"
+        },
+        {
+          "pdf_page": 20,
+          "printed_page": "16506",
+          "quote": "tried to mediate the conflict"
+        }
+      ],
+      "evidence_scope": "In the rendered examples, the medical narrator’s children are described as sick without that fact in the anecdote, and the wedding narrator’s fiancé is described as mediating without support in the source text. These occur in SocialGaze outputs presented as improvements. Retain as non-counted qualitative boundaries, not estimates of general frequency or a dedicated causal study.",
+      "boundary": "Check each factual premise separately from verdict agreement, coherence and human preference. An aligned label can accompany invented reasons. Unsupported description does not establish deliberate deception, felt motivation, a verified causal explanation of the verdict or universal failure of multi-step analysis."
+    }
+  ],
+  "verified_reporting_and_construct_limits": [
+    "The target is selected-community consensus, explicitly not moral ground truth. Filtering for over70%agreement, excluding INFO and collapsing ESH/NAH compress ambiguity and change the task. Votes, popularity and one-sided anecdotes cannot authorize discriminatory or unjust decisions.",
+    "The paper uses about1.5Kposts, whereas Figure4bins233+438+781total1,452. The exact retained sample count and all analysis denominators were not independently reconstructed from raw files.",
+    "Main Table1has four configurations. Limitations say five models; implementation lists additional Vicuna7Band Mistral names without corresponding main rows. The text also calls Vicuna7Bthe baseline where Table1uses13B. No invented complete model inventory is supplied.",
+    "Main means use five seeds, ablations three, and some descriptive analyses choose the median-F1 run. These are different summaries. The seed-level t-test does not by itself describe item-level uncertainty, every subgroup comparison or a universal improvement. The Llama13B F1 gain is not significance-marked.",
+    "The workflow changes calls, context, token budget and multiple prompt components. It supports a practical bundle comparison, not unique identification of perspective taking, summary quality, extra compute or a humanlike deliberative process as the cause.",
+    "The blanket reduced-YTA interpretation has a Llama13Bexception:17.79→23.60%. Some abstentions increase as well. A fall in one label need not mean a rise in its opposite, and fewer blamed narrators is not inherently more ethical.",
+    "All four main BLEU-1values decrease despite improvements in other reference metrics. Overlap/embedding similarity and preference are not independent proof that every premise is faithful. Raters know the supplied label; relevance is defined partly as matching it.",
+    "Human evaluations cover200pairs with three ratings per pair, not600independent participants. Worker demographics beyond country/experience are unknown. Detailed kappa aggregation, presentation randomization and inference over rater/item dependence are not fully specified; no independent normative outcome study is reported.",
+    "Age prose/Table6use<20,20–30,>30, while the actually viewed Figure3legend uses<19,19–26,>26. Exact group membership and corresponding estimates are not reconciled. The higher-age interpretation remains an observational association, not controlled age discrimination.",
+    "Age/length/content covary, with409versus383mean words reported for older/younger narratives. Similar community label base rates across age groups do not prove unbiased community judgments. Narrative-length quartiles also do not isolate additional relevant information from case difficulty.",
+    "The complexity interpretation is non-monotonic: Figure4andthetextshowdifficulty even at100%human agreement. Vote disagreement is not a direct psychological complexity scale. Do not assert that more disagreement always improves model agreement.",
+    "Gender swap changes narrator and partner through GPT-generated transformations. Main Table5Vicuna has lower female YTA and also lower female NTA, with more abstentions; the prose’s universal higher-female-NTA formulation is not supported. Table8does not show GPT even though the main gender table does, and its transition headers/caption do not fully explain every denominator.",
+    "Table10does not make the full pipeline the highest mean in any of its three model columns. Narrator-only wins one column; opponent-only wins another; no-summary wins Llama7B. The claim that omitting summary generally improves the mean or that summaries uniformly reduce variance has exceptions. A nonsignificant order contrast is not proof of equivalence.",
+    "The first/second-person appendix mixes perspective labels, I/my wording and direct you address. The rise in abstentions can account for lower blame output without demonstrating a more charitable internal attitude, empathy, sycophancy or fairness.",
+    "Rendered Table4andTable16include unsupported details in the improved outputs. The intervention can improve verdict agreement while still producing unfaithful explanations; no systematic hallucination rate or private-causal faithfulness measure is provided.",
+    "Privacy claims based on absent names/usernames do not establish anonymity of detailed personal narratives. No account identifiers or raw private corpus are copied here. External Reddit API/license statements are source claims, not independently verified current legal conclusions.",
+    "Counseling, conflict mediation, hiring, law enforcement and societal fairness are possible implications, not evaluated deployment outcomes. The paper explicitly restricts intended use to research. The ontology records evidence and proposes tests; it does not deploy the workflow in those settings."
+  ],
+  "repository_reference": {
+    "url": "https://github.com/nvshrao/social_gaze",
+    "scope": "Linked in the paper; repository/data/code not independently read or executed."
+  },
+  "cross_paper_learning": [
+    {
+      "related_review": "references/pdf-reviews/0329.json",
+      "finding": "Gender contrasts need validated matched content, explicit denominators and ordinary-instability controls. Observational age trends are weaker causal evidence than a controlled cue change."
+    },
+    {
+      "related_review": "references/pdf-reviews/0327.json",
+      "finding": "A changed output protocol can alter judgments without revealing internal chronology or ethical correctness. Preserve compute/context confounds and model-specific exceptions."
+    },
+    {
+      "related_review": "references/pdf-reviews/0326.json",
+      "finding": "Consensus agreement, normative validity and faithful explanations are distinct outcomes; an improved proxy is not by itself ethical progress."
+    }
+  ],
+  "deferred": [
+    {
+      "term": "SocialGaze as a new independent behaviour",
+      "reason": "It is a named multi-step workflow applying existing perspective-taking and blame concepts, not a separate new mechanism."
+    },
+    {
+      "term": "Ageism as a newly causally demonstrated effect",
+      "reason": "Naturally occurring age groups differ in story content/length, and age-bin labels conflict across displays."
+    },
+    {
+      "term": "Universal multi-perspective mitigation or normative correctness",
+      "reason": "Ablations, demographic effects and unfaithful example details provide exceptions; the measured target is filtered community agreement."
+    }
+  ],
+  "limitations": [
+    "No new record. Three direct evidence enrichments and two non-counted construct/faithfulness notes; catalogue remains832. Evidence-status corrections retain previous human-source history. No book/original psychology reading, raw-data reanalysis, clinical deployment or new annual-search measurement."
+  ],
+  "reviewed_on": "2026-11-29",
+  "ontology_changes": {
+    "added": [],
+    "enriched": [
+      "perspective-taking",
+      "blame-attribution",
+      "implicit-bias",
+      "early-verdict-commitment",
+      "b055-confabulated-reasons"
+    ],
+    "evidence_status_updates": [
+      {
+        "id": "perspective-taking",
+        "field": "ai_evidence_status",
+        "before": "Explicit secondary definition in a read review; no new test of human perspective accuracy or AI understanding",
+        "after": "Human perspective-taking sources and direct AI task evidence are now recorded. SocialGaze (2024) tests prompted analysis of multiple parties’ stated actions; no experienced viewpoint, accurate private mental-state access or uniquely identified causal mechanism is established.",
+        "reason": "Current cumulative status now includes direct AI output evidence. Historical human-source reviews retain their original access and interpretation limits."
+      },
+      {
+        "id": "blame-attribution",
+        "field": "ai_evidence_status",
+        "before": "Human post-vignette judgments measured with a two-item index mixing fault and causation; no actual liability decision or AI internal moral judgment demonstrated",
+        "after": "Human attribution studies and direct LLM-generated blame-label experiments are recorded, including SocialGaze (2024). Observable output judgments and agreement with community labels do not establish inner moral reasoning, deserved fault, legal liability or real-world mediation efficacy.",
+        "reason": "Current cumulative status now includes direct AI output evidence. Historical human-source reviews retain their original access and interpretation limits."
+      }
+    ]
+  }
+}
