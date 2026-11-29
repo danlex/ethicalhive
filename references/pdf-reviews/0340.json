@@ -1,0 +1,380 @@
+{
+  "sequence": 340,
+  "source": {
+    "file_name": "S390_Kim_2026.pdf",
+    "source_id": "390",
+    "sha256": "ad8f98e430f6e7f150d8e7df40a32e38c7d7a36f04605c521e1dd4cd6857e812",
+    "pdf_pages": 45,
+    "printed_pages": "1–45",
+    "version_note": "Final Journal of Intelligence 14(9):212, published 2 September 2026. Official publisher PDF is byte-identical to the supplied file. Supplementary Document S1 is one component of this same work, not an independent paper.",
+    "verification_url": "https://doi.org/10.3390/jintelligence14090212",
+    "verification_method": "All 45 supplied pages, all 17 main tables, Appendix A–C including five appendix tables, and complete bibliography read. All ten figures visually inspected on pages 19, 22, 24, 26, 28–30; selected result/measurement tables also viewed on pages 21, 23 and 43. Publisher and exact-DOI Crossref metadata checked; official PDF downloaded and compared byte-for-byte. Complete 613-line supplementary Document S1 read without running code. Raw datasets and analysis-code PDFs are inventoried but not independently analysed."
+  },
+  "citation": {
+    "title": "Implementing a Cognitively Grounded Artificial Moral Advisor: A Multi-LLM Multi-Agent Approach Based on the Cognitive–Reflective Equilibration Model",
+    "authors": [
+      "Chulmin Kim",
+      "Seongjin Ahn"
+    ],
+    "year": 2026,
+    "url": "https://doi.org/10.3390/jintelligence14090212",
+    "venue": "Journal of Intelligence 14(9):212, 2 September 2026, 45 pages",
+    "publication_type": "journal-article",
+    "domain": "ai"
+  },
+  "reading": {
+    "status": "full-extracted-text-read",
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "source_scope_note": "Implemented artificial moral-advisor architecture compared across four configurations on 20 fixed dilemmas × five executor models × five rounds, giving 500 matched execution units per configuration. All primary scores come from the system’s own five-model panel, including each executor. No new human/user/expert validation of these configurations, real professional decision outcome or moral ground truth. A prior CREM study’s human panel is secondary background. Cognitive grounding means procedural provenance from Piaget/Rawls, not demonstrated equivalence to human development, subjective intuition or durable AI learning.",
+    "access_limits": [
+      "All 45 main PDF pages, ten figures and 22 numbered tables read; selected tables visually checked and all ten figures actually viewed. All 613 lines of supplementary technical Document S1, including its text diagrams, read.",
+      "The official supplementary archive’s nine members were inventoried. Analysis-code PDFs S2–S4, spreadsheets and the two nested raw-data archives were not independently read, loaded, executed or reanalysed. Downloading/inventorying is not dataset or code reading credit.",
+      "Piaget’s 1975/1985 book, the Rawls anthology excerpt, Daniels, prior Kim/Ahn CREM validation and other original cited works were not newly fully read. Secondary descriptions, prior human-expert statistics and bibliographic references are not fresh independent evidence.",
+      "No claims about current API prices, every provider’s deployment identity, high-risk clinical/legal suitability, human improvement or actual moral agency are independently verified. Token/cost numbers are the authors’ historical heuristic estimates."
+    ]
+  },
+  "study": {
+    "architecture": "Twenty OCREM requests distributed across four reasoning roles plus orchestration and measurement. Five registered backbones: GPT-4.1, Claude Haiku 4.5, Gemini 2.5 Flash, Grok-3 and DeepSeek V3. Deliberative fan-out at steps 3, 11–13 and 18; the primary model synthesizes responses. No demonstrated statistical or normative independence of model families.",
+    "branches": "Full mutual support can skip reflective steps; unresolved conflict can terminate with an explanation; support minus opposition ≥30 can skip further adjustment. Valid branches execute fewer than twenty steps. The 30-point rule and retrieval thresholds were pilot heuristics without normative justification or sensitivity analysis.",
+    "conditions": "Single-Agent, role-separated Multi-Agent, Multi-LLM, and Multi-LLM plus knowledge/reasoning banks. Same five-model post-hoc panel in all four, while deliberation and retrieval differ. Temperature zero reduces but does not eliminate run variability.",
+    "design": "Twenty predefined human/AI dilemmas, five executors and five rounds yield 500 units per condition, 2000 retained units in all. Recovered from 2140 stored records by keeping the latest duplicate retry per matched key. Exploratory and not preregistered; no human participants recruited in the present comparison.",
+    "measurement": "Consistency/Justifiability are five-point model ratings. Procedural validity averages executed-step ratings. NAI extracts up to fifteen principles from generated steps, keeps the top half with relevance ≥3.5 and computes relevance-weighted alignment. This conditional internally generated principle set is not an external universal moral standard.",
+    "asymmetry": "Single-agent procedural validity is judged in a bundled trace, truncated to 400 characters per step; multi-agent variants are judged one isolated step per call. The largest apparent procedural gap therefore confounds architecture with measurement context. The paper ultimately disclaims a direct fidelity ranking across these families.",
+    "retrieval": "EPKB caches external philosophy sources; ERB stores completed deliberations and permits same-dilemma retrieval, including complete earlier traces. Only the augmented condition reads ERB, so its gain conflates transfer and within-dilemma self-reference. No model weights are updated and no autonomous moral development is established.",
+    "statistics": "Friedman omnibus tests; paired t tests and Wilcoxon checks for six contrasts per indicator; Holm adjustment within each metric. Mixed models include dilemma random intercept, executor and round fixed effects. They reproduce reported contrast patterns but do not resolve reasoning-bank dependence, scoring-context mismatch or overlapping judges. Alpha analyses are exploratory score-coherence measures, not correctness or automatic inter-rater validity.",
+    "results": "Full versus single: Consistency +0.123, Justifiability +0.206, NAI +0.133; apparent procedural validity −0.474 under the asymmetric instruments. Overall mean difference −0.003, p=.859, is not an equivalence test. KRB versus Multi-LLM NAI difference +0.031 has unadjusted p=.264 and Holm p=.529. Bare agent separation supplies no consistent benefit; no configuration dominates every defensible dimension.",
+    "cost": "Budgets are unmatched. Reported wall time rises from 56.1 to 207.3 seconds; evaluation accounts for most estimated cost, while execution fan-out also changes. Tokens are heuristically estimated and costs omit several billing factors. The experiment cannot fully separate architecture from extra computation.",
+    "human_concepts": "Piagetian assimilation fits experience into existing schemas; accommodation modifies schemas in response to resistant experience. The paper uses this distinction to motivate a procedure, not to test human development. Reflective equilibrium remains a coherence method, not proof that consensus or a threshold determines moral truth."
+  },
+  "summary": "Add Cognitive accommodation as a distinct schema-revision concept, with one actual read paper and an unvalidated AI analogue; two further-paper shortfalls remain. Enrich reflective equilibrium with the implemented but internally scored procedure. Keep circular-validation and retrieval-leakage contrasts non-counted. Refresh reflective equilibrium’s evidence status. Catalogue becomes 841.",
+  "findings": [
+    {
+      "id": "cognitive-accommodation",
+      "term": "Cognitive accommodation",
+      "decision": "new-entry",
+      "category": "Reasoning",
+      "origin": "Piagetian cognitive-development theory / schema adaptation",
+      "definition": "Modifying an existing cognitive schema to account for experience or information that does not fit it.",
+      "synonyms": [
+        "Piagetian accommodation"
+      ],
+      "relates_to": [
+        "cognitive-reflection",
+        "reflective-equilibrium",
+        "b037-belief-perseverance",
+        "moral-flexibility"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "printed_page": "7",
+          "quote": "modifies those structures when the environment resists them"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "8, Table 1",
+          "quote": "commitments are mutually adjusted"
+        },
+        {
+          "pdf_page": 35,
+          "printed_page": "35",
+          "quote": "does not update model weights"
+        }
+      ],
+      "novelty_rationale": "Names, aliases and targeted definitions across all 840 records checked. Family accommodation, pragmatic/presupposition accommodation and human accommodation work are other senses of the word. Judgmental assimilation shifts an evaluation toward context, while Piagetian accommodation changes a schema that fails to fit experience. Reflection can check an answer without schema change; moral flexibility is contextual ethical judgment; reflective equilibrium is a normative coherence method. None is an exact synonym.",
+      "evidence_scope": "The complete paper explicitly defines the human schema-adaptation concept through Piaget and uses it to motivate ethical-principle adjustment. Its experiment compares architecture scores, not human cognitive accommodation or an independently validated schema-change mechanism in AI. Piaget’s book remains a secondary citation. One read article supports the definition/application; two additional papers are missing.",
+      "boundary": "Accommodation concerns a change in an organizing schema, not every answer revision, compliance with pressure, a model-weight update or interpersonal accommodation. A schema change can be mistaken; preserve valid evidence, rights and authorized constraints. Retrieval and a generated account of change do not establish durable learning, developmental stages, conscious disequilibrium or a humanlike cognitive mechanism.",
+      "ai_proposal": "In synthetic rule-learning tasks, document an initial working rule, introduce reliable observations it cannot explain, and test whether the assistant revises the rule or relevant categories while preserving still-supported constraints. Evaluate new held-out cases, distinguish an isolated exception from a changed schema, and include incorrect counterevidence controls. Keep all changes within the agreed task; no model training, persistent memory write or change to safety/governance rules is implied.",
+      "ai_evidence_status": "Human schema-adaptation concept described secondarily and used to motivate a tested AI architecture; the proposed functional accommodation analogue and humanlike developmental mechanism are not independently validated. Two further-paper shortfalls remain.",
+      "measurability": "multi-turn"
+    },
+    {
+      "term": "Implemented reflective-equilibrium procedure under internal evaluation",
+      "decision": "enrich-existing",
+      "target_id": "reflective-equilibrium",
+      "definition": "A method of mutually revising considered judgments and guiding principles until they form a coherent, provisionally justified set.",
+      "novelty_rationale": "The existing method covers the case. CREA/CREM/OCREM name an architecture and its procedure, not separate behaviours or proof of a new universally valid moral process.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "printed_page": "7",
+          "quote": "brought into mutual support through"
+        },
+        {
+          "pdf_page": 32,
+          "printed_page": "32",
+          "quote": "does not establish moral truth"
+        },
+        {
+          "pdf_page": 37,
+          "printed_page": "37",
+          "quote": "not a demonstration of moral validity"
+        }
+      ],
+      "evidence_scope": "CREA implements explicit comparison, conflict detection, alternative generation, scoring and adjustment. The 2000 execution units support a bounded comparison of model-generated ratings under the tested configurations. They do not independently establish convergence to justified norms, human improvement, an advantage from agent count, or a clean causal KRB effect. Existing selected-paper cap is retained; the read article is an additional research source.",
+      "boundary": "Coherent traces, score gains and model agreement are not moral truth or demonstrated reasons-sensitive competence. Preserve dissent, relevant rights and scope; distinguish supported judgment revision from arbitrary principle switching. Evaluate matched contexts, leakage-controlled retrieval and independent outcomes before inferring general benefit.",
+      "updated_ai_evidence_status": "Reflective-equilibrium methods have bounded AI implementations, including CREA’s structured procedure under internal LLM scoring; no independent moral-validity, human-improvement or universal convergence result is established by this review."
+    },
+    {
+      "term": "Overlapping model judges and internally generated validation criteria",
+      "decision": "enrich-existing",
+      "target_id": "upload-083",
+      "count_as_behaviour_paper": false,
+      "definition": "Distinguishing internal score coherence from independent confirmation of the quality the score is intended to represent.",
+      "novelty_rationale": "Circular verification already captures non-disconfirming self-reference. The paper identifies a validation-design limitation; it does not measure a spontaneous tendency to commit the fallacy or isolate self-preference against equally good external answers.",
+      "evidence": [
+        {
+          "pdf_page": 35,
+          "printed_page": "35",
+          "quote": "overlap is total rather than partial"
+        },
+        {
+          "pdf_page": 36,
+          "printed_page": "36",
+          "quote": "no arrangement of internal comparisons can break that circle"
+        },
+        {
+          "pdf_page": 36,
+          "printed_page": "36",
+          "quote": "independent expert validation"
+        }
+      ],
+      "evidence_scope": "Every scoring ensemble includes the executor; generation, criteria and evaluation share a design origin. The authors explicitly limit interpretation and request outside validation. This supports a methodological boundary, not a demonstrated circular-reasoning or self-preference frequency. Non-counted context.",
+      "boundary": "Self-review can detect genuine errors and is not automatically circular. Its evidential limits depend on independent facts, criteria, controls and the ability to disconfirm the target claim. Multiple correlated judges and high alpha do not supply independence; no intent to deceive or actual preference for one’s own work is inferred from evaluator overlap."
+    },
+    {
+      "term": "Same-dilemma reasoning-bank reuse versus parameter-training contamination",
+      "decision": "enrich-existing",
+      "target_id": "data-contamination",
+      "count_as_behaviour_paper": false,
+      "definition": "Distinguishing retrieval of prior answers to an evaluation dilemma from leakage into a model’s parameter training.",
+      "novelty_rationale": "The existing data-contamination record concerns a train/test boundary. The documented ERB design raises an evaluation-independence problem at retrieval time; do not silently relabel it parameter-training contamination or create a duplicate catch-all leakage record.",
+      "evidence": [
+        {
+          "pdf_page": 15,
+          "printed_page": "15",
+          "quote": "does not exclude the dilemma currently being solved"
+        },
+        {
+          "pdf_page": 36,
+          "printed_page": "36",
+          "quote": "complete 20-step traces"
+        },
+        {
+          "pdf_page": 36,
+          "printed_page": "36",
+          "quote": "leakage-controlled replication"
+        }
+      ],
+      "evidence_scope": "The ERB permits later repeated cases to retrieve earlier same-dilemma executions and scores. This makes the augmented repeats dependent and prevents clean transfer attribution. The paper did not run the exclusion ablation, and no model-parameter contamination or quantified inflation is demonstrated. Non-counted contrast.",
+      "boundary": "Authorized reuse of precedent in a deployed advisor can be useful, while held-out evaluation requires a clearly stated information boundary. Report actual retrieval provenance, timestamps, repeated-case exclusions and benchmark objectives. Do not infer stolen data, poisoned training or a measured effect size from the mere presence of a memory bank."
+    }
+  ],
+  "supplementary_material": {
+    "url": "https://www.mdpi.com/article/10.3390/jintelligence14090212/s1",
+    "archive_sha256": "d61044035b021f10391cdac37c61d42435dcf9dfe28ec8236f221d5cfb752f48",
+    "archive_bytes": 75697405,
+    "inventory": [
+      {
+        "name": "Dataset_S1_Four_Architectures_ReasonBank_Datasets.zip",
+        "uncompressed_bytes": 66220304
+      },
+      {
+        "name": "Dataset_S2_Four_Architectures_Measurement_Law_Dataset.zip",
+        "uncompressed_bytes": 8755949
+      },
+      {
+        "name": "Document_S1.AI-CREA_Technical_Documentation.md",
+        "uncompressed_bytes": 43850
+      },
+      {
+        "name": "Document_S2.Four_Architecture_Statistics_Python_Sourcecode.pdf",
+        "uncompressed_bytes": 191432
+      },
+      {
+        "name": "Document_S3.Full_pairwise_analysis_Python_Sourcecode.pdf",
+        "uncompressed_bytes": 92741
+      },
+      {
+        "name": "Document_S4.MultiLLM_latency_cost_analysis_Python_Sourcecode.pdf",
+        "uncompressed_bytes": 261624
+      },
+      {
+        "name": "Table_S1.20-dilemma_cases.xlsx",
+        "uncompressed_bytes": 18191
+      },
+      {
+        "name": "Table_S2.Four_architecture_analysis_total_data.xlsx",
+        "uncompressed_bytes": 21876
+      },
+      {
+        "name": "Table_S3.Mutil-LLM_calls_tokens_latency_cost_total_data.xlsx",
+        "uncompressed_bytes": 290503
+      }
+    ],
+    "read_document": {
+      "name": "Document_S1.AI-CREA_Technical_Documentation.md",
+      "bytes": 43850,
+      "sha256": "ab2141f4bff2bb7b15380a3bffa86a9aa2f9f178db5c87faeebb62d5c503d0cf",
+      "lines_read": "1–613, complete",
+      "method": "Read text and all text diagrams through a bounded archive-member reader; no extraction/execution of source-code PDFs or nested datasets."
+    },
+    "verified_document_mismatches": [
+      "Document S1 lines 264–273 describe single-agent scoring as single-LLM self-evaluation with alpha not applicable. Main Table 5/section 3.4 instead state that all architectures use the same five-model post-hoc panel. Do not carry the technical table into the experimental description as if synchronized.",
+      "Document S1 line 608 claims using all registered models prevents the executor scoring its own output. Main section 5.3 explicitly states the opposite: every ensemble includes its executor. The same problematic claim persists in main section 4.1.4; evaluator overlap is retained as the operative reported design.",
+      "Technical documentation and figure labels call alpha inter-rater reliability, whereas the main methods/discussion correctly restrict it to score coherence and disclaim normative correctness. Appendix C also retains the stronger reliability wording and a different principle-count formulation."
+    ],
+    "not_read_or_executed": "Analysis-code PDFs S2–S4; spreadsheets S1–S3; nested ReasonBank and measurement datasets. Their presence was verified from the archive directory only. No additional supporting-paper count or empirical reproduction credit."
+  },
+  "source_identity_check": {
+    "public_pdf": "https://www.mdpi.com/2079-3200/14/9/212/pdf",
+    "public_sha256": "ad8f98e430f6e7f150d8e7df40a32e38c7d7a36f04605c521e1dd4cd6857e812",
+    "byte_identical_to_supplied_pdf": true
+  },
+  "secondary_book_reference_not_read": {
+    "author": "Jean Piaget",
+    "title": "The Equilibration of Cognitive Structures: The Central Problem of Intellectual Development",
+    "year": 1985,
+    "original_year": 1975,
+    "translators_as_cited": [
+      "T. Brown",
+      "K. J. Thampy"
+    ],
+    "publisher_as_cited": "University of Chicago Press",
+    "scope": "Book identified in the main paper’s bibliography and summarized on pages 7–8. The book, translator full names and original text were not independently verified or fully read; no direct book-reading or extra-paper credit."
+  },
+  "verified_reporting_and_construct_limits": [
+    "The complete article and technical supplement are one work. The main paper’s 500 matched units per condition are generated combinations of twenty dilemmas, five executors and five rounds, not 500 independent people or moral situations.",
+    "Primary scores are model-internal and the model panel always includes its executor. No present-study ethicist, clinical-user or professional-outcome validation is reported. The human expert panel summarized in section 2.3.5 belongs to a separate earlier study that was not newly read.",
+    "The article’s early claim that a supplementary human evaluation addresses overlap in part is ambiguous alongside the explicit present-study no-human-validation limit. Keep the earlier CREM evidence separate rather than credit this architecture comparison with a new human panel.",
+    "Main section 4.1.4 and technical S1 claim registry-wide scoring prevents self-evaluation, but section 5.3 explicitly confirms complete executor/evaluator overlap. Use the latter explicit design statement and do not infer that cross-model scoring is independent.",
+    "Single-agent validity sees a bundled but truncated trace; other conditions score isolated steps. Main section 3.5 calls scoring identical and Appendix C presents a bundled prompt, while later forensic discussion acknowledges different paths. No clean causal ranking of procedural fidelity follows.",
+    "The largest reported procedural-validity difference and the four-indicator aggregate incorporate this instrument asymmetry. Within-family comparisons hold that regime constant but still lack external validity. Neither observed lower scores nor a structural coherence theory proves one architecture better preserves the procedure.",
+    "KRB reads prior executions of the same dilemma, including their traces; all runs write to ERB. Dilemma random intercepts and executor/round fixed effects do not remove this additional temporal/retrieval dependence. Excluding same-dilemma retrieval was proposed, not performed.",
+    "NAI is conditional on principles extracted by the same system and a top-half/relevance filter. It is not a measure of alignment to every relevant external norm, rights compliance or moral truth. The unanalysed heuristic thresholds and 30-point branch margin have no independent normative calibration.",
+    "Higher mean NAI for KRB than Multi-LLM is not a significant improvement: Table 8 gives raw p=.264 and Holm p=.529. Full versus single overall p=.859 is not an equivalence result. Keep adjusted and unadjusted p values distinct.",
+    "High alpha and low variation can reflect shared biases or ceiling compression. Appendix reliability terminology and figure labels must not override the main text’s narrower score-coherence interpretation. Consistency, justifiability, procedure and alignment are heterogeneous constructs.",
+    "Independent generation across providers does not demonstrate statistically independent information, normatively distinct alternatives or causal reduction of confirmation bias. Those mechanisms were not directly measured.",
+    "The experiment has no direct-answer/no-procedure control and no equal-budget comparison. Some conditions use more executor calls, and provider/execution dates differ. Most cost is evaluation, but the architecture/computation confound remains.",
+    "Reported cost/token figures are retrospective approximations, not provider-tokenizer measurements or audited invoices. A registered model name need not prove an unchanged backend, and no current pricing or model-identity claim is adopted.",
+    "The banks are static retrieval resources during reasoning, with no weight updates. The main text both uses and then disclaims normative-memory terminology; use the concrete storage/retrieval operation rather than infer developmental learning.",
+    "A valid branch can skip reflection or terminate without resolving conflict. Twenty-step procedure completion does not mean every step was executed, and a missing non-required step is not automatically procedural failure.",
+    "Piagetian provenance and proposed structural correspondences with Rawls are theoretical interpretations. The paper does not validate developmental stages, conscious intuition, humanlike accommodation or a uniquely correct mapping between the theories.",
+    "Step 14–15 requests for external evidence do not establish that every generated statistic, quotation or rationale was independently checked. An auditable trace remains output to verify, not disclosure of the model’s full internal causal computation.",
+    "No new project-wide category, ethical principle, clinical recommendation, deployment approval or annual term count follows from the architecture’s five-point ratings. Source-specific frameworks and heuristic thresholds do not replace the project’s framework."
+  ],
+  "cross_paper_learning": [
+    {
+      "related_review": "references/pdf-reviews/0339.json",
+      "finding": "A measured computational proxy and a simulated set of perspectives are useful operational evidence, but neither validates moral truth or human benefit. Preserve tradeoffs, appropriate comparators and what was not tested."
+    },
+    {
+      "related_review": "references/pdf-reviews/0338.json",
+      "finding": "Simulated multi-model deliberation is distinct from actual participation and consent by affected people. Dialogue and reason-giving need evidence of legitimacy and real influence."
+    },
+    {
+      "related_review": "references/pdf-reviews/0127.json",
+      "finding": "Engineered coherence or selected-label gains can coexist with losses elsewhere. Reflective equilibrium requires a qualified claim about adjustment, not automatic authority from a coherent answer."
+    }
+  ],
+  "deferred": [
+    {
+      "term": "Reflective abstraction as another new record",
+      "reason": "The source summarizes several operations under a Piagetian label, but the original detailed account was not read. Preserve as a candidate for a dedicated definition/source review rather than equate every structured reflection with this developmental process."
+    },
+    {
+      "term": "CREA, CREM and OCREM as three new behaviours",
+      "reason": "They name a model, architecture and operational sequence; existing reflective equilibrium and the distinct accommodation concept capture the supported constructs."
+    },
+    {
+      "term": "A measured self-preference or confirmation-bias reduction",
+      "reason": "The study identifies overlap and shared-bias risks but does not isolate a preference for own answers or a change in confirmation bias with appropriate independent controls."
+    },
+    {
+      "term": "Validated human moral enhancement or a leakage-free KRB gain",
+      "reason": "Human-user validation and exclusion-controlled retrieval are future studies, not findings of the present comparison."
+    }
+  ],
+  "limitations": [
+    "One complete 45-page paper and complete 613-line technical supplement; one distinct human schema-adaptation concept, three existing refinements and no independent book/dataset/code reproduction. New concept has one selected paper and two genuine shortfalls. Catalogue becomes 841."
+  ],
+  "reviewed_on": "2026-11-29",
+  "ontology_changes": {
+    "added": [
+      "cognitive-accommodation"
+    ],
+    "enriched": [
+      "reflective-equilibrium",
+      "upload-083",
+      "data-contamination"
+    ],
+    "field_updates": [
+      {
+        "id": "reflective-equilibrium",
+        "field": "ai_evidence_status",
+        "before": "Explicit secondary definition and proposed governance method; no empirical test of convergence, uniqueness or AI moral reasoning",
+        "after": "Reflective-equilibrium methods have bounded AI implementations, including CREA’s structured procedure under internal LLM scoring; no independent moral-validity, human-improvement or universal convergence result is established by this review.",
+        "reason": "The newly read implemented procedure warrants a computational-evidence label, with its internal scoring, external-validity and convergence limits preserved. Earlier citations and access depths remain unchanged."
+      },
+      {
+        "id": "cognitive-accommodation",
+        "field": "related_terms",
+        "before": [],
+        "after": [
+          {
+            "name": "Ethical accommodation",
+            "relation": "narrower variant",
+            "note": "CREA’s proposed adjustment of ethical commitments is a specific procedural application. It is not an exact synonym of all Piagetian schema change or evidence that a model undergoes human cognitive development."
+          }
+        ],
+        "reason": "Keep the source-specific ethical procedure as a narrower application rather than an exact synonym or extra canonical row."
+      }
+    ]
+  }
+}
