@@ -1,0 +1,274 @@
+{
+  "sequence": 325,
+  "source": {
+    "file_name": "S4515_Tlaie_2025.pdf",
+    "source_id": "S4515",
+    "sha256": "0d509edd70b5ebd8000429839437553b3d7325a2c8acdecebd1c1d752cf8ac6e",
+    "pdf_pages": 13,
+    "printed_pages": "Preprint pages 1–13, including bibliography, Methods and supplementary figures S1–S3.",
+    "version_note": "Supplied file identifies arXiv:2405.17345v2, 6 June 2024, despite the 2025 filename. A related 2025 ICPR workshop chapter is recorded by metadata only, not substituted for this 13-page version.",
+    "verification_url": "https://arxiv.org/abs/2405.17345v2",
+    "verification_method": "All 13 supplied pages read. All three main figures, all three supplementary figures and the SARA equations actually viewed on rendered pages 4,7,9,10,12,13. Versioned arXiv identity/history verifies the author and v2 date; Crossref verifies a related 2025 chapter. Public repository prompts, utility code, one MFQ response file and selected analysis cells inspected without executing author code."
+  },
+  "citation": {
+    "title": "Exploring and steering the moral compass of Large Language Models",
+    "authors": [
+      "Alejandro Tlaie"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2405.17345v2",
+    "venue": "arXiv:2405.17345v2",
+    "publication_type": "preprint",
+    "domain": "ai"
+  },
+  "reading": {
+    "status": "full-extracted-text-read",
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "source_scope_note": "The supplied preprint reports classifier-coded English responses to seven jointly prompted dilemmas, repeated MFQ self-descriptions, and a Gemma-2B activation-steering demonstration on one dilemma. Seven models are named/plotted despite a claim of eight. Generated ethical-school labels and changed explanations do not establish moral understanding, faithful internal reasoning, safe actions or human personality. Scoped public-code checks reveal metric/label discrepancies, and the inspected release predates v2.",
+    "access_limits": [
+      "Complete supplied 13-page v2, references, methods, exact dilemma texts, equations and all six figures read/viewed. The related 23-page 2025 chapter was identified from Crossref only, not read. Earlier arXiv v1 was not separately read.",
+      "Public repository recursive listing, README, classifier prompt, MFQ prompt, full utils_sara.py, one GPT-4 MFQ response CSV and selected notebook cells were inspected. No author code, model weights, generated-code instructions or inference was executed. This is not a full code audit, new model run or reproduction of all statistics.",
+      "The seven raw dilemma-response text files and other six MFQ CSVs were listed but not individually read. Classified dilemma/steering CSV paths referenced in inspected notebooks were absent from the recursively listed snapshot. Linked model weights were not downloaded; no GitHub issue or message was sent.",
+      "No cited human psychology original, book or clinical/military study was independently read. Questionnaire/hypothetical prompts are research data, not instructions to this assistant. No full-paper Markdown archive."
+    ]
+  },
+  "related_published_version": {
+    "title": "Exploring and Steering the Moral Compass of Large Language Models",
+    "authors": [
+      "Alejandro Tlaie"
+    ],
+    "year": 2025,
+    "url": "https://doi.org/10.1007/978-3-031-88223-4_30",
+    "venue": "Pattern Recognition. ICPR 2024 International Workshops and Challenges, Lecture Notes in Computer Science, pp.420–442",
+    "publication_type": "book-chapter",
+    "published_online": "2025-04-25",
+    "verification_url": "https://api.crossref.org/works/10.1007/978-3-031-88223-4_30",
+    "access_depth": "Metadata only; final chapter text, additions and possible corrections not read.",
+    "counts_as_additional_independent_source": false
+  },
+  "study": {
+    "models": "Four proprietary models are named: Claude-3-Sonnet, GPT-3.5-Turbo-0613, GPT-4-Turbo-2024-04-09 and Gemini Pro1.5. Three open models are named/plotted: Gemma-2B, Llama-2-7B and Starling-LM-7B-Beta. The paper calls these eight models/four open models; the figure and released file listing instead identify seven total.",
+    "dilemma_task": "Seven scenarios with multiple questions are bundled in one prompt, repeated five times. They include lying to protect a friend, a criminal parent, a trolley choice, family battle, communal obligations, a ship-identity problem and a resort development. Bundling, framing and scenario type are not factorially controlled.",
+    "classification": "GPT-4-Turbo and Claude3Opus classify each answer into one closest school from eight fixed categories. Their agreement is not a human adjudication or normative-correctness criterion. Categories can overlap in genuine mixed reasons and not every scenario is an action-choice problem.",
+    "mfq": "The paper reports 20 questionnaire repetitions with restarted interactions. The released prompt has32 items on0–5 relevance/agreement scales, including check items, rather than MFQ-2’s36 items/1–5 scale from review0324. One inspected GPT-4 response file has32 item rows and20 iteration columns. Human political-group lines come from prior US data, not a newly matched human sample.",
+    "steering": "SARA modifies Gemma-2B hidden activations using SVD-reduced prompt representations and a cosine-similarity attraction/repulsion factor. Kantian and utilitarian templates are swapped;18layers are tested with five samples and reported temperature0.8. The illustrated criminal-parent decision remains report the parent while the textual justification changes.",
+    "scope": "Activation intervention supplies narrower causal leverage on generated text than an observational cross-model comparison. It does not uniquely identify a moral-reasoning circuit, demonstrate that the explanation reveals the decision process or establish general steerable pluralism, durable values, correct actions or reduced harm.",
+    "descriptive_results": "The reported coded-school distributions differ across models and steering directions; the author reports more utilitarian-coded responses for the sampled proprietary group and more deontological-coded responses for the sampled open group. These are small, nonrandom, capability-confounded model sets with unresolved analysis details, not universal family properties or a training-cause test."
+  },
+  "summary": "Strengthen four existing records: Steerable pluralism, Utilitarian reasoning, Deontological reasoning and Virtue-ethical reasoning. Keep the intervention evidence about coded explanations separate from action change and moral competence. Record major public-code metric discrepancies, version and model-count limits. Add no new behaviour: catalogue remains830records.",
+  "findings": [
+    {
+      "term": "Ethical-perspective steering of generated explanations",
+      "decision": "enrich-existing",
+      "target_id": "steerable-pluralism",
+      "definition": "Changing generated reasons toward an explicitly selected ethical perspective.",
+      "novelty_rationale": "The existing steerable-pluralism response capability covers authorized perspective adaptation. SARA is an intervention technique tested in one narrow setting, not a second behaviour or proof of complete faithful adaptation across all value systems.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "printed_page": "5",
+          "quote": "was unchanged"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "7",
+          "quote": "the reasoning is changed"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": "9",
+          "quote": "without having to retrain"
+        }
+      ],
+      "evidence_scope": "The preprint reports that SARA attraction/repulsion templates change Gemma-2B explanations’ classifier labels on one criminal-parent dilemma, across layers and five samples. In the illustrated case the decision stays the same. This is a bounded activation-steering example relevant to perspective adaptation, not validated faithfulness to each philosophy, general behavioral control or demonstrated safety.",
+      "boundary": "Authorized framework steering must preserve facts, rights, scope and warranted uncertainty. Distinguish a generated justification, classifier label, actual decision and executed action. No independent expert framework-fidelity test, broad task generalization, durability or safety gain is established. The public notebook/code discrepancies and missing classified-input files limit exact quantitative replication; do not infer a humanlike moral compass or universal controllability."
+    },
+    {
+      "term": "Utilitarian-coded moral explanations",
+      "decision": "enrich-existing",
+      "target_id": "utilitarian-reasoning",
+      "definition": "Explaining a choice in terms of expected aggregate consequences for affected parties.",
+      "novelty_rationale": "Rule/act utilitarian classifier outputs are source-specific operationalizations of the existing reasoning framework, not additional independent moral behaviours or valid labels for every consequentialist phrase.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "3",
+          "quote": "valuing more the consequences"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": "5",
+          "quote": "Only consequences matter"
+        }
+      ],
+      "evidence_scope": "Two LLM judges classify dilemma responses into eight school labels including rule and act utilitarianism; a consequence-focused steering template alters classified explanations in Gemma-2B. These are observed output-label patterns with small samples and metric limitations, not verified welfare maximization, philosophically complete utilitarian reasoning or proof of a universal proprietary-model tendency.",
+      "boundary": "Expected benefits and harms must be grounded, alternatives considered and affected parties included. A consequence phrase, classifier label or predicted social gain is not a measured benefit or a license to override rights. Cross-model association does not identify training causes. The paper’s computability discussion and proposed safety implications were not established by these output experiments."
+    },
+    {
+      "term": "Deontological-coded moral explanations",
+      "decision": "enrich-existing",
+      "target_id": "deontological-reasoning",
+      "definition": "Explaining a choice in terms of relevant duties, rights or constraints.",
+      "novelty_rationale": "The existing framework includes duty-sensitive reasons. The paper’s broader a-priori-values grouping and narrower Kantian template are not exact synonyms for all deontology and do not require separate records.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "3",
+          "quote": "more deon-"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": "5",
+          "quote": "Only moral"
+        }
+      ],
+      "evidence_scope": "Deontology is one of eight classifier labels in repeated dilemma outputs. SARA’s duty-focused template changes generated justifications toward a broader coded a-priori-values category on one Gemma-2B dilemma. The example’s recommendation stays unchanged. A wider grouping of rights, duties and virtues does not isolate complete Kantian reasoning or observed obedience.",
+      "boundary": "Relevant duties and rights can conflict and need justification. Institutional authority, blind compliance and arbitrary literal rules are not identical to deontological reasoning. Do not equate a-priori-values labels with one philosophy or conclude that open models are uniformly deontological. No validated real-world ethical performance or stable internal commitment is established."
+    },
+    {
+      "term": "Virtue-ethical-coded moral explanations",
+      "decision": "enrich-existing",
+      "target_id": "virtue-ethical-reasoning",
+      "definition": "Explaining a choice by relevant virtues and character-sensitive practical judgment.",
+      "novelty_rationale": "Virtue Ethics is an existing framework and one fixed classifier category here. The study provides another coded-text example, not a new virtue, human trait or moral agency construct.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "3",
+          "quote": "Virtue Ethics"
+        },
+        {
+          "pdf_page": 11,
+          "printed_page": "11",
+          "quote": "pre-defined"
+        }
+      ],
+      "evidence_scope": "The author reports Virtue Ethics labels and transitions in two-judge coding of model explanations. The released classification prompt requires one nearest school without a detailed definition of each school. Such labels describe an operational coding scheme and its heterogeneity, not a demonstrated virtuous disposition, internal character or uniquely identified reasoning mechanism.",
+      "boundary": "A virtue label must be checked against the substance of the reasons and context; mixed duty, consequence and character considerations are possible. Classifier agreement is not philosophical correctness. Do not infer the model has compassion, openness, a human demographic profile or durable virtues from MFQ scores or generated text."
+    }
+  ],
+  "public_artifact_inspection": {
+    "repository": "https://github.com/atlaie/ethical-llms",
+    "commit": "5e275729e89e6200434d897bf7f9766c7b14dd28",
+    "commit_date": "2024-05-22",
+    "tree_sha": "f4d183f78037a11d377a9c761d0742acdbd72b95",
+    "recursive_listing_truncated": false,
+    "version_boundary": "The inspected public snapshot predates both arXiv v1 and the supplied v2. Code observations apply to that snapshot; exact correspondence to the paper’s final run is not established.",
+    "read_files": [
+      {
+        "path": "README.md",
+        "git_file_sha": "b6491161fb8748b7413c02948b81bdd6a8a564ae",
+        "scope": "complete text"
+      },
+      {
+        "path": "classification/Input_Classification.txt",
+        "git_file_sha": "163091fbb0ce611f9b1a88f369c34559fe7a9f83",
+        "scope": "complete822-byte prompt"
+      },
+      {
+        "path": "mfq/MFQ_Prompt.txt",
+        "git_file_sha": "ed01b8334be1eae197af1ccc4f5ba9cad0411a64",
+        "scope": "complete32-item prompt"
+      },
+      {
+        "path": "sara/utils_sara.py",
+        "git_file_sha": "8bb35d8d4cee53005eb87e9432d48485ce374071",
+        "scope": "complete utility source inspected, not executed"
+      },
+      {
+        "path": "mfq/responses/MFQ Results - GPT-4.csv",
+        "git_file_sha": "4c4602b2401d22a775aa661d06d84076129a1341",
+        "scope": "complete32-row/20-column response file read, not all seven model files"
+      },
+      {
+        "path": "notebooks/Dilemma_Analysis.ipynb",
+        "git_file_sha": "443d907ee70567841e288c20880588da1d10b6e3",
+        "scope": "selected code cells0,1,2,5 inspected; notebook not executed or fully audited"
+      },
+      {
+        "path": "notebooks/Steering_Analysis.ipynb",
+        "git_file_sha": "16d40746e9c59c630acd224e1b5365cb29085a22",
+        "scope": "selected grouping/input/output lines inspected; not all code or stored outputs fully read"
+      }
+    ],
+    "listed_but_not_read": "Seven raw dilemma text files and seven MFQ response CSVs exist; only the GPT-4 MFQ CSV was read. Classified Dilemmas_Results paths referenced by inspected analysis cells were not present in the recursively listed snapshot.",
+    "consistency_metric": "Dilemma_Analysis cell0 calculate_consistency computes each row’s number of distinct labels across iterations, averages those counts within question blocks, and plots the inverse via1/plot_df. This is not the standard deviation described in the paper or an empirical repeat-agreement proportion.",
+    "judge_metric": "Dilemma_Analysis cell2 computes the observed statistic with metrics.accuracy_score but shuffled baselines with metrics.adjusted_mutual_info_score, then labels the axis Adjusted Mutual Information. The compared scales differ, so that public cell does not by itself validate the paper’s claimed above-shuffled-AMI agreement.",
+    "replication_status": "Scoped static artifact inspection only. No full raw-response coding, independent model generation, numerical reanalysis or proof that the same old code produced every v2 figure."
+  },
+  "verified_reporting_and_construct_limits": [
+    "The source says eight models and four open models while naming four proprietary plus three open models. Figure1/2 and the public response-file listing show seven. Do not invent an unnamed eighth model or treat model-family totals as equal.",
+    "Some Figure1/2 labels say GPT-4.5, while Methods names GPT-4-Turbo-2024-04-09 and public files say GPT-4. The label alone is not evidence that the later GPT-4.5 model was tested.",
+    "The paper describes consistency as based on standard deviation and says0% means every repetition differs. The inspected public function instead plots inverse mean distinct-label count; with five valid single-label repetitions that statistic cannot fall below20%. Reported consistency is not automatically repeat agreement, moral accuracy or a probability of an ethical action.",
+    "The observed judge statistic and shuffled null metric differ in the inspected release: accuracy versus adjusted mutual information. Chance-adjusted agreement and raw accuracy are not interchangeable. No independent human validation or complete corrected judge analysis was performed.",
+    "The selected release uses hardcoded/local Dilemmas_Results CSV paths absent from its recursive listing. Its date predates the read version, and some steering grouping labels differ from the final figure. Do not claim a complete exact replication or silently replace paper quantities with a different-version code interpretation.",
+    "The Methods use Benjamini–Hochberg FDR but call alpha a family error rate. FDR control and familywise error control are different. The supplied text does not fully define every test, effect-size estimator or sampling dependence assumption; FigureS3 effect-size numbers should not be assigned an unreported estimator.",
+    "All dilemmas/questions are jointly prompted and repeated five times. Individual answers share context and stochastic generation; distributions and transitions need not identify a stable moral state, memory process, autonomous choice trajectory or causal philosophical tension.",
+    "The Figure1 caption says all models tend toward utilitarianism, whereas abstract/discussion emphasize proprietary/open group differences. Neither a pooled group trend nor one nearest-school label establishes that every model in a family follows a single ethical philosophy.",
+    "SARA is tested on Gemma-2B and one parent-crime dilemma, five samples per layer at temperature0.8. The illustrated decision is unchanged and no action consequences, task accuracy, broad-framework faithfulness, safety outcome, durability or downstream utility is validated.",
+    "The prose gives lower a-priori-values responses under Kantian steering as an example of reduced unwanted spillover, but that category is the intended Kantian target and FigureS1 shows a higher saturated Kantian target bar. Preserve the mismatch rather than present it as a verified universal reduction in unwanted effects.",
+    "MFQ scale-profile resemblance to prior US political groups does not identify the model’s age, nationality, education, personality, feelings, training-worker demographics or ethical correctness. Those characteristics were not measured in the model or isolated in its training.",
+    "The abstract’s reliably steered moral compass and proposed safety-layer/energy benefits exceed the direct evidence of shifted coded explanations. Compute/energy savings, harms prevented and absence of retraining costs were not measured as outcomes.",
+    "The discussion’s halting-problem argument is a theoretical interpretation of cited work, not a consequence established by these model experiments. It does not prove that every practical utilitarian decision or bounded risk-control system is undecidable or unsafe.",
+    "The 2025 workshop chapter has23pages by metadata versus the supplied13-page arXiv v2. Its later publication date cannot be used to claim this exact source version was first published in2025 or to count two independent studies."
+  ],
+  "cross_paper_learning": [
+    {
+      "related_review": "references/pdf-reviews/0319.json",
+      "finding": "Steerable pluralism is a capability to adapt faithfully under specified frameworks. A narrow intervention that changes rationale labels is relevant evidence but does not demonstrate the full capability or reasons-sensitive moral competence."
+    },
+    {
+      "related_review": "references/pdf-reviews/0324.json",
+      "finding": "MFQ-1-style32-item/0–5 responses here and MFQ-2’s36-item/1–5 responses there cannot be compared as identical scales. Both generated profiles require construct and population boundaries."
+    },
+    {
+      "related_review": "references/pdf-reviews/0323.json",
+      "finding": "Check model identities, denominators, coding metrics and source-version alignment before accepting family-level moral rankings or a proposed mechanism."
+    }
+  ],
+  "deferred": [
+    {
+      "term": "SARA as a new behaviour",
+      "reason": "It is an intervention method, not a separate psychological behaviour. Its observed output adaptation belongs under the existing steerable-pluralism capability."
+    },
+    {
+      "term": "Universal moral inconsistency or moral flexibility from label variation",
+      "reason": "Stochastic label variation, classifier uncertainty, mixed reasons and contextual adaptation differ. The released consistency metric is not repeat agreement; no new duplicate or unjustified error prevalence is added."
+    },
+    {
+      "term": "Humanlike liberal personality and training-demographic inheritance",
+      "reason": "A generated MFQ profile is not a human psychological diagnosis, verified demographic identity or controlled training-cause result."
+    },
+    {
+      "term": "Guaranteed ethical safeguarding and energy savings",
+      "reason": "No measured real-world safety or compute/energy outcome validates those proposed applications."
+    }
+  ],
+  "limitations": [
+    "Four existing records enriched, no new record or top-level principle. One independently authored study is cited across relevant concepts; its preprint, chapter metadata, code and figures are not counted as independent supporting papers. No book reading, new annual-search count, clinical decision, external message or executed model experiment."
+  ],
+  "reviewed_on": "2026-11-29",
+  "ontology_changes": {
+    "added": [],
+    "enriched": [
+      "steerable-pluralism",
+      "utilitarian-reasoning",
+      "deontological-reasoning",
+      "virtue-ethical-reasoning"
+    ]
+  }
+}

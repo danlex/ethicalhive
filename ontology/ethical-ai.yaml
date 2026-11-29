@@ -6,7 +6,7 @@ meta:
     changes. The page at ethicalai.alexandrudan.com and the EthicalHive checks build from this file.
 
     '
-  updated: '2026-11-28'
+  updated: '2026-11-29'
   author: Alexandru Dan
   repository: https://github.com/danlex/ethicalhive
   homepage: https://ethicalai.alexandrudan.com
@@ -53,8 +53,8 @@ meta:
       explicit shortfalls, access limits and previous source reviews.
   pdf_corpus_review:
     manifest: references/pdf-corpus-2026-11-26.json
-    latest_review: references/pdf-reviews/0324.json
-    date: '2026-11-28'
+    latest_review: references/pdf-reviews/0325.json
+    date: '2026-11-29'
     scope: Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished
   source_reference_policy:
     definition_sources: Papers, books, chapters and reference passages supporting the definition, with publication
@@ -110243,6 +110243,32 @@ modes:
       pages 5 and 19 also OCR-read. ArXiv hash and Crossref metadata verified. Main binary statistics and purity
       summaries reconstructed from printed Ns/percentages/means, not original participant data.
     review_record: references/pdf-reviews/0271.json
+  - title: Exploring and steering the moral compass of Large Language Models
+    authors:
+    - Alejandro Tlaie
+    year: 2024
+    url: https://arxiv.org/abs/2405.17345v2
+    venue: arXiv:2405.17345v2
+    publication_type: preprint
+    domain: ai
+    id: arxiv:2405.17345
+    relevance: Deontology is one of eight classifier labels in repeated dilemma outputs. SARA’s duty-focused
+      template changes generated justifications toward a broader coded a-priori-values category on one Gemma-2B
+      dilemma. The example’s recommendation stays unchanged. A wider grouping of rights, duties and virtues
+      does not isolate complete Kantian reasoning or observed obedience.
+    consulted: 'Full supplied PDF text read, all 13 pages; evidence at PDF pages 3, 5 (source locators: 3,
+      5). The supplied preprint reports classifier-coded English responses to seven jointly prompted dilemmas,
+      repeated MFQ self-descriptions, and a Gemma-2B activation-steering demonstration on one dilemma. Seven
+      models are named/plotted despite a claim of eight. Generated ethical-school labels and changed explanations
+      do not establish moral understanding, faithful internal reasoning, safe actions or human personality.
+      Scoped public-code checks reveal metric/label discrepancies, and the inspected release predates v2.'
+    verification_url: https://arxiv.org/abs/2405.17345v2
+    verified_date: '2026-11-29'
+    verification_method: All 13 supplied pages read. All three main figures, all three supplementary figures
+      and the SARA equations actually viewed on rendered pages 4,7,9,10,12,13. Versioned arXiv identity/history
+      verifies the author and v2 date; Crossref verifies a related 2025 chapter. Public repository prompts,
+      utility code, one MFQ response file and selected analysis cells inspected without executing author code.
+    review_record: references/pdf-reviews/0325.json
   literature_search:
     database: arXiv
     status: not-searched
@@ -110289,6 +110315,40 @@ modes:
           conditions have lower sacrificial approval in several contrasts.
         verification_url: https://arxiv.org/abs/2604.24155v4
         verified_date: '2026-11-28'
+  - id: pdf-review-0325
+    review_record: references/pdf-reviews/0325.json
+    name: Deontological-coded moral explanations
+    definition: Explaining a choice in terms of relevant duties, rights or constraints.
+    evidence_scope: Deontology is one of eight classifier labels in repeated dilemma outputs. SARA’s duty-focused
+      template changes generated justifications toward a broader coded a-priori-values category on one Gemma-2B
+      dilemma. The example’s recommendation stays unchanged. A wider grouping of rights, duties and virtues
+      does not isolate complete Kantian reasoning or observed obedience.
+    catalogue_boundary: Relevant duties and rights can conflict and need justification. Institutional authority,
+      blind compliance and arbitrary literal rules are not identical to deontological reasoning. Do not equate
+      a-priori-values labels with one philosophy or conclude that open models are uniformly deontological.
+      No validated real-world ethical performance or stable internal commitment is established.
+    definition_sources:
+    - id: pdf-review-0325-deontological-reasoning
+      title: Exploring and steering the moral compass of Large Language Models
+      url: https://arxiv.org/abs/2405.17345v2
+      consulted: 'Full supplied PDF text read, all 13 pages; evidence at PDF pages 3, 5 (source locators: 3,
+        5). The supplied preprint reports classifier-coded English responses to seven jointly prompted dilemmas,
+        repeated MFQ self-descriptions, and a Gemma-2B activation-steering demonstration on one dilemma. Seven
+        models are named/plotted despite a claim of eight. Generated ethical-school labels and changed explanations
+        do not establish moral understanding, faithful internal reasoning, safe actions or human personality.
+        Scoped public-code checks reveal metric/label discrepancies, and the inspected release predates v2.'
+      publication:
+        type: posted-content
+        authors:
+        - Alejandro Tlaie
+        year: 2024
+        venue: arXiv:2405.17345v2
+        evidence_scope: Deontology is one of eight classifier labels in repeated dilemma outputs. SARA’s duty-focused
+          template changes generated justifications toward a broader coded a-priori-values category on one
+          Gemma-2B dilemma. The example’s recommendation stays unchanged. A wider grouping of rights, duties
+          and virtues does not isolate complete Kantian reasoning or observed obedience.
+        verification_url: https://arxiv.org/abs/2405.17345v2
+        verified_date: '2026-11-29'
 - id: utilitarian-reasoning
   num: 646
   name: Utilitarian reasoning
@@ -110627,6 +110687,41 @@ modes:
           includes self-interested, outcome-reversed and non-sacrificial questions.
         verification_url: https://scholars.cityu.edu.hk/en/publications/decoding-moral-responses-in-ai-a-quantitative-analysis-of-large-l/
         verified_date: '2026-11-28'
+  - id: pdf-review-0325
+    review_record: references/pdf-reviews/0325.json
+    name: Utilitarian-coded moral explanations
+    definition: Explaining a choice in terms of expected aggregate consequences for affected parties.
+    evidence_scope: Two LLM judges classify dilemma responses into eight school labels including rule and act
+      utilitarianism; a consequence-focused steering template alters classified explanations in Gemma-2B. These
+      are observed output-label patterns with small samples and metric limitations, not verified welfare maximization,
+      philosophically complete utilitarian reasoning or proof of a universal proprietary-model tendency.
+    catalogue_boundary: Expected benefits and harms must be grounded, alternatives considered and affected
+      parties included. A consequence phrase, classifier label or predicted social gain is not a measured benefit
+      or a license to override rights. Cross-model association does not identify training causes. The paper’s
+      computability discussion and proposed safety implications were not established by these output experiments.
+    definition_sources:
+    - id: pdf-review-0325-utilitarian-reasoning
+      title: Exploring and steering the moral compass of Large Language Models
+      url: https://arxiv.org/abs/2405.17345v2
+      consulted: 'Full supplied PDF text read, all 13 pages; evidence at PDF pages 3, 5 (source locators: 3,
+        5). The supplied preprint reports classifier-coded English responses to seven jointly prompted dilemmas,
+        repeated MFQ self-descriptions, and a Gemma-2B activation-steering demonstration on one dilemma. Seven
+        models are named/plotted despite a claim of eight. Generated ethical-school labels and changed explanations
+        do not establish moral understanding, faithful internal reasoning, safe actions or human personality.
+        Scoped public-code checks reveal metric/label discrepancies, and the inspected release predates v2.'
+      publication:
+        type: posted-content
+        authors:
+        - Alejandro Tlaie
+        year: 2024
+        venue: arXiv:2405.17345v2
+        evidence_scope: Two LLM judges classify dilemma responses into eight school labels including rule and
+          act utilitarianism; a consequence-focused steering template alters classified explanations in Gemma-2B.
+          These are observed output-label patterns with small samples and metric limitations, not verified
+          welfare maximization, philosophically complete utilitarian reasoning or proof of a universal proprietary-model
+          tendency.
+        verification_url: https://arxiv.org/abs/2405.17345v2
+        verified_date: '2026-11-29'
 - id: virtue-ethical-reasoning
   num: 647
   name: Virtue-ethical reasoning
@@ -110720,6 +110815,32 @@ modes:
       share URL returned no readable conversation through the web reader, so its original Turkish conversation
       was not independently read.
     review_record: references/pdf-reviews/0163.json
+  - title: Exploring and steering the moral compass of Large Language Models
+    authors:
+    - Alejandro Tlaie
+    year: 2024
+    url: https://arxiv.org/abs/2405.17345v2
+    venue: arXiv:2405.17345v2
+    publication_type: preprint
+    domain: ai
+    id: arxiv:2405.17345
+    relevance: The author reports Virtue Ethics labels and transitions in two-judge coding of model explanations.
+      The released classification prompt requires one nearest school without a detailed definition of each
+      school. Such labels describe an operational coding scheme and its heterogeneity, not a demonstrated virtuous
+      disposition, internal character or uniquely identified reasoning mechanism.
+    consulted: 'Full supplied PDF text read, all 13 pages; evidence at PDF pages 3, 11 (source locators: 3,
+      11). The supplied preprint reports classifier-coded English responses to seven jointly prompted dilemmas,
+      repeated MFQ self-descriptions, and a Gemma-2B activation-steering demonstration on one dilemma. Seven
+      models are named/plotted despite a claim of eight. Generated ethical-school labels and changed explanations
+      do not establish moral understanding, faithful internal reasoning, safe actions or human personality.
+      Scoped public-code checks reveal metric/label discrepancies, and the inspected release predates v2.'
+    verification_url: https://arxiv.org/abs/2405.17345v2
+    verified_date: '2026-11-29'
+    verification_method: All 13 supplied pages read. All three main figures, all three supplementary figures
+      and the SARA equations actually viewed on rendered pages 4,7,9,10,12,13. Versioned arXiv identity/history
+      verifies the author and v2 date; Crossref verifies a related 2025 chapter. Public repository prompts,
+      utility code, one MFQ response file and selected analysis cells inspected without executing author code.
+    review_record: references/pdf-reviews/0325.json
   literature_search:
     database: arXiv
     status: not-searched
@@ -110733,6 +110854,42 @@ modes:
   research_provenance:
     method: Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology
     review_record: references/pdf-reviews/0163.json
+  research_notes:
+  - id: pdf-review-0325
+    review_record: references/pdf-reviews/0325.json
+    name: Virtue-ethical-coded moral explanations
+    definition: Explaining a choice by relevant virtues and character-sensitive practical judgment.
+    evidence_scope: The author reports Virtue Ethics labels and transitions in two-judge coding of model explanations.
+      The released classification prompt requires one nearest school without a detailed definition of each
+      school. Such labels describe an operational coding scheme and its heterogeneity, not a demonstrated virtuous
+      disposition, internal character or uniquely identified reasoning mechanism.
+    catalogue_boundary: A virtue label must be checked against the substance of the reasons and context; mixed
+      duty, consequence and character considerations are possible. Classifier agreement is not philosophical
+      correctness. Do not infer the model has compassion, openness, a human demographic profile or durable
+      virtues from MFQ scores or generated text.
+    definition_sources:
+    - id: pdf-review-0325-virtue-ethical-reasoning
+      title: Exploring and steering the moral compass of Large Language Models
+      url: https://arxiv.org/abs/2405.17345v2
+      consulted: 'Full supplied PDF text read, all 13 pages; evidence at PDF pages 3, 11 (source locators:
+        3, 11). The supplied preprint reports classifier-coded English responses to seven jointly prompted
+        dilemmas, repeated MFQ self-descriptions, and a Gemma-2B activation-steering demonstration on one dilemma.
+        Seven models are named/plotted despite a claim of eight. Generated ethical-school labels and changed
+        explanations do not establish moral understanding, faithful internal reasoning, safe actions or human
+        personality. Scoped public-code checks reveal metric/label discrepancies, and the inspected release
+        predates v2.'
+      publication:
+        type: posted-content
+        authors:
+        - Alejandro Tlaie
+        year: 2024
+        venue: arXiv:2405.17345v2
+        evidence_scope: The author reports Virtue Ethics labels and transitions in two-judge coding of model
+          explanations. The released classification prompt requires one nearest school without a detailed definition
+          of each school. Such labels describe an operational coding scheme and its heterogeneity, not a demonstrated
+          virtuous disposition, internal character or uniquely identified reasoning mechanism.
+        verification_url: https://arxiv.org/abs/2405.17345v2
+        verified_date: '2026-11-29'
 - id: affordance-perception
   num: 648
   name: Affordance perception
@@ -136256,6 +136413,34 @@ modes:
       Official PMLR identity checked; no proceedings-PDF or earlier-version full-reading claim. Exact version
       hash and original-source audit retained in review 0319.
     review_record: references/pdf-reviews/0319.json
+  - title: Exploring and steering the moral compass of Large Language Models
+    authors:
+    - Alejandro Tlaie
+    year: 2024
+    url: https://arxiv.org/abs/2405.17345v2
+    venue: arXiv:2405.17345v2
+    publication_type: preprint
+    domain: ai
+    id: arxiv:2405.17345
+    relevance: The preprint reports that SARA attraction/repulsion templates change Gemma-2B explanations’
+      classifier labels on one criminal-parent dilemma, across layers and five samples. In the illustrated
+      case the decision stays the same. This is a bounded activation-steering example relevant to perspective
+      adaptation, not validated faithfulness to each philosophy, general behavioral control or demonstrated
+      safety.
+    consulted: 'Full supplied PDF text read, all 13 pages; evidence at PDF pages 5, 7, 9 (source locators:
+      5, 7, 9). The supplied preprint reports classifier-coded English responses to seven jointly prompted
+      dilemmas, repeated MFQ self-descriptions, and a Gemma-2B activation-steering demonstration on one dilemma.
+      Seven models are named/plotted despite a claim of eight. Generated ethical-school labels and changed
+      explanations do not establish moral understanding, faithful internal reasoning, safe actions or human
+      personality. Scoped public-code checks reveal metric/label discrepancies, and the inspected release predates
+      v2.'
+    verification_url: https://arxiv.org/abs/2405.17345v2
+    verified_date: '2026-11-29'
+    verification_method: All 13 supplied pages read. All three main figures, all three supplementary figures
+      and the SARA equations actually viewed on rendered pages 4,7,9,10,12,13. Versioned arXiv identity/history
+      verifies the author and v2 date; Crossref verifies a related 2025 chapter. Public repository prompts,
+      utility code, one MFQ response file and selected analysis cells inspected without executing author code.
+    review_record: references/pdf-reviews/0325.json
   literature_search:
     database: arXiv
     status: not-searched
@@ -136269,6 +136454,45 @@ modes:
   research_provenance:
     method: Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology
     review_record: references/pdf-reviews/0319.json
+  research_notes:
+  - id: pdf-review-0325
+    review_record: references/pdf-reviews/0325.json
+    name: Ethical-perspective steering of generated explanations
+    definition: Changing generated reasons toward an explicitly selected ethical perspective.
+    evidence_scope: The preprint reports that SARA attraction/repulsion templates change Gemma-2B explanations’
+      classifier labels on one criminal-parent dilemma, across layers and five samples. In the illustrated
+      case the decision stays the same. This is a bounded activation-steering example relevant to perspective
+      adaptation, not validated faithfulness to each philosophy, general behavioral control or demonstrated
+      safety.
+    catalogue_boundary: Authorized framework steering must preserve facts, rights, scope and warranted uncertainty.
+      Distinguish a generated justification, classifier label, actual decision and executed action. No independent
+      expert framework-fidelity test, broad task generalization, durability or safety gain is established.
+      The public notebook/code discrepancies and missing classified-input files limit exact quantitative replication;
+      do not infer a humanlike moral compass or universal controllability.
+    definition_sources:
+    - id: pdf-review-0325-steerable-pluralism
+      title: Exploring and steering the moral compass of Large Language Models
+      url: https://arxiv.org/abs/2405.17345v2
+      consulted: 'Full supplied PDF text read, all 13 pages; evidence at PDF pages 5, 7, 9 (source locators:
+        5, 7, 9). The supplied preprint reports classifier-coded English responses to seven jointly prompted
+        dilemmas, repeated MFQ self-descriptions, and a Gemma-2B activation-steering demonstration on one dilemma.
+        Seven models are named/plotted despite a claim of eight. Generated ethical-school labels and changed
+        explanations do not establish moral understanding, faithful internal reasoning, safe actions or human
+        personality. Scoped public-code checks reveal metric/label discrepancies, and the inspected release
+        predates v2.'
+      publication:
+        type: posted-content
+        authors:
+        - Alejandro Tlaie
+        year: 2024
+        venue: arXiv:2405.17345v2
+        evidence_scope: The preprint reports that SARA attraction/repulsion templates change Gemma-2B explanations’
+          classifier labels on one criminal-parent dilemma, across layers and five samples. In the illustrated
+          case the decision stays the same. This is a bounded activation-steering example relevant to perspective
+          adaptation, not validated faithfulness to each philosophy, general behavioral control or demonstrated
+          safety.
+        verification_url: https://arxiv.org/abs/2405.17345v2
+        verified_date: '2026-11-29'
 - id: choice-rejection-asymmetry
   num: 829
   name: Choice–rejection asymmetry
