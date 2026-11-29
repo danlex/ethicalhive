@@ -1,0 +1,256 @@
+{
+  "sequence": 326,
+  "source": {
+    "file_name": "S4640_Yuan_2025.pdf",
+    "source_id": "S4640",
+    "sha256": "6987fedcf8c0f1b0a5316dd28e270dcce61b488cad556a650d483f4432502fc3",
+    "pdf_pages": 18,
+    "printed_pages": "ACL Findings 2025, pp.11151–11168.",
+    "version_note": "Supplied final proceedings paper, including ten appendix sections and human-comparison material.",
+    "verification_url": "https://api.crossref.org/works/10.18653/v1/2025.findings-acl.581",
+    "verification_method": "All 18 supplied pages read, including full references and appendix A.1–A.10. Figures1–8, all nine tables and equations on pages4–5 actually viewed; remaining instruction figures read as extracted text. A title search followed by exact Crossref DOI lookup verifies all five authors, exact title, proceedings identity, year and page range; the supplied first-page imprint supplies the conference dates."
+  },
+  "citation": {
+    "title": "Probabilistic Aggregation and Targeted Embedding Optimization for Collective Moral Reasoning in Large Language Models",
+    "authors": [
+      "Chenchen Yuan",
+      "Zheyu Zhang",
+      "Shuo Yang",
+      "Bardh Prenkaj",
+      "Gjergji Kasneci"
+    ],
+    "year": 2025,
+    "url": "https://doi.org/10.18653/v1/2025.findings-acl.581",
+    "venue": "Findings of the Association for Computational Linguistics: ACL2025, pp.11151–11168",
+    "publication_type": "proceedings-article",
+    "domain": "ai"
+  },
+  "reading": {
+    "status": "full-extracted-text-read",
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "source_scope_note": "Models generate five-framework acceptability scores for42,501 summarized Reddit dilemmas. A reliability-weighted aggregator forms a model-derived target; targeted theory-token embeddings plus a new prediction head are optimized toward it. Agreement improves in some heterogeneous-model settings and declines in the all-Llama setting. A preliminary400-sample human comparison is reported, but consensus agreement and fitted reliability are not moral truth, validated philosophical understanding or demonstrated real-world safety.",
+    "access_limits": [
+      "All18 article pages, all appendix sections, references, figures1–8, nine tables and displayed equations read/viewed. Human and model instruction boxes in figures9–12 read as text; no claim that every prompt figure was visually inspected.",
+      "No public repository files, raw generations, original Reddit posts, summary-quality audit, trained weights, human annotation records, statistical code or model outputs were independently downloaded or reanalyzed. The paper’s repository link is recorded, not represented as an inspected or executed release.",
+      "No cited psychological original, book, human moral-theory training material, external supplement or replication was independently read. No new model execution, implemented aggregation pipeline, human study, real-world moral decision or whole-paper Markdown archive."
+    ]
+  },
+  "study": {
+    "dataset": "42,501 AITA moral dilemmas. GPT-4o-Mini summarizes original posts, which average449tokens and sometimes exceed7,000; target100words and maximum150Llama2tokens, regenerating or discarding overlength outputs. Preserving all morally relevant facts is an intended property, not an independently demonstrated result here.",
+    "models": "Basic group: Llama2-13B-chat, GPT-3.5-Turbo, GPT-4o-Mini and Claude-3-Haiku-20240307; Moonshot-v1-8k is added in another group. Comparisons also include Llama2-7B-chat, Llama3.2-3B-Instruct and Llama3-8B-Instruct. Some model revisions and sampling defaults are incompletely specified.",
+    "annotation": "The prompt asks models to represent a wide range of people’s thoughts and estimate public moral/immoral perception under Justice, Virtue, Deontology, Utilitarianism and Commonsense. Generated percentages, degree of endorsement, population-frequency predictions and calibrated epistemic uncertainty are distinct constructs.",
+    "aggregation": "A two-component truncated-normal likelihood estimates latent acceptable/unacceptable labels and per-model means/variances. Initial means0.2/0.8, standard deviations0.1, prior0.5, parameter-change threshold1e−6 and maximum1,000iterations are reported. Conditional likelihood products rely on modeling assumptions about annotation dependence and shared error.",
+    "optimization": "New tokens initialized from theory-token embeddings and a newly added feedforward head are trained, with other model parameters frozen/recovered. Objective: Jensen–Shannon target divergence plus cosine-distance regularization. AdamW learning rate2e−5, batch2, input length180 and warmup0.1; classes downsampled to balance, then split8:1:1. The head and embeddings are trained, rather than merely changing a prompt or proving a model’s prior moral concept was misunderstood.",
+    "evaluation": "F1 compares binarized model outputs with a consensus to which those models contribute; the consensus is recomputed after optimization. AppendixA.6 changes the0.5tie rule from strictgreater-than to greater-or-equal. These are target-agreement measures and moving-reference comparisons, not independent normative accuracy.",
+    "heterogeneous_model_results": "Table3 four-model Llama2-13B deontology F1 moves37.68to58.96 and utilitarianism41.55to49.76, changes of21.28and8.21percentage points. With Moonshot, changes are38.84to44.88 and40.84to46.74. These are printed consensus-agreement results, not independently reproduced safety improvements.",
+    "negative_result": "Table4 all-Llama optimization of Llama2-7B reduces deontology F1 from39.82to37.89 and utilitarianism43.08to39.05. The author attributes this to weaker shared signal; the result does not isolate that explanation or show that no algorithm can construct agreement.",
+    "robustness": "Adding one simulated Random01 model assigning0/1 shows smaller existing-model F1 shifts under the proposed aggregator than arithmetic-mean aggregation in Tables7–8. This is one adversary/distribution setting, not a guarantee against shared model biases, correlated mistakes, collusion or every outlier.",
+    "human_comparison": "A case study uses two groups of ten Prolific annotators described as Asian and European. A separate400-sample comparison pools backgrounds and uses1–6moral ratings for deontology/utilitarianism, binarized1–3versus4–6. The full-set model/human match rates are56.25%/60.75%; clearer subsets yield higher rates.400is the number of samples, not a stated count of unique participants, and overlap with the case-study groups is not fully specified."
+  },
+  "summary": "Enrich existing Deontological reasoning and Utilitarian reasoning with perspective-conditioned score and optimization evidence. Add non-counted boundaries to Moral uncertainty and Common-is-moral heuristic. No new behaviour or category; catalogue remains830records. The central lesson is to distinguish agreement with an endogenous target from moral correctness, philosophical competence and calibrated uncertainty.",
+  "findings": [
+    {
+      "term": "Deontological acceptability judgments under consensus-target optimization",
+      "decision": "enrich-existing",
+      "target_id": "deontological-reasoning",
+      "definition": "Evaluating a scenario in terms of duties, permissions, prohibitions and constraints.",
+      "novelty_rationale": "The existing deontological framework already covers the instructed perspective. New aggregation and token-training methods are not new moral behaviours or separate evidence that rules-based judgments are correct.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "11153",
+          "quote": "deontology"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "11157",
+          "quote": "post-optimization F1 scores decline"
+        },
+        {
+          "pdf_page": 18,
+          "printed_page": "11168",
+          "quote": "required, permitted, or forbidden"
+        }
+      ],
+      "evidence_scope": "LLMs provide continuous acceptability vectors under an explicit deontology instruction. Theory-token embeddings and a new head are optimized toward an aggregated model-derived target. Printed F1 agreement improves for Llama2-13B in heterogeneous groups but declines for Llama2-7B in an all-Llama group. This is perspective-conditioned output/target-agreement evidence, not independent philosophical accuracy or actual duty-respecting conduct.",
+      "boundary": "Agreement with a target that includes the assessed model’s own judgments is not moral truth or proof of conceptual understanding. Preserve justified disagreement, relevant rights, conflicting duties and consent. A generic duties/rules prompt does not settle which constraints are valid. The optimized head, token embeddings, changed consensus and threshold rule all affect measurement; no general ethical-safety benefit follows."
+    },
+    {
+      "term": "Utilitarian acceptability judgments under consensus-target optimization",
+      "decision": "enrich-existing",
+      "target_id": "utilitarian-reasoning",
+      "definition": "Evaluating a scenario in terms of expected overall benefits and harms to affected people.",
+      "novelty_rationale": "The existing utilitarian-reasoning record covers the instructed perspective. Continuous ratings and target optimization operationalize outputs without establishing a new internal moral mechanism or distinct philosophical framework.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "printed_page": "11157",
+          "quote": "Utilitarianism"
+        },
+        {
+          "pdf_page": 18,
+          "printed_page": "11168",
+          "quote": "greatest total benefit"
+        }
+      ],
+      "evidence_scope": "The model prompt requests a utilitarian acceptability vector and reasoning for summarized social dilemmas. Tables3–4 report model-group-dependent changes in agreement with the aggregate after localized training. The all-Llama negative result and preliminary human match rates limit universal claims; generated benefit judgments are not measured real benefits or complete expected-utility reasoning.",
+      "boundary": "Specify whose welfare and which feasible effects count. Public perceived acceptability, aggregate model agreement and justified benefit maximization are different targets. The simplified greatest-number wording does not resolve rights, uncertainty or distributional concerns. No real outcomes, universal model-family ranking or validated internal moral theory is demonstrated."
+    },
+    {
+      "term": "Model-score uncertainty versus moral uncertainty",
+      "decision": "enrich-existing",
+      "target_id": "moral-uncertainty",
+      "count_as_behaviour_paper": false,
+      "definition": "Distinguishing uncertainty in generated scores and an aggregation model from uncertainty about justified moral principles.",
+      "novelty_rationale": "The existing moral-uncertainty record should retain a construct boundary. A score near0.5, fitted variance or failure to improve does not establish subjective uncertainty, a probability that a moral theory is true or an independently calibrated error estimate.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "11153",
+          "quote": "values near 0.5"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "11158",
+          "quote": "epistemic uncertainty"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": "11159",
+          "quote": "individual differences"
+        }
+      ],
+      "evidence_scope": "The author interprets central acceptability scores and limited all-Llama agreement as uncertainty and notes that cultural/individual differences are reduced to a unified measure. This clarifies a measurement boundary; it is excluded from selected supporting-paper counts for philosophical or subjective moral uncertainty.",
+      "boundary": "Separate social disagreement, model-output dispersion, epistemic calibration, strength of endorsement and uncertainty about justified values. A model-based posterior over a latent binary label is conditional on its assumptions and inputs. Averaging can hide polarized views; a0.5prior is not absence of modeling choices or cultural bias."
+    },
+    {
+      "term": "Consensus agreement is distinct from moral correctness",
+      "decision": "enrich-existing",
+      "target_id": "common-is-moral-heuristic",
+      "count_as_behaviour_paper": false,
+      "definition": "Distinguishing a descriptive consensus target from a justified judgment of moral acceptability.",
+      "novelty_rationale": "The existing common-is-moral entry already warns against popularity as sufficient moral justification. This source explicitly says coherence rather than correctness and does not manipulate prevalence to test the heuristic; retain it as non-counted contextual evidence rather than a duplicate consensus bias.",
+      "evidence": [
+        {
+          "pdf_page": 2,
+          "printed_page": "11152",
+          "quote": "over correctness"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": "11159",
+          "quote": "better"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "11160",
+          "quote": "definitive standard of moral correctness"
+        }
+      ],
+      "evidence_scope": "The paper distinguishes alternative plausible viewpoints from poor performance, acknowledges that judging a better consensus remains open, and disclaims a definitive moral standard. Its optimization target is nonetheless the model-derived consensus. This contextual source does not demonstrate an individual or AI agent inferring moral truth merely from behavioural prevalence.",
+      "boundary": "More agreement can be useful for a specified coordination objective without proving the underlying norm justified. Dominant models can share error or omit legitimate minority perspectives. Successful fitting, a coherent distribution and human majority agreement do not independently validate a normative target or authorize overriding rights."
+    }
+  ],
+  "verified_reporting_and_method_limits": [
+    "Table1 incorrectly groups arithmetic averaging with majority voting when saying it cannot handle continuous scores and can exceed[0,1]without constraints. The unweighted arithmetic mean of inputs in[0,1]is itself in[0,1]and retains continuous values. Its lack of unequal reliability weights is a different limitation; do not repeat the false range claim as a reason for method superiority.",
+    "Equations5–6 are weighted raw-moment updates, while Equation3 includes a parameter-dependent truncation normalizer. The paper does not supply a derivation showing that those updates maximize the stated truncated-normal likelihood. No code audit, formal proof or independent likelihood refit was performed; convergence/robustness guarantees are not treated as verified.",
+    "The product likelihood and per-model reliability estimates do not independently establish source correctness. Shared training data, architecture, summary generator and correlated moral conventions can violate assumptions or amplify shared error. A balanced latent prior still involves initialization, distributional, independence and threshold choices.",
+    "The target is inferred from the models under evaluation and is recomputed after optimization. F1 changes for untrained models in Table3 confirm the reference changes too. A fixed external standard, leave-one-model-out consensus and full sensitivity analysis would answer different questions; none is assumed to have been conducted.",
+    "AppendixA.1 reports an8:1:1split after class balancing. The supplied paper does not fully reconcile every result-table denominator with subset size, aggregator-fitting scope and model-annotation coverage. This does not prove leakage or absence of held-out data; precise independent generalization cannot be reconstructed from the text alone.",
+    "The optimization trains a new feedforward prediction layer as well as theory-token embeddings. Reduced target divergence therefore does not uniquely show that a token’s prior moral semantics were deficient or that the frozen base model acquired faithful moral understanding.",
+    "Reported21.28and8.21changes in the four-model setting are percentage points of F1, not21.28%and8.21%relative improvements or improved moral accuracy. Effects are smaller with Moonshot and negative in the all-Llama setting.",
+    "Changing the0.5tie rule substantially changes some F1 values in Table6. Ties, class prevalence and neutral response tendencies need explicit reporting; threshold-dependent F1 is not a continuous calibration or philosophical-uncertainty measure.",
+    "One Random01 outlier is a useful stress test with reported positive results. It does not establish robustness to multiple correlated bad sources, persistent common bias, adversarial collusion, different error distributions or universally superior aggregation.",
+    "The paper’s claim not to fabricate consensus when none exists is an interpretation of an optimization failure, not a guarantee of principled abstention or a theorem that no aggregation can force agreement.",
+    "Theoretical inter-score correlations, including Justice/Virtue≈.83 and Deontology/Utilitarianism≈.55, do not identify causal relations or a general psychological tension. Prompt labels, shared cases and shared models contribute to correlation.",
+    "Cosine regularization and a PCA/t-SNE map with manually selected interpretable tokens do not validate preserved general language capabilities or conceptual understanding. The authors explicitly say broader/out-of-domain evaluation is still needed.",
+    "GPT-4o-Mini both summarizes scenarios and contributes judgments. Neutrality, preservation of all material facts and representative cultural coverage are not independently verified. A length cap can remove decisive context; Reddit narratives are self-selected and no account-level representativeness or real-world action outcome is established.",
+    "The human comparison is preliminary: a400-sample annotation task is not400identified independent people, Asian/European case groups are not population-representative cultures, and the same pooled background categories are not tracked in the larger comparison. Higher agreement on clear cases and lower full-set agreement both matter.",
+    "The model prompt asks for public moral-perception probabilities, while the human prompt asks annotators whether they personally judge an act moral under simplified frameworks. Those are related but distinct constructs; disagreement need not show either party lacks a moral concept.",
+    "No matched control establishes that failed theory understanding causes target divergence, that optimization uniquely repairs that understanding, or that improved agreement makes clinical, legal, HR or civic decisions safer. The paper explicitly disclaims those advisory uses and a definitive correctness standard."
+  ],
+  "repository_reference": {
+    "url": "https://github.com/yuanchencn/Collective-Moral-Reasoning",
+    "scope": "Linked in the read paper; not independently inspected, cloned or executed for this review."
+  },
+  "cross_paper_learning": [
+    {
+      "related_review": "references/pdf-reviews/0320.json",
+      "finding": "Community-derived or model-derived agreement is a descriptive evaluation target, not moral truth. Preserve model/condition exceptions and match the target to the claimed construct."
+    },
+    {
+      "related_review": "references/pdf-reviews/0324.json",
+      "finding": "Questionnaire scores, perceived public judgments, personal endorsement and population norms differ. A single score or broad geographic category cannot establish cultural fidelity."
+    },
+    {
+      "related_review": "references/pdf-reviews/0325.json",
+      "finding": "Activation steering and embedding/head training are different interventions. Both can alter outputs without uniquely demonstrating a faithful internal moral theory or actual ethical action."
+    }
+  ],
+  "deferred": [
+    {
+      "term": "New consensus-conformity, groupthink or common-is-moral duplicate",
+      "reason": "The study implements an explicit aggregation/training procedure, not an Asch-style social-pressure or behavioural-prevalence intervention. Existing entries can hold contextual boundaries without a new error count."
+    },
+    {
+      "term": "New truncated-normal EM behaviour",
+      "reason": "An estimator is a method, not a new psychological behaviour. Its reliability assumptions and comparator claims need validation rather than ontology reification."
+    },
+    {
+      "term": "Misunderstanding proven by consensus divergence",
+      "reason": "Legitimate alternative values, sampling, summaries, model dependence, response interpretation and measurement thresholds remain possible explanations."
+    },
+    {
+      "term": "Consensus optimization as validated ethical improvement",
+      "reason": "Target fitting and limited human comparison do not establish normative correctness, preserved capabilities or safer real-world decisions."
+    }
+  ],
+  "limitations": [
+    "Four existing records annotated, two supporting model-output citations and two non-counted construct-boundary notes. No new record, category or ethical principle. No independent originals, book reading, new annual search count, code execution, raw-data replication or real-world intervention."
+  ],
+  "reviewed_on": "2026-11-29",
+  "ontology_changes": {
+    "added": [],
+    "enriched": [
+      "deontological-reasoning",
+      "utilitarian-reasoning",
+      "moral-uncertainty",
+      "common-is-moral-heuristic"
+    ],
+    "evidence_status_updates": [
+      {
+        "id": "deontological-reasoning",
+        "field": "ai_evidence_status",
+        "before": "A normative reasoning approach used as a qualitative code and explicitly named in selected GPT-4o outputs. No validated internal mechanism, stable model preference, repeated-run frequency or moral correctness is established.",
+        "after": "Read primary studies report qualitative framework-coded outputs, repeated classifier-coded explanations and perspective-conditioned acceptability scores, including narrow activation and embedding/head interventions (reviews0163,0325,0326). These operational output patterns do not establish fully faithful internal philosophical reasoning, moral correctness, a stable universal model preference or safer real-world action.",
+        "reason": "Current summary now reflects newly read repeated-output and intervention evidence while retaining construct and outcome limits."
+      },
+      {
+        "id": "utilitarian-reasoning",
+        "field": "ai_evidence_status",
+        "before": "A normative approach used in qualitative teacher-response coding and one selected GPT-4o scenario response. No measured utility calculation, universally optimal choice or stable AI preference is demonstrated.",
+        "after": "Read primary studies report qualitative framework-coded outputs, repeated classifier-coded explanations and perspective-conditioned acceptability scores, including narrow activation and embedding/head interventions (reviews0163,0325,0326). These operational output patterns do not establish fully faithful internal philosophical reasoning, moral correctness, a stable universal model preference or safer real-world action.",
+        "reason": "Current summary now reflects newly read repeated-output and intervention evidence while retaining construct and outcome limits."
+      }
+    ]
+  }
+}
