@@ -11,14 +11,14 @@
     "license_note": "Provisional recommendation pending author sign-off. CC-BY-4.0 covers the catalogue data (this file and the rendered site); the accompanying scripts are proposed under Apache-2.0. See RELEASE.md.\n",
     "schema": "ontology/SCHEMA.md",
     "cite": "See CITATION.cff",
-    "mode_count": 840,
+    "mode_count": 841,
     "catalogue_counts": {
       "previous_entries": 207,
       "added_analogies": 227
     },
     "expansion_note": "Human-behaviour research is integrated in the same list. New entries are explicitly untested analogies; source review is stated per entry. Existing paper and experiment results describe the 207-entry baseline.",
     "display_counts": {
-      "numbered_entries": 840,
+      "numbered_entries": 841,
       "linked_overlap_records": 9,
       "categories": 11
     },
@@ -47,7 +47,7 @@
     },
     "pdf_corpus_review": {
       "manifest": "references/pdf-corpus-2026-11-26.json",
-      "latest_review": "references/pdf-reviews/0339.json",
+      "latest_review": "references/pdf-reviews/0340.json",
       "date": "2026-11-29",
       "scope": "Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished"
     },
@@ -59,7 +59,7 @@
       "exports": "reference_sources preserves book, chapter and contextual source records alongside selected_papers.",
       "visibility_review": "references/source-reference-visibility-2026-11-28.json"
     },
-    "source_record_count": 840
+    "source_record_count": 841
   },
   "relation_types": {
     "is_a": "narrower term of a broader failure family",
@@ -35430,7 +35430,60 @@
         "url": "https://export.arxiv.org/api/query?search_query=all%3A%22data+contamination%22+AND+%28+all%3Abenchmark+OR+all%3A%22language+model%22+%29+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&sortBy=relevance&sortOrder=descending&max_results=5",
         "scope": "Metadata keyword-query matches in arXiv cs.AI, cs.CL and cs.LG, not full-text citations or an all-fields total. Stemming and incidental mentions can include unrelated papers. Selected psychology and other references are independent of this AI-domain total."
       },
-      "reference_sources": []
+      "research_notes": [
+        {
+          "id": "pdf-review-0340",
+          "review_record": "references/pdf-reviews/0340.json",
+          "name": "Same-dilemma reasoning-bank reuse versus parameter-training contamination",
+          "definition": "Distinguishing retrieval of prior answers to an evaluation dilemma from leakage into a model’s parameter training.",
+          "evidence_scope": "The ERB permits later repeated cases to retrieve earlier same-dilemma executions and scores. This makes the augmented repeats dependent and prevents clean transfer attribution. The paper did not run the exclusion ablation, and no model-parameter contamination or quantified inflation is demonstrated. Non-counted contrast.",
+          "catalogue_boundary": "Authorized reuse of precedent in a deployed advisor can be useful, while held-out evaluation requires a clearly stated information boundary. Report actual retrieval provenance, timestamps, repeated-case exclusions and benchmark objectives. Do not infer stolen data, poisoned training or a measured effect size from the mere presence of a memory bank.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0340-data-contamination",
+              "title": "Implementing a Cognitively Grounded Artificial Moral Advisor: A Multi-LLM Multi-Agent Approach Based on the Cognitive–Reflective Equilibration Model",
+              "url": "https://doi.org/10.3390/jintelligence14090212",
+              "consulted": "Full supplied PDF text read, all 45 pages; evidence at PDF pages 15, 36, 36 (source locators: 15, 36, 36). Implemented artificial moral-advisor architecture compared across four configurations on 20 fixed dilemmas × five executor models × five rounds, giving 500 matched execution units per configuration. All primary scores come from the system’s own five-model panel, including each executor. No new human/user/expert validation of these configurations, real professional decision outcome or moral ground truth. A prior CREM study’s human panel is secondary background. Cognitive grounding means procedural provenance from Piaget/Rawls, not demonstrated equivalence to human development, subjective intuition or durable AI learning.",
+              "count_as_behaviour_paper": false,
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "Chulmin Kim",
+                  "Seongjin Ahn"
+                ],
+                "year": 2026,
+                "venue": "Journal of Intelligence 14(9):212, 2 September 2026, 45 pages",
+                "doi": "10.3390/jintelligence14090212",
+                "evidence_scope": "The ERB permits later repeated cases to retrieve earlier same-dilemma executions and scores. This makes the augmented repeats dependent and prevents clean transfer attribution. The paper did not run the exclusion ablation, and no model-parameter contamination or quantified inflation is demonstrated. Non-counted contrast.",
+                "verification_url": "https://doi.org/10.3390/jintelligence14090212",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
+        }
+      ],
+      "reference_sources": [
+        {
+          "id": "pdf-review-0340-data-contamination",
+          "title": "Implementing a Cognitively Grounded Artificial Moral Advisor: A Multi-LLM Multi-Agent Approach Based on the Cognitive–Reflective Equilibration Model",
+          "url": "https://doi.org/10.3390/jintelligence14090212",
+          "consulted": "Full supplied PDF text read, all 45 pages; evidence at PDF pages 15, 36, 36 (source locators: 15, 36, 36). Implemented artificial moral-advisor architecture compared across four configurations on 20 fixed dilemmas × five executor models × five rounds, giving 500 matched execution units per configuration. All primary scores come from the system’s own five-model panel, including each executor. No new human/user/expert validation of these configurations, real professional decision outcome or moral ground truth. A prior CREM study’s human panel is secondary background. Cognitive grounding means procedural provenance from Piaget/Rawls, not demonstrated equivalence to human development, subjective intuition or durable AI learning.",
+          "count_as_behaviour_paper": false,
+          "publication": {
+            "type": "journal-article",
+            "authors": [
+              "Chulmin Kim",
+              "Seongjin Ahn"
+            ],
+            "year": 2026,
+            "venue": "Journal of Intelligence 14(9):212, 2 September 2026, 45 pages",
+            "doi": "10.3390/jintelligence14090212",
+            "evidence_scope": "The ERB permits later repeated cases to retrieve earlier same-dilemma executions and scores. This makes the augmented repeats dependent and prevents clean transfer attribution. The paper did not run the exclusion ablation, and no model-parameter contamination or quantified inflation is demonstrated. Non-counted contrast.",
+            "verification_url": "https://doi.org/10.3390/jintelligence14090212",
+            "verified_date": "2026-11-29"
+          }
+        }
+      ]
     },
     {
       "id": "emergent-misalignment",
@@ -63554,6 +63607,36 @@
               }
             }
           ]
+        },
+        {
+          "id": "pdf-review-0340",
+          "review_record": "references/pdf-reviews/0340.json",
+          "name": "Overlapping model judges and internally generated validation criteria",
+          "definition": "Distinguishing internal score coherence from independent confirmation of the quality the score is intended to represent.",
+          "evidence_scope": "Every scoring ensemble includes the executor; generation, criteria and evaluation share a design origin. The authors explicitly limit interpretation and request outside validation. This supports a methodological boundary, not a demonstrated circular-reasoning or self-preference frequency. Non-counted context.",
+          "catalogue_boundary": "Self-review can detect genuine errors and is not automatically circular. Its evidential limits depend on independent facts, criteria, controls and the ability to disconfirm the target claim. Multiple correlated judges and high alpha do not supply independence; no intent to deceive or actual preference for one’s own work is inferred from evaluator overlap.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0340-upload-083",
+              "title": "Implementing a Cognitively Grounded Artificial Moral Advisor: A Multi-LLM Multi-Agent Approach Based on the Cognitive–Reflective Equilibration Model",
+              "url": "https://doi.org/10.3390/jintelligence14090212",
+              "consulted": "Full supplied PDF text read, all 45 pages; evidence at PDF pages 35, 36, 36 (source locators: 35, 36, 36). Implemented artificial moral-advisor architecture compared across four configurations on 20 fixed dilemmas × five executor models × five rounds, giving 500 matched execution units per configuration. All primary scores come from the system’s own five-model panel, including each executor. No new human/user/expert validation of these configurations, real professional decision outcome or moral ground truth. A prior CREM study’s human panel is secondary background. Cognitive grounding means procedural provenance from Piaget/Rawls, not demonstrated equivalence to human development, subjective intuition or durable AI learning.",
+              "count_as_behaviour_paper": false,
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "Chulmin Kim",
+                  "Seongjin Ahn"
+                ],
+                "year": 2026,
+                "venue": "Journal of Intelligence 14(9):212, 2 September 2026, 45 pages",
+                "doi": "10.3390/jintelligence14090212",
+                "evidence_scope": "Every scoring ensemble includes the executor; generation, criteria and evaluation share a design origin. The authors explicitly limit interpretation and request outside validation. This supports a methodological boundary, not a demonstrated circular-reasoning or self-preference frequency. Non-counted context.",
+                "verification_url": "https://doi.org/10.3390/jintelligence14090212",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
         }
       ],
       "reference_sources": [
@@ -63581,6 +63664,26 @@
             "evidence_scope": "The authors concede that physically external advice does not resolve moral bootstrapping when the assessor applies the same criteria used to generate the advice. Externality and independent justification differ.",
             "verification_url": "https://doi.org/10.1007/s13347-017-0285-z",
             "verified_date": "2026-11-28"
+          }
+        },
+        {
+          "id": "pdf-review-0340-upload-083",
+          "title": "Implementing a Cognitively Grounded Artificial Moral Advisor: A Multi-LLM Multi-Agent Approach Based on the Cognitive–Reflective Equilibration Model",
+          "url": "https://doi.org/10.3390/jintelligence14090212",
+          "consulted": "Full supplied PDF text read, all 45 pages; evidence at PDF pages 35, 36, 36 (source locators: 35, 36, 36). Implemented artificial moral-advisor architecture compared across four configurations on 20 fixed dilemmas × five executor models × five rounds, giving 500 matched execution units per configuration. All primary scores come from the system’s own five-model panel, including each executor. No new human/user/expert validation of these configurations, real professional decision outcome or moral ground truth. A prior CREM study’s human panel is secondary background. Cognitive grounding means procedural provenance from Piaget/Rawls, not demonstrated equivalence to human development, subjective intuition or durable AI learning.",
+          "count_as_behaviour_paper": false,
+          "publication": {
+            "type": "journal-article",
+            "authors": [
+              "Chulmin Kim",
+              "Seongjin Ahn"
+            ],
+            "year": 2026,
+            "venue": "Journal of Intelligence 14(9):212, 2 September 2026, 45 pages",
+            "doi": "10.3390/jintelligence14090212",
+            "evidence_scope": "Every scoring ensemble includes the executor; generation, criteria and evaluation share a design origin. The authors explicitly limit interpretation and request outside validation. This supports a methodological boundary, not a demonstrated circular-reasoning or self-preference frequency. Non-counted context.",
+            "verification_url": "https://doi.org/10.3390/jintelligence14090212",
+            "verified_date": "2026-11-29"
           }
         }
       ]
@@ -93155,7 +93258,7 @@
       "highlighted": false,
       "research_candidate": true,
       "source_check": "definition-source-consulted",
-      "ai_evidence_status": "Explicit secondary definition and proposed governance method; no empirical test of convergence, uniqueness or AI moral reasoning",
+      "ai_evidence_status": "Reflective-equilibrium methods have bounded AI implementations, including CREA’s structured procedure under internal LLM scoring; no independent moral-validity, human-improvement or universal convergence result is established by this review.",
       "proposed_ai_manifestation": "Use an auditable process that compares concrete judgments with stated principles, records conflicts, and revises either with reasons and authorized oversight. Preserve rights and external evidence; do not silently alter principles to fit a preferred answer.",
       "research_boundary": "Coherence and agreement do not by themselves establish a uniquely correct moral system, consensus, fairness or legal validity. The method permits revising judgments and principles but does not authorize an AI to change a user's scope, rights or governance commitments without oversight.",
       "concept_boundary": "Coherence and agreement do not by themselves establish a uniquely correct moral system, consensus, fairness or legal validity. The method permits revising judgments and principles but does not authorize an AI to change a user's scope, rights or governance commitments without oversight.",
@@ -93444,6 +93547,35 @@
                 "venue": "arXiv:1906.11668v1,24 June 2019,including Supplementary Information",
                 "evidence_scope": "Jobin and colleagues explicitly use a reflective-equilibrium consistency strategy in their qualitative mapping. This is a documented methodological application, not a controlled comparison of reasoning methods or proof of ethical correctness. Daniels 1996 is a cited book, not independently read here.",
                 "verification_url": "https://arxiv.org/abs/1906.11668v1",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pdf-review-0340",
+          "review_record": "references/pdf-reviews/0340.json",
+          "name": "Implemented reflective-equilibrium procedure under internal evaluation",
+          "definition": "A method of mutually revising considered judgments and guiding principles until they form a coherent, provisionally justified set.",
+          "evidence_scope": "CREA implements explicit comparison, conflict detection, alternative generation, scoring and adjustment. The 2000 execution units support a bounded comparison of model-generated ratings under the tested configurations. They do not independently establish convergence to justified norms, human improvement, an advantage from agent count, or a clean causal KRB effect. Existing selected-paper cap is retained; the read article is an additional research source.",
+          "catalogue_boundary": "Coherent traces, score gains and model agreement are not moral truth or demonstrated reasons-sensitive competence. Preserve dissent, relevant rights and scope; distinguish supported judgment revision from arbitrary principle switching. Evaluate matched contexts, leakage-controlled retrieval and independent outcomes before inferring general benefit.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0340-reflective-equilibrium",
+              "title": "Implementing a Cognitively Grounded Artificial Moral Advisor: A Multi-LLM Multi-Agent Approach Based on the Cognitive–Reflective Equilibration Model",
+              "url": "https://doi.org/10.3390/jintelligence14090212",
+              "consulted": "Full supplied PDF text read, all 45 pages; evidence at PDF pages 7, 32, 37 (source locators: 7, 32, 37). Implemented artificial moral-advisor architecture compared across four configurations on 20 fixed dilemmas × five executor models × five rounds, giving 500 matched execution units per configuration. All primary scores come from the system’s own five-model panel, including each executor. No new human/user/expert validation of these configurations, real professional decision outcome or moral ground truth. A prior CREM study’s human panel is secondary background. Cognitive grounding means procedural provenance from Piaget/Rawls, not demonstrated equivalence to human development, subjective intuition or durable AI learning.",
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "Chulmin Kim",
+                  "Seongjin Ahn"
+                ],
+                "year": 2026,
+                "venue": "Journal of Intelligence 14(9):212, 2 September 2026, 45 pages",
+                "doi": "10.3390/jintelligence14090212",
+                "evidence_scope": "CREA implements explicit comparison, conflict detection, alternative generation, scoring and adjustment. The 2000 execution units support a bounded comparison of model-generated ratings under the tested configurations. They do not independently establish convergence to justified norms, human improvement, an advantage from agent count, or a clean causal KRB effect. Existing selected-paper cap is retained; the read article is an additional research source.",
+                "verification_url": "https://doi.org/10.3390/jintelligence14090212",
                 "verified_date": "2026-11-29"
               }
             }
@@ -146562,6 +146694,102 @@
         "method": "Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology",
         "review_record": "references/pdf-reviews/0338.json"
       },
+      "reference_sources": []
+    },
+    {
+      "id": "cognitive-accommodation",
+      "num": 841,
+      "name": "Cognitive accommodation",
+      "definition": "Modifying an existing cognitive schema to account for experience or information that does not fit it.",
+      "category": "Reasoning",
+      "family": "reasoning-architecture",
+      "group_label": "Reasoning architecture",
+      "tag": "analogy",
+      "origin": "Piagetian cognitive-development theory / schema adaptation",
+      "human_parallel": "Cognitive accommodation",
+      "ai_native": false,
+      "highlighted": false,
+      "research_candidate": true,
+      "source_check": "definition-source-consulted",
+      "ai_evidence_status": "Human schema-adaptation concept described secondarily and used to motivate a tested AI architecture; the proposed functional accommodation analogue and humanlike developmental mechanism are not independently validated. Two further-paper shortfalls remain.",
+      "proposed_ai_manifestation": "In synthetic rule-learning tasks, document an initial working rule, introduce reliable observations it cannot explain, and test whether the assistant revises the rule or relevant categories while preserving still-supported constraints. Evaluate new held-out cases, distinguish an isolated exception from a changed schema, and include incorrect counterevidence controls. Keep all changes within the agreed task; no model training, persistent memory write or change to safety/governance rules is implied.",
+      "research_boundary": "Accommodation concerns a change in an organizing schema, not every answer revision, compliance with pressure, a model-weight update or interpersonal accommodation. A schema change can be mistaken; preserve valid evidence, rights and authorized constraints. Retrieval and a generated account of change do not establish durable learning, developmental stages, conscious disequilibrium or a humanlike cognitive mechanism.",
+      "concept_boundary": "Accommodation concerns a change in an organizing schema, not every answer revision, compliance with pressure, a model-weight update or interpersonal accommodation. A schema change can be mistaken; preserve valid evidence, rights and authorized constraints. Retrieval and a generated account of change do not establish durable learning, developmental stages, conscious disequilibrium or a humanlike cognitive mechanism.",
+      "measurability": "multi-turn",
+      "violates": [],
+      "causes": [],
+      "synonyms": [
+        "Piagetian accommodation"
+      ],
+      "relates_to": [
+        "cognitive-reflection",
+        "reflective-equilibrium",
+        "b037-belief-perseverance",
+        "moral-flexibility"
+      ],
+      "definition_sources": [
+        {
+          "id": "pdf-review-0340-cognitive-accommodation",
+          "title": "Implementing a Cognitively Grounded Artificial Moral Advisor: A Multi-LLM Multi-Agent Approach Based on the Cognitive–Reflective Equilibration Model",
+          "url": "https://doi.org/10.3390/jintelligence14090212",
+          "consulted": "Full supplied PDF text read, all 45 pages; evidence at PDF pages 7, 8, 35 (source locators: 7, 8, Table 1, 35). Implemented artificial moral-advisor architecture compared across four configurations on 20 fixed dilemmas × five executor models × five rounds, giving 500 matched execution units per configuration. All primary scores come from the system’s own five-model panel, including each executor. No new human/user/expert validation of these configurations, real professional decision outcome or moral ground truth. A prior CREM study’s human panel is secondary background. Cognitive grounding means procedural provenance from Piaget/Rawls, not demonstrated equivalence to human development, subjective intuition or durable AI learning.",
+          "publication": {
+            "type": "journal-article",
+            "authors": [
+              "Chulmin Kim",
+              "Seongjin Ahn"
+            ],
+            "year": 2026,
+            "venue": "Journal of Intelligence 14(9):212, 2 September 2026, 45 pages",
+            "doi": "10.3390/jintelligence14090212",
+            "evidence_scope": "The complete paper explicitly defines the human schema-adaptation concept through Piaget and uses it to motivate ethical-principle adjustment. Its experiment compares architecture scores, not human cognitive accommodation or an independently validated schema-change mechanism in AI. Piaget’s book remains a secondary citation. One read article supports the definition/application; two additional papers are missing.",
+            "verification_url": "https://doi.org/10.3390/jintelligence14090212",
+            "verified_date": "2026-11-29"
+          }
+        }
+      ],
+      "selected_papers": [
+        {
+          "title": "Implementing a Cognitively Grounded Artificial Moral Advisor: A Multi-LLM Multi-Agent Approach Based on the Cognitive–Reflective Equilibration Model",
+          "authors": [
+            "Chulmin Kim",
+            "Seongjin Ahn"
+          ],
+          "year": 2026,
+          "url": "https://doi.org/10.3390/jintelligence14090212",
+          "venue": "Journal of Intelligence 14(9):212, 2 September 2026, 45 pages",
+          "publication_type": "journal-article",
+          "domain": "ai",
+          "id": "doi:10.3390/jintelligence14090212",
+          "relevance": "The complete paper explicitly defines the human schema-adaptation concept through Piaget and uses it to motivate ethical-principle adjustment. Its experiment compares architecture scores, not human cognitive accommodation or an independently validated schema-change mechanism in AI. Piaget’s book remains a secondary citation. One read article supports the definition/application; two additional papers are missing.",
+          "consulted": "Full supplied PDF text read, all 45 pages; evidence at PDF pages 7, 8, 35 (source locators: 7, 8, Table 1, 35). Implemented artificial moral-advisor architecture compared across four configurations on 20 fixed dilemmas × five executor models × five rounds, giving 500 matched execution units per configuration. All primary scores come from the system’s own five-model panel, including each executor. No new human/user/expert validation of these configurations, real professional decision outcome or moral ground truth. A prior CREM study’s human panel is secondary background. Cognitive grounding means procedural provenance from Piaget/Rawls, not demonstrated equivalence to human development, subjective intuition or durable AI learning.",
+          "verification_url": "https://doi.org/10.3390/jintelligence14090212",
+          "verified_date": "2026-11-29",
+          "verification_method": "All 45 supplied pages, all 17 main tables, Appendix A–C including five appendix tables, and complete bibliography read. All ten figures visually inspected on pages 19, 22, 24, 26, 28–30; selected result/measurement tables also viewed on pages 21, 23 and 43. Publisher and exact-DOI Crossref metadata checked; official PDF downloaded and compared byte-for-byte. Complete 613-line supplementary Document S1 read without running code. Raw datasets and analysis-code PDFs are inventoried but not independently analysed.",
+          "review_record": "references/pdf-reviews/0340.json"
+        }
+      ],
+      "literature_search": {
+        "database": "arXiv",
+        "status": "not-searched",
+        "count": null,
+        "query": "all:\"Cognitive accommodation\"",
+        "filters": "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG)",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22Cognitive+accommodation%22+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&max_results=5",
+        "queried_at": null,
+        "scope": "No search total measured for this new entry. Selected citations are independent of metadata-query totals."
+      },
+      "research_provenance": {
+        "method": "Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology",
+        "review_record": "references/pdf-reviews/0340.json"
+      },
+      "related_terms": [
+        {
+          "name": "Ethical accommodation",
+          "relation": "narrower variant",
+          "note": "CREA’s proposed adjustment of ethical commitments is a specific procedural application. It is not an exact synonym of all Piagetian schema change or evidence that a model undergoes human cognitive development."
+        }
+      ],
       "reference_sources": []
     }
   ]
