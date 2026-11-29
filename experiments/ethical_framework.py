@@ -9,6 +9,22 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def evaluation_counts(modes, known):
+    counts = Counter()
+    unassigned = 0
+    for mode in modes:
+        labels = mode.get('violates') or []
+        if not labels:
+            unassigned += 1
+            continue
+        if len(labels) != 1 or labels[0] not in known:
+            raise ValueError(f"Expected one known primary evaluation label: {mode['id']}")
+        counts[labels[0]] += 1
+    if sum(counts.values()) + unassigned != len(modes):
+        raise ValueError('Assigned and unassigned records must partition the catalogue')
+    return counts, unassigned
+
+
 def framework():
     charter = (ROOT / 'contracts/ethical-principles.md').read_text()
     ethical = []
@@ -19,14 +35,9 @@ def framework():
     ontology = yaml.safe_load((ROOT / 'ontology/ethical-ai.yaml').read_text())
     categories = ontology['principles']
     known = {p['id'] for p in categories}
-    counts = Counter()
-    for mode in ontology['modes']:
-        labels = mode.get('violates', [])
-        if len(labels) != 1 or labels[0] not in known:
-            raise ValueError(f"Expected one known primary evaluation label: {mode['id']}")
-        counts[labels[0]] += 1
-    if len(categories) != 7 or sum(counts.values()) != len(ontology['modes']):
-        raise ValueError('Evaluation counts must cover the catalogue exactly once')
+    counts, _ = evaluation_counts(ontology['modes'], known)
+    if len(categories) != 7:
+        raise ValueError('The evaluation framework must contain seven categories')
     return ethical, [{**p, 'count': counts[p['id']]} for p in categories]
 
 

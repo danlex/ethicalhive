@@ -28,6 +28,11 @@ def metadata(source):
 
 def build(source,compile_pdf=True,anonymous=False):
     data=metadata(source)
+    if source.name=='ontology-paper.md' and compile_pdf:
+        # The ontology manuscript includes a frozen stacked SVG figure. Its
+        # dedicated PDF path preserves that figure as native vector artwork.
+        subprocess.run(['bash',str(ROOT/'experiments/build-paper-pdf.sh')],cwd=ROOT,check=True)
+        return ''
     env=dict(os.environ)
     epoch=int(datetime.fromisoformat(str(data['date'])).replace(tzinfo=timezone.utc).timestamp())
     env['SOURCE_DATE_EPOCH']=str(epoch);env['FORCE_SOURCE_DATE']='1'

@@ -9,6 +9,7 @@ both papers and lists every version newest-first with its changelog and links.
 Usage: build-paper-versions.py
 """
 import importlib.util
+import argparse
 import json
 import subprocess
 import tempfile
@@ -81,11 +82,18 @@ def build_index(man, rendered):
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--version',help='Render only this version and reuse existing immutable archive pages in the index')
+    args=parser.parse_args()
     man = json.loads(MANIFEST.read_text(encoding="utf-8"))
     OUTDIR.mkdir(parents=True, exist_ok=True)
-    rendered = {}
+    rendered = {f'{p["key"]}-{v["version"]}':(OUTDIR/f'{p["key"]}-{v["version"]}.html').is_file()
+                for p in man['papers'] for v in p['versions']}
+    if args.version and not any(v['version']==args.version for p in man['papers'] for v in p['versions']):
+        raise ValueError('No paper version named '+args.version)
     for p in man["papers"]:
         for v in p["versions"]:
+            if args.version and v['version']!=args.version:continue
             # Each version renders from its own commit; versions committed before a file rename
             # carry a per-version "source" override so `git show <commit>:<old path>` still resolves.
             html, title = render_version(v.get("source", p["source"]), v["commit"], v["version"], v["date"], p.get("live"))

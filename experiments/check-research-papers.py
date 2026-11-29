@@ -18,6 +18,7 @@ from urllib.request import Request, urlopen
 import yaml
 
 from research_runs import ROOT
+from importlib import import_module
 
 
 def manuscript(path):
@@ -52,7 +53,7 @@ class PageLinks(HTMLParser):
 
 def check_links():
     root=ROOT/'docs';assets=set()
-    names=['index.html','paper.html','ontology-map.html']
+    names=['index.html','paper.html','paper/ontology-paper.html','paper/benchmark-paper.html','ontology-map.html']
     if (root/'404.html').exists():names.append('404.html')
     for name in names:
         path=root/name;page=PageLinks(path);assets.add(path)
@@ -122,18 +123,24 @@ def check_sources():
     assert '3b9b50021ef5eefb15a28d4edb7a5264f2fb626f' in rbody
     assert (ROOT/'paper/latex/main.tex').read_bytes()==(ROOT/'paper/arxiv/main.tex').read_bytes()
     for path,meta in [(source,data),(ROOT/'paper/ontology-paper.md',resource)]:
-        pdf=path.with_suffix('.pdf')
+        target='methods-paper.pdf' if path==source else 'paper.pdf'
+        pdf=ROOT/'docs'/target
         info=subprocess.check_output(['pdfinfo',str(pdf)],text=True)
         pages=int(re.search(r'^Pages:\s+(\d+)',info,re.M)[1])
-        assert 4<=pages<=8,(path,pages)
+        if path==source:
+            assert 4<=pages<=8,(path,pages)  # Short-paper budget applies to the methods paper.
+        else:
+            assert pages>0,(path,pages)
         assert meta['title'] in info
         assert hashlib.sha256(path.read_bytes()).hexdigest() in info,'PDF does not match the complete canonical manuscript'
         text=subprocess.check_output(['pdftotext',str(pdf),'-'],text=True)
         flatten=lambda s:re.sub(r'\s+',' ',s).strip()
         assert flatten(meta['abstract'][:100]) in flatten(text)
-        target='methods-paper.pdf' if path==source else 'paper.pdf'
-        assert pdf.read_bytes()==(ROOT/'docs'/target).read_bytes()
-    print('PASS: manuscript tables match frozen raw results; canonical metadata, PDFs, LaTeX and six-page paper copies agree.')
+        for heading in re.findall(r'^# (.+)',manuscript(path)[1],re.M):
+            assert flatten(heading) in flatten(text),(path,'PDF section missing',heading)
+        assert pdf.read_bytes()==path.with_suffix('.pdf').read_bytes()
+    import_module('check-ontology-paper-counts').check()
+    print('PASS: manuscript tables match frozen results; published PDFs match source hashes, abstracts and every top-level section; canonical ontology PDF copies agree.')
 
 
 def check_browser():
@@ -144,6 +151,7 @@ def check_browser():
     threading.Thread(target=server.serve_forever,daemon=True).start()
     base=f'http://127.0.0.1:{server.server_port}/'
     title=manuscript(ROOT/'paper/ontology-paper.md')[0]['title']
+    catalogue_count=json.loads((ROOT/'docs/behaviours.json').read_text())['meta']['mode_count']
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
@@ -151,11 +159,13 @@ def check_browser():
                 page=browser.new_page(viewport={'width':width,'height':1000},java_script_enabled=False)
                 page.route('https://**/*',lambda r:r.abort())
                 errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-                response=page.goto(base+'paper.html',wait_until='domcontentloaded')
+                response=page.goto(base+'paper/ontology-paper.html',wait_until='domcontentloaded')
                 assert response.status==200
                 assert page.locator('h1').all_text_contents()==[title]
-                assert 'arXiv metadata-query matches' in page.locator('body').inner_text()
-                assert page.locator('a[href="methods-paper.pdf"]').count()==1
+                assert 'arXiv metadata-query totals' in page.locator('body').inner_text()
+                assert 'distinct neighbours' in page.locator('body').inner_text()
+                assert page.locator('a[href="../methods-paper.pdf"]').count()==1
+                assert page.locator('svg[aria-label*="November 22, 2026"]').count()==1
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 for filename in ('paper.pdf','methods-paper.pdf'):
                     result=page.request.get(base+filename)
@@ -164,7 +174,7 @@ def check_browser():
                 if width==390:page.screenshot(path='/tmp/ethicalai-revised-paper-mobile.png')
                 page.goto(base+'#paper',wait_until='domcontentloaded')
                 assert page.locator('#paper article').count()==2
-                assert page.locator('.concept').count()==434
+                assert page.locator('.concept').count()==catalogue_count
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 assert not errors,errors
                 page.close()
@@ -174,7 +184,7 @@ def check_browser():
 
 
 def check_rebuild():
-    paths=[ROOT/p for p in ('paper/draft.pdf','paper/ethicalai-benchmark.pdf','paper/latex/main.tex','paper/arxiv/main.tex','docs/index.html','docs/paper.html','docs/paper.pdf','docs/methods-paper.pdf')]
+    paths=[ROOT/p for p in ('paper/ontology-paper.pdf','paper/latex/main.tex','paper/arxiv/main.tex','docs/index.html','docs/paper/ontology-paper.html','docs/paper/benchmark-paper.html','docs/paper.pdf','docs/methods-paper.pdf')]
     digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
     before={str(p):digest(p) for p in paths}
     subprocess.run(['python3',str(ROOT/'experiments/build-research-papers.py')],cwd=ROOT,check=True)

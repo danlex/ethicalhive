@@ -7,6 +7,8 @@ cd "$(dirname "$0")/.."
 
 SRC="paper/ontology-paper.md"
 OUT="docs/paper.pdf"
+export SOURCE_DATE_EPOCH="$(python3 -c 'from datetime import datetime, timezone; import yaml; from pathlib import Path; m=yaml.safe_load(Path("paper/ontology-paper.md").read_text().split("---\n",2)[1]); print(int(datetime.fromisoformat(str(m["date"])).replace(tzinfo=timezone.utc).timestamp()))')"
+export FORCE_SOURCE_DATE=1
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -35,6 +37,8 @@ fig = (r"\begin{figure}[h]\centering\includegraphics[width=.8\linewidth]{figure1
        r"\label{fig:principles}\end{figure}")
 repl = "```{=latex}\n" + fig + "\n```"
 t = re.sub(r"<figure.*?</figure>", lambda _m: repl, t, flags=re.S, count=1)
+# Keep the expanded inventory and its counting-unit notes on one page.
+t = t.replace('\n# Appendix C.', '\n```{=latex}\n\\clearpage\n```\n\n# Appendix C.', 1)
 t = t.replace('---\n', '---\nsubject: "Source SHA256: ' + hashlib.sha256(open(src, 'rb').read()).hexdigest() + '"\n', 1)
 open(dst, "w", encoding="utf-8").write(t)
 print("prepared latex-safe markdown")
@@ -65,7 +69,7 @@ compile_tex figure1.tex
 # Two-step (proven to compile): pandoc -> standalone .tex, then tectonic on that .tex.
 # The direct pandoc->PDF path dropped part of pandoc's own preamble; the standalone .tex keeps it.
 # graphicx is added explicitly because the raw-latex \includegraphics is not detected by pandoc.
-printf '\\usepackage{graphicx}\n\\usepackage{xurl}\n' > "$TMP/header.tex"
+printf '\\usepackage{graphicx}\n\\usepackage{xurl}\n\\ifdefined\\pdfinfoomitdate\\pdfinfoomitdate=1\\pdftrailerid{}\\fi\n' > "$TMP/header.tex"
 pandoc "$TMP/paper.md" -s -t latex \
   -V geometry:margin=1in -V fontsize=11pt -V colorlinks=true -V linkcolor=blue \
   -H "$TMP/header.tex" \

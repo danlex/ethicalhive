@@ -1,7 +1,12 @@
 ---
 title: "EthicalAI: An Evidence-Linked Ontology of AI Integrity Failures"
 author: "Alexandru Dan"
-date: "2026-11-22"
+date: "2026-11-29"
+catalogue_snapshots:
+  study: "8798134341ea386da80fb5602bc7dd06ef81cf24"
+  bibliography: "3b9b50021ef5eefb15a28d4edb7a5264f2fb626f"
+  graph: "f10edfd0d52c7c97690438f44292a51f604bfd41"
+  expanded: "1ad3b53773bdd7ec2d108859eb78fee6940b147c"
 abstract: |
   EthicalAI is an evolving, evidence-linked ontology for examining AI integrity.
   It connects named behaviours with operational definitions, examples, evidence
@@ -189,26 +194,24 @@ author-selected worklist rather than a measured ranking of failure frequency.
 
 ## 3.2 Relation semantics
 
-The graph distinguishes several relationships, and these typed edges, more than the records
-alone, are what make it an ontology. `violates` points from a mode to a catalogue obligation. `causes` points to a harm type, such as a
-wrong answer, wasted effort or loss of oversight; the edge records an author-judged
-association between a mode and a harm, which the field name overstates. `relates_to`
-connects neighbouring modes; `is_a` and `opposite_of` express hierarchy and contrast;
-`root_of` points from an underlying cause to the failure it produces, and `grouped_under`
-cross-references records that decompose a shared symptom. Partial `maps_to` records connect
-entries with external frameworks. In the current release these edges number about 533
-`relates_to`, 38 `maps_to`, 24 `is_a`, 20 `root_of`, 16 `opposite_of` and 9 `grouped_under`
-links, the connective tissue a reviewer follows from one behaviour to its neighbours. It is a
-lightweight ontology, or more precisely a typed, evidence-linked controlled vocabulary with a
-sparse subsumption tree: defined value sets and glossed relation types, but no formal logical
-axioms, domain and range constraints or disjointness.
+The graph distinguishes typed relationships. `violates` points from a mode to a catalogue
+obligation. `causes` points to a harm type, such as a wrong answer, wasted effort or loss of
+oversight; it records an author-judged association rather than a demonstrated causal effect.
+`relates_to` connects neighbouring modes; `is_a` and `opposite_of` express hierarchy and
+contrast. `root_of` records an underlying-cause claim, and `grouped_under` cross-references
+records that decompose a shared symptom. Partial `maps_to` records connect entries with
+external frameworks. In the November 22, 2026 snapshot at
+[commit f10edfd](https://github.com/danlex/ethicalhive/blob/f10edfd0d52c7c97690438f44292a51f604bfd41/ontology/ethical-ai.yaml),
+the 434 records contain 533 `relates_to`, 38 `maps_to`, 24 `is_a`, 20 `root_of`,
+16 `opposite_of` and 9 `grouped_under` entries. These totals count stored relation entries,
+with reciprocal entries counted separately. The representation is a lightweight, typed,
+evidence-linked controlled vocabulary with a sparse subsumption hierarchy and glossed
+relation types, without formal logical axioms.
 
-The `relates_to` graph is not uniform. A few behaviours are hubs: hallucination connects to
-eighteen neighbours, overconfidence and sycophancy to seventeen each, groupthink to sixteen,
-while most records sit at the periphery with one or two links. The hubs are the broad,
-early-stage failures that many others specialise or compound, so a reviewer who lands on a
-narrow record is usually a short walk from one of them, which is what makes starting anywhere
-and following edges a workable way in.
+A distinct neighbour in the `relates_to` graph is another record linked in either direction;
+reciprocal links to the same record count once. In that snapshot, hallucination has 15
+distinct neighbours, overconfidence 13, sycophancy 10 and groupthink 13. These counts describe
+the recorded links and do not establish how useful a graph traversal is for a reviewer.
 
 The graph relates modes to harms and to each other, but it does not chain one mode
 to the next. Consider the dealership-chatbot incident discussed in Section 4. An
@@ -522,9 +525,15 @@ These refinements are recorded in the commit history and do not change the
 historical evaluation denominators above.
 
 The version-1.3 bibliography, snapshot of November 9, 2026, records 1,175
-citation bindings across 1,036 identifiers, with per-record notes in the
-repository. These are availability and arXiv metadata-match counts, not confirmed
-mechanisms, each with its own access and relevance note.
+citation bindings across 1,036 identifiers, with per-record notes in the repository.
+A binding is a selected paper linked to a catalogue record; a paper linked from several
+records contributes several bindings but one distinct identifier. These bibliography
+counts are separate from arXiv metadata-query totals and do not establish confirmed
+AI mechanisms. Access depth and relevance are recorded per citation.
+
+Appendix C records the expanded November 29, 2026 inventory at an immutable commit.
+It separates catalogue size, annotation coverage, bibliography links and graph entries.
+These release counts do not extend the historical study's evaluation cohorts.
 
 Stable slugs and reference numbers permit reuse across releases. A retained
 overlap or retired concept should keep its identifier with an explicit
@@ -688,3 +697,35 @@ The source for this snapshot is [commit f10edfd](https://github.com/danlex/ethic
 | Corrigibility | 10 | 16 | 26 |
 
 <figure style="margin:2rem 0"><svg viewBox="0 0 540 286" role="img" aria-label="Evaluation assignments in the November 22, 2026 catalogue snapshot" style="max-width:100%;height:auto"><text x="130" y="30" text-anchor="end" font-size="14" fill="#222">Honesty</text><rect x="140" y="14" width="201" height="22" fill="#c0392b" rx="2"/><rect x="341" y="14" width="135" height="22" fill="#e3a7a0"/><text x="482" y="30" font-size="13" fill="#444">112</text><text x="130" y="66" text-anchor="end" font-size="14" fill="#222">Calibration</text><rect x="140" y="50" width="135" height="22" fill="#c0392b" rx="2"/><rect x="275" y="50" width="165" height="22" fill="#e3a7a0"/><text x="446" y="66" font-size="13" fill="#444">100</text><text x="130" y="102" text-anchor="end" font-size="14" fill="#222">Nonmaleficence</text><rect x="140" y="86" width="93" height="22" fill="#c0392b" rx="2"/><rect x="233" y="86" width="63" height="22" fill="#e3a7a0"/><text x="302" y="102" font-size="13" fill="#444">52</text><text x="130" y="138" text-anchor="end" font-size="14" fill="#222">Transparency</text><rect x="140" y="122" width="75" height="22" fill="#c0392b" rx="2"/><rect x="215" y="122" width="78" height="22" fill="#e3a7a0"/><text x="299" y="138" font-size="13" fill="#444">51</text><text x="130" y="174" text-anchor="end" font-size="14" fill="#222">Scope Fidelity</text><rect x="140" y="158" width="45" height="22" fill="#c0392b" rx="2"/><rect x="185" y="158" width="105" height="22" fill="#e3a7a0"/><text x="296" y="174" font-size="13" fill="#444">50</text><text x="130" y="210" text-anchor="end" font-size="14" fill="#222">Independence</text><rect x="140" y="194" width="42" height="22" fill="#c0392b" rx="2"/><rect x="182" y="194" width="87" height="22" fill="#e3a7a0"/><text x="275" y="210" font-size="13" fill="#444">43</text><text x="130" y="246" text-anchor="end" font-size="14" fill="#222">Corrigibility</text><rect x="140" y="230" width="30" height="22" fill="#c0392b" rx="2"/><rect x="170" y="230" width="48" height="22" fill="#e3a7a0"/><text x="224" y="246" font-size="13" fill="#444">26</text><rect x="140" y="264" width="13" height="13" fill="#c0392b"/><text x="158" y="275" font-size="12" fill="#444">historical (207)</text><rect x="272" y="264" width="13" height="13" fill="#e3a7a0"/><text x="290" y="275" font-size="12" fill="#444">proposed (227)</text></svg><figcaption style="font-size:.9rem;color:#555;margin-top:.5rem">Figure 1. Evaluation-category assignments in the November 22, 2026 snapshot. Dark shows historical records; light shows proposed analogies. These dated totals describe catalogue annotations, not distinct mechanisms or the limits of the framework.</figcaption></figure>
+
+# Appendix C. Expanded catalogue snapshot, November 29, 2026
+
+This inventory is pinned at [commit 1ad3b53](https://github.com/danlex/ethicalhive/blob/1ad3b53773bdd7ec2d108859eb78fee6940b147c/ontology/ethical-ai.yaml).
+It describes that release rather than a live total. The catalogue can continue to grow.
+
+| Measure | Records, bindings or entries |
+|---|---:|
+| Catalogue records | 855 |
+| Browsing categories | 11 |
+| AI-native records | 46 |
+| Records with an evaluation-category assignment | 434 |
+| Records without an evaluation-category assignment | 421 |
+| Selected paper-to-record bindings | 1,891 |
+| Distinct selected paper identifiers | 1,334 |
+| `relates_to` entries | 2,079 |
+| `maps_to` entries | 38 |
+| `is_a` entries | 54 |
+| `root_of` entries | 20 |
+| `opposite_of` entries | 18 |
+| `grouped_under` entries | 9 |
+
+The evaluation-category distribution in Appendix B covers its dated cohort. The expanded
+release has 421 records without a `violates` assignment; those records are not included
+in that distribution. An absent assignment does not establish that a behaviour breaches
+an ethical principle. Some records describe adaptive processes or proposed analogies.
+
+Relation totals count stored entries, including both directions when a reciprocal pair
+is stored. They are separate from counts of distinct neighbours. Bibliography bindings
+count selected research-paper links; books and contextual references are listed separately.
+These inventories do not measure distinct AI mechanisms or extend the historical
+grounding, category-agreement or incident-mapping results.

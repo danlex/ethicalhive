@@ -13,7 +13,7 @@ import threading
 from urllib.request import Request, urlopen
 
 import yaml
-from ethical_framework import ROOT, framework
+from ethical_framework import ROOT, evaluation_counts, framework
 
 PUBLIC = ['index.html', 'paper/ontology-paper.html', 'paper.pdf', 'behaviours.json',
           'research/100-behaviours.json', 'research/behaviour-candidates.json']
@@ -28,7 +28,15 @@ def check_content():
     ontology = yaml.safe_load((ROOT/'ontology/ethical-ai.yaml').read_text())
     mode_ids = {m['id'] for m in ontology['modes']}
     browsing_categories = {m['category'] for m in ontology['modes']}
-    assert sum(p['count'] for p in categories) == len(mode_ids)
+    unassigned=sum(not mode.get('violates') for mode in ontology['modes'])
+    assert sum(p['count'] for p in categories) + unassigned == len(mode_ids)
+    counts, missing=evaluation_counts([{'id':'assigned','violates':['honesty']},
+        {'id':'unassigned','violates':[]}],{'honesty'})
+    assert counts=={'honesty':1} and missing==1
+    for labels in (['unknown'],['honesty','honesty']):
+        try:evaluation_counts([{'id':'invalid','violates':labels}],{'honesty'})
+        except ValueError:pass
+        else:raise AssertionError('Unknown or multiple primary assignments were accepted')
     md = (ROOT/'paper/ontology-paper.md').read_text()
     home_source = (ROOT/'docs/index.html').read_text()
     home = plain(home_source)
