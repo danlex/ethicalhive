@@ -53,7 +53,7 @@ class PageLinks(HTMLParser):
 
 def check_links():
     root=ROOT/'docs';assets=set()
-    names=['index.html','paper.html','paper/ontology-paper.html','paper/benchmark-paper.html','ontology-map.html']
+    names=['index.html','paper.html','paper/ontology-paper.html','paper/benchmark-paper.html','papers.html','ontology-map.html']
     if (root/'404.html').exists():names.append('404.html')
     for name in names:
         path=root/name;page=PageLinks(path);assets.add(path)
@@ -140,6 +140,18 @@ def check_sources():
             assert flatten(heading) in flatten(text),(path,'PDF section missing',heading)
         assert pdf.read_bytes()==path.with_suffix('.pdf').read_bytes()
     import_module('check-ontology-paper-counts').check()
+    versions=json.loads((ROOT/'experiments/paper-versions.json').read_text())
+    ontology=next(p for p in versions['papers'] if p['source']=='paper/ontology-paper.md')
+    latest=ontology['versions'][0]
+    stored=subprocess.check_output(['git','show',latest['commit']+':'+ontology['source']],cwd=ROOT)
+    assert stored==(ROOT/ontology['source']).read_bytes(),'Latest ontology paper version does not archive the current manuscript'
+    archive=ROOT/'docs/papers'/f'{ontology["key"]}-{latest["version"]}.html'
+    page_builder=import_module('build-paper-page')
+    assert page_builder.render(rbody,1) in archive.read_text(),'Archive body differs from its pinned source'
+    assert latest['version'] in (ROOT/'docs/papers.html').read_text()
+    for paper in versions['papers']:
+        for version in paper['versions']:
+            assert (ROOT/'docs/papers'/f'{paper["key"]}-{version["version"]}.html').is_file()
     print('PASS: manuscript tables match frozen results; published PDFs match source hashes, abstracts and every top-level section; canonical ontology PDF copies agree.')
 
 
@@ -152,6 +164,9 @@ def check_browser():
     base=f'http://127.0.0.1:{server.server_port}/'
     title=manuscript(ROOT/'paper/ontology-paper.md')[0]['title']
     catalogue_count=json.loads((ROOT/'docs/behaviours.json').read_text())['meta']['mode_count']
+    versions=json.loads((ROOT/'experiments/paper-versions.json').read_text())
+    ontology=next(p for p in versions['papers'] if p['source']=='paper/ontology-paper.md')
+    archive=f'papers/{ontology["key"]}-{ontology["versions"][0]["version"]}.html'
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
@@ -172,6 +187,10 @@ def check_browser():
                     assert result.ok and result.body().startswith(b'%PDF-')
                     assert hashlib.sha256(result.body()).digest()==hashlib.sha256((ROOT/'docs'/filename).read_bytes()).digest()
                 if width==390:page.screenshot(path='/tmp/ethicalai-revised-paper-mobile.png')
+                page.goto(base+archive,wait_until='domcontentloaded')
+                assert 'Archived version' in page.locator('body').inner_text()
+                assert 'distinct neighbours' in page.locator('body').inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 page.goto(base+'#paper',wait_until='domcontentloaded')
                 assert page.locator('#paper article').count()==2
                 assert page.locator('.concept').count()==catalogue_count
@@ -185,10 +204,15 @@ def check_browser():
 
 def check_rebuild():
     paths=[ROOT/p for p in ('paper/ontology-paper.pdf','paper/latex/main.tex','paper/arxiv/main.tex','docs/index.html','docs/paper/ontology-paper.html','docs/paper/benchmark-paper.html','docs/paper.pdf','docs/methods-paper.pdf')]
+    papers=json.loads((ROOT/'experiments/paper-versions.json').read_text())['papers']
+    ontology=next(p for p in papers if p['source']=='paper/ontology-paper.md')
+    latest=ontology['versions'][0]['version']
+    paths.extend([ROOT/'docs/papers.html',ROOT/'docs/papers'/f'{ontology["key"]}-{latest}.html'])
     digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
     before={str(p):digest(p) for p in paths}
     subprocess.run(['python3',str(ROOT/'experiments/build-research-papers.py')],cwd=ROOT,check=True)
     subprocess.run(['python3',str(ROOT/'experiments/build-paper-page.py')],cwd=ROOT,check=True)
+    subprocess.run(['python3',str(ROOT/'experiments/build-paper-versions.py'),'--version',latest],cwd=ROOT,check=True)
     assert before=={str(p):digest(p) for p in paths},'Rebuilding changed generated paper artifacts'
     print('PASS: repeated Markdown-to-PDF/LaTeX/HTML build is byte-identical.')
 
