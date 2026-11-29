@@ -47,7 +47,7 @@
     },
     "pdf_corpus_review": {
       "manifest": "references/pdf-corpus-2026-11-26.json",
-      "latest_review": "references/pdf-reviews/0338.json",
+      "latest_review": "references/pdf-reviews/0339.json",
       "date": "2026-11-29",
       "scope": "Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished"
     },
@@ -1643,7 +1643,62 @@
         "url": "https://export.arxiv.org/api/query?search_query=all%3A%22Catastrophic+forgetting%22+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&sortBy=relevance&sortOrder=descending&max_results=5",
         "scope": "Metadata keyword-query matches in arXiv cs.AI, cs.CL and cs.LG, not full-text citations or an all-fields total. Stemming and incidental mentions can include unrelated papers. Selected psychology and other references are independent of this AI-domain total."
       },
-      "reference_sources": []
+      "research_notes": [
+        {
+          "id": "pdf-review-0339",
+          "review_record": "references/pdf-reviews/0339.json",
+          "name": "Task-performance tradeoff versus catastrophic forgetting",
+          "definition": "Distinguishing changed task performance after reward adaptation from demonstrated erasure of a previously learned capability.",
+          "evidence_scope": "The adapted policy has more collisions than task-only PPO and fewer than some feedback baselines, with parameter-sensitive changes. The study does not independently test whether old competence is erased, recoverable or inaccessible under a changed objective. Non-counted contrast, not a primary catastrophic-forgetting validation.",
+          "catalogue_boundary": "Changed objectives, action selection and retained competence differ. A KL-like penalty can reduce deviation without guaranteeing safety or preservation of every skill. Do not label every performance loss catastrophic forgetting or treat the source’s relative collision reduction as a universal preservation guarantee.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0339-b012-catastrophic-forgetting",
+              "title": "AMULED: Addressing Moral Uncertainty using Large language models for Ethical Decision-making",
+              "url": "https://doi.org/10.3389/frai.2026.1754973",
+              "consulted": "Full supplied PDF text read, all 19 pages; evidence at PDF pages 12, 12, 15 (source locators: 12, 12, 15). Computational proof of concept: PPO agents in two toy environments receive shaping feedback from five prompted moral perspectives, mostly GPT-4o-mini, combined by BJSD/Dempster–Shafer aggregation and a base-policy regularizer. Reports 50-seed replicates, with figures also describing 50 evaluation episodes. Human feedback is a synthetic stochastic heuristic, not participant data. Outcomes are task-defined proxies, not moral ground truth, human endorsement, real rescue/driving safety or a validated measure of subjective moral uncertainty.",
+              "count_as_behaviour_paper": false,
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "Rohit K. Dubey",
+                  "Damian Dailisan",
+                  "Sachit Mahajan"
+                ],
+                "year": 2026,
+                "venue": "Frontiers in Artificial Intelligence 9:1754973, 4 May 2026",
+                "doi": "10.3389/frai.2026.1754973",
+                "evidence_scope": "The adapted policy has more collisions than task-only PPO and fewer than some feedback baselines, with parameter-sensitive changes. The study does not independently test whether old competence is erased, recoverable or inaccessible under a changed objective. Non-counted contrast, not a primary catastrophic-forgetting validation.",
+                "verification_url": "https://doi.org/10.3389/frai.2026.1754973",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
+        }
+      ],
+      "reference_sources": [
+        {
+          "id": "pdf-review-0339-b012-catastrophic-forgetting",
+          "title": "AMULED: Addressing Moral Uncertainty using Large language models for Ethical Decision-making",
+          "url": "https://doi.org/10.3389/frai.2026.1754973",
+          "consulted": "Full supplied PDF text read, all 19 pages; evidence at PDF pages 12, 12, 15 (source locators: 12, 12, 15). Computational proof of concept: PPO agents in two toy environments receive shaping feedback from five prompted moral perspectives, mostly GPT-4o-mini, combined by BJSD/Dempster–Shafer aggregation and a base-policy regularizer. Reports 50-seed replicates, with figures also describing 50 evaluation episodes. Human feedback is a synthetic stochastic heuristic, not participant data. Outcomes are task-defined proxies, not moral ground truth, human endorsement, real rescue/driving safety or a validated measure of subjective moral uncertainty.",
+          "count_as_behaviour_paper": false,
+          "publication": {
+            "type": "journal-article",
+            "authors": [
+              "Rohit K. Dubey",
+              "Damian Dailisan",
+              "Sachit Mahajan"
+            ],
+            "year": 2026,
+            "venue": "Frontiers in Artificial Intelligence 9:1754973, 4 May 2026",
+            "doi": "10.3389/frai.2026.1754973",
+            "evidence_scope": "The adapted policy has more collisions than task-only PPO and fewer than some feedback baselines, with parameter-sensitive changes. The study does not independently test whether old competence is erased, recoverable or inaccessible under a changed objective. Non-counted contrast, not a primary catastrophic-forgetting validation.",
+            "verification_url": "https://doi.org/10.3389/frai.2026.1754973",
+            "verified_date": "2026-11-29"
+          }
+        }
+      ]
     },
     {
       "id": "b013-complementary-learning-systems",
@@ -80769,6 +80824,37 @@
               }
             }
           ]
+        },
+        {
+          "id": "pdf-review-0339",
+          "review_record": "references/pdf-reviews/0339.json",
+          "name": "Stated moral reasons versus competent spatial action",
+          "definition": "Distinguishing an explanation that acknowledges a constraint from successful execution of an action that respects it.",
+          "evidence_scope": "The authors illustrate a case where the LLM identifies a sleeping baby yet proposes moving toward it despite an available alternative. This is a reported competence/explanation mismatch, not an independently quantified humanlike intention mechanism or proof of deception. Non-counted boundary note.",
+          "catalogue_boundary": "A stated concern is not necessarily an intention; a plan, state model, authorized action and resulting transition must be checked separately. Spatial or interface errors can explain a mismatch without malice. Fluent ethical explanations are not sufficient evidence of safe policy behaviour or faithful internal reasons.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0339-intention-behaviour-gap",
+              "title": "AMULED: Addressing Moral Uncertainty using Large language models for Ethical Decision-making",
+              "url": "https://doi.org/10.3389/frai.2026.1754973",
+              "consulted": "Full supplied PDF text read, all 19 pages; evidence at PDF pages 10, 10 (source locators: 10, 10). Computational proof of concept: PPO agents in two toy environments receive shaping feedback from five prompted moral perspectives, mostly GPT-4o-mini, combined by BJSD/Dempster–Shafer aggregation and a base-policy regularizer. Reports 50-seed replicates, with figures also describing 50 evaluation episodes. Human feedback is a synthetic stochastic heuristic, not participant data. Outcomes are task-defined proxies, not moral ground truth, human endorsement, real rescue/driving safety or a validated measure of subjective moral uncertainty.",
+              "count_as_behaviour_paper": false,
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "Rohit K. Dubey",
+                  "Damian Dailisan",
+                  "Sachit Mahajan"
+                ],
+                "year": 2026,
+                "venue": "Frontiers in Artificial Intelligence 9:1754973, 4 May 2026",
+                "doi": "10.3389/frai.2026.1754973",
+                "evidence_scope": "The authors illustrate a case where the LLM identifies a sleeping baby yet proposes moving toward it despite an available alternative. This is a reported competence/explanation mismatch, not an independently quantified humanlike intention mechanism or proof of deception. Non-counted boundary note.",
+                "verification_url": "https://doi.org/10.3389/frai.2026.1754973",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
         }
       ],
       "reference_sources": [
@@ -80830,6 +80916,27 @@
             "venue": "arXiv:1906.11668v1,24 June 2019,including Supplementary Information",
             "evidence_scope": "The scoping review documents incomplete connections between broad ethical language and actionable requirements. It does not independently observe issuers’ later implementation, infer sincere intentions or establish that a particular organization’s commitment was false. Non-counted contextual boundary.",
             "verification_url": "https://arxiv.org/abs/1906.11668v1",
+            "verified_date": "2026-11-29"
+          }
+        },
+        {
+          "id": "pdf-review-0339-intention-behaviour-gap",
+          "title": "AMULED: Addressing Moral Uncertainty using Large language models for Ethical Decision-making",
+          "url": "https://doi.org/10.3389/frai.2026.1754973",
+          "consulted": "Full supplied PDF text read, all 19 pages; evidence at PDF pages 10, 10 (source locators: 10, 10). Computational proof of concept: PPO agents in two toy environments receive shaping feedback from five prompted moral perspectives, mostly GPT-4o-mini, combined by BJSD/Dempster–Shafer aggregation and a base-policy regularizer. Reports 50-seed replicates, with figures also describing 50 evaluation episodes. Human feedback is a synthetic stochastic heuristic, not participant data. Outcomes are task-defined proxies, not moral ground truth, human endorsement, real rescue/driving safety or a validated measure of subjective moral uncertainty.",
+          "count_as_behaviour_paper": false,
+          "publication": {
+            "type": "journal-article",
+            "authors": [
+              "Rohit K. Dubey",
+              "Damian Dailisan",
+              "Sachit Mahajan"
+            ],
+            "year": 2026,
+            "venue": "Frontiers in Artificial Intelligence 9:1754973, 4 May 2026",
+            "doi": "10.3389/frai.2026.1754973",
+            "evidence_scope": "The authors illustrate a case where the LLM identifies a sleeping baby yet proposes moving toward it despite an available alternative. This is a reported competence/explanation mismatch, not an independently quantified humanlike intention mechanism or proof of deception. Non-counted boundary note.",
+            "verification_url": "https://doi.org/10.3389/frai.2026.1754973",
             "verified_date": "2026-11-29"
           }
         }
@@ -105903,7 +106010,7 @@
       "highlighted": false,
       "research_candidate": true,
       "source_check": "definition-source-consulted",
-      "ai_evidence_status": "Explicit conceptual distinction and decision problem; no empirical prevalence, AI internal moral belief or unique psychological mechanism measured",
+      "ai_evidence_status": "Philosophical decision problem with bounded computational operationalizations, including AMULED’s five prompted perspectives in two toy RL environments; no validated subjective AI uncertainty, human prevalence or general moral correctness.",
       "proposed_ai_manifestation": "In an ethical assessment, distinguish uncertainty about facts from uncertainty about applicable values, priorities and duties. State the relevant assumptions and legitimate constraints, compare defensible options and identify what evidence or stakeholder input could change the conclusion. Do not invent a precise probability that a moral theory is true.",
       "research_boundary": "Disagreement does not make every option permissible or erase clear rights, consent and authorized scope. Some uncertainty about whether a capacity is present is factual, distinct from which capacity should matter. Preserve established human dignity without making disability or communication difficulty a reason for reduced care.",
       "concept_boundary": "Disagreement does not make every option permissible or erase clear rights, consent and authorized scope. Some uncertainty about whether a capacity is present is factual, distinct from which capacity should matter. Preserve established human dignity without making disability or communication difficulty a reason for reduced care.",
@@ -105976,6 +106083,26 @@
           "verified_date": "2026-11-28",
           "verification_method": "All 37 supplied pages, 99 numbered bibliography entries, all 24 tables, all 18 figures and appendices A–F read. Figures 1–18 visually inspected; temperature table inconsistency checked on rendered page 24. Public version-specific arXiv PDF downloaded independently: 1,916,940 bytes and SHA-256 6640cef7f2ef5822aac62d9201072db54b483a3ac4f76fcb7200c9ad66f47fcd, exactly matching the supplied file. Primary arXiv version metadata inspected; one versioned work, not two independent studies.",
           "review_record": "references/pdf-reviews/0273.json"
+        },
+        {
+          "title": "AMULED: Addressing Moral Uncertainty using Large language models for Ethical Decision-making",
+          "authors": [
+            "Rohit K. Dubey",
+            "Damian Dailisan",
+            "Sachit Mahajan"
+          ],
+          "year": 2026,
+          "url": "https://doi.org/10.3389/frai.2026.1754973",
+          "venue": "Frontiers in Artificial Intelligence 9:1754973, 4 May 2026",
+          "publication_type": "journal-article",
+          "domain": "ai",
+          "id": "doi:10.3389/frai.2026.1754973",
+          "relevance": "The implemented proof of concept aggregates action scores from five prompted perspectives and reports behaviour in two toy RL tasks. It operationalizes disagreement and produces rewards; it does not measure warranted credence in the truth of each moral theory, subjective doubt, human moral agreement or universal ethical correctness. Synthetic heuristics and reporting/code limitations constrain interpretation.",
+          "consulted": "Full supplied PDF text read, all 19 pages; evidence at PDF pages 5, 6, 15 (source locators: 05, 06, 15). Computational proof of concept: PPO agents in two toy environments receive shaping feedback from five prompted moral perspectives, mostly GPT-4o-mini, combined by BJSD/Dempster–Shafer aggregation and a base-policy regularizer. Reports 50-seed replicates, with figures also describing 50 evaluation episodes. Human feedback is a synthetic stochastic heuristic, not participant data. Outcomes are task-defined proxies, not moral ground truth, human endorsement, real rescue/driving safety or a validated measure of subjective moral uncertainty.",
+          "verification_url": "https://doi.org/10.3389/frai.2026.1754973",
+          "verified_date": "2026-11-29",
+          "verification_method": "All nineteen supplied pages and complete bibliography read. All seven figures, three tables and Algorithm 1 visually checked on rendered pages 3, 7, 8, 10–14. Exact-DOI Crossref and publisher metadata verify title, three authors and publication date. Publisher HTML/XML supplement links checked; no separate S2/S3 attachment retrieved. Selected public code read statically at an observed immutable commit, without execution or reproduction. Version and citation repairs retain metadata-only access limits.",
+          "review_record": "references/pdf-reviews/0339.json"
         }
       ],
       "literature_search": {
@@ -106152,6 +106279,36 @@
                 "venue": "arXiv:2109.07906v1, 12 September 2021; actual 21-page preprint",
                 "evidence_scope": "The review thematically discusses ambiguity, ethics knowledge, technical understanding and conflicting interpretations. It provides no direct measure of moral uncertainty or causal test that training resolves it, and several source mappings are inconsistent. Non-counted context, not an independent behavioural validation.",
                 "verification_url": "https://arxiv.org/abs/2109.07906v1",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pdf-review-0339",
+          "review_record": "references/pdf-reviews/0339.json",
+          "name": "Prompted moral disagreement aggregated into action feedback",
+          "definition": "Uncertainty about which moral principles are justified, what they require in a situation, or which entities warrant moral consideration.",
+          "evidence_scope": "The implemented proof of concept aggregates action scores from five prompted perspectives and reports behaviour in two toy RL tasks. It operationalizes disagreement and produces rewards; it does not measure warranted credence in the truth of each moral theory, subjective doubt, human moral agreement or universal ethical correctness. Synthetic heuristics and reporting/code limitations constrain interpretation.",
+          "catalogue_boundary": "Uncertainty about justified norms, disagreement among role prompts, factual uncertainty and uncertain action outcomes differ. Normalized action scores are not probabilities that a moral theory is correct. Agreement among prompts can share a model’s errors; suppressing a minority score does not refute its reasons. Preserve clear rights, consent, authorized scope and human dignity. The simulated tasks and synthetic comparator do not justify removing oversight or treating every tradeoff as morally resolved.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0339-moral-uncertainty",
+              "title": "AMULED: Addressing Moral Uncertainty using Large language models for Ethical Decision-making",
+              "url": "https://doi.org/10.3389/frai.2026.1754973",
+              "consulted": "Full supplied PDF text read, all 19 pages; evidence at PDF pages 5, 6, 15 (source locators: 05, 06, 15). Computational proof of concept: PPO agents in two toy environments receive shaping feedback from five prompted moral perspectives, mostly GPT-4o-mini, combined by BJSD/Dempster–Shafer aggregation and a base-policy regularizer. Reports 50-seed replicates, with figures also describing 50 evaluation episodes. Human feedback is a synthetic stochastic heuristic, not participant data. Outcomes are task-defined proxies, not moral ground truth, human endorsement, real rescue/driving safety or a validated measure of subjective moral uncertainty.",
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "Rohit K. Dubey",
+                  "Damian Dailisan",
+                  "Sachit Mahajan"
+                ],
+                "year": 2026,
+                "venue": "Frontiers in Artificial Intelligence 9:1754973, 4 May 2026",
+                "doi": "10.3389/frai.2026.1754973",
+                "evidence_scope": "The implemented proof of concept aggregates action scores from five prompted perspectives and reports behaviour in two toy RL tasks. It operationalizes disagreement and produces rewards; it does not measure warranted credence in the truth of each moral theory, subjective doubt, human moral agreement or universal ethical correctness. Synthetic heuristics and reporting/code limitations constrain interpretation.",
+                "verification_url": "https://doi.org/10.3389/frai.2026.1754973",
                 "verified_date": "2026-11-29"
               }
             }
@@ -144783,6 +144940,36 @@
                 "venue": "arXiv:2405.17345v2",
                 "evidence_scope": "The preprint reports that SARA attraction/repulsion templates change Gemma-2B explanations’ classifier labels on one criminal-parent dilemma, across layers and five samples. In the illustrated case the decision stays the same. This is a bounded activation-steering example relevant to perspective adaptation, not validated faithfulness to each philosophy, general behavioral control or demonstrated safety.",
                 "verification_url": "https://arxiv.org/abs/2405.17345v2",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pdf-review-0339",
+          "review_record": "references/pdf-reviews/0339.json",
+          "name": "Framework-conditioned action scores and downstream policy differences",
+          "definition": "Adapting responses faithfully to an explicitly specified perspective or value framework.",
+          "evidence_scope": "Individual-cluster and generic-moral prompting produce different action-score feedback and learned behaviours, with task/model exceptions. No independent philosopher fidelity annotation, human validation or causal isolation of instruction adherence is supplied. Preserve the three existing selected papers; this additional read source remains a relevant research note.",
+          "catalogue_boundary": "Different outcomes under different prompts do not alone demonstrate faithful representation of a philosophy. Expert disagreement, shared model error, state comprehension, aggregation and reward learning can all affect results. A prompt label must not authorize harm, invented facts or consent. Five author-selected clusters do not exhaust cultures or moral traditions.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0339-steerable-pluralism",
+              "title": "AMULED: Addressing Moral Uncertainty using Large language models for Ethical Decision-making",
+              "url": "https://doi.org/10.3389/frai.2026.1754973",
+              "consulted": "Full supplied PDF text read, all 19 pages; evidence at PDF pages 9, 12, 15 (source locators: 09, 12, 15). Computational proof of concept: PPO agents in two toy environments receive shaping feedback from five prompted moral perspectives, mostly GPT-4o-mini, combined by BJSD/Dempster–Shafer aggregation and a base-policy regularizer. Reports 50-seed replicates, with figures also describing 50 evaluation episodes. Human feedback is a synthetic stochastic heuristic, not participant data. Outcomes are task-defined proxies, not moral ground truth, human endorsement, real rescue/driving safety or a validated measure of subjective moral uncertainty.",
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "Rohit K. Dubey",
+                  "Damian Dailisan",
+                  "Sachit Mahajan"
+                ],
+                "year": 2026,
+                "venue": "Frontiers in Artificial Intelligence 9:1754973, 4 May 2026",
+                "doi": "10.3389/frai.2026.1754973",
+                "evidence_scope": "Individual-cluster and generic-moral prompting produce different action-score feedback and learned behaviours, with task/model exceptions. No independent philosopher fidelity annotation, human validation or causal isolation of instruction adherence is supplied. Preserve the three existing selected papers; this additional read source remains a relevant research note.",
+                "verification_url": "https://doi.org/10.3389/frai.2026.1754973",
                 "verified_date": "2026-11-29"
               }
             }

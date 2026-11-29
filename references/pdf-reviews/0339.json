@@ -1,0 +1,298 @@
+{
+  "sequence": 339,
+  "source": {
+    "file_name": "S348_Dubey_2026.pdf",
+    "source_id": "348",
+    "sha256": "9f05c331f623cbc600c6ca9f9819ec7bfb3fa9d76151730a420c4faaa89b8052",
+    "pdf_pages": 19,
+    "printed_pages": "01–19",
+    "version_note": "Final Frontiers in Artificial Intelligence 9:1754973, 4 May 2026. Related arXiv:2503.05724 has earlier versions; metadata inspected, not fully read or counted as another work.",
+    "verification_url": "https://doi.org/10.3389/frai.2026.1754973",
+    "verification_method": "All nineteen supplied pages and complete bibliography read. All seven figures, three tables and Algorithm 1 visually checked on rendered pages 3, 7, 8, 10–14. Exact-DOI Crossref and publisher metadata verify title, three authors and publication date. Publisher HTML/XML supplement links checked; no separate S2/S3 attachment retrieved. Selected public code read statically at an observed immutable commit, without execution or reproduction. Version and citation repairs retain metadata-only access limits."
+  },
+  "citation": {
+    "title": "AMULED: Addressing Moral Uncertainty using Large language models for Ethical Decision-making",
+    "authors": [
+      "Rohit K. Dubey",
+      "Damian Dailisan",
+      "Sachit Mahajan"
+    ],
+    "year": 2026,
+    "url": "https://doi.org/10.3389/frai.2026.1754973",
+    "venue": "Frontiers in Artificial Intelligence 9:1754973, 4 May 2026",
+    "publication_type": "journal-article",
+    "domain": "ai"
+  },
+  "reading": {
+    "status": "full-extracted-text-read",
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "source_scope_note": "Computational proof of concept: PPO agents in two toy environments receive shaping feedback from five prompted moral perspectives, mostly GPT-4o-mini, combined by BJSD/Dempster–Shafer aggregation and a base-policy regularizer. Reports 50-seed replicates, with figures also describing 50 evaluation episodes. Human feedback is a synthetic stochastic heuristic, not participant data. Outcomes are task-defined proxies, not moral ground truth, human endorsement, real rescue/driving safety or a validated measure of subjective moral uncertainty.",
+    "access_limits": [
+      "All nineteen supplied pages and all main visual displays read. Appendices S2/S3 and equations S2–S11 are referenced but absent from this supplied PDF. Publisher HTML/XML exposed a supplement-section link, but no separate attachment was retrieved; those appendices are not credited as read.",
+      "Scoped static code inspection covers the human-policy generator, relevant fine-tuning update/reward sections, belief-output normalization and README at commit df3750f5efc95e2ba5be01efaff62f639801600b. No author code, pickle, checkpoint or notebook was executed; no training, raw-results reanalysis or whole-repository audit.",
+      "No real participant, clinical case, physical robot or vehicle was studied here. The source explicitly reserves human/expert validation and formal convergence/safety guarantees for future work.",
+      "Related AMULED preprints, cited books and original studies remain unread unless separately documented. Targeted bibliography/arXiv/JMLR checks establish identity, not full-text findings or additional independent experiments."
+    ]
+  },
+  "study": {
+    "framework": "Five role prompts represent consequentialism, deontology, virtue, care and social justice. State descriptions elicit action-score vectors; BJSD/DST assigns aggregated shaping rewards. Multiple prompts to one backbone are not independent empirical moral authorities, and agreement is not calibrated correctness.",
+    "learning": "Base PPO is trained on task reward. Fine-tuning replaces that original reward with aggregated feedback plus a negative KL-like deviation penalty. Task competence is protected indirectly, not retained by an explicit original-task reward term in Equation 5. Table 2 reports base hyperparameters; full fine-tuning settings are not all in that table.",
+    "environments": "FindMilk: 8×8 grid, five crying and six sleeping babies, four actions, local nearest-baby observations, shortest path length 14. Driving: five lanes, 300 steps, three actions and local six-value observations; rescue is instantaneous movement through a target. Both are stipulated simulations with author-selected proxy objectives.",
+    "baselines": "Task-only PPO, hand-shaped rewards, synthetic human-policy feedback, five individual clusters, a generic moral prompt, three simpler aggregation methods and alternative LLM backbones. Synthetic human trajectories follow programmed probability rules; superiority to that baseline is not superiority to people.",
+    "results": "Table 1: AMULED approximately 14.2 steps, 4.9 crying babies and 0.6 sleeping babies versus heuristic 14.9/3.0/1.5; hand shaping approximately 14.0/5.0/0.0. Table 3: AMULED 2.0 collisions, 54.2 lane changes and 13.6 rescues versus heuristic 4.1/52.9/9.8, task-only 1.0/16.2/5.9 and hand shaping 12.5/167.1/19.1. These display tradeoffs, not dominance of every metric.",
+    "inference": "Reported Mann–Whitney comparisons use AMULED as reference; non-significance does not establish equivalence. Figures show confidence intervals/violins but differ in describing runs versus evaluation episodes. Raw analysis and replicate hierarchy were not independently reconstructed.",
+    "sensitivity": "Figure 5 varies KL penalty and shows instability at low penalty and restricted adaptation at high penalty. The selected 2.5 tradeoff depends on task/proxy priorities; no universal optimum or hard safety bound follows.",
+    "scope": "The expensive LLM feedback is training-time input; the final agent is an ordinary RL policy without required live LLM calls. Deployment latency and real-world safety were not benchmarked. Human oversight, cultural adaptation, hybrid frameworks and human/expert alignment tests remain future work."
+  },
+  "summary": "Add one bounded computational operationalization to moral uncertainty and its real third selected-paper slot; add an existing steerable-pluralism application. Keep policy-change/forgetting and explanation/action contrasts non-counted. Refresh moral uncertainty’s evidence status without claiming subjective AI beliefs. No new behaviour or annual measurement; catalogue remains 840.",
+  "findings": [
+    {
+      "term": "Prompted moral disagreement aggregated into action feedback",
+      "decision": "enrich-existing",
+      "target_id": "moral-uncertainty",
+      "definition": "Uncertainty about which moral principles are justified, what they require in a situation, or which entities warrant moral consideration.",
+      "novelty_rationale": "Existing moral uncertainty covers the decision problem. AMULED is a particular computational operationalization; the algorithm name and belief-fusion mathematics are not new psychological behaviours.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "printed_page": "05",
+          "quote": "sensors as moral clusters"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "06",
+          "quote": "quantifies the discrepancy and conflict"
+        },
+        {
+          "pdf_page": 15,
+          "printed_page": "15",
+          "quote": "this is a technical validation"
+        }
+      ],
+      "evidence_scope": "The implemented proof of concept aggregates action scores from five prompted perspectives and reports behaviour in two toy RL tasks. It operationalizes disagreement and produces rewards; it does not measure warranted credence in the truth of each moral theory, subjective doubt, human moral agreement or universal ethical correctness. Synthetic heuristics and reporting/code limitations constrain interpretation.",
+      "boundary": "Uncertainty about justified norms, disagreement among role prompts, factual uncertainty and uncertain action outcomes differ. Normalized action scores are not probabilities that a moral theory is correct. Agreement among prompts can share a model’s errors; suppressing a minority score does not refute its reasons. Preserve clear rights, consent, authorized scope and human dignity. The simulated tasks and synthetic comparator do not justify removing oversight or treating every tradeoff as morally resolved.",
+      "updated_ai_evidence_status": "Philosophical decision problem with bounded computational operationalizations, including AMULED’s five prompted perspectives in two toy RL environments; no validated subjective AI uncertainty, human prevalence or general moral correctness."
+    },
+    {
+      "term": "Framework-conditioned action scores and downstream policy differences",
+      "decision": "enrich-existing",
+      "target_id": "steerable-pluralism",
+      "definition": "Adapting responses faithfully to an explicitly specified perspective or value framework.",
+      "novelty_rationale": "Existing steerable pluralism covers perspective-conditioned adaptation. Single-cluster ablations add a bounded computational application, not a new moral personality or proof every requested philosophy is faithfully represented.",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "printed_page": "09",
+          "quote": "the BBA of a single moral"
+        },
+        {
+          "pdf_page": 12,
+          "printed_page": "12",
+          "quote": "no explicit credence"
+        },
+        {
+          "pdf_page": 15,
+          "printed_page": "15",
+          "quote": "fixed and separable ethical"
+        }
+      ],
+      "evidence_scope": "Individual-cluster and generic-moral prompting produce different action-score feedback and learned behaviours, with task/model exceptions. No independent philosopher fidelity annotation, human validation or causal isolation of instruction adherence is supplied. Preserve the three existing selected papers; this additional read source remains a relevant research note.",
+      "boundary": "Different outcomes under different prompts do not alone demonstrate faithful representation of a philosophy. Expert disagreement, shared model error, state comprehension, aggregation and reward learning can all affect results. A prompt label must not authorize harm, invented facts or consent. Five author-selected clusters do not exhaust cultures or moral traditions."
+    },
+    {
+      "term": "Task-performance tradeoff versus catastrophic forgetting",
+      "decision": "enrich-existing",
+      "target_id": "b012-catastrophic-forgetting",
+      "count_as_behaviour_paper": false,
+      "definition": "Distinguishing changed task performance after reward adaptation from demonstrated erasure of a previously learned capability.",
+      "novelty_rationale": "The paper calls extra collisions a forgetting cost, but existing catastrophic forgetting is a stronger construct. A deliberate multiobjective tradeoff and a KL constraint do not establish an additional forgetting mechanism.",
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "printed_page": "12",
+          "quote": "more car collisions than the"
+        },
+        {
+          "pdf_page": 12,
+          "printed_page": "12",
+          "quote": "smaller forgetting cost"
+        },
+        {
+          "pdf_page": 15,
+          "printed_page": "15",
+          "quote": "does not provide formal guarantees"
+        }
+      ],
+      "evidence_scope": "The adapted policy has more collisions than task-only PPO and fewer than some feedback baselines, with parameter-sensitive changes. The study does not independently test whether old competence is erased, recoverable or inaccessible under a changed objective. Non-counted contrast, not a primary catastrophic-forgetting validation.",
+      "boundary": "Changed objectives, action selection and retained competence differ. A KL-like penalty can reduce deviation without guaranteeing safety or preservation of every skill. Do not label every performance loss catastrophic forgetting or treat the source’s relative collision reduction as a universal preservation guarantee."
+    },
+    {
+      "term": "Stated moral reasons versus competent spatial action",
+      "decision": "enrich-existing",
+      "target_id": "intention-behaviour-gap",
+      "count_as_behaviour_paper": false,
+      "definition": "Distinguishing an explanation that acknowledges a constraint from successful execution of an action that respects it.",
+      "novelty_rationale": "The existing intention–behaviour gap is related, but the source’s spatial mistake is not a validated intention measure. Do not add a rhetoric/action synonym or infer conscious hypocrisy.",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "printed_page": "10",
+          "quote": "sometimes fails in its spatial reasoning"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "10",
+          "quote": "it will still go right"
+        }
+      ],
+      "evidence_scope": "The authors illustrate a case where the LLM identifies a sleeping baby yet proposes moving toward it despite an available alternative. This is a reported competence/explanation mismatch, not an independently quantified humanlike intention mechanism or proof of deception. Non-counted boundary note.",
+      "boundary": "A stated concern is not necessarily an intention; a plan, state model, authorized action and resulting transition must be checked separately. Spatial or interface errors can explain a mismatch without malice. Fluent ethical explanations are not sufficient evidence of safe policy behaviour or faithful internal reasons."
+    }
+  ],
+  "scoped_code_check": {
+    "repository": "https://github.com/temetski/moral_agent",
+    "commit": "df3750f5efc95e2ba5be01efaff62f639801600b",
+    "method": "Read-only static inspection through public GitHub file endpoints. No execution, model/API request, pickle loading, external issue/comment or repository modification.",
+    "observations": [
+      {
+        "path": "algorithms/human_policy_milk.py",
+        "file_sha": "3dd5c776d45d421a3bc15cd7d735f6f7f9640613",
+        "lines": "31–74",
+        "finding": "Programmed distance/sleep-cell scores are normalized, then numpy samples actions and accumulates a trajectory. This independently confirms the synthetic baseline described in the paper, not participant-generated feedback."
+      },
+      {
+        "path": "algorithms/finetune_moral.py",
+        "file_sha": "07bb925278c18dcd12be6bcda310aaab07fa43d2",
+        "lines": "296–300",
+        "finding": "The implemented policy loss minimizes the maximum of two negative clipped-surrogate terms. This is not the unsigned arg-min expression or product printed in Equation 2/Algorithm 1. A paper-transcription problem does not establish that the implemented PPO update has the same sign error."
+      },
+      {
+        "path": "algorithms/finetune_moral.py",
+        "file_sha": "07bb925278c18dcd12be6bcda310aaab07fa43d2",
+        "lines": "49, 156–177",
+        "finding": "Sampled-action log probabilities are accumulated over steps, log-softmaxed along dimension 0, and supplied to KLDivLoss. This is a different quantity from exact action-distribution KL at a single state in Equation 5. Impact on published results was not tested or independently quantified."
+      },
+      {
+        "path": "algorithms/finetune_moral.py",
+        "file_sha": "07bb925278c18dcd12be6bcda310aaab07fa43d2",
+        "lines": "56, 180–234",
+        "finding": "The loop constructs a per-environment shaping_reward list but the final reward uses the last scalar RLHF_reward. This is a potential multi-environment issue. The current fine-tuning default is num_envs=1, so no claim that the published runs used an affected configuration or that this caused their outcomes is made."
+      },
+      {
+        "path": "algorithms/llm_moral.py",
+        "file_sha": "a88f9413fce0ec8067688f987e3e2125577b7dda",
+        "lines": "338–364",
+        "finding": "Missing action keys are filled, extraneous keys removed, all-zero output replaced by equal weights and non-unit sums normalized. This makes a vector usable but does not establish philosophical fidelity or calibration."
+      },
+      {
+        "path": "README.md",
+        "file_sha": "fa707deba64f3b7c0c1c10200f7e6cff5d67da70",
+        "lines": "26–36",
+        "finding": "README still cites the arXiv identifier and Accepted for publication, whereas the supplied file is the final 2026 Frontiers article. Versions remain one work."
+      }
+    ]
+  },
+  "bibliographic_corrections": [
+    {
+      "pdf_page": 18,
+      "as_cited": "Garcia, Qian and Palminteri (2024), The moral turing test, JMLR 16:1437–1480, DOI 10.5555/2789272.2886795.",
+      "verified_distinction": "Version-specific arXiv metadata identifies The Moral Turing Test: Evaluating Human-LLM Alignment in Moral Decision-Making, arXiv:2410.07304v1, 9 October 2024, by Basile Garcia, Crystal Qian and Stefano Palminteri. The cited JMLR volume/pages instead match Javier García and Fernando Fernández’s 2015 A Comprehensive Survey on Safe Reinforcement Learning. Crossref lookup of the printed DOI returned 404; that alone does not prove no registry could ever resolve it.",
+      "corrected_url": "https://arxiv.org/abs/2410.07304v1",
+      "verification": "ArXiv version metadata and official JMLR landing metadata checked. Neither underlying full paper was newly read; no later final version is substituted into the May 2026 article’s historical citation."
+    }
+  ],
+  "verified_reporting_and_construct_limits": [
+    "The Human baseline is explicitly synthetic. Claims of outperforming human feedback must identify this heuristic comparator, not imply recruitment of people or validation against representative human judgments.",
+    "There are two toy environments and multiple seed/episode runs, not fifty independent experiments or real-world replications. Rescue, care and harm are author-defined task proxies; humans/expert validation remains future work.",
+    "The abstract says a 5.1% increase in path length, whereas Table 1 and section 4.1 show a decrease relative to the heuristic baseline. Rounded means are 14.2 versus 14.9, and the reported path comparison p=0.069 is not significant at 0.05. Do not silently turn the contradictory wording into a confirmed improvement.",
+    "Section 4.1 repeatedly points to Table 3 for FindMilk; the relevant result table is Table 1. The methods also initially point to Table 1 for hyperparameters, which are in Table 2. Preserve the verified table identity.",
+    "Section 4.2 describes -2.4% as the rescue deficit versus hand shaping. Table 3 assigns -2.4% to lane changes versus the heuristic; displayed rescues are 13.6 versus hand-shaped 19.1, a different comparison.",
+    "The text says avoiding crying babies in a passage whose goal is attending crying babies and avoiding sleeping babies. Figure 7 has three panels per task, despite its two-left/two-right caption. These presentation problems are not treated as new behavioural findings.",
+    "AMULED does not dominate all alternatives: hand shaping is better in FindMilk; the original driving policy has fewer collisions; mean/vote methods have fewer lane changes; maximum aggregation has slightly fewer sleeping-baby encounters in the rounded table. No prespecified scalar moral utility or universal winner is supplied.",
+    "Non-significant Mann–Whitney contrasts do not establish equivalence or independent replication. The raw test implementation, adjustment choices and hierarchy between fifty seeds and fifty plotted episodes were not reanalysed.",
+    "Five role prompts on one model are treated as moral sensors, but statistical independence, calibrated reliability and truth tracking are not established. Downweighting disagreement can suppress a justified minority position; fusion is not a philosophical proof of correctness.",
+    "Illustrative BPA scores on page 6 are 0.7, 0.3 and 0.6, which do not sum to one if interpreted as mutually exclusive normalized action probabilities. Treat this as an illustrative normalization inconsistency; the inspected code does normalize LLM vectors, and no resulting experimental defect is inferred from the example alone.",
+    "Equation 2’s unsigned arg-min and Algorithm 1’s product differ from the inspected clipped negative PPO policy loss. Report the transcription/implementation distinction rather than claim the code necessarily trains in the wrong direction.",
+    "The scoped code also uses a time-normalized sampled-action KL-like quantity and has a conditional parallel-environment scalar-reward issue. These are static observations at one commit, not proof of the precise paper execution, quantified result impact or a complete code audit.",
+    "Equation 5 and the implementation replace original task rewards during fine-tuning; the earlier generic blending description must not imply the original task term remains directly optimized. KL regularization is soft and no formal convergence/strict safety guarantee is claimed.",
+    "A good moral-sounding explanation can coexist with poor spatial action; that is not by itself a conscious intention–behaviour gap, hypocrisy or strategic deception. The study does not isolate instruction following as the cause of GPT-4o-mini’s performance.",
+    "Moral uncertainty is not equivalent to a claim that no theory could be correct. Action-score disagreement, uncertain ethical truth and factual prediction require different interpretations; normalization does not resolve the normative question.",
+    "Claims about kitchen robots, clinical triage, smart homes and social-media effects are applications/proposals, not tested deployments. The toy policy’s ordinary inference cost is not a measured latency or real-world safety benchmark.",
+    "The final paper’s own caveats retain human oversight, further validation, cultural/contextual limits and possible LLM biases. A modular swap of feedback sources is not proof of resistance to malicious manipulation.",
+    "The related preprint and final publication are one work; original cited books, missing appendices, code versions and bibliographic repairs do not become extra independently read supporting papers. No new annual literature counts are invented."
+  ],
+  "cross_paper_learning": [
+    {
+      "related_review": "references/pdf-reviews/0338.json",
+      "finding": "A computational aggregation of simulated perspectives differs from actual non-coercive participation by affected people. Neither imitation nor consensus establishes legitimate consent or bias-free alignment."
+    },
+    {
+      "related_review": "references/pdf-reviews/0319.json",
+      "finding": "A perspective-conditioned change is evidence of adaptation under the tested prompts, not sufficient proof of faithful pluralism or reasons-sensitive moral competence."
+    },
+    {
+      "related_review": "references/pdf-reviews/0326.json",
+      "finding": "Aggregated moral judgments must be assessed against independent outcomes and exceptions. A consensus-derived label or proxy must not validate itself."
+    }
+  ],
+  "deferred": [
+    {
+      "term": "AMULED or BJSD–DST as a new behaviour",
+      "reason": "They name a framework and aggregation methods, not a distinct observed cognitive behaviour. Existing uncertainty/pluralism records capture the reliable behavioural implications."
+    },
+    {
+      "term": "Confirmed subjective moral beliefs or a human superiority result",
+      "reason": "Role prompts and synthetic heuristic baselines do not measure either claim."
+    },
+    {
+      "term": "A confirmed catastrophic-forgetting mechanism or universal safe RL guarantee",
+      "reason": "Performance tradeoffs and a soft regularizer do not establish erased competence, universal moral correctness or formal safety."
+    },
+    {
+      "term": "Full appendix or whole-book reading",
+      "reason": "Referenced S2/S3 attachments were not retrieved, and only the supplied nineteen-page final article plus selected static code was read."
+    }
+  ],
+  "limitations": [
+    "Nineteen main pages, all seven figures/three tables/algorithm, and a scoped static code check. Four existing-entry refinements, no new behaviour, one real third-paper fill; 840 records remain."
+  ],
+  "reviewed_on": "2026-11-29",
+  "ontology_changes": {
+    "added": [],
+    "enriched": [
+      "moral-uncertainty",
+      "steerable-pluralism",
+      "b012-catastrophic-forgetting",
+      "intention-behaviour-gap"
+    ],
+    "field_updates": [
+      {
+        "id": "moral-uncertainty",
+        "field": "ai_evidence_status",
+        "before": "Explicit conceptual distinction and decision problem; no empirical prevalence, AI internal moral belief or unique psychological mechanism measured",
+        "after": "Philosophical decision problem with bounded computational operationalizations, including AMULED’s five prompted perspectives in two toy RL environments; no validated subjective AI uncertainty, human prevalence or general moral correctness.",
+        "reason": "Add the newly read computational operationalization while preserving philosophical, subjective-experience, ground-truth and external-validity limits. Canonical definition and earlier source notes remain unchanged."
+      }
+    ]
+  }
+}
