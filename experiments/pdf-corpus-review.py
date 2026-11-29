@@ -221,20 +221,50 @@ def fill_selected_from_read_reviews(mode):
     return len(selected)!=before
 
 
+class StandaloneSafeDumper(yaml.SafeDumper):
+    """Fragments must not introduce anchors that other fragments depend on."""
+    def ignore_aliases(self,data):return True
+
+
+def standalone_yaml(value):
+    return yaml.dump(value,Dumper=StandaloneSafeDumper,sort_keys=False,allow_unicode=True,width=105)
+
+
 def save_ontology(original,ontology,changed,new_ids):
-    # Preserve every unmodified record byte-for-byte instead of reformatting the catalogue.
+    # Preserve unrelated records byte-for-byte instead of reformatting the catalogue.
+    # Legacy records can share anchors. Expand only dependent records when rewriting
+    # an anchor owner, and validate the complete result before replacing the file.
+    end=original.index('\nrelation_types:')
+    ids={mode['id'] for mode in ontology['modes']}
+    blocks={match.group(1):(match.start(),match.end()) for match in
+        re.finditer(r'^- id: ([^\n]+)\n.*?(?=^- id: |\Z)',original,re.M|re.S)
+        if match.group(1) in ids}
+    rewrite=set(changed)
+    tokens=list(yaml.scan(original))
+    while True:
+        ranges=[(0,end),*(blocks[mid] for mid in rewrite)]
+        covered=lambda token:any(start<=token.start_mark.index<stop for start,stop in ranges)
+        removed={token.value for token in tokens if isinstance(token,yaml.tokens.AnchorToken) and covered(token)}
+        dependent=set()
+        for token in tokens:
+            if not isinstance(token,yaml.tokens.AliasToken) or token.value not in removed or covered(token):continue
+            owner=next((mid for mid,(start,stop) in blocks.items() if start<=token.start_mark.index<stop),None)
+            assert owner is not None,'Anchor dependent outside catalogue records needs an explicit update'
+            dependent.add(owner)
+        if dependent<=rewrite:break
+        rewrite.update(dependent)
     text=original
-    for mid in changed:
+    for mid in sorted(rewrite,key=lambda value:blocks[value][0]):
         mode=next(m for m in ontology['modes'] if m['id']==mid)
         pattern=re.compile(r'^- id: '+re.escape(mid)+r'\n.*?(?=^- id: |\Z)',re.M|re.S)
-        block=yaml.safe_dump([mode],sort_keys=False,allow_unicode=True,width=105)
+        block=standalone_yaml([mode])
         text,count=pattern.subn(lambda _:block,text,count=1)
         assert count==1,mid
     if new_ids:
-        text=text.rstrip()+'\n'+yaml.safe_dump([m for m in ontology['modes'] if m['id'] in new_ids],
-             sort_keys=False,allow_unicode=True,width=105)
+        text=text.rstrip()+'\n'+standalone_yaml([m for m in ontology['modes'] if m['id'] in new_ids])
     end=text.index('\nrelation_types:')
-    text=yaml.safe_dump({'meta':ontology['meta']},sort_keys=False,allow_unicode=True,width=105).rstrip()+text[end:]
+    text=standalone_yaml({'meta':ontology['meta']}).rstrip()+text[end:]
+    assert yaml.safe_load(text)==ontology,'Fragment update changed ontology semantics'
     ONTOLOGY.write_text(text)
 
 
