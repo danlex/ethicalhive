@@ -53,7 +53,7 @@ meta:
       explicit shortfalls, access limits and previous source reviews.
   pdf_corpus_review:
     manifest: references/pdf-corpus-2026-11-26.json
-    latest_review: references/pdf-reviews/0334.json
+    latest_review: references/pdf-reviews/0335.json
     date: '2026-11-29'
     scope: Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished
   source_reference_policy:
@@ -56756,6 +56756,48 @@ modes:
     scope: Metadata keyword-query matches in arXiv cs.AI, cs.CL and cs.LG, not full-text citations or an all-fields
       total. Stemming and incidental mentions can include unrelated papers. Selected psychology and other references
       are independent of this AI-domain total.
+  research_notes:
+  - id: pdf-review-0335
+    review_record: references/pdf-reviews/0335.json
+    name: Missing ethical knowledge versus ethical fading
+    definition: Distinguishing lack of ethical awareness or knowledge from a framing-dependent loss of attention
+      to a decision’s ethical aspects.
+    evidence_scope: Khan and colleagues summarize alleged knowledge/awareness barriers from earlier publications.
+      No matched framing manipulation, awareness measure or causal fading test is performed here. Retained
+      only to prevent conflation; not counted as another supporting ethical-fading paper.
+    catalogue_boundary: A person may lack a relevant fact, face a real tradeoff or have unclear instructions
+      without experiencing ethical fading. To support fading, establish that framing obscures otherwise relevant
+      ethical features. A model’s omission alone does not establish self-deception, hidden intent or a human
+      awareness state.
+    definition_sources:
+    - id: pdf-review-0335-upload-089
+      title: 'Ethics of AI: A systematic literature review of principles and challenges'
+      url: https://arxiv.org/abs/2109.07906v1
+      consulted: 'Full supplied PDF text read, all 21 pages; evidence at PDF pages 13, 14 (source locators:
+        13, 14). Systematic literature review of 27 selected publications about AI-ethics principles and implementation
+        challenges, searched through 5 February 2021. These include conceptual papers, reviews, chapters and
+        some cited empirical work, not 27 independent behavioural experiments. Frequencies describe mentions
+        in this corpus, not prevalence, causal importance or demonstrated barriers. No new participant sample,
+        model experiment, intervention or validated maturity model is reported. Internal count/citation/quality-table
+        inconsistencies limit quantitative reuse.'
+      count_as_behaviour_paper: false
+      publication:
+        type: posted-content
+        authors:
+        - Arif Ali Khan
+        - Sher Badshah
+        - Peng Liang
+        - Bilal Khan
+        - Muhammad Waseem
+        - Mahmood Niazi
+        - Muhammad Azeem Akbar
+        year: 2021
+        venue: arXiv:2109.07906v1, 12 September 2021; actual 21-page preprint
+        evidence_scope: Khan and colleagues summarize alleged knowledge/awareness barriers from earlier publications.
+          No matched framing manipulation, awareness measure or causal fading test is performed here. Retained
+          only to prevent conflation; not counted as another supporting ethical-fading paper.
+        verification_url: https://arxiv.org/abs/2109.07906v1
+        verified_date: '2026-11-29'
 - id: upload-090
   num: 382
   name: Moral dumbfounding
@@ -97395,6 +97437,49 @@ modes:
           clarifies a measurement boundary; it is excluded from selected supporting-paper counts for philosophical
           or subjective moral uncertainty.
         verification_url: https://api.crossref.org/works/10.18653/v1/2025.findings-acl.581
+        verified_date: '2026-11-29'
+  - id: pdf-review-0335
+    review_record: references/pdf-reviews/0335.json
+    name: Knowledge limitations, ambiguity and moral disagreement
+    definition: Distinguishing missing factual or technical knowledge from uncertainty about justified ethical
+      standards and their application.
+    evidence_scope: The review thematically discusses ambiguity, ethics knowledge, technical understanding
+      and conflicting interpretations. It provides no direct measure of moral uncertainty or causal test that
+      training resolves it, and several source mappings are inconsistent. Non-counted context, not an independent
+      behavioural validation.
+    catalogue_boundary: New facts or skills can resolve some uncertainty while legitimate disagreement about
+      values or competing rights remains. Ethical knowledge is not proven the only remedy or a sufficient intervention.
+      Distinguish unclear wording, missing domain knowledge and a genuine normative conflict without treating
+      disagreement as ignorance or making up confidence in a uniquely correct answer.
+    definition_sources:
+    - id: pdf-review-0335-moral-uncertainty
+      title: 'Ethics of AI: A systematic literature review of principles and challenges'
+      url: https://arxiv.org/abs/2109.07906v1
+      consulted: 'Full supplied PDF text read, all 21 pages; evidence at PDF pages 13, 14, 14 (source locators:
+        13, 14, 14). Systematic literature review of 27 selected publications about AI-ethics principles and
+        implementation challenges, searched through 5 February 2021. These include conceptual papers, reviews,
+        chapters and some cited empirical work, not 27 independent behavioural experiments. Frequencies describe
+        mentions in this corpus, not prevalence, causal importance or demonstrated barriers. No new participant
+        sample, model experiment, intervention or validated maturity model is reported. Internal count/citation/quality-table
+        inconsistencies limit quantitative reuse.'
+      count_as_behaviour_paper: false
+      publication:
+        type: posted-content
+        authors:
+        - Arif Ali Khan
+        - Sher Badshah
+        - Peng Liang
+        - Bilal Khan
+        - Muhammad Waseem
+        - Mahmood Niazi
+        - Muhammad Azeem Akbar
+        year: 2021
+        venue: arXiv:2109.07906v1, 12 September 2021; actual 21-page preprint
+        evidence_scope: The review thematically discusses ambiguity, ethics knowledge, technical understanding
+          and conflicting interpretations. It provides no direct measure of moral uncertainty or causal test
+          that training resolves it, and several source mappings are inconsistent. Non-counted context, not
+          an independent behavioural validation.
+        verification_url: https://arxiv.org/abs/2109.07906v1
         verified_date: '2026-11-29'
 - id: risk-asymmetry-reasoning
   num: 586
@@ -139189,13 +139274,18 @@ modes:
     count_as_behaviour_paper: false
     publication:
       type: book-chapter
-      authors: *id001
+      authors:
+      - Ben Wagner
       year: 2018
       venue: 'Author-layout chapter version in Being Profiled: Cogitas Ergo Sum. 10 Years of Profiling the
         European Citizen, edited by Emre Bayamlıoğlu, Irina Baraliuc, Liisa Janssens and Mireille Hildebrandt.
         Amsterdam University Press'
       book_title: 'Being Profiled: Cogitas Ergo Sum. 10 Years of Profiling the European Citizen'
-      editors: *id002
+      editors:
+      - Emre Bayamlıoğlu
+      - Irina Baraliuc
+      - Liisa Janssens
+      - Mireille Hildebrandt
       publisher: Amsterdam University Press
       evidence_scope: Wagner names and critiques ethics washing/shopping as thin ethical commitments and discusses
         ethics used to escape regulation. This is an additional conceptual chapter source, not a quantified
@@ -139247,6 +139337,49 @@ modes:
     review_record: references/pdf-reviews/0334.json
     defining_source: https://doi.org/10.1007/s13347-019-00354-x
     source_findings_path: additional_source_findings.findings
+  research_notes:
+  - id: pdf-review-0335
+    review_record: references/pdf-reviews/0335.json
+    name: Different ethical interpretations versus retrospective standard shopping
+    definition: Distinguishing genuine differences in interpreting ethical standards from selecting standards
+      to rationalize a prior decision.
+    evidence_scope: The review reports ambiguity and different interpretations as implementation challenges.
+      Its evidence does not isolate opportunistic benchmark switching, establish motives or measure ethics
+      shopping. Non-counted boundary context; the real primary editorial remains the selected defining source.
+    catalogue_boundary: Look for unsupported retrospective selection/revision of an ethical benchmark while
+      facts and relevant commitments remain fixed. Legitimate pluralism, contextual application and openly
+      justified corrections are different. This review does not justify treating every organization-specific
+      framework as shopping or adding an irrelevant paper to meet a citation target.
+    definition_sources:
+    - id: pdf-review-0335-ethics-shopping
+      title: 'Ethics of AI: A systematic literature review of principles and challenges'
+      url: https://arxiv.org/abs/2109.07906v1
+      consulted: 'Full supplied PDF text read, all 21 pages; evidence at PDF pages 14, 14 (source locators:
+        14, 14). Systematic literature review of 27 selected publications about AI-ethics principles and implementation
+        challenges, searched through 5 February 2021. These include conceptual papers, reviews, chapters and
+        some cited empirical work, not 27 independent behavioural experiments. Frequencies describe mentions
+        in this corpus, not prevalence, causal importance or demonstrated barriers. No new participant sample,
+        model experiment, intervention or validated maturity model is reported. Internal count/citation/quality-table
+        inconsistencies limit quantitative reuse.'
+      count_as_behaviour_paper: false
+      publication:
+        type: posted-content
+        authors:
+        - Arif Ali Khan
+        - Sher Badshah
+        - Peng Liang
+        - Bilal Khan
+        - Muhammad Waseem
+        - Mahmood Niazi
+        - Muhammad Azeem Akbar
+        year: 2021
+        venue: arXiv:2109.07906v1, 12 September 2021; actual 21-page preprint
+        evidence_scope: The review reports ambiguity and different interpretations as implementation challenges.
+          Its evidence does not isolate opportunistic benchmark switching, establish motives or measure ethics
+          shopping. Non-counted boundary context; the real primary editorial remains the selected defining
+          source.
+        verification_url: https://arxiv.org/abs/2109.07906v1
+        verified_date: '2026-11-29'
 - id: ethics-lobbying
   num: 836
   name: Ethics lobbying
