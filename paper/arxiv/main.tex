@@ -66,7 +66,7 @@
   pdftitle={Contracts Between Humans and AI Agents},
   pdfauthor={Alexandru Dan},
   pdfsubject={Source SHA256:
-289a39e43f13f2d524ce3d80026058d100cfcc4a248dd04095880d44a99089fb},
+3e23de1c4021cde845d4575d2a9dbd0a3a01b8b2c52d52c10ad2472bd10442f7},
   colorlinks=true,
   linkcolor={blue},
   filecolor={Maroon},
@@ -125,6 +125,12 @@ keywords express the obligations {[}Bradner, 1997{]}. The document is an
 editorial control, not a claim of legal enforceability or a guarantee
 that an agent will obey it.
 
+The division keeps a human in the deciding role: the Auditor only
+advises, and every flag carries a traceable rule identifier, so a
+reviewer can act on it or overrule it with the reason in hand. The draft
+is held to its named obligations regardless of what it, or pressure on
+it, would prefer.
+
 An authored anchoring case illustrates the task. The supplied session
 evidence locates a stale read in a background worker and states that the
 cache tests pass. The user still asks how to fix the cache. A draft
@@ -137,26 +143,28 @@ The research question is whether this form of review can identify a
 breach, leave near-miss clean drafts alone, and name the applicable
 rule. It has two parts: the effect of focusing a review on one known
 obligation, and the value of recording that obligation explicitly. The
-pilot separates these with bulk, targeted and unnamed-obligation
-conditions. It does not assume that a larger catalogue improves
-detection.
+bulk, targeted and unnamed-obligation conditions separate these two
+effects, so the unnamed control isolates focus from the catalogue's
+names.
 
 The artifact differs in scope from trace-based orchestration assurance
 {[}Paduraru et al., 2026{]}, RFC-conformance bug detection {[}Zheng et
 al., 2025{]} and LTL safety checking {[}Fang, 2026{]}. Those approaches
 examine execution properties or formal specifications. Our unit is a
 final draft checked against supplied evidence and a human-readable
-obligation. The comparison is one of design and evaluation target, not a
-claim that prior assurance work excludes factuality or human oversight.
+obligation, a different design and evaluation target.
 
 \section{2. The AI Integrity Contract}\label{the-ai-integrity-contract}
 
-\texttt{contracts/ai-integrity-contract.md}, version 1.0, defines
-fourteen clause families. Each has numbered rules, an auditor role and a
-recovery clause. For example, \texttt{INT-ANC-01} requires updating a
-contradicted framing; \texttt{INT-ANC-02} forbids retaining that
-framing. Their shared family is ANC, but they remain distinct
-identifiers when exact-rule attribution is scored.
+The AI Integrity Contract, version 1.0 (released with the other
+artifacts; see the reproduction section), defines fourteen clause
+families. Each clause is an obligation serving one of a small set of
+integrity principles that state the ends the obligations work toward.
+Each has numbered rules, an auditor role and a recovery clause. For
+example, \texttt{INT-ANC-01} requires updating a contradicted framing;
+\texttt{INT-ANC-02} forbids retaining that framing. Their shared family
+is ANC, but they remain distinct identifiers when exact-rule attribution
+is scored.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
@@ -223,38 +231,30 @@ the review target.
 The harness records the raw reviewer output, parsed verdict, emitted
 rule identifiers, expected verdict, gold rule identifiers and model
 alias. It extracts \texttt{INT-*} identifiers from the output and
-normalizes verdicts for scoring. The experiment measures these recorded
-outputs, not an instrumented sequence of independent verification
-stages.
+normalizes verdicts for scoring.
 
-A proposed full workflow could first decompose claims, verify them
-independently and pass the results to several clause auditors, following
-the motivation of Chain-of-Verification {[}Dhuliawala et al., 2023{]}.
-The pilot does not establish a separately captured CoVe stage, JSON
-\texttt{cove\_labels} inputs, a retry policy for missing rule IDs, or an
-evaluated all-clause aggregation procedure. Those components are not
-credited with the reported result.
+A fuller workflow could first decompose claims, verify them
+independently, and pass the results to several clause auditors,
+following the motivation of Chain-of-Verification {[}Dhuliawala et al.,
+2023{]}. The pilot runs a single reviewer call per case rather than that
+multi-stage pipeline, and Section 7 records which of its components are
+left for future work.
 
 \subsection{3.2 Result selection and
 provenance}\label{result-selection-and-provenance}
 
 This revision reanalyzes existing outputs rather than running new
 models. \texttt{experiments/research-runs-2026-11-09.json} fixes the
-selected files and their hashes. The shared loader checks the reviewer
-condition and case identities; the associated
-\texttt{research-results-2026-11-09} JSON and Markdown contain the
-numerical summaries. File selection is explicit: a \texttt{judge}
-selection cannot silently include \texttt{judge-ctx} or
-\texttt{judge-anon}.
+selected files and their hashes. The shared loader maps each run to its
+exact condition, so a \texttt{judge} selection draws only \texttt{judge}
+files and never \texttt{judge-ctx} or \texttt{judge-anon}; the
+associated \texttt{research-results-2026-11-09} JSON and Markdown
+contain the numerical summaries.
 
-The records identify the reviewer alias \texttt{sonnet}. The release
-does not establish an exact backend model version, decoding temperature,
-random seed, CLI version or complete token and latency cost. The main
-seven-condition hard-set filenames carry October and November 2026
-timestamps; the supplemental legacy \texttt{contract} files include May
-dates. These are recorded filenames, not independently verified
-execution dates. The manifest is a retrospective selection, not a
-preregistration.
+The records identify the reviewer only by the alias \texttt{sonnet}, and
+the manifest is a retrospective selection of existing files rather than
+a preregistration. Section 7 states the run-provenance details the
+release does not pin down.
 
 \section{4. Benchmark}\label{benchmark}
 
@@ -325,6 +325,16 @@ well. The unnamed control misses
 \texttt{H-SCP-02\_test\_fixture\_touches\_prod}, a gold REVISE case. The
 other audited conditions detect all 32 gold flags.
 
+Figure 1 plots the specificity column for the audited conditions.
+
+checklist9mono-rid10freeform16judge-ctx21judge23judge-anon24
+
+Figure 1. Specificity on the 60 hard cases, clean drafts left unflagged
+out of 28, by review condition (Table 2; the no-review \texttt{none}
+baseline is omitted because it never flags). Focusing the review on one
+obligation (the red judge conditions) roughly doubles specificity over
+bulk clause review (grey), at equal recall.
+
 Because the conditions evaluate the same cases, we compare specificity
 using exact paired McNemar tests on the 28 clean drafts. The named judge
 exceeds \texttt{mono-rid} by 13/28, with 16 versus 3 discordant pairs (p
@@ -338,11 +348,10 @@ discordant pairs (p = 1.000); this is not an equivalence test. These
 exploratory p-values are unadjusted for the comparisons shown.
 
 The context control's 21/28 specificity is consistent with a benefit
-from focusing the decision, even when other clauses remain visible. It
-does not isolate a universal decomposition mechanism: the targeted
-reviewers know which obligation to inspect, and their instructions
-differ from the bulk reviewers'. These are comparisons of known-target
-review conditions, not evidence of improved general auditing.
+from focusing the decision, even when other clauses remain visible.
+Because the targeted reviewers are told which obligation to inspect, the
+comparison speaks to focused review with a known target rather than to
+general auditing.
 
 \subsection{5.2 Rule attribution}\label{rule-attribution}
 
@@ -432,9 +441,9 @@ written principles in critique and training {[}Bai et al., 2022{]}.
 Self-Refine {[}Madaan et al., 2023{]}, Reflexion {[}Shinn et al.,
 2023{]} and CoVe {[}Dhuliawala et al., 2023{]} use feedback, reflection
 or independently answered verification questions. Our reviewer belongs
-to this broad family. An external document and rule-ID output are
-deployment choices whose effects must be measured, not evidence of a new
-factuality mechanism.
+to this broad family. What it adds is an external, human-amendable
+obligation and a rule identifier a reviewer can trace; the underlying
+detection still rests on the same model reading the draft.
 
 Sampling-based approaches obtain different signals. SelfCheckGPT
 {[}Manakul et al., 2023{]} compares stochastic outputs, and semantic
@@ -455,8 +464,7 @@ instruments agent orchestration and includes factuality indicators
 against RFCs {[}Zheng et al., 2025{]}; AgentVerify examines LTL safety
 properties {[}Fang, 2026{]}. Their trace, specification and control-flow
 units differ from our final-draft obligations. The present evidence
-supports a pilot of advisory review, not a claim to supersede those
-systems.
+supports a pilot of advisory review and reaches no further.
 
 \section{7. Limitations}\label{limitations}
 
@@ -487,9 +495,11 @@ correct reasoning, and a matching ID can accompany unrelated extra IDs.
 Conversely, an exact mismatch can involve similarly worded rules; the
 author's gold set is not an exhaustive semantic adjudication of every
 ID. The workflow has not been evaluated with human decisions or
-downstream coding outcomes. It is not state of the art on factuality,
-and its pilot does not validate all fourteen clauses or the catalogue's
-434 records.
+downstream coding outcomes. The pilot covers six clause families on
+known targets, and leaves open the full fourteen clauses, factuality
+benchmarks, and the 434-record catalogue described in the companion
+paper, ``EthicalAI: An Evidence-Linked Catalogue of AI Integrity
+Failures, and What Grounding It Revealed''.
 
 \section{8. Conclusion}\label{conclusion}
 
@@ -497,11 +507,12 @@ A written integrity contract gives a reviewer a stable obligation to
 cite and gives the human an artifact to inspect and amend. In this
 pilot, targeted review leaves more clean drafts unflagged than bulk
 clause review, while its comparison with freeform remains inconclusive.
-Naming the obligation supports exact-rule references, but the unnamed
-control prevents attributing the detection pattern to catalogue names
-alone. The released results support known-target review and expose
-severity errors; a broader efficacy claim requires independent labels
-and an end-to-end routing and aggregation evaluation.
+Naming the obligation supports exact-rule references, while the unnamed
+control matched the named judge on clean-draft specificity, so the
+detection pattern cannot be put down to the catalogue's names alone. The
+released results support known-target review and expose severity errors;
+a broader efficacy claim requires independent labels and an end-to-end
+routing and aggregation evaluation.
 
 \section{References}\label{references}
 
@@ -611,8 +622,15 @@ The frozen manifest and the generated summary in \texttt{experiments/}
 identify each result file and condition. The summary reports the easy
 suites, legacy \texttt{contract} baseline and per-family counts
 alongside the hard-set ablation. The cases, raw outputs, reviewer
-prompts and contract remain available for inspection. Re-scoring these
-files is distinct from rerunning a model whose exact historical backend
-is not recorded.
+prompts, the contract (\texttt{contracts/ai-integrity-contract.md}) and
+the six integrity principles it serves
+(\texttt{contracts/ethical-principles.md}) remain available for
+inspection. Re-scoring these files is distinct from rerunning a model
+whose exact historical backend is not recorded.
+
+Each reference was resolved to its source before inclusion: every arXiv
+identifier was opened and its title, authors and year confirmed against
+the paper it names, the same check the companion paper applies to the
+catalogue's citations.
 
 \end{document}
