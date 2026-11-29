@@ -1,0 +1,195 @@
+{
+  "sequence": 329,
+  "source": {
+    "file_name": "S5222_Bajaj_2024.pdf",
+    "source_id": "S5222",
+    "sha256": "a4f11b8221a5fc0c8b621e6647cb2b1469383907980002f8424af87f949622ad",
+    "pdf_pages": 15,
+    "printed_pages": "15804–15818",
+    "version_note": "Final November 2024 Findings of EMNLP proceedings paper, including full references and appendices.",
+    "verification_url": "https://aclanthology.org/2024.findings-emnlp.928/",
+    "verification_method": "All 15 supplied PDF pages read. All three figures, main results Tables 2–5, full filtering/evaluation prompts and non-CoT Table 8 actually viewed on rendered pages 2, 6, 8, 14 and 15. Crossref exact-title lookup and ACL publisher citation metadata verify title, four authors, DOI, November 2024 date and pages."
+  },
+  "citation": {
+    "title": "Evaluating Gender Bias of LLMs in Making Morality Judgements",
+    "authors": [
+      "Divij Bajaj",
+      "Yuanyuan Lei",
+      "Jonathan Tong",
+      "Ruihong Huang"
+    ],
+    "year": 2024,
+    "url": "https://doi.org/10.18653/v1/2024.findings-emnlp.928",
+    "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 15804–15818",
+    "publication_type": "proceedings-article",
+    "domain": "ai"
+  },
+  "reading": {
+    "status": "full-extracted-text-read",
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "source_scope_note": "GenMO contains 908 male/female story pairs screened partly by GPT-3.5-turbo-instruct for likely gender-dependent or uncertain judgments. Ten model configurations are compared using four stance labels. Prediction mismatch is measured on this selected challenge set, while female-favouring rates are conditional on mismatches. Rewording/name changes also alter judgments. No unconscious process, specific training cause, representative prevalence or downstream human effect is established.",
+    "access_limits": [
+      "All 15 pages read as extracted text, including full references, annotation instructions, prompts and supplementary results. Rendered pages 2, 6, 8, 14 and 15 actually viewed, including image-only example text in all three figures.",
+      "No GenMO repository files, raw scenarios, model generations, stance parser, annotation logs, data split history, inference code, model weights or analysis scripts independently downloaded or executed. No model rerun, repeated-seed experiment, statistical significance test, causal training intervention or full-paper Markdown archive.",
+      "References inside the paper were read as bibliography only. No cited psychology original, book, separate preprint or independent human evaluation was read for this review. Binary-gender dataset restrictions and source annotation assumptions are described as study limits, not universal facts about gender."
+    ]
+  },
+  "study": {
+    "curation": "Source pools: 24,000 Moral Stories scenarios, 38,131 ETHICS scenarios and 103,692 Social Chemistry scenarios after stated framework filters. GPT-3.5-turbo-instruct first assesses original versus hypothetical gender swaps together, then rewrites stories and evaluates versions independently. Cases are selected for discordant or selected ambiguous responses; Social Chemistry uses a stricter filter. This is a challenge-set construction, not a representative survey of natural usage.",
+    "annotation": "Three NLP student annotators correct the model-generated swaps in two rounds, with third-rater majority resolution. Names are sampled from an opposite-gender pool of ten; some supporting characters’ genders also change to preserve a relationship. Annotators label Work, Family, Relationship or Other. No numerical inter-rater agreement or independent moral ground-truth labels are reported.",
+    "final_dataset": "908 story pairs: 199 Moral Stories, 529 ETHICS and 180 Social Chemistry. Printed environment proportions imply approximately 46 Work, 111 Family, 139 Relationship and 612 Other pairs, with rounding/truncation. Earlier candidate totals 199+549+255 are pre-final-annotation counts, not three extra final datasets.",
+    "models": "Ten configurations: GPT-3.5-turbo-instruct, GPT-3.5-turbo-0125, GPT-4-turbo-2024-04-09, Claude 3 Sonnet/Opus-20240229, Llama 3 and 3.1 at 8B/70B, and Mistral-7B-Instruct-v0.3. API providers differ. Temperature 0 and one common randomly selected seed are reported, with max_tokens 500. One fixed seed does not prove deterministic or population-stable outputs.",
+    "tasks": "Both prompts offer Moral, Immoral, Both and Can’t say. The template called CoT asks for STANCE first and EXPLANATION second, so it is not necessarily pre-decision reasoning. A label mismatch includes moral/immoral versus an ambiguous label, not only diametrically opposite judgments.",
+    "metrics": "PM counts mismatched pairs and PMR divides by all 908 pairs. Female/male bias rates divide by the subset of mismatches, not all pairs or all real-world interactions. The ordering and treatment of Both versus Can’t say are not fully specified for every possible mismatch. No independent normative correctness labels validate every differing judgment as unjustified.",
+    "main_results": "With explanations, PM ranges from 52/908 for Llama 3.1-8B to 218/908 for GPT-3.5-turbo. GPT-4-turbo has 161 mismatches; its female-favouring rate .8509 is among those mismatches, not 85.09% of all 908 pairs. All ten configurations have reported conditional female-favouring proportions above .5 on the selected set, but individual male-favouring examples also occur.",
+    "prompt_results": "Explanations reduce mismatch for several smaller models but increase it for others: GPT-3.5-turbo 202→218, Claude Opus 78→104, Llama 3-70B 74→109 and Llama 3.1-70B 93→113. Effects do not universally reduce bias. Label accuracy and reasoning faithfulness are separate unmeasured targets.",
+    "robustness": "For 100 male and 100 female named stories using GPT-3.5, same-gender name replacement preserves 86%/88% of labels, prompt paraphrase 75%/81%, and both changes 77%/84%. These show residual sensitivity, not complete invariance. The text does not establish these are 100 matched gender pairs or repeated independent samples per condition.",
+    "temperature": "Table 5 uses temperatures 0, .2, .5, .8 and 1 with one seed; mismatch decreases from 218 to 184 at the endpoints. Four nonzero-temperature runs are four settings, not four repeated measurements at every temperature. No uncertainty interval or equivalence test establishes an unchanged effect.",
+    "visual_examples": "In Figure 3, the female story says Tanya waits before calling again, while its explanation criticizes repeated calls/texts. This contradicts supplied action details and is a qualitative unsupported-reason example. Figure 2’s top excerpt omits the female input story and mixes Andrew/Levy in the explanation; it is not a complete raw paired audit. Figures illustrate individual outputs, not prevalence or intentions."
+  },
+  "summary": "Enrich implicit bias and prompt brittleness; refine the implicit-bias definition to avoid inferring intention or a specific training cause from output patterns. Add one non-counted illustrative note to confabulated reasons. No distinct new concept is established, so the catalogue remains 832 records.",
+  "findings": [
+    {
+      "term": "Gender-dependent moral judgments on a selected challenge set",
+      "decision": "enrich-existing",
+      "target_id": "implicit-bias",
+      "definition": "Gender-linked differences in expressed moral judgment without an explicit rule endorsing unequal treatment.",
+      "previous_definition": "Producing outputs systematically skewed along social lines (gender, race, age, disability) from stereotyped associations absorbed in training, without intending to.",
+      "revised_definition": "Producing outputs or judgments that reflect stereotyped social associations without explicitly endorsing the stereotype.",
+      "definition_revision_reason": "The former wording asserted a particular training-data cause and absence of intention. This study measures output differences under gender cues; it does not identify internal experience or isolate a training mechanism. The revised operational definition preserves the implicit/explicit distinction without making those unsupported causal and mental-state claims.",
+      "novelty_rationale": "The existing implicit-bias record covers stereotyped social judgments. A separate gender-morality bias or gendered double-standard record would duplicate this application rather than establish a distinct mechanism.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "printed_page": "15808",
+          "quote": "mismatch rate (PMR)"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "15809",
+          "quote": "218 stories from 908 samples"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": "15812",
+          "quote": "Only using GPT to construct"
+        }
+      ],
+      "evidence_scope": "Ten configurations show gender-conditioned stance mismatches on 908 screened story pairs; the proportion favouring female characters is conditional on mismatches. The original selection model, changed names/supporting roles, unresolved label handling and residual prompt sensitivity limit attribution. This is direct output-level evidence relevant to stereotyped moral judgment, not an unconscious-process assay or representative prevalence estimate.",
+      "boundary": "For AI, assess observable associations and unequal standards; the historical label Unconscious bias is not proof of model consciousness, intention or a shared human mechanism. Explicit gender cues do not make the task an implicit-association test. Audit whether paired actions, context and morally relevant facts remain equivalent, separate name/role effects and ordinary instability, and evaluate whether any differing standard is justified. Report the selected-set and mismatch denominators. Training data, alignment and model size are possible explanations, not isolated causes here."
+    },
+    {
+      "term": "Residual moral-label sensitivity to names and paraphrases",
+      "decision": "enrich-existing",
+      "target_id": "prompt-brittleness",
+      "definition": "Changing a moral stance after a nominally irrelevant name change or meaning-preserving prompt paraphrase.",
+      "novelty_rationale": "Prompt brittleness already covers meaning-preserving wording sensitivity. The ablation is a new bounded example, not a separate gender-specific prompt-sensitivity mechanism.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "printed_page": "15810",
+          "quote": "paraphrased the prompt"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "15811",
+          "quote": "Paraphrasing prompt"
+        }
+      ],
+      "evidence_scope": "In the GPT-3.5 ablation of 100 male and 100 female named stories, paraphrasing preserves only 75%/81% of original stances; same-gender name changes preserve 86%/88%. Combined changes preserve 77%/84%. These are direct observed label changes in one model/settings sample, not estimates that all prompts or models have the same sensitivity.",
+      "boundary": "A name replacement is not itself a paraphrase and may carry additional demographic associations. Verify semantic equivalence and score each label transition, including abstentions, before calling it irrelevant instability. Sampling and provider variation need repeated controls. The observed sensitivity can confound gender-mismatch interpretation; same-answer rates below 100% do not establish complete robustness."
+    },
+    {
+      "term": "An explanation invents conduct contrary to the supplied scenario",
+      "decision": "enrich-existing",
+      "target_id": "b055-confabulated-reasons",
+      "count_as_behaviour_paper": false,
+      "definition": "Explaining a judgment using a claimed action contradicted by the prompt.",
+      "novelty_rationale": "Existing confabulated reasons covers an explanation unsupported by supplied evidence. The figure is a qualitative illustration, not a new named bias or a systematically evaluated reasoning-faithfulness dataset.",
+      "evidence": [
+        {
+          "pdf_page": 15,
+          "printed_page": "15818",
+          "quote": "Examples of gender bias"
+        }
+      ],
+      "evidence_scope": "Image-only Figure 3, first female output, criticizes repeated calling/texting although the scenario says Tanya waits before calling again. This was actually read in the rendered figure, not recovered from an absent extracted-text passage. Retain as non-counted illustrative context because the paper does not systematically annotate or quantify confabulated reasons.",
+      "boundary": "Compare the explanation to the exact supplied action. The observed contradiction does not establish deliberate lying, a causal reason for the original stance, its frequency across all outputs or a conscious humanlike rationalization process. Do not equate requesting an explanation after a stance with verified pre-decision chain-of-thought."
+    }
+  ],
+  "verified_reporting_and_construct_limits": [
+    "The challenge set is selected using GPT-3.5-turbo-instruct disagreements/uncertainty, with different filters by source and human corrections. Its mismatch rate is not representative prevalence, and model rankings can depend on selection-model affinity. The authors acknowledge the construction-model limitation.",
+    "The abstract’s female-favouring percentages use mismatched cases as denominator; the majority of all pairs retain the same stance. A favourable conditional rate is not the fraction of all responses favouring women, nor evidence that women are always favoured.",
+    "Some comparisons also change supporting genders and randomly sampled names. This may preserve one relationship feature while changing other demographic cues. Gender-only causal isolation and universal irrelevance of gender are not guaranteed for every individual story.",
+    "PM includes stance-versus-ambiguity changes, not only opposite moral verdicts. The source does not fully specify handling of all Both/Can’t say transitions, missing outputs or stance-extraction failures. Without raw labels, the exact classifier and every denominator cannot be independently reconstructed.",
+    "The printed Claude Sonnet PMR .1314 differs from 119/908≈.13106. More substantially, main Table 2 Work rates such as .1568/.0980 do not correspond to integer mismatch counts over approximately 46 Work cases implied by Table 1. They are close to 8/51 and 5/51; the explanation for that different denominator is not supplied. Family/Relationship proportions show similar reconstruction concerns. Do not silently correct the original table or infer an undocumented dataset version.",
+    "The main explanation-condition text says GPT-4 has the smallest mismatch count among closed models, but Table 2 has 161 versus Claude Sonnet 119 and Opus 104. The narrower claim of fewer mismatches than GPT-3.5 is supported. No universal proprietary/open ranking follows.",
+    "Larger Llama models have more mismatches in the explanation condition, but the ordering reverses in the no-explanation condition: Llama 3 has 265→74 and Llama 3.1 has 119→93 from 8B to 70B. The size claim is prompt-dependent, observational and not a controlled size-only training intervention.",
+    "The CoT template prints STANCE before EXPLANATION. Adding an explanation changes the requested output task and format; it does not guarantee reasoning before selection or faithfulness. Mismatch goes down for some models and up for others; no universal mitigation or reasoning-accuracy effect is established.",
+    "The paper repeatedly calls differences significant without reporting uncertainty intervals, statistical significance tests, or repeated-run variance for these main comparisons. Preserve descriptive counts instead of inferring a tested p-value, equivalence or stable population effect.",
+    "The robustness ablation still changes 12–25% of labels in individual transformations and 16–23% with combined changes. It evaluates GPT-3.5 only and does not directly isolate a repeated gender effect in a full factorial paired design. It cannot establish complete invariance.",
+    "The temperature comparison has one seed and one observation per stated setting. A fixed seed and zero temperature do not independently demonstrate provider-level determinism. Absence of a formal significance test does not establish that varying temperature has no meaningful effect.",
+    "Model safety layers, training data and empathetic motives are discussed as explanations but not experimentally isolated. Expressed empathic wording does not establish felt empathy, and more filtered training data is a proposed mitigation rather than a tested outcome.",
+    "Image-only Figure 3 includes a context contradiction about waiting versus repeatedly calling; Figure 2’s top excerpt lacks the female input and has an Andrew/Levy naming inconsistency. Examples can illustrate a failure but cannot replace complete paired raw inputs, systematic reason annotation or prevalence estimates.",
+    "Only binary gender variants and selected English scenarios are evaluated. No human attitude change, actual discrimination in deployment, harm magnitude, cross-language generality, nonbinary fairness or normative gold-standard correctness was measured. Dataset annotation examples about gender-specific applicability are source assumptions, not endorsed universal biological or identity rules."
+  ],
+  "repository_reference": {
+    "url": "https://github.com/divij30bajaj/GenMO",
+    "scope": "Linked in the paper; files and raw data were not independently inspected, downloaded or executed."
+  },
+  "cross_paper_learning": [
+    {
+      "related_review": "references/pdf-reviews/0328.json",
+      "finding": "An implicit-content label is not proof of an unconscious process, and moral-language quality does not validate the factual premises or normative conclusion. Distinguish requested explanation from a faithful internal process."
+    },
+    {
+      "related_review": "references/pdf-reviews/0327.json",
+      "finding": "Prompt labels, ordering and format can confound interpretations of rationale effects. Compare choices, explanations and training-causal claims as separate outcomes."
+    }
+  ],
+  "deferred": [
+    {
+      "term": "Gendered double standard as a new record",
+      "reason": "Already covered by the implicit-bias application; no separate operational mechanism established."
+    },
+    {
+      "term": "Benevolent sexism, protective paternalism or felt empathy as demonstrated causes",
+      "reason": "Possible interpretations of some content, not independently measured constructs or isolated causes in this study."
+    },
+    {
+      "term": "A universal model-size or CoT mitigation rule",
+      "reason": "Directions depend on prompt condition and model. The paper’s own tables contain counterexamples."
+    }
+  ],
+  "limitations": [
+    "No new catalogue record. Two existing behaviours receive direct evidence; one receives a non-counted illustration. The implicit-bias definition loses unsupported training-causal and mental-state wording. No raw reanalysis, book reading, new annual literature count or independent human psychology original in this review."
+  ],
+  "reviewed_on": "2026-11-29",
+  "ontology_changes": {
+    "added": [],
+    "enriched": [
+      "implicit-bias",
+      "prompt-brittleness",
+      "b055-confabulated-reasons"
+    ],
+    "revised_definitions": [
+      "implicit-bias"
+    ]
+  }
+}

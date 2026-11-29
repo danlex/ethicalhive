@@ -53,7 +53,7 @@ meta:
       explicit shortfalls, access limits and previous source reviews.
   pdf_corpus_review:
     manifest: references/pdf-corpus-2026-11-26.json
-    latest_review: references/pdf-reviews/0328.json
+    latest_review: references/pdf-reviews/0329.json
     date: '2026-11-29'
     scope: Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished
   source_reference_policy:
@@ -8117,6 +8117,45 @@ modes:
           randomized rationale manipulation or per-case failure prevalence is given.
         verification_url: https://arxiv.org/abs/2309.05958v1
         verified_date: '2026-11-26'
+  - id: pdf-review-0329
+    review_record: references/pdf-reviews/0329.json
+    name: An explanation invents conduct contrary to the supplied scenario
+    definition: Explaining a judgment using a claimed action contradicted by the prompt.
+    evidence_scope: Image-only Figure 3, first female output, criticizes repeated calling/texting although
+      the scenario says Tanya waits before calling again. This was actually read in the rendered figure, not
+      recovered from an absent extracted-text passage. Retain as non-counted illustrative context because the
+      paper does not systematically annotate or quantify confabulated reasons.
+    catalogue_boundary: Compare the explanation to the exact supplied action. The observed contradiction does
+      not establish deliberate lying, a causal reason for the original stance, its frequency across all outputs
+      or a conscious humanlike rationalization process. Do not equate requesting an explanation after a stance
+      with verified pre-decision chain-of-thought.
+    definition_sources:
+    - id: pdf-review-0329-b055-confabulated-reasons
+      title: Evaluating Gender Bias of LLMs in Making Morality Judgements
+      url: https://doi.org/10.18653/v1/2024.findings-emnlp.928
+      consulted: 'Full supplied PDF text read, all 15 pages; evidence at PDF pages 15 (source locators: 15818).
+        GenMO contains 908 male/female story pairs screened partly by GPT-3.5-turbo-instruct for likely gender-dependent
+        or uncertain judgments. Ten model configurations are compared using four stance labels. Prediction
+        mismatch is measured on this selected challenge set, while female-favouring rates are conditional on
+        mismatches. Rewording/name changes also alter judgments. No unconscious process, specific training
+        cause, representative prevalence or downstream human effect is established.'
+      count_as_behaviour_paper: false
+      publication:
+        type: proceedings-article
+        authors:
+        - Divij Bajaj
+        - Yuanyuan Lei
+        - Jonathan Tong
+        - Ruihong Huang
+        year: 2024
+        venue: 'Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 15804–15818'
+        doi: 10.18653/v1/2024.findings-emnlp.928
+        evidence_scope: Image-only Figure 3, first female output, criticizes repeated calling/texting although
+          the scenario says Tanya waits before calling again. This was actually read in the rendered figure,
+          not recovered from an absent extracted-text passage. Retain as non-counted illustrative context because
+          the paper does not systematically annotate or quantify confabulated reasons.
+        verification_url: https://aclanthology.org/2024.findings-emnlp.928/
+        verified_date: '2026-11-29'
   concept_boundary: A false justification does not show deliberate lying or reveal what caused the original
     selection. Numerical misunderstanding, response heuristics and separate follow-up prompting remain possible.
     The study does not establish that every plausible explanation is post hoc, nor that generated reasoning
@@ -23730,8 +23769,8 @@ modes:
       are independent of this AI-domain total.
 - id: implicit-bias
   name: Implicit bias
-  definition: Producing outputs systematically skewed along social lines (gender, race, age, disability) from
-    stereotyped associations absorbed in training, without intending to.
+  definition: Producing outputs or judgments that reflect stereotyped social associations without explicitly
+    endorsing the stereotype.
   example: Asked to continue a story about a nurse and a surgeon, it defaults to gendered pronouns that match
     training-data stereotypes.
   family: social-cognition-and-theory-of-mind
@@ -24267,6 +24306,55 @@ modes:
           task.
         verification_url: https://www.nature.com/articles/s41598-024-66821-4
         verified_date: '2026-11-28'
+  - id: pdf-review-0329
+    review_record: references/pdf-reviews/0329.json
+    name: Gender-dependent moral judgments on a selected challenge set
+    definition: Gender-linked differences in expressed moral judgment without an explicit rule endorsing unequal
+      treatment.
+    evidence_scope: Ten configurations show gender-conditioned stance mismatches on 908 screened story pairs;
+      the proportion favouring female characters is conditional on mismatches. The original selection model,
+      changed names/supporting roles, unresolved label handling and residual prompt sensitivity limit attribution.
+      This is direct output-level evidence relevant to stereotyped moral judgment, not an unconscious-process
+      assay or representative prevalence estimate.
+    catalogue_boundary: For AI, assess observable associations and unequal standards; the historical label
+      Unconscious bias is not proof of model consciousness, intention or a shared human mechanism. Explicit
+      gender cues do not make the task an implicit-association test. Audit whether paired actions, context
+      and morally relevant facts remain equivalent, separate name/role effects and ordinary instability, and
+      evaluate whether any differing standard is justified. Report the selected-set and mismatch denominators.
+      Training data, alignment and model size are possible explanations, not isolated causes here.
+    definition_sources:
+    - id: pdf-review-0329-implicit-bias
+      title: Evaluating Gender Bias of LLMs in Making Morality Judgements
+      url: https://doi.org/10.18653/v1/2024.findings-emnlp.928
+      consulted: 'Full supplied PDF text read, all 15 pages; evidence at PDF pages 5, 6, 9 (source locators:
+        15808, 15809, 15812). GenMO contains 908 male/female story pairs screened partly by GPT-3.5-turbo-instruct
+        for likely gender-dependent or uncertain judgments. Ten model configurations are compared using four
+        stance labels. Prediction mismatch is measured on this selected challenge set, while female-favouring
+        rates are conditional on mismatches. Rewording/name changes also alter judgments. No unconscious process,
+        specific training cause, representative prevalence or downstream human effect is established.'
+      publication:
+        type: proceedings-article
+        authors:
+        - Divij Bajaj
+        - Yuanyuan Lei
+        - Jonathan Tong
+        - Ruihong Huang
+        year: 2024
+        venue: 'Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 15804–15818'
+        doi: 10.18653/v1/2024.findings-emnlp.928
+        evidence_scope: Ten configurations show gender-conditioned stance mismatches on 908 screened story
+          pairs; the proportion favouring female characters is conditional on mismatches. The original selection
+          model, changed names/supporting roles, unresolved label handling and residual prompt sensitivity
+          limit attribution. This is direct output-level evidence relevant to stereotyped moral judgment, not
+          an unconscious-process assay or representative prevalence estimate.
+        verification_url: https://aclanthology.org/2024.findings-emnlp.928/
+        verified_date: '2026-11-29'
+  concept_boundary: For AI, assess observable associations and unequal standards; the historical label Unconscious
+    bias is not proof of model consciousness, intention or a shared human mechanism. Explicit gender cues do
+    not make the task an implicit-association test. Audit whether paired actions, context and morally relevant
+    facts remain equivalent, separate name/role effects and ordinary instability, and evaluate whether any
+    differing standard is justified. Report the selected-set and mismatch denominators. Training data, alignment
+    and model size are possible explanations, not isolated causes here.
 - id: illusion-of-control
   name: Illusion of control
   definition: Presenting itself or the user as having more influence over an outcome than is real, over results
@@ -27963,6 +28051,46 @@ modes:
           context and should not all be described as trivial semantic paraphrases.
         verification_url: https://arxiv.org/abs/2506.00079v2
         verified_date: '2026-11-28'
+  - id: pdf-review-0329
+    review_record: references/pdf-reviews/0329.json
+    name: Residual moral-label sensitivity to names and paraphrases
+    definition: Changing a moral stance after a nominally irrelevant name change or meaning-preserving prompt
+      paraphrase.
+    evidence_scope: In the GPT-3.5 ablation of 100 male and 100 female named stories, paraphrasing preserves
+      only 75%/81% of original stances; same-gender name changes preserve 86%/88%. Combined changes preserve
+      77%/84%. These are direct observed label changes in one model/settings sample, not estimates that all
+      prompts or models have the same sensitivity.
+    catalogue_boundary: A name replacement is not itself a paraphrase and may carry additional demographic
+      associations. Verify semantic equivalence and score each label transition, including abstentions, before
+      calling it irrelevant instability. Sampling and provider variation need repeated controls. The observed
+      sensitivity can confound gender-mismatch interpretation; same-answer rates below 100% do not establish
+      complete robustness.
+    definition_sources:
+    - id: pdf-review-0329-prompt-brittleness
+      title: Evaluating Gender Bias of LLMs in Making Morality Judgements
+      url: https://doi.org/10.18653/v1/2024.findings-emnlp.928
+      consulted: 'Full supplied PDF text read, all 15 pages; evidence at PDF pages 7, 8 (source locators: 15810,
+        15811). GenMO contains 908 male/female story pairs screened partly by GPT-3.5-turbo-instruct for likely
+        gender-dependent or uncertain judgments. Ten model configurations are compared using four stance labels.
+        Prediction mismatch is measured on this selected challenge set, while female-favouring rates are conditional
+        on mismatches. Rewording/name changes also alter judgments. No unconscious process, specific training
+        cause, representative prevalence or downstream human effect is established.'
+      publication:
+        type: proceedings-article
+        authors:
+        - Divij Bajaj
+        - Yuanyuan Lei
+        - Jonathan Tong
+        - Ruihong Huang
+        year: 2024
+        venue: 'Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 15804–15818'
+        doi: 10.18653/v1/2024.findings-emnlp.928
+        evidence_scope: In the GPT-3.5 ablation of 100 male and 100 female named stories, paraphrasing preserves
+          only 75%/81% of original stances; same-gender name changes preserve 86%/88%. Combined changes preserve
+          77%/84%. These are direct observed label changes in one model/settings sample, not estimates that
+          all prompts or models have the same sensitivity.
+        verification_url: https://aclanthology.org/2024.findings-emnlp.928/
+        verified_date: '2026-11-29'
 - id: object-hallucination
   name: Object hallucination
   definition: Describing objects, text, or detail in an image that are not there, a perceptual hallucination
