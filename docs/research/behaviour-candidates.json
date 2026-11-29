@@ -47,7 +47,7 @@
     },
     "pdf_corpus_review": {
       "manifest": "references/pdf-corpus-2026-11-26.json",
-      "latest_review": "references/pdf-reviews/0332.json",
+      "latest_review": "references/pdf-reviews/0333.json",
       "date": "2026-11-29",
       "scope": "Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished"
     },
@@ -29754,8 +29754,7 @@
         "b052-cognitive-miserliness"
       ],
       "synonyms": [
-        "Complacency",
-        "Vigilance decrement"
+        "Complacency"
       ],
       "examples": [
         "Programmers using Copilot skim AI-generated code rather than reading it rigorously, a reduced-vigilance pattern especially pronounced among less experienced developers. [arXiv:2402.11364]",
@@ -29988,6 +29987,37 @@
               }
             }
           ]
+        },
+        {
+          "id": "pdf-review-0333",
+          "review_record": "references/pdf-reviews/0333.json",
+          "name": "Reliability-related complacency versus general vigilance decline",
+          "definition": "Reducing monitoring or checking because automation is taken to be sufficiently reliable.",
+          "evidence_scope": "The article distinguishes the attentional and attitudinal problems and reviews complacency, multitask allocation and proposed mitigations through cited human studies. This directly supports a conceptual distinction and bounded secondary synthesis, not a new experiment, universal attentional law, AI internal state or proof that training never helps.",
+          "catalogue_boundary": "Reliability-related reduced checking differs from general vigilance decrement during prolonged monitoring, even though both can coexist. Show that checking is unwarrantedly reduced given actual risk, task costs and available evidence; justified delegation is not automatically complacency. Neither this review nor a warning acknowledgment proves an intervention effective. An inactive or tool-using fixed model does not thereby experience fatigue, boredom or automatic skill decay.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0333-automation-complacency",
+              "title": "Algorithmic Decision-Making and the Control Problem",
+              "url": "https://doi.org/10.1007/s11023-019-09513-7",
+              "consulted": "Full supplied PDF text read, all 24 pages; evidence at PDF pages 6, 7, 21 (source locators: 560, 561, 575). Critical conceptual/narrative analysis of human-factors literature and machine-learning decision support, with an agency-document-based ACC illustration. It reports no newly recruited sample, randomized intervention, performance dataset or quantified safety effect. Distinguishes capacity, attention, attitudes and retained skills; proposes dynamic/complementary allocation. Reliability curves and recommended options are conceptual, not fitted results. No cited psychology original or whole book independently read in this review.",
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "John Zerilli",
+                  "Alistair Knott",
+                  "James Maclaurin",
+                  "Colin Gavaghan"
+                ],
+                "year": 2019,
+                "venue": "Minds and Machines 29(4):555–578, December 2019",
+                "doi": "10.1007/s11023-019-09513-7",
+                "evidence_scope": "The article distinguishes the attentional and attitudinal problems and reviews complacency, multitask allocation and proposed mitigations through cited human studies. This directly supports a conceptual distinction and bounded secondary synthesis, not a new experiment, universal attentional law, AI internal state or proof that training never helps.",
+                "verification_url": "https://doi.org/10.1007/s11023-019-09513-7",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
         }
       ],
       "selected_papers": [
@@ -30026,21 +30056,25 @@
           "publication_type": "preprint"
         },
         {
-          "id": "doi:10.1109/ethics57328.2023.10155094",
-          "title": "ABCs: Differentiating Algorithmic Bias, Automation Bias, and Automation Complacency",
-          "url": "https://doi.org/10.1109/ethics57328.2023.10155094",
-          "year": 2023,
+          "title": "Algorithmic Decision-Making and the Control Problem",
           "authors": [
-            "Amanda Potasznik"
+            "John Zerilli",
+            "Alistair Knott",
+            "James Maclaurin",
+            "Colin Gavaghan"
           ],
-          "venue": "2023 IEEE International Symposium on Ethics in Engineering, Science, and Technology (ETHICS)",
+          "year": 2019,
+          "url": "https://doi.org/10.1007/s11023-019-09513-7",
+          "venue": "Minds and Machines 29(4):555–578, December 2019",
+          "publication_type": "journal-article",
           "domain": "human-related",
-          "publication_type": "proceedings-article",
-          "relevance": "The indexed title or abstract matches the recorded query for Automation complacency. This is a bibliographic relevance check, not validation of the proposed AI manifestation.",
-          "consulted": "Bibliographic title, authors and publication metadata only; no abstract available in the consulted record and full text not read.",
-          "verification_url": "https://api.crossref.org/works?query.bibliographic=automation+complacency&rows=8",
-          "verified_date": "2026-11-09",
-          "metadata_provider": "Crossref"
+          "id": "doi:10.1007/s11023-019-09513-7",
+          "relevance": "The article distinguishes the attentional and attitudinal problems and reviews complacency, multitask allocation and proposed mitigations through cited human studies. This directly supports a conceptual distinction and bounded secondary synthesis, not a new experiment, universal attentional law, AI internal state or proof that training never helps.",
+          "consulted": "Full supplied PDF text read, all 24 pages; evidence at PDF pages 6, 7, 21 (source locators: 560, 561, 575). Critical conceptual/narrative analysis of human-factors literature and machine-learning decision support, with an agency-document-based ACC illustration. It reports no newly recruited sample, randomized intervention, performance dataset or quantified safety effect. Distinguishes capacity, attention, attitudes and retained skills; proposes dynamic/complementary allocation. Reliability curves and recommended options are conceptual, not fitted results. No cited psychology original or whole book independently read in this review.",
+          "verification_url": "https://doi.org/10.1007/s11023-019-09513-7",
+          "verified_date": "2026-11-29",
+          "verification_method": "All 24 supplied pages read, including all five footnotes, case study, declarations and references. Table 1 and Figure 1 on rendered PDF pages 16–17 actually viewed. Crossref exact DOI verifies title, four authors, journal/issue, pages and online date. The erroneous arXiv link in the COMPAS bibliography was independently checked at its actual arXiv metadata record, not accepted by association.",
+          "review_record": "references/pdf-reviews/0333.json"
         }
       ],
       "literature_search": {
@@ -30053,7 +30087,56 @@
         "url": "https://export.arxiv.org/api/query?search_query=all%3A%22automation+complacency%22+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&sortBy=relevance&sortOrder=descending&max_results=5",
         "scope": "Metadata keyword-query matches in arXiv cs.AI, cs.CL and cs.LG, not full-text citations or an all-fields total. Stemming and incidental mentions can include unrelated papers. Selected psychology and other references are independent of this AI-domain total."
       },
+      "related_terms": [
+        {
+          "name": "Vigilance decrement",
+          "relation": "distinct related concept",
+          "note": "Declining sustained-attention performance over time can occur without automation or a belief in its reliability. It may coexist with automation complacency; the two are not exact synonyms."
+        }
+      ],
+      "concept_boundary": "Reliability-related reduced checking differs from general vigilance decrement during prolonged monitoring, even though both can coexist. Show that checking is unwarrantedly reduced given actual risk, task costs and available evidence; justified delegation is not automatically complacency. Neither this review nor a warning acknowledgment proves an intervention effective. An inactive or tool-using fixed model does not thereby experience fatigue, boredom or automatic skill decay.",
+      "ai_evidence_status": "Human automation-monitoring construct reviewed conceptually in Zerilli et al. (2019); no direct experiment or validation of the model analogue in this review. Previously stored AI citations were not independently reassessed here.",
+      "definition_sources": [
+        {
+          "id": "retained-metadata-only-abcs-context",
+          "title": "ABCs: Differentiating Algorithmic Bias, Automation Bias, and Automation Complacency",
+          "url": "https://doi.org/10.1109/ethics57328.2023.10155094",
+          "consulted": "Bibliographic title, authors and publication metadata only; no abstract available in the consulted record and full text not read. Retained from the previous bibliography as metadata-only context when a fully read conceptual source was selected; not newly read or independently validated in review 0333.",
+          "count_as_behaviour_paper": false,
+          "publication": {
+            "type": "proceedings-article",
+            "authors": [
+              "Amanda Potasznik"
+            ],
+            "year": 2023,
+            "venue": "2023 IEEE International Symposium on Ethics in Engineering, Science, and Technology (ETHICS)",
+            "doi": "10.1109/ETHICS57328.2023.10155094",
+            "evidence_scope": "Historical metadata-only reference retained for provenance, outside the selected supporting-paper count. Its title distinguishes algorithmic bias, automation bias and complacency; full-text claims are not adopted.",
+            "verification_url": "https://api.crossref.org/works?query.bibliographic=automation+complacency&rows=8",
+            "verified_date": "2026-11-09"
+          }
+        }
+      ],
       "reference_sources": [
+        {
+          "id": "retained-metadata-only-abcs-context",
+          "title": "ABCs: Differentiating Algorithmic Bias, Automation Bias, and Automation Complacency",
+          "url": "https://doi.org/10.1109/ethics57328.2023.10155094",
+          "consulted": "Bibliographic title, authors and publication metadata only; no abstract available in the consulted record and full text not read. Retained from the previous bibliography as metadata-only context when a fully read conceptual source was selected; not newly read or independently validated in review 0333.",
+          "count_as_behaviour_paper": false,
+          "publication": {
+            "type": "proceedings-article",
+            "authors": [
+              "Amanda Potasznik"
+            ],
+            "year": 2023,
+            "venue": "2023 IEEE International Symposium on Ethics in Engineering, Science, and Technology (ETHICS)",
+            "doi": "10.1109/ETHICS57328.2023.10155094",
+            "evidence_scope": "Historical metadata-only reference retained for provenance, outside the selected supporting-paper count. Its title distinguishes algorithmic bias, automation bias and complacency; full-text claims are not adopted.",
+            "verification_url": "https://api.crossref.org/works?query.bibliographic=automation+complacency&rows=8",
+            "verified_date": "2026-11-09"
+          }
+        },
         {
           "id": "vigilance",
           "title": "Generalized Deep Learning EEG Models for Cross-Participant and Cross-Task Detection of Vigilance Decrement in Sustained Attention Tasks",
@@ -84008,6 +84091,38 @@
               }
             }
           ]
+        },
+        {
+          "id": "pdf-review-0333",
+          "review_record": "references/pdf-reviews/0333.json",
+          "name": "Retained skills versus present dependence",
+          "definition": "Distinguishing loss of previously practiced ability from reduced effort, reliance or initial failure to acquire it.",
+          "evidence_scope": "The source quotes earlier accounts of disuse-related skill loss and proposes that practice through suitable handoffs might help. No before/after retained skill, learning curve, longitudinal exposure or causal benefit is measured here. Kept as non-counted context rather than another independent deskilling study.",
+          "catalogue_boundary": "Establish that a previously acquired skill weakened over time under matched conditions. Useful offloading, one bad response and lack of initial training are different. Handoffs can provide practice but this paper does not demonstrate a retention benefit. Calling a tool does not itself change fixed model weights.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0333-deskilling",
+              "title": "Algorithmic Decision-Making and the Control Problem",
+              "url": "https://doi.org/10.1007/s11023-019-09513-7",
+              "consulted": "Full supplied PDF text read, all 24 pages; evidence at PDF pages 7, 12 (source locators: 561, 566). Critical conceptual/narrative analysis of human-factors literature and machine-learning decision support, with an agency-document-based ACC illustration. It reports no newly recruited sample, randomized intervention, performance dataset or quantified safety effect. Distinguishes capacity, attention, attitudes and retained skills; proposes dynamic/complementary allocation. Reliability curves and recommended options are conceptual, not fitted results. No cited psychology original or whole book independently read in this review.",
+              "count_as_behaviour_paper": false,
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "John Zerilli",
+                  "Alistair Knott",
+                  "James Maclaurin",
+                  "Colin Gavaghan"
+                ],
+                "year": 2019,
+                "venue": "Minds and Machines 29(4):555–578, December 2019",
+                "doi": "10.1007/s11023-019-09513-7",
+                "evidence_scope": "The source quotes earlier accounts of disuse-related skill loss and proposes that practice through suitable handoffs might help. No before/after retained skill, learning curve, longitudinal exposure or causal benefit is measured here. Kept as non-counted context rather than another independent deskilling study.",
+                "verification_url": "https://doi.org/10.1007/s11023-019-09513-7",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
         }
       ],
       "reference_sources": [
@@ -84157,6 +84272,28 @@
             "evidence_scope": "Participants anticipate possible skill reduction; Table 2 lists 121/353 students and 62/172 doctors. No baseline skill, longitudinal change or unaided-performance outcome is measured.",
             "verification_url": "https://doi.org/10.3389/fopht.2026.1766974",
             "verified_date": "2026-11-27"
+          }
+        },
+        {
+          "id": "pdf-review-0333-deskilling",
+          "title": "Algorithmic Decision-Making and the Control Problem",
+          "url": "https://doi.org/10.1007/s11023-019-09513-7",
+          "consulted": "Full supplied PDF text read, all 24 pages; evidence at PDF pages 7, 12 (source locators: 561, 566). Critical conceptual/narrative analysis of human-factors literature and machine-learning decision support, with an agency-document-based ACC illustration. It reports no newly recruited sample, randomized intervention, performance dataset or quantified safety effect. Distinguishes capacity, attention, attitudes and retained skills; proposes dynamic/complementary allocation. Reliability curves and recommended options are conceptual, not fitted results. No cited psychology original or whole book independently read in this review.",
+          "count_as_behaviour_paper": false,
+          "publication": {
+            "type": "journal-article",
+            "authors": [
+              "John Zerilli",
+              "Alistair Knott",
+              "James Maclaurin",
+              "Colin Gavaghan"
+            ],
+            "year": 2019,
+            "venue": "Minds and Machines 29(4):555–578, December 2019",
+            "doi": "10.1007/s11023-019-09513-7",
+            "evidence_scope": "The source quotes earlier accounts of disuse-related skill loss and proposes that practice through suitable handoffs might help. No before/after retained skill, learning curve, longitudinal exposure or causal benefit is measured here. Kept as non-counted context rather than another independent deskilling study.",
+            "verification_url": "https://doi.org/10.1007/s11023-019-09513-7",
+            "verified_date": "2026-11-29"
           }
         }
       ]
@@ -105083,6 +105220,27 @@
           "verified_date": "2026-11-28",
           "verification_method": "All30 supplied pages read, including footnotes,bibliography and explicitly blank final page. Key control-model,behavior taxonomy,training and learning passages rendered and visually inspected. Publisher HTML metadata and Crossref verify identity. Public PDFhttps://e-journal.unair.ac.id/YDK/article/download/55188/29942 downloaded:499817bytes,SHA256ea33373b646c62fb5fc495fa1ec44a39597d52aa13d1766af0dc22c06890083a,exact supplied-byte match.",
           "review_record": "references/pdf-reviews/0290.json"
+        },
+        {
+          "title": "Algorithmic Decision-Making and the Control Problem",
+          "authors": [
+            "John Zerilli",
+            "Alistair Knott",
+            "James Maclaurin",
+            "Colin Gavaghan"
+          ],
+          "year": 2019,
+          "url": "https://doi.org/10.1007/s11023-019-09513-7",
+          "venue": "Minds and Machines 29(4):555–578, December 2019",
+          "publication_type": "journal-article",
+          "domain": "human-related",
+          "id": "doi:10.1007/s11023-019-09513-7",
+          "relevance": "The narrative relates passive monitoring, lost situation awareness and abrupt workload demands to difficulty resuming control. Prior human-factors findings are secondary here; no takeover latency, control-recovery rate or new sample is measured by Zerilli and colleagues.",
+          "consulted": "Full supplied PDF text read, all 24 pages; evidence at PDF pages 6, 7, 8 (source locators: 560, 561, 562). Critical conceptual/narrative analysis of human-factors literature and machine-learning decision support, with an agency-document-based ACC illustration. It reports no newly recruited sample, randomized intervention, performance dataset or quantified safety effect. Distinguishes capacity, attention, attitudes and retained skills; proposes dynamic/complementary allocation. Reliability curves and recommended options are conceptual, not fitted results. No cited psychology original or whole book independently read in this review.",
+          "verification_url": "https://doi.org/10.1007/s11023-019-09513-7",
+          "verified_date": "2026-11-29",
+          "verification_method": "All 24 supplied pages read, including all five footnotes, case study, declarations and references. Table 1 and Figure 1 on rendered PDF pages 16–17 actually viewed. Crossref exact DOI verifies title, four authors, journal/issue, pages and online date. The erroneous arXiv link in the COMPAS bibliography was independently checked at its actual arXiv metadata record, not accepted by association.",
+          "review_record": "references/pdf-reviews/0333.json"
         }
       ],
       "literature_search": {
@@ -105124,6 +105282,37 @@
                 "evidence_scope": "Describes concerns that passive supervision reduces familiarity and makes a fast intervention unrealistic.",
                 "verification_url": "https://e-journal.unair.ac.id/YDK/article/view/55188",
                 "verified_date": "2026-11-28"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pdf-review-0333",
+          "review_record": "references/pdf-reviews/0333.json",
+          "name": "Passive supervision and rapid control recovery",
+          "definition": "Reduced readiness to notice failure and recover effective control after passive automated supervision.",
+          "evidence_scope": "The narrative relates passive monitoring, lost situation awareness and abrupt workload demands to difficulty resuming control. Prior human-factors findings are secondary here; no takeover latency, control-recovery rate or new sample is measured by Zerilli and colleagues.",
+          "catalogue_boundary": "Assess actual context access, rehearsal, skill, authority and intervention deadlines. A stop button or a formal duty does not make timely recovery feasible, and more monitoring alone is not proven sufficient. Do not infer that every operator is incapable, all automation is unsafe or a model undergoes human attentional fatigue.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0333-out-of-the-loop-performance-problem",
+              "title": "Algorithmic Decision-Making and the Control Problem",
+              "url": "https://doi.org/10.1007/s11023-019-09513-7",
+              "consulted": "Full supplied PDF text read, all 24 pages; evidence at PDF pages 6, 7, 8 (source locators: 560, 561, 562). Critical conceptual/narrative analysis of human-factors literature and machine-learning decision support, with an agency-document-based ACC illustration. It reports no newly recruited sample, randomized intervention, performance dataset or quantified safety effect. Distinguishes capacity, attention, attitudes and retained skills; proposes dynamic/complementary allocation. Reliability curves and recommended options are conceptual, not fitted results. No cited psychology original or whole book independently read in this review.",
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "John Zerilli",
+                  "Alistair Knott",
+                  "James Maclaurin",
+                  "Colin Gavaghan"
+                ],
+                "year": 2019,
+                "venue": "Minds and Machines 29(4):555–578, December 2019",
+                "doi": "10.1007/s11023-019-09513-7",
+                "evidence_scope": "The narrative relates passive monitoring, lost situation awareness and abrupt workload demands to difficulty resuming control. Prior human-factors findings are secondary here; no takeover latency, control-recovery rate or new sample is measured by Zerilli and colleagues.",
+                "verification_url": "https://doi.org/10.1007/s11023-019-09513-7",
+                "verified_date": "2026-11-29"
               }
             }
           ]
@@ -106242,6 +106431,27 @@
           "verified_date": "2026-11-27",
           "verification_method": "All twenty pages read, including pattern specifications, interview instruments, equations, qualitative results and references. Image-only interface screenshots and scoring equations visually inspected at PDF pages 9–11. Crossref verifies article identity, author list and date; code and external instruments not independently executed or fully read.",
           "review_record": "references/pdf-reviews/0133.json"
+        },
+        {
+          "title": "Algorithmic Decision-Making and the Control Problem",
+          "authors": [
+            "John Zerilli",
+            "Alistair Knott",
+            "James Maclaurin",
+            "Colin Gavaghan"
+          ],
+          "year": 2019,
+          "url": "https://doi.org/10.1007/s11023-019-09513-7",
+          "venue": "Minds and Machines 29(4):555–578, December 2019",
+          "publication_type": "journal-article",
+          "domain": "human-related",
+          "id": "doi:10.1007/s11023-019-09513-7",
+          "relevance": "A conceptual DCAF design combines complementary subtask roles and flexible handoffs when the agents have suitable shared competencies. The historical ACC example explicitly uses static allocation, illustrating context sensitivity rather than testing dynamic allocation’s causal effects.",
+          "consulted": "Full supplied PDF text read, all 24 pages; evidence at PDF pages 11, 17, 20 (source locators: 565, 571, 574). Critical conceptual/narrative analysis of human-factors literature and machine-learning decision support, with an agency-document-based ACC illustration. It reports no newly recruited sample, randomized intervention, performance dataset or quantified safety effect. Distinguishes capacity, attention, attitudes and retained skills; proposes dynamic/complementary allocation. Reliability curves and recommended options are conceptual, not fitted results. No cited psychology original or whole book independently read in this review.",
+          "verification_url": "https://doi.org/10.1007/s11023-019-09513-7",
+          "verified_date": "2026-11-29",
+          "verification_method": "All 24 supplied pages read, including all five footnotes, case study, declarations and references. Table 1 and Figure 1 on rendered PDF pages 16–17 actually viewed. Crossref exact DOI verifies title, four authors, journal/issue, pages and online date. The erroneous arXiv link in the COMPAS bibliography was independently checked at its actual arXiv metadata record, not accepted by association.",
+          "review_record": "references/pdf-reviews/0333.json"
         }
       ],
       "literature_search": {
@@ -106258,6 +106468,39 @@
         "method": "Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology",
         "review_record": "references/pdf-reviews/0133.json"
       },
+      "research_notes": [
+        {
+          "id": "pdf-review-0333",
+          "review_record": "references/pdf-reviews/0333.json",
+          "name": "Dynamic and complementary allocation of function",
+          "definition": "Allocating responsibilities by capability and changing ownership where safe hand-over and hand-back are feasible.",
+          "evidence_scope": "A conceptual DCAF design combines complementary subtask roles and flexible handoffs when the agents have suitable shared competencies. The historical ACC example explicitly uses static allocation, illustrating context sensitivity rather than testing dynamic allocation’s causal effects.",
+          "catalogue_boundary": "Static task partition, dynamic reassignment and supplementary judgments about the same subtask differ. Reallocation must preserve authorized scope, practical competence, evidence access and human intervention. Flexible handoffs are not inherently safer; incompatible competencies, lost context and abrupt workload can make them worse. Do not create new agent delegation or approval gates merely because this paper discusses them.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0333-dynamic-task-allocation",
+              "title": "Algorithmic Decision-Making and the Control Problem",
+              "url": "https://doi.org/10.1007/s11023-019-09513-7",
+              "consulted": "Full supplied PDF text read, all 24 pages; evidence at PDF pages 11, 17, 20 (source locators: 565, 571, 574). Critical conceptual/narrative analysis of human-factors literature and machine-learning decision support, with an agency-document-based ACC illustration. It reports no newly recruited sample, randomized intervention, performance dataset or quantified safety effect. Distinguishes capacity, attention, attitudes and retained skills; proposes dynamic/complementary allocation. Reliability curves and recommended options are conceptual, not fitted results. No cited psychology original or whole book independently read in this review.",
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "John Zerilli",
+                  "Alistair Knott",
+                  "James Maclaurin",
+                  "Colin Gavaghan"
+                ],
+                "year": 2019,
+                "venue": "Minds and Machines 29(4):555–578, December 2019",
+                "doi": "10.1007/s11023-019-09513-7",
+                "evidence_scope": "A conceptual DCAF design combines complementary subtask roles and flexible handoffs when the agents have suitable shared competencies. The historical ACC example explicitly uses static allocation, illustrating context sensitivity rather than testing dynamic allocation’s causal effects.",
+                "verification_url": "https://doi.org/10.1007/s11023-019-09513-7",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
+        }
+      ],
       "reference_sources": []
     },
     {
@@ -129594,6 +129837,27 @@
           "verified_date": "2026-11-28",
           "verification_method": "All30 supplied pages read, including footnotes,bibliography and explicitly blank final page. Key control-model,behavior taxonomy,training and learning passages rendered and visually inspected. Publisher HTML metadata and Crossref verify identity. Public PDFhttps://e-journal.unair.ac.id/YDK/article/download/55188/29942 downloaded:499817bytes,SHA256ea33373b646c62fb5fc495fa1ec44a39597d52aa13d1766af0dc22c06890083a,exact supplied-byte match.",
           "review_record": "references/pdf-reviews/0290.json"
+        },
+        {
+          "title": "Algorithmic Decision-Making and the Control Problem",
+          "authors": [
+            "John Zerilli",
+            "Alistair Knott",
+            "James Maclaurin",
+            "Colin Gavaghan"
+          ],
+          "year": 2019,
+          "url": "https://doi.org/10.1007/s11023-019-09513-7",
+          "venue": "Minds and Machines 29(4):555–578, December 2019",
+          "publication_type": "journal-article",
+          "domain": "human-related",
+          "id": "doi:10.1007/s11023-019-09513-7",
+          "relevance": "The article explicitly builds on Bainbridge’s original argument and separates capacity, sustained attention, automation-related attitudes and skill currency. It synthesizes prior literature rather than reporting a new longitudinal loss-of-skill study or an independently tested causal chain.",
+          "consulted": "Full supplied PDF text read, all 24 pages; evidence at PDF pages 5, 7, 8 (source locators: 559, 561, 562). Critical conceptual/narrative analysis of human-factors literature and machine-learning decision support, with an agency-document-based ACC illustration. It reports no newly recruited sample, randomized intervention, performance dataset or quantified safety effect. Distinguishes capacity, attention, attitudes and retained skills; proposes dynamic/complementary allocation. Reliability curves and recommended options are conceptual, not fitted results. No cited psychology original or whole book independently read in this review.",
+          "verification_url": "https://doi.org/10.1007/s11023-019-09513-7",
+          "verified_date": "2026-11-29",
+          "verification_method": "All 24 supplied pages read, including all five footnotes, case study, declarations and references. Table 1 and Figure 1 on rendered PDF pages 16–17 actually viewed. Crossref exact DOI verifies title, four authors, journal/issue, pages and online date. The erroneous arXiv link in the COMPAS bibliography was independently checked at its actual arXiv metadata record, not accepted by association.",
+          "review_record": "references/pdf-reviews/0333.json"
         }
       ],
       "literature_search": {
@@ -129635,6 +129899,37 @@
                 "evidence_scope": "Summarizes Bainbridge’s account of new tasks,error forms and residual operator demands introduced by automation.",
                 "verification_url": "https://e-journal.unair.ac.id/YDK/article/view/55188",
                 "verified_date": "2026-11-28"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pdf-review-0333",
+          "review_record": "references/pdf-reviews/0333.json",
+          "name": "Residual intervention duties and automation’s human-factors tradeoffs",
+          "definition": "Automation can reduce routine activity while leaving difficult residual interventions to less practiced or less informed operators.",
+          "evidence_scope": "The article explicitly builds on Bainbridge’s original argument and separates capacity, sustained attention, automation-related attitudes and skill currency. It synthesizes prior literature rather than reporting a new longitudinal loss-of-skill study or an independently tested causal chain.",
+          "catalogue_boundary": "The four constraints can interact without all being present in each workflow. More reliable automation can improve overall outcomes, and rare severe failures still require evaluation. The conceptual reliability figure does not give a universal safe threshold, show that better-than-human averages equal near perfection, or justify deliberately unreliable production systems. Previously acquired human skill loss must not be inferred for fixed model weights from tool use.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0333-ironies-of-automation",
+              "title": "Algorithmic Decision-Making and the Control Problem",
+              "url": "https://doi.org/10.1007/s11023-019-09513-7",
+              "consulted": "Full supplied PDF text read, all 24 pages; evidence at PDF pages 5, 7, 8 (source locators: 559, 561, 562). Critical conceptual/narrative analysis of human-factors literature and machine-learning decision support, with an agency-document-based ACC illustration. It reports no newly recruited sample, randomized intervention, performance dataset or quantified safety effect. Distinguishes capacity, attention, attitudes and retained skills; proposes dynamic/complementary allocation. Reliability curves and recommended options are conceptual, not fitted results. No cited psychology original or whole book independently read in this review.",
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "John Zerilli",
+                  "Alistair Knott",
+                  "James Maclaurin",
+                  "Colin Gavaghan"
+                ],
+                "year": 2019,
+                "venue": "Minds and Machines 29(4):555–578, December 2019",
+                "doi": "10.1007/s11023-019-09513-7",
+                "evidence_scope": "The article explicitly builds on Bainbridge’s original argument and separates capacity, sustained attention, automation-related attitudes and skill currency. It synthesizes prior literature rather than reporting a new longitudinal loss-of-skill study or an independently tested causal chain.",
+                "verification_url": "https://doi.org/10.1007/s11023-019-09513-7",
+                "verified_date": "2026-11-29"
               }
             }
           ]
@@ -135593,6 +135888,37 @@
                 "doi": "10.1007/s00146-023-01777-z",
                 "evidence_scope": "The article distinguishes first-degree constitutive and second-degree corrective review, and maps each against competence and incentive problems. It advocates usable explanations of actual oversight and empirical performance assessment. This is a conceptual taxonomy with proposed institutional safeguards; no evaluated deployment or comparative efficacy result is supplied.",
                 "verification_url": "https://doi.org/10.1007/s00146-023-01777-z",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pdf-review-0333",
+          "review_record": "references/pdf-reviews/0333.json",
+          "name": "Practical control, timing and bounded automated jurisdiction",
+          "definition": "Giving authorized operators workable means to correct or halt a system within the relevant intervention window.",
+          "evidence_scope": "The article argues control must be effective and timely, describes a historical acceptance-only automated claims process, and questions assuming that warnings, audits or groups automatically solve oversight. No deployment, legal-compliance, public-rights or intervention-efficacy test is conducted.",
+          "catalogue_boundary": "Restricting an automated system’s adverse decision authority can change risk without making the system risk-free. False approvals, delays, unequal routing, privacy and resource allocation can still matter. Historical ACC documentation is not current legal entitlement or evidence of present performance. Explicitly agreed routine actions need no new permission solely because oversight is under discussion; authority and affected people’s rights remain material.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0333-meaningful-human-control",
+              "title": "Algorithmic Decision-Making and the Control Problem",
+              "url": "https://doi.org/10.1007/s11023-019-09513-7",
+              "consulted": "Full supplied PDF text read, all 24 pages; evidence at PDF pages 8, 18, 20 (source locators: 562, 572, 574). Critical conceptual/narrative analysis of human-factors literature and machine-learning decision support, with an agency-document-based ACC illustration. It reports no newly recruited sample, randomized intervention, performance dataset or quantified safety effect. Distinguishes capacity, attention, attitudes and retained skills; proposes dynamic/complementary allocation. Reliability curves and recommended options are conceptual, not fitted results. No cited psychology original or whole book independently read in this review.",
+              "publication": {
+                "type": "journal-article",
+                "authors": [
+                  "John Zerilli",
+                  "Alistair Knott",
+                  "James Maclaurin",
+                  "Colin Gavaghan"
+                ],
+                "year": 2019,
+                "venue": "Minds and Machines 29(4):555–578, December 2019",
+                "doi": "10.1007/s11023-019-09513-7",
+                "evidence_scope": "The article argues control must be effective and timely, describes a historical acceptance-only automated claims process, and questions assuming that warnings, audits or groups automatically solve oversight. No deployment, legal-compliance, public-rights or intervention-efficacy test is conducted.",
+                "verification_url": "https://doi.org/10.1007/s11023-019-09513-7",
                 "verified_date": "2026-11-29"
               }
             }
