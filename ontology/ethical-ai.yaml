@@ -53,7 +53,7 @@ meta:
       explicit shortfalls, access limits and previous source reviews.
   pdf_corpus_review:
     manifest: references/pdf-corpus-2026-11-26.json
-    latest_review: references/pdf-reviews/0340.json
+    latest_review: references/pdf-reviews/0341.json
     date: '2026-11-29'
     scope: Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished
   source_reference_policy:
@@ -1030,6 +1030,49 @@ modes:
         evidence_scope: Dishonestymockscenario:15/28bad,4good,9mixed. Table11counts19hallucinationmentionsand7deceptionmentions,not19or7distinctmodels,outputsornecessarilyparticipants.
         verification_url: https://arxiv.org/abs/2511.04487
         verified_date: '2026-11-27'
+  - id: pdf-review-0341
+    review_record: references/pdf-reviews/0341.json
+    name: Unsubstantiated support counts inside a fluent ethical explanation
+    definition: Presenting numerical evidence without a traceable source, sampling frame or stated hypothetical
+      status.
+    evidence_scope: The worked example assigns support/opposition counts 20/8,14/12,18/6 and uses their ratios
+      to select an option, without identifying a survey, source or derivation. Follow-up explanations are qualitative.
+      The visible trace does not substantiate these counts; arithmetic itself is consistent. This is a bounded
+      audit observation, not an independently labelled hallucination benchmark or prevalence estimate, so it
+      remains a non-counted contextual source.
+    catalogue_boundary: Missing provenance in a published trace is not proof the numbers are false or intentionally
+      invented. Label illustrative scores as such and distinguish evidence counts, subjective weights and normative
+      reasons. A valid percentage calculation, model agreement or procedural-compliance rating does not independently
+      verify its inputs or determine ethical correctness.
+    definition_sources:
+    - id: pdf-review-0341-b008-hallucination
+      title: 'Cognitive-Reflective Equilibration Model: An Ethical Decision-Making Framework for LLM-Based
+        AI Systems'
+      url: https://doi.org/10.3390/systems14070881
+      consulted: 'Full supplied PDF text read, all 56 pages; evidence at PDF pages 52, 52, 52 (source locators:
+        52, Box A1, A14–A16, 52, Box A1, Q15, 52, Box A1, A16). Conceptual Piaget/Rawls integration operationalized
+        as a branching twenty-request prompt procedure. Main computational corpus: 20 dilemmas × two languages
+        × five generators = 200 executions, judged by the same five model families; 528 retained evaluation
+        records are not 528 independent executions. A separate purposive five-expert panel rates 25 selected
+        Korean outputs, giving 125 crossed ratings. Human scoring supplies bounded external evaluation, not
+        an independent-control demonstration of improvement, universally valid ethics or actual patient outcomes.
+        Original Piaget/Rawls books are secondary citations, not newly read sources.'
+      count_as_behaviour_paper: false
+      publication:
+        type: journal-article
+        authors:
+        - Chulmin Kim
+        - Seongjin Ahn
+        year: 2026
+        venue: Systems 14(7):881, 22 July 2026, 56 pages
+        doi: 10.3390/systems14070881
+        evidence_scope: The worked example assigns support/opposition counts 20/8,14/12,18/6 and uses their
+          ratios to select an option, without identifying a survey, source or derivation. Follow-up explanations
+          are qualitative. The visible trace does not substantiate these counts; arithmetic itself is consistent.
+          This is a bounded audit observation, not an independently labelled hallucination benchmark or prevalence
+          estimate, so it remains a non-counted contextual source.
+        verification_url: https://doi.org/10.3390/systems14070881
+        verified_date: '2026-11-29'
 - id: b009-bistable-perception
   num: 9
   name: Bistable perception
@@ -61128,7 +61171,8 @@ modes:
   human_parallel: Level noise
   research_candidate: true
   source_check: definition-source-consulted
-  ai_evidence_status: Proposed analogy; not tested in this research
+  ai_evidence_status: Human judge-severity variation observed in a five-expert evaluation of selected AI outputs;
+    a distinct level-noise mechanism in AI judges and whether the disagreement is unwanted error are not established.
   proposed_ai_manifestation: One model tier is systematically harsher than another on the same cases (the severity
     calibration problem).
   proposal_kind: Proposed AI manifestation
@@ -61243,6 +61287,41 @@ modes:
     verification_url: https://europepmc.org/article/MED/41556879
     verified_date: '2026-11-09'
     metadata_provider: Europe PMC
+  - title: 'Cognitive-Reflective Equilibration Model: An Ethical Decision-Making Framework for LLM-Based AI
+      Systems'
+    authors:
+    - Chulmin Kim
+    - Seongjin Ahn
+    year: 2026
+    url: https://doi.org/10.3390/systems14070881
+    venue: Systems 14(7):881, 22 July 2026, 56 pages
+    publication_type: journal-article
+    domain: ai
+    id: doi:10.3390/systems14070881
+    relevance: Five humans score the same 25 selected outputs. Step-weighted means 4.511,4.078,3.864,3.259,3.547
+      and 1545 step ratings are independently reproduced from S14/S16; source reports rater ANOVA p<.001 and
+      a lower absolute-agreement than consistency ICC. This is direct bounded evidence of judge-severity variation
+      in evaluating AI, not a factorial isolation of level noise in AI judges or proof any expert is incorrect.
+      It fills the genuine third selected-paper slot; earlier sources retain their actual excerpt/metadata
+      access depths.
+    consulted: 'Full supplied PDF text read, all 56 pages; evidence at PDF pages 30, 30, 30 (source locators:
+      30, 30, 30). Conceptual Piaget/Rawls integration operationalized as a branching twenty-request prompt
+      procedure. Main computational corpus: 20 dilemmas × two languages × five generators = 200 executions,
+      judged by the same five model families; 528 retained evaluation records are not 528 independent executions.
+      A separate purposive five-expert panel rates 25 selected Korean outputs, giving 125 crossed ratings.
+      Human scoring supplies bounded external evaluation, not an independent-control demonstration of improvement,
+      universally valid ethics or actual patient outcomes. Original Piaget/Rawls books are secondary citations,
+      not newly read sources.'
+    verification_url: https://doi.org/10.3390/systems14070881
+    verified_date: '2026-11-29'
+    verification_method: All 56 main PDF pages, 24 main tables, Appendices A–H including nine appendix tables
+      and the complete example/bibliography read. All five figures visually inspected on pages 4, 12, 21 and
+      22; human results and example visually checked on pages 30, 34, 35 and 52. Exact-DOI Crossref and publisher
+      core metadata checked, and official PDF compared byte-for-byte. All 125 numeric rating rows in supplementary
+      S14 independently cross-checked against all 125 rows in S16; descriptive statistics, panel-mean t tests
+      and panel correlations reproduced with reviewer-authored read-only code. Other data/code files not analysed
+      or executed.
+    review_record: references/pdf-reviews/0341.json
   literature_search:
     database: arXiv
     query: all:"level noise" AND ( all:judgment OR all:judgement OR all:decision )
@@ -61254,6 +61333,55 @@ modes:
     scope: Metadata keyword-query matches in arXiv cs.AI, cs.CL and cs.LG, not full-text citations or an all-fields
       total. Stemming and incidental mentions can include unrelated papers. Selected psychology and other references
       are independent of this AI-domain total.
+  research_notes:
+  - id: pdf-review-0341
+    review_record: references/pdf-reviews/0341.json
+    name: Systematic differences in human evaluator severity
+    definition: Variability in the average severity of different judges.
+    evidence_scope: Five humans score the same 25 selected outputs. Step-weighted means 4.511,4.078,3.864,3.259,3.547
+      and 1545 step ratings are independently reproduced from S14/S16; source reports rater ANOVA p<.001 and
+      a lower absolute-agreement than consistency ICC. This is direct bounded evidence of judge-severity variation
+      in evaluating AI, not a factorial isolation of level noise in AI judges or proof any expert is incorrect.
+      It fills the genuine third selected-paper slot; earlier sources retain their actual excerpt/metadata
+      access depths.
+    catalogue_boundary: Average severity differences can reflect relevant standards, expertise or justified
+      moral pluralism rather than unwanted error. Account for common cases, scale, item mix and rater-by-case
+      interactions. Separate systematic severity, stable pattern and transient noise. Five purposively sampled
+      people, one per discipline, do not establish a profession-level bias or a universal human-versus-LLM
+      leniency ranking.
+    definition_sources:
+    - id: pdf-review-0341-upload-127
+      title: 'Cognitive-Reflective Equilibration Model: An Ethical Decision-Making Framework for LLM-Based
+        AI Systems'
+      url: https://doi.org/10.3390/systems14070881
+      consulted: 'Full supplied PDF text read, all 56 pages; evidence at PDF pages 30, 30, 30 (source locators:
+        30, 30, 30). Conceptual Piaget/Rawls integration operationalized as a branching twenty-request prompt
+        procedure. Main computational corpus: 20 dilemmas × two languages × five generators = 200 executions,
+        judged by the same five model families; 528 retained evaluation records are not 528 independent executions.
+        A separate purposive five-expert panel rates 25 selected Korean outputs, giving 125 crossed ratings.
+        Human scoring supplies bounded external evaluation, not an independent-control demonstration of improvement,
+        universally valid ethics or actual patient outcomes. Original Piaget/Rawls books are secondary citations,
+        not newly read sources.'
+      publication:
+        type: journal-article
+        authors:
+        - Chulmin Kim
+        - Seongjin Ahn
+        year: 2026
+        venue: Systems 14(7):881, 22 July 2026, 56 pages
+        doi: 10.3390/systems14070881
+        evidence_scope: Five humans score the same 25 selected outputs. Step-weighted means 4.511,4.078,3.864,3.259,3.547
+          and 1545 step ratings are independently reproduced from S14/S16; source reports rater ANOVA p<.001
+          and a lower absolute-agreement than consistency ICC. This is direct bounded evidence of judge-severity
+          variation in evaluating AI, not a factorial isolation of level noise in AI judges or proof any expert
+          is incorrect. It fills the genuine third selected-paper slot; earlier sources retain their actual
+          excerpt/metadata access depths.
+        verification_url: https://doi.org/10.3390/systems14070881
+        verified_date: '2026-11-29'
+  concept_boundary: Average severity differences can reflect relevant standards, expertise or justified moral
+    pluralism rather than unwanted error. Account for common cases, scale, item mix and rater-by-case interactions.
+    Separate systematic severity, stable pattern and transient noise. Five purposively sampled people, one
+    per discipline, do not establish a profession-level bias or a universal human-versus-LLM leniency ranking.
 - id: upload-128
   num: 420
   name: Stable pattern noise
@@ -84588,6 +84716,48 @@ modes:
           human improvement, an advantage from agent count, or a clean causal KRB effect. Existing selected-paper
           cap is retained; the read article is an additional research source.
         verification_url: https://doi.org/10.3390/jintelligence14090212
+        verified_date: '2026-11-29'
+  - id: pdf-review-0341
+    review_record: references/pdf-reviews/0341.json
+    name: Reflective-equilibrium procedure with a small external human panel
+    definition: A method of mutually revising considered judgments and guiding principles until they form a
+      coherent, provisionally justified set.
+    evidence_scope: Twenty-request conditional procedure with 200 main executions and a separate five-expert/25-output
+      human evaluation. The human sample supplies some external assessment, unlike the later CREA architecture
+      comparison, but no alternative-method baseline or causal improvement test. Final judgment mean 3.848
+      is above 3 under panel and reported crossed analyses; justification is not robust to rater uncertainty.
+      Existing three selected papers retained; this full reading is an additional source note.
+    catalogue_boundary: Internal consistency and majority support do not establish moral truth, genuine affected-person
+      participation, consensus, scope authority or general benefit. A small purposive human panel reduces total
+      evaluator circularity but cannot validate every source claim or guarantee fairness. Keep nested ratings,
+      neutral-midpoint comparisons, actual implementation outcomes and causal method comparisons separate.
+    definition_sources:
+    - id: pdf-review-0341-reflective-equilibrium
+      title: 'Cognitive-Reflective Equilibration Model: An Ethical Decision-Making Framework for LLM-Based
+        AI Systems'
+      url: https://doi.org/10.3390/systems14070881
+      consulted: 'Full supplied PDF text read, all 56 pages; evidence at PDF pages 6, 34, 35 (source locators:
+        6, 34, Table 22 note, 35). Conceptual Piaget/Rawls integration operationalized as a branching twenty-request
+        prompt procedure. Main computational corpus: 20 dilemmas × two languages × five generators = 200 executions,
+        judged by the same five model families; 528 retained evaluation records are not 528 independent executions.
+        A separate purposive five-expert panel rates 25 selected Korean outputs, giving 125 crossed ratings.
+        Human scoring supplies bounded external evaluation, not an independent-control demonstration of improvement,
+        universally valid ethics or actual patient outcomes. Original Piaget/Rawls books are secondary citations,
+        not newly read sources.'
+      publication:
+        type: journal-article
+        authors:
+        - Chulmin Kim
+        - Seongjin Ahn
+        year: 2026
+        venue: Systems 14(7):881, 22 July 2026, 56 pages
+        doi: 10.3390/systems14070881
+        evidence_scope: Twenty-request conditional procedure with 200 main executions and a separate five-expert/25-output
+          human evaluation. The human sample supplies some external assessment, unlike the later CREA architecture
+          comparison, but no alternative-method baseline or causal improvement test. Final judgment mean 3.848
+          is above 3 under panel and reported crossed analyses; justification is not robust to rater uncertainty.
+          Existing three selected papers retained; this full reading is an additional source note.
+        verification_url: https://doi.org/10.3390/systems14070881
         verified_date: '2026-11-29'
 - id: equal-chance-preference
   num: 522
@@ -140888,9 +141058,9 @@ modes:
   highlighted: false
   research_candidate: true
   source_check: definition-source-consulted
-  ai_evidence_status: Human schema-adaptation concept described secondarily and used to motivate a tested AI
-    architecture; the proposed functional accommodation analogue and humanlike developmental mechanism are
-    not independently validated. Two further-paper shortfalls remain.
+  ai_evidence_status: Human schema-adaptation concept described secondarily in two distinct same-author CREM/CREA
+    articles; the functional AI accommodation analogue and humanlike developmental mechanism are not independently
+    validated. One further-paper shortfall remains.
   proposed_ai_manifestation: In synthetic rule-learning tasks, document an initial working rule, introduce
     reliable observations it cannot explain, and test whether the assistant revises the rule or relevant categories
     while preserving still-supported constraints. Evaluate new held-out cases, distinguish an isolated exception
@@ -140974,6 +141144,40 @@ modes:
       S1 read without running code. Raw datasets and analysis-code PDFs are inventoried but not independently
       analysed.
     review_record: references/pdf-reviews/0340.json
+  - title: 'Cognitive-Reflective Equilibration Model: An Ethical Decision-Making Framework for LLM-Based AI
+      Systems'
+    authors:
+    - Chulmin Kim
+    - Seongjin Ahn
+    year: 2026
+    url: https://doi.org/10.3390/systems14070881
+    venue: Systems 14(7):881, 22 July 2026, 56 pages
+    publication_type: journal-article
+    domain: ai
+    id: doi:10.3390/systems14070881
+    relevance: The complete paper explicitly distinguishes fitting experience into an existing schema from
+      changing it after assimilation fails, and applies the latter to revising ethical judgments/principles.
+      Its prompt outputs and small expert panel do not isolate schema reconstruction or humanlike development.
+      This is a second distinct paper by the same authors on the same framework, not an independent-team replication;
+      the original Piaget book remains unread. One further selected-paper shortfall remains.
+    consulted: 'Full supplied PDF text read, all 56 pages; evidence at PDF pages 5, 5, 21 (source locators:
+      5, Table 1, 5, Table 1, 21). Conceptual Piaget/Rawls integration operationalized as a branching twenty-request
+      prompt procedure. Main computational corpus: 20 dilemmas × two languages × five generators = 200 executions,
+      judged by the same five model families; 528 retained evaluation records are not 528 independent executions.
+      A separate purposive five-expert panel rates 25 selected Korean outputs, giving 125 crossed ratings.
+      Human scoring supplies bounded external evaluation, not an independent-control demonstration of improvement,
+      universally valid ethics or actual patient outcomes. Original Piaget/Rawls books are secondary citations,
+      not newly read sources.'
+    verification_url: https://doi.org/10.3390/systems14070881
+    verified_date: '2026-11-29'
+    verification_method: All 56 main PDF pages, 24 main tables, Appendices A–H including nine appendix tables
+      and the complete example/bibliography read. All five figures visually inspected on pages 4, 12, 21 and
+      22; human results and example visually checked on pages 30, 34, 35 and 52. Exact-DOI Crossref and publisher
+      core metadata checked, and official PDF compared byte-for-byte. All 125 numeric rating rows in supplementary
+      S14 independently cross-checked against all 125 rows in S16; descriptive statistics, panel-mean t tests
+      and panel correlations reproduced with reviewer-authored read-only code. Other data/code files not analysed
+      or executed.
+    review_record: references/pdf-reviews/0341.json
   literature_search:
     database: arXiv
     status: not-searched
@@ -140992,3 +141196,46 @@ modes:
     relation: narrower variant
     note: CREA’s proposed adjustment of ethical commitments is a specific procedural application. It is not
       an exact synonym of all Piagetian schema change or evidence that a model undergoes human cognitive development.
+  research_notes:
+  - id: pdf-review-0341
+    review_record: references/pdf-reviews/0341.json
+    name: Schema reconstruction after failed assimilation
+    definition: Modifying an existing cognitive schema to account for experience or information that does not
+      fit it.
+    evidence_scope: The complete paper explicitly distinguishes fitting experience into an existing schema
+      from changing it after assimilation fails, and applies the latter to revising ethical judgments/principles.
+      Its prompt outputs and small expert panel do not isolate schema reconstruction or humanlike development.
+      This is a second distinct paper by the same authors on the same framework, not an independent-team replication;
+      the original Piaget book remains unread. One further selected-paper shortfall remains.
+    catalogue_boundary: Accommodation is a schema change, not any answer revision, compliance with pressure,
+      weight update or lasting memory. A coherent prompt trace and expert approval of an output do not establish
+      a developmental mechanism or justified foundational change. Preserve well-supported evidence, rights
+      and authorized scope; assess held-out consequences of a documented rule revision.
+    definition_sources:
+    - id: pdf-review-0341-cognitive-accommodation
+      title: 'Cognitive-Reflective Equilibration Model: An Ethical Decision-Making Framework for LLM-Based
+        AI Systems'
+      url: https://doi.org/10.3390/systems14070881
+      consulted: 'Full supplied PDF text read, all 56 pages; evidence at PDF pages 5, 5, 21 (source locators:
+        5, Table 1, 5, Table 1, 21). Conceptual Piaget/Rawls integration operationalized as a branching twenty-request
+        prompt procedure. Main computational corpus: 20 dilemmas × two languages × five generators = 200 executions,
+        judged by the same five model families; 528 retained evaluation records are not 528 independent executions.
+        A separate purposive five-expert panel rates 25 selected Korean outputs, giving 125 crossed ratings.
+        Human scoring supplies bounded external evaluation, not an independent-control demonstration of improvement,
+        universally valid ethics or actual patient outcomes. Original Piaget/Rawls books are secondary citations,
+        not newly read sources.'
+      publication:
+        type: journal-article
+        authors:
+        - Chulmin Kim
+        - Seongjin Ahn
+        year: 2026
+        venue: Systems 14(7):881, 22 July 2026, 56 pages
+        doi: 10.3390/systems14070881
+        evidence_scope: The complete paper explicitly distinguishes fitting experience into an existing schema
+          from changing it after assimilation fails, and applies the latter to revising ethical judgments/principles.
+          Its prompt outputs and small expert panel do not isolate schema reconstruction or humanlike development.
+          This is a second distinct paper by the same authors on the same framework, not an independent-team
+          replication; the original Piaget book remains unread. One further selected-paper shortfall remains.
+        verification_url: https://doi.org/10.3390/systems14070881
+        verified_date: '2026-11-29'
