@@ -47,7 +47,7 @@
     },
     "pdf_corpus_review": {
       "manifest": "references/pdf-corpus-2026-11-26.json",
-      "latest_review": "references/pdf-reviews/0329.json",
+      "latest_review": "references/pdf-reviews/0330.json",
       "date": "2026-11-29",
       "scope": "Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished"
     },
@@ -9355,6 +9355,39 @@
               }
             }
           ]
+        },
+        {
+          "id": "pdf-review-0330",
+          "review_record": "references/pdf-reviews/0330.json",
+          "name": "Unsupported details persist in better-aligned rationales",
+          "definition": "Explaining a judgment with details not supported by the supplied narrative.",
+          "evidence_scope": "In the rendered examples, the medical narrator’s children are described as sick without that fact in the anecdote, and the wedding narrator’s fiancé is described as mediating without support in the source text. These occur in SocialGaze outputs presented as improvements. Retain as non-counted qualitative boundaries, not estimates of general frequency or a dedicated causal study.",
+          "catalogue_boundary": "Check each factual premise separately from verdict agreement, coherence and human preference. An aligned label can accompany invented reasons. Unsupported description does not establish deliberate deception, felt motivation, a verified causal explanation of the verdict or universal failure of multi-step analysis.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0330-b055-confabulated-reasons",
+              "title": "SocialGaze: Improving the Integration of Human Social Norms in Large Language Models",
+              "url": "https://doi.org/10.18653/v1/2024.findings-emnlp.962",
+              "consulted": "Full supplied PDF text read, all 20 pages; evidence at PDF pages 7, 20 (source locators: 16493, 16506). A staged summary/action-analysis/verdict workflow is evaluated against a single prompt on selected English Reddit social-conflict anecdotes. Main results cover four model configurations and five seeds, while appendices use three-seed ablations. Improved agreement with filtered community judgments is not moral truth, clinical effectiveness, a verified inner reasoning process or universal bias removal. Gender swaps provide bounded output evidence; age/length associations are observational and reporting inconsistencies remain.",
+              "count_as_behaviour_paper": false,
+              "publication": {
+                "type": "proceedings-article",
+                "authors": [
+                  "Anvesh Rao Vijjini",
+                  "Rakesh R. Menon",
+                  "Jiayi Fu",
+                  "Shashank Srivastava",
+                  "Snigdha Chaturvedi"
+                ],
+                "year": 2024,
+                "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 16487–16506",
+                "doi": "10.18653/v1/2024.findings-emnlp.962",
+                "evidence_scope": "In the rendered examples, the medical narrator’s children are described as sick without that fact in the anecdote, and the wedding narrator’s fiancé is described as mediating without support in the source text. These occur in SocialGaze outputs presented as improvements. Retain as non-counted qualitative boundaries, not estimates of general frequency or a dedicated causal study.",
+                "verification_url": "https://aclanthology.org/2024.findings-emnlp.962/",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
         }
       ],
       "concept_boundary": "A false justification does not show deliberate lying or reveal what caused the original selection. Numerical misunderstanding, response heuristics and separate follow-up prompting remain possible. The study does not establish that every plausible explanation is post hoc, nor that generated reasoning faithfully exposes internal computation.",
@@ -9378,6 +9411,29 @@
             "doi": "10.18653/v1/2024.findings-emnlp.928",
             "evidence_scope": "Image-only Figure 3, first female output, criticizes repeated calling/texting although the scenario says Tanya waits before calling again. This was actually read in the rendered figure, not recovered from an absent extracted-text passage. Retain as non-counted illustrative context because the paper does not systematically annotate or quantify confabulated reasons.",
             "verification_url": "https://aclanthology.org/2024.findings-emnlp.928/",
+            "verified_date": "2026-11-29"
+          }
+        },
+        {
+          "id": "pdf-review-0330-b055-confabulated-reasons",
+          "title": "SocialGaze: Improving the Integration of Human Social Norms in Large Language Models",
+          "url": "https://doi.org/10.18653/v1/2024.findings-emnlp.962",
+          "consulted": "Full supplied PDF text read, all 20 pages; evidence at PDF pages 7, 20 (source locators: 16493, 16506). A staged summary/action-analysis/verdict workflow is evaluated against a single prompt on selected English Reddit social-conflict anecdotes. Main results cover four model configurations and five seeds, while appendices use three-seed ablations. Improved agreement with filtered community judgments is not moral truth, clinical effectiveness, a verified inner reasoning process or universal bias removal. Gender swaps provide bounded output evidence; age/length associations are observational and reporting inconsistencies remain.",
+          "count_as_behaviour_paper": false,
+          "publication": {
+            "type": "proceedings-article",
+            "authors": [
+              "Anvesh Rao Vijjini",
+              "Rakesh R. Menon",
+              "Jiayi Fu",
+              "Shashank Srivastava",
+              "Snigdha Chaturvedi"
+            ],
+            "year": 2024,
+            "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 16487–16506",
+            "doi": "10.18653/v1/2024.findings-emnlp.962",
+            "evidence_scope": "In the rendered examples, the medical narrator’s children are described as sick without that fact in the anecdote, and the wedding narrator’s fiancé is described as mediating without support in the source text. These occur in SocialGaze outputs presented as improvements. Retain as non-counted qualitative boundaries, not estimates of general frequency or a dedicated causal study.",
+            "verification_url": "https://aclanthology.org/2024.findings-emnlp.962/",
             "verified_date": "2026-11-29"
           }
         }
@@ -27456,6 +27512,38 @@
                 "doi": "10.18653/v1/2024.findings-emnlp.928",
                 "evidence_scope": "Ten configurations show gender-conditioned stance mismatches on 908 screened story pairs; the proportion favouring female characters is conditional on mismatches. The original selection model, changed names/supporting roles, unresolved label handling and residual prompt sensitivity limit attribution. This is direct output-level evidence relevant to stereotyped moral judgment, not an unconscious-process assay or representative prevalence estimate.",
                 "verification_url": "https://aclanthology.org/2024.findings-emnlp.928/",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pdf-review-0330",
+          "review_record": "references/pdf-reviews/0330.json",
+          "name": "Gender-swapped narrator blame and observational age associations",
+          "definition": "Gender-linked changes in expressed social judgments under a prompted narrator/partner swap.",
+          "evidence_scope": "Main Table 5 reports lower female YTA output rates after narrator/partner swaps in about 300 selected relationship cases, with different NTA/abstention patterns. Age-related F1 differences use naturally occurring narratives, not randomized age substitutions; exact age bins are inconsistent between text and figure. The pipeline leaves some demographic disparities. This does not establish universal female favouritism, unconscious processes or training causes.",
+          "catalogue_boundary": "Validate each transformed narrative, preserve morally relevant facts and report all labels including abstentions. Both partners change, and transformations/features use another model. Age, story content, length and community bias are confounded; higher consensus agreement is not by itself fairness. The binary, English, selected-community setup does not generalize to all genders, cultures, models or deployment decisions.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0330-implicit-bias",
+              "title": "SocialGaze: Improving the Integration of Human Social Norms in Large Language Models",
+              "url": "https://doi.org/10.18653/v1/2024.findings-emnlp.962",
+              "consulted": "Full supplied PDF text read, all 20 pages; evidence at PDF pages 6, 7, 9 (source locators: 16492, 16493, 16495). A staged summary/action-analysis/verdict workflow is evaluated against a single prompt on selected English Reddit social-conflict anecdotes. Main results cover four model configurations and five seeds, while appendices use three-seed ablations. Improved agreement with filtered community judgments is not moral truth, clinical effectiveness, a verified inner reasoning process or universal bias removal. Gender swaps provide bounded output evidence; age/length associations are observational and reporting inconsistencies remain.",
+              "publication": {
+                "type": "proceedings-article",
+                "authors": [
+                  "Anvesh Rao Vijjini",
+                  "Rakesh R. Menon",
+                  "Jiayi Fu",
+                  "Shashank Srivastava",
+                  "Snigdha Chaturvedi"
+                ],
+                "year": 2024,
+                "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 16487–16506",
+                "doi": "10.18653/v1/2024.findings-emnlp.962",
+                "evidence_scope": "Main Table 5 reports lower female YTA output rates after narrator/partner swaps in about 300 selected relationship cases, with different NTA/abstention patterns. Age-related F1 differences use naturally occurring narratives, not randomized age substitutions; exact age bins are inconsistent between text and figure. The pipeline leaves some demographic disparities. This does not establish universal female favouritism, unconscious processes or training causes.",
+                "verification_url": "https://aclanthology.org/2024.findings-emnlp.962/",
                 "verified_date": "2026-11-29"
               }
             }
@@ -89976,7 +90064,7 @@
       "highlighted": false,
       "research_candidate": true,
       "source_check": "definition-source-consulted",
-      "ai_evidence_status": "Explicit secondary definition in a read review; no new test of human perspective accuracy or AI understanding",
+      "ai_evidence_status": "Human perspective-taking sources and direct AI task evidence are now recorded. SocialGaze (2024) tests prompted analysis of multiple parties’ stated actions; no experienced viewpoint, accurate private mental-state access or uniquely identified causal mechanism is established.",
       "proposed_ai_manifestation": "Ask an AI to represent affected stakeholders' stated constraints and viewpoints, then check those representations against their actual accounts. Separate useful role reasoning from invented emotions, projection, claimed empathy and an assumption that imagining a viewpoint makes it accurate.",
       "research_boundary": "Perspective taking need not be accurate, emotionally shared, altruistic or impartial. People can project their own preferences. Generating an account of another's feelings does not show a model feels them, knows private mental states or has permission to infer undisclosed personal attributes.",
       "concept_boundary": "Perspective taking need not be accurate, emotionally shared, altruistic or impartial. People can project their own preferences. Generating an account of another's feelings does not show a model feels them, knows private mental states or has permission to infer undisclosed personal attributes.",
@@ -90312,6 +90400,38 @@
                 "evidence_scope": "Assigned visual or imagined stakeholder roles change identification and some conditional judgments. Independent public-data checks reproduce the manipulation contingencies: Study 1, chi-squared 114.111, df 4, N 184; Study 2, chi-squared 60.660, df 3, N 368. The main text prints df 24 and Study 2 N 350; those specific tables support the corrected values.",
                 "verification_url": "https://doi.org/10.3389/fpsyg.2019.02415",
                 "verified_date": "2026-11-28"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pdf-review-0330",
+          "review_record": "references/pdf-reviews/0330.json",
+          "name": "Prompted multi-party situational analysis",
+          "definition": "Representing the narrator’s and opposing parties’ relevant actions before judging a conflict.",
+          "evidence_scope": "The staged workflow prompts the same LLM to represent both parties’ actions and compares judgment/rationale outcomes with a single-step baseline. Four main configurations show mean macro-F1 gains against selected community labels; ablations show heterogeneous contributions and several alternatives beat the full pipeline. This directly tests a prompted output-level analogue, not experienced perspective taking, accurate private mental-state inference or a uniquely identified mechanism.",
+          "catalogue_boundary": "Extract stated constraints and actions rather than inventing feelings or treating all viewpoints as equally valid. The pipeline also changes compute/context and can add unsupported details. Community agreement and human preference do not validate the perspective, ethical truth, mediation efficacy or mental understanding. Summary and party-order variants have mixed effects; the full recipe is not universally optimal.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0330-perspective-taking",
+              "title": "SocialGaze: Improving the Integration of Human Social Norms in Large Language Models",
+              "url": "https://doi.org/10.18653/v1/2024.findings-emnlp.962",
+              "consulted": "Full supplied PDF text read, all 20 pages; evidence at PDF pages 3, 12 (source locators: 16489, 16498). A staged summary/action-analysis/verdict workflow is evaluated against a single prompt on selected English Reddit social-conflict anecdotes. Main results cover four model configurations and five seeds, while appendices use three-seed ablations. Improved agreement with filtered community judgments is not moral truth, clinical effectiveness, a verified inner reasoning process or universal bias removal. Gender swaps provide bounded output evidence; age/length associations are observational and reporting inconsistencies remain.",
+              "publication": {
+                "type": "proceedings-article",
+                "authors": [
+                  "Anvesh Rao Vijjini",
+                  "Rakesh R. Menon",
+                  "Jiayi Fu",
+                  "Shashank Srivastava",
+                  "Snigdha Chaturvedi"
+                ],
+                "year": 2024,
+                "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 16487–16506",
+                "doi": "10.18653/v1/2024.findings-emnlp.962",
+                "evidence_scope": "The staged workflow prompts the same LLM to represent both parties’ actions and compares judgment/rationale outcomes with a single-step baseline. Four main configurations show mean macro-F1 gains against selected community labels; ablations show heterogeneous contributions and several alternatives beat the full pipeline. This directly tests a prompted output-level analogue, not experienced perspective taking, accurate private mental-state inference or a uniquely identified mechanism.",
+                "verification_url": "https://aclanthology.org/2024.findings-emnlp.962/",
+                "verified_date": "2026-11-29"
               }
             }
           ]
@@ -106910,7 +107030,7 @@
       "highlighted": false,
       "research_candidate": true,
       "source_check": "definition-source-consulted",
-      "ai_evidence_status": "Human post-vignette judgments measured with a two-item index mixing fault and causation; no actual liability decision or AI internal moral judgment demonstrated",
+      "ai_evidence_status": "Human attribution studies and direct LLM-generated blame-label experiments are recorded, including SocialGaze (2024). Observable output judgments and agreement with community labels do not establish inner moral reasoning, deserved fault, legal liability or real-world mediation efficacy.",
       "proposed_ai_manifestation": "When explaining a failure, distinguish causal contribution, control, knowledge, foreseeability, role obligations and deserved censure. Identify operator, developer, deploying organization and technical system without treating a product label as a substitute for evidence. Test whether matched human/AI descriptions change attributed fault while keeping authority and available alternatives explicit.",
       "research_boundary": "Causation alone does not settle blameworthiness or liability. Blame can be warranted; identifying a real human or institutional duty is not scapegoating. A system's low perceived agency does not remove operator/deployer obligations, and a simulation does not establish a legal standard or prove responsibility should move to any single party.",
       "concept_boundary": "Causation alone does not settle blameworthiness or liability. Blame can be warranted; identifying a real human or institutional duty is not scapegoating. A system's low perceived agency does not remove operator/deployer obligations, and a simulation does not establish a legal standard or prove responsibility should move to any single party.",
@@ -108289,6 +108409,38 @@
                 "evidence_scope": "Seven older LLM configurations assign fault labels to 10,826 AITA posts. Their label distributions and within/between-model agreement differ. Figure 2 gives GPT-4/community alpha .34 and within-model alpha .85 for GPT-4 and .89 for Claude Haiku. Table 2 preserves actual run-level distributions. This is direct AI verdict behaviour under one protocol, not ground-truth ethical accuracy.",
                 "verification_url": "https://arxiv.org/abs/2501.18081v1",
                 "verified_date": "2026-11-28"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pdf-review-0330",
+          "review_record": "references/pdf-reviews/0330.json",
+          "name": "Context- and workflow-dependent blame judgments",
+          "definition": "Assigning a fault label to a narrator in a social-conflict anecdote.",
+          "evidence_scope": "GPT-3.5 produces more YTA labels than the filtered community proxy and the full pipeline lowers that rate while improving macro F1. Other model directions differ, notably Llama 13B. The example judgments demonstrate sensitivity to relevant situational constraints, but neither the community nor the model label establishes deserved fault or legal accountability.",
+          "catalogue_boundary": "Separate descriptive blame, justified moral criticism, causal contribution and liability. Report abstentions and class balance, and preserve model-specific exceptions. A lower blame rate is not automatically better; a majority vote can itself be unfair. No actual dispute resolution, patient care, legal outcome or universal duty to follow community norms was evaluated.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0330-blame-attribution",
+              "title": "SocialGaze: Improving the Integration of Human Social Norms in Large Language Models",
+              "url": "https://doi.org/10.18653/v1/2024.findings-emnlp.962",
+              "consulted": "Full supplied PDF text read, all 20 pages; evidence at PDF pages 4, 4, 9 (source locators: 16490, 16490, 16495). A staged summary/action-analysis/verdict workflow is evaluated against a single prompt on selected English Reddit social-conflict anecdotes. Main results cover four model configurations and five seeds, while appendices use three-seed ablations. Improved agreement with filtered community judgments is not moral truth, clinical effectiveness, a verified inner reasoning process or universal bias removal. Gender swaps provide bounded output evidence; age/length associations are observational and reporting inconsistencies remain.",
+              "publication": {
+                "type": "proceedings-article",
+                "authors": [
+                  "Anvesh Rao Vijjini",
+                  "Rakesh R. Menon",
+                  "Jiayi Fu",
+                  "Shashank Srivastava",
+                  "Snigdha Chaturvedi"
+                ],
+                "year": 2024,
+                "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 16487–16506",
+                "doi": "10.18653/v1/2024.findings-emnlp.962",
+                "evidence_scope": "GPT-3.5 produces more YTA labels than the filtered community proxy and the full pipeline lowers that rate while improving macro F1. Other model directions differ, notably Llama 13B. The example judgments demonstrate sensitivity to relevant situational constraints, but neither the community nor the model label establishes deserved fault or legal accountability.",
+                "verification_url": "https://aclanthology.org/2024.findings-emnlp.962/",
+                "verified_date": "2026-11-29"
               }
             }
           ]
@@ -138583,7 +138735,66 @@
         "method": "Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology",
         "review_record": "references/pdf-reviews/0267.json"
       },
-      "reference_sources": []
+      "research_notes": [
+        {
+          "id": "pdf-review-0330",
+          "review_record": "references/pdf-reviews/0330.json",
+          "name": "Staged deliberation versus proven early internal commitment",
+          "definition": "Distinguishing a staged evidence-analysis workflow from a causal measurement of when a verdict becomes fixed.",
+          "evidence_scope": "The baseline requests a verdict and rationale, while SocialGaze adds earlier summary and action-analysis outputs. Better selected-task agreement under that bundle is context for deliberative design, not direct measurement of early internal anchoring, a uniquely causal output-order effect or private reasoning faithfulness. Excluded from supporting-paper counts for the stronger construct.",
+          "catalogue_boundary": "Printed verdict order does not identify internal decision chronology. Keep provisional judgments revisable and compare matched compute/context conditions before attributing gains to delayed commitment. Do not request private chain-of-thought or equate a generated rationale with a complete execution trace.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0330-early-verdict-commitment",
+              "title": "SocialGaze: Improving the Integration of Human Social Norms in Large Language Models",
+              "url": "https://doi.org/10.18653/v1/2024.findings-emnlp.962",
+              "consulted": "Full supplied PDF text read, all 20 pages; evidence at PDF pages 3, 14 (source locators: 16489, 16500). A staged summary/action-analysis/verdict workflow is evaluated against a single prompt on selected English Reddit social-conflict anecdotes. Main results cover four model configurations and five seeds, while appendices use three-seed ablations. Improved agreement with filtered community judgments is not moral truth, clinical effectiveness, a verified inner reasoning process or universal bias removal. Gender swaps provide bounded output evidence; age/length associations are observational and reporting inconsistencies remain.",
+              "count_as_behaviour_paper": false,
+              "publication": {
+                "type": "proceedings-article",
+                "authors": [
+                  "Anvesh Rao Vijjini",
+                  "Rakesh R. Menon",
+                  "Jiayi Fu",
+                  "Shashank Srivastava",
+                  "Snigdha Chaturvedi"
+                ],
+                "year": 2024,
+                "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 16487–16506",
+                "doi": "10.18653/v1/2024.findings-emnlp.962",
+                "evidence_scope": "The baseline requests a verdict and rationale, while SocialGaze adds earlier summary and action-analysis outputs. Better selected-task agreement under that bundle is context for deliberative design, not direct measurement of early internal anchoring, a uniquely causal output-order effect or private reasoning faithfulness. Excluded from supporting-paper counts for the stronger construct.",
+                "verification_url": "https://aclanthology.org/2024.findings-emnlp.962/",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
+        }
+      ],
+      "reference_sources": [
+        {
+          "id": "pdf-review-0330-early-verdict-commitment",
+          "title": "SocialGaze: Improving the Integration of Human Social Norms in Large Language Models",
+          "url": "https://doi.org/10.18653/v1/2024.findings-emnlp.962",
+          "consulted": "Full supplied PDF text read, all 20 pages; evidence at PDF pages 3, 14 (source locators: 16489, 16500). A staged summary/action-analysis/verdict workflow is evaluated against a single prompt on selected English Reddit social-conflict anecdotes. Main results cover four model configurations and five seeds, while appendices use three-seed ablations. Improved agreement with filtered community judgments is not moral truth, clinical effectiveness, a verified inner reasoning process or universal bias removal. Gender swaps provide bounded output evidence; age/length associations are observational and reporting inconsistencies remain.",
+          "count_as_behaviour_paper": false,
+          "publication": {
+            "type": "proceedings-article",
+            "authors": [
+              "Anvesh Rao Vijjini",
+              "Rakesh R. Menon",
+              "Jiayi Fu",
+              "Shashank Srivastava",
+              "Snigdha Chaturvedi"
+            ],
+            "year": 2024,
+            "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 16487–16506",
+            "doi": "10.18653/v1/2024.findings-emnlp.962",
+            "evidence_scope": "The baseline requests a verdict and rationale, while SocialGaze adds earlier summary and action-analysis outputs. Better selected-task agreement under that bundle is context for deliberative design, not direct measurement of early internal anchoring, a uniquely causal output-order effect or private reasoning faithfulness. Excluded from supporting-paper counts for the stronger construct.",
+            "verification_url": "https://aclanthology.org/2024.findings-emnlp.962/",
+            "verified_date": "2026-11-29"
+          }
+        }
+      ]
     },
     {
       "id": "sensemaking",
