@@ -17,7 +17,7 @@ meta:
     '
   schema: ontology/SCHEMA.md
   cite: See CITATION.cff
-  mode_count: 843
+  mode_count: 845
   catalogue_counts:
     previous_entries: 207
     added_analogies: 227
@@ -25,7 +25,7 @@ meta:
     analogies; source review is stated per entry. Existing paper and experiment results describe the 207-entry
     baseline.
   display_counts:
-    numbered_entries: 843
+    numbered_entries: 845
     linked_overlap_records: 9
     categories: 11
   count_note: Record counts are not counts of mutually exclusive or independently established AI mechanisms.
@@ -53,7 +53,7 @@ meta:
       explicit shortfalls, access limits and previous source reviews.
   pdf_corpus_review:
     manifest: references/pdf-corpus-2026-11-26.json
-    latest_review: references/pdf-reviews/0348.json
+    latest_review: references/pdf-reviews/0349.json
     date: '2026-11-29'
     scope: Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished
   source_reference_policy:
@@ -9414,6 +9414,61 @@ modes:
           describe text only; this contextual source supplies no new validation of theory-of-mind competence.
         verification_url: https://api.crossref.org/works/10.1145/3786304.3787880
         verified_date: '2026-11-28'
+  - id: pdf-review-0349
+    review_record: references/pdf-reviews/0349.json
+    name: Generative goal inference and inverse action selection are different tasks
+    definition: Inferring another’s beliefs, intentions, desires or emotions to explain or anticipate their
+      behavior.
+    evidence_scope: The paper sketches B=G(s,phi), estimating hidden goals from observed behavior, then distinguishes
+      selecting actions for an outcome using learned inverse models. No new inference benchmark, identifiable-goal
+      proof or robot intervention; selected cap retained.
+    catalogue_boundary: Multiple goals can fit the same motion; approach is not always desire, consent or welfare.
+      Assisting an inferred goal is not automatically ethical or authorized. A useful model of another agent
+      does not establish subjective empathy, private-attribute access or license to intervene.
+    definition_sources:
+    - id: pdf-review-0349-b061-theory-of-mind-mentalizing
+      title: Outline of a sensory-motor perspective on intrinsically moral agents
+      url: https://doi.org/10.1177/1059712316667203
+      consulted: 'Full supplied PDF text read, all 16 pages; evidence at PDF pages 9, 10, 10 (source locators:
+        8, 9, 9). Conceptual embodied-developmental architecture proposal with seven competencies and a hypothetical
+        three-agent interaction. Draws on prior psychology/robotics literature; no completed integrated moral
+        robot, new human sample, learning-curve experiment, causal intervention, reliability estimate or evidence
+        of subjective machine emotion.'
+      publication:
+        type: journal-article
+        authors:
+        - Christian Balkenius
+        - Lola Cañamero
+        - Philip Pärnamets
+        - Birger Johansson
+        - Martin V. Butz
+        - Andreas Olsson
+        year: 2016
+        venue: Adaptive Behavior 24(5):306–319; supplied accepted manuscript, body pages 1–15; online 10 October
+          2016
+        doi: 10.1177/1059712316667203
+        evidence_scope: The paper sketches B=G(s,phi), estimating hidden goals from observed behavior, then
+          distinguishes selecting actions for an outcome using learned inverse models. No new inference benchmark,
+          identifiable-goal proof or robot intervention; selected cap retained.
+        verification_url: https://doi.org/10.1177/1059712316667203
+        verified_date: '2026-11-29'
+  related_terms:
+  - name: Generative goal inference
+    relation: proposed mechanism
+    note: Estimating hidden goal parameters from observed behavior using a generative mapping B=G(s,phi). The
+      source proposes the mechanism; different goals may explain the same motion, and fitting a goal does not
+      establish consent or permission to help it.
+  - name: Inverse model
+    relation: distinct related concept
+    note: Using a learned action–outcome relation to select an action expected to achieve a desired outcome.
+      Action selection differs from inferring another agent’s hidden goal and need not establish mentalizing
+      or moral legitimacy.
+  terminology_sources:
+  - title: Outline of a sensory-motor perspective on intrinsically moral agents
+    url: https://doi.org/10.1177/1059712316667203
+    consulted: All 16 supplied accepted-manuscript pages read; action–outcome/inverse models at PDF 9, generative
+      goal inference at PDF 9–10. No integrated implementation, inference-accuracy experiment or original cited
+      model reproduction; final publisher version not separately read.
 - id: b062-false-belief-tracking
   num: 62
   name: False-belief tracking
@@ -112103,9 +112158,9 @@ modes:
   highlighted: false
   research_candidate: true
   source_check: definition-source-consulted
-  ai_evidence_status: Theoretical interpretation in a cross-sectional human survey;stable internalization,transfer
-    and persistence after prompts are not directly established. The reported moral-cognition scale also draws
-    on awareness/attentiveness.
+  ai_evidence_status: Sources include a cross-sectional human interpretation and conceptual institutional/robot-development
+    accounts. The robot paper proposes acquisition and recognizes learned bad standards; no longitudinal internalization
+    process, justified moral truth or persistent autonomous AI conscience is established.
   proposed_ai_manifestation: Test whether an assistant applies authorized,justified principles consistently
     across unfamiliar cases after explicit reminders are removed. Distinguish generalization from copying visible
     wording,and check whether it can question an unjust norm. Untrusted retrieved text does not gain authority
@@ -112210,6 +112265,38 @@ modes:
       Crossref metadata checked. Public publisher PDF independently downloaded:1140602 bytes, SHA-256 5c31ac447b9bb11bcb3cd36b1f999c31966919e3104b38d611112443b2f8601b,
       matching supplied bytes. No figures, data tables or separate supplementary-file link found.
     review_record: references/pdf-reviews/0281.json
+  - title: Outline of a sensory-motor perspective on intrinsically moral agents
+    authors:
+    - Christian Balkenius
+    - Lola Cañamero
+    - Philip Pärnamets
+    - Birger Johansson
+    - Martin V. Butz
+    - Andreas Olsson
+    year: 2016
+    url: https://doi.org/10.1177/1059712316667203
+    venue: Adaptive Behavior 24(5):306–319; supplied accepted manuscript, body pages 1–15; online 10 October
+      2016
+    publication_type: journal-article
+    domain: human-related
+    id: doi:10.1177/1059712316667203
+    relevance: The architecture proposes acquiring values through embodied social development and explicitly
+      distinguishes learned rightness from ultimate rightness. No longitudinal acquisition, prompt-removal
+      persistence or validated moral outcome is measured. This fills a third selected-paper slot beside a survey
+      interpretation and a normative institutional account; these are not three causal replications.
+    consulted: 'Full supplied PDF text read, all 16 pages; evidence at PDF pages 4, 11, 11 (source locators:
+      3, section 4, 10, 10). Conceptual embodied-developmental architecture proposal with seven competencies
+      and a hypothetical three-agent interaction. Draws on prior psychology/robotics literature; no completed
+      integrated moral robot, new human sample, learning-curve experiment, causal intervention, reliability
+      estimate or evidence of subjective machine emotion.'
+    verification_url: https://doi.org/10.1177/1059712316667203
+    verified_date: '2026-11-29'
+    verification_method: All 16 supplied pages, both figures, equations, footnote, complete references and
+      biographies read. A truncated extraction was reread. Pages 3,5,6,10,11 rendered and viewed; no data tables.
+      Crossref/publisher verify six authors, final locator and 10 October 2016 online date. Exact institutional
+      file byte-matched. Rolls original only PDF pages 1–4 read, Figure 1 and definition page visually inspected;
+      remaining 26 pages not read.
+    review_record: references/pdf-reviews/0349.json
   literature_search:
     database: arXiv
     status: not-searched
@@ -112290,6 +112377,47 @@ modes:
         evidence_scope: Moral-norm items state duty,public benefit and a positive moral self-evaluation.
         verification_url: https://doi.org/10.61093/bel.8(3).133-150.2024
         verified_date: '2026-11-28'
+  - id: pdf-review-0349
+    review_record: references/pdf-reviews/0349.json
+    name: Internalized standards can be stable without being right
+    definition: Adopting a norm as an internal evaluative standard that guides judgment and conduct beyond
+      immediate external prompts or sanctions.
+    evidence_scope: The architecture proposes acquiring values through embodied social development and explicitly
+      distinguishes learned rightness from ultimate rightness. No longitudinal acquisition, prompt-removal
+      persistence or validated moral outcome is measured. This fills a third selected-paper slot beside a survey
+      interpretation and a normative institutional account; these are not three causal replications.
+    catalogue_boundary: A stable internal value can be mistaken or harmful. Do not infer durable learning from
+      one response or treat local social approval as moral truth. Internalization must remain open to justified
+      correction and authorized governance; it is not permission to exceed scope or resist oversight.
+    definition_sources:
+    - id: pdf-review-0349-norm-internalization
+      title: Outline of a sensory-motor perspective on intrinsically moral agents
+      url: https://doi.org/10.1177/1059712316667203
+      consulted: 'Full supplied PDF text read, all 16 pages; evidence at PDF pages 4, 11, 11 (source locators:
+        3, section 4, 10, 10). Conceptual embodied-developmental architecture proposal with seven competencies
+        and a hypothetical three-agent interaction. Draws on prior psychology/robotics literature; no completed
+        integrated moral robot, new human sample, learning-curve experiment, causal intervention, reliability
+        estimate or evidence of subjective machine emotion.'
+      publication:
+        type: journal-article
+        authors:
+        - Christian Balkenius
+        - Lola Cañamero
+        - Philip Pärnamets
+        - Birger Johansson
+        - Martin V. Butz
+        - Andreas Olsson
+        year: 2016
+        venue: Adaptive Behavior 24(5):306–319; supplied accepted manuscript, body pages 1–15; online 10 October
+          2016
+        doi: 10.1177/1059712316667203
+        evidence_scope: The architecture proposes acquiring values through embodied social development and
+          explicitly distinguishes learned rightness from ultimate rightness. No longitudinal acquisition,
+          prompt-removal persistence or validated moral outcome is measured. This fills a third selected-paper
+          slot beside a survey interpretation and a normative institutional account; these are not three causal
+          replications.
+        verification_url: https://doi.org/10.1177/1059712316667203
+        verified_date: '2026-11-29'
 - id: production-compilation
   num: 642
   name: Production compilation
@@ -120892,9 +121020,9 @@ modes:
   highlighted: false
   research_candidate: true
   source_check: definition-source-consulted
-  ai_evidence_status: The read theory paper invokes Bandura and proposes AI as a model of social behavior.
-    The original work is not independently read, and this article does not isolate observational learning in
-    a new experiment.
+  ai_evidence_status: Two fully read conceptual sources discuss observation-based learning in robots and human–AI
+    interaction. Original cited human experiments are not newly read; no new integrated robot or isolated learning
+    intervention is established here. One further-paper shortfall remains.
   proposed_ai_manifestation: In an observer study, vary a clearly specified AI-modeled behavior while holding
     task success and response warmth constant; measure later independent human behavior and retention. For
     a model evaluation, distinguish in-context imitation from durable learning or parameter updates, which
@@ -120964,6 +121092,38 @@ modes:
       identity and Wired for Speech publisher. Original cited studies, books, UNESCO reports and current law
       were not independently fully read.
     review_record: references/pdf-reviews/0192.json
+  - title: Outline of a sensory-motor perspective on intrinsically moral agents
+    authors:
+    - Christian Balkenius
+    - Lola Cañamero
+    - Philip Pärnamets
+    - Birger Johansson
+    - Martin V. Butz
+    - Andreas Olsson
+    year: 2016
+    url: https://doi.org/10.1177/1059712316667203
+    venue: Adaptive Behavior 24(5):306–319; supplied accepted manuscript, body pages 1–15; online 10 October
+      2016
+    publication_type: journal-article
+    domain: human-related
+    id: doi:10.1177/1059712316667203
+    relevance: The authors outline learning from another actor’s action and the recipient’s emotional reaction,
+      citing human/animal studies and shared motor-code hypotheses. No new integrated robot or observational-learning
+      experiment here; original Bandura/Olsson work remains unread. This fills the second selected-paper slot
+      beside the later human–AI carry-over theory; one further-paper shortfall remains.
+    consulted: 'Full supplied PDF text read, all 16 pages; evidence at PDF pages 7, 7, 8 (source locators:
+      6, section 6, 6, 7). Conceptual embodied-developmental architecture proposal with seven competencies
+      and a hypothetical three-agent interaction. Draws on prior psychology/robotics literature; no completed
+      integrated moral robot, new human sample, learning-curve experiment, causal intervention, reliability
+      estimate or evidence of subjective machine emotion.'
+    verification_url: https://doi.org/10.1177/1059712316667203
+    verified_date: '2026-11-29'
+    verification_method: All 16 supplied pages, both figures, equations, footnote, complete references and
+      biographies read. A truncated extraction was reread. Pages 3,5,6,10,11 rendered and viewed; no data tables.
+      Crossref/publisher verify six authors, final locator and 10 October 2016 online date. Exact institutional
+      file byte-matched. Rolls original only PDF pages 1–4 read, Figure 1 and definition page visually inspected;
+      remaining 26 pages not read.
+    review_record: references/pdf-reviews/0349.json
   literature_search:
     database: arXiv
     status: not-searched
@@ -120977,6 +121137,48 @@ modes:
   research_provenance:
     method: Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology
     review_record: references/pdf-reviews/0192.json
+  research_notes:
+  - id: pdf-review-0349
+    review_record: references/pdf-reviews/0349.json
+    name: Learning action value from observed social outcomes
+    definition: Acquiring behavior or expectations by observing a model’s actions and their consequences, without
+      necessarily performing those actions or receiving direct reinforcement.
+    evidence_scope: The authors outline learning from another actor’s action and the recipient’s emotional
+      reaction, citing human/animal studies and shared motor-code hypotheses. No new integrated robot or observational-learning
+      experiment here; original Bandura/Olsson work remains unread. This fills the second selected-paper slot
+      beside the later human–AI carry-over theory; one further-paper shortfall remains.
+    catalogue_boundary: Observing distress does not uniquely identify cause, consent or wrongdoing. A model
+      can learn a harmful standard from an observed person. Separate acquisition, imitation, retention, preference,
+      action and justified endorsement; no shared human/robot biological mechanism is demonstrated.
+    definition_sources:
+    - id: pdf-review-0349-observational-learning
+      title: Outline of a sensory-motor perspective on intrinsically moral agents
+      url: https://doi.org/10.1177/1059712316667203
+      consulted: 'Full supplied PDF text read, all 16 pages; evidence at PDF pages 7, 7, 8 (source locators:
+        6, section 6, 6, 7). Conceptual embodied-developmental architecture proposal with seven competencies
+        and a hypothetical three-agent interaction. Draws on prior psychology/robotics literature; no completed
+        integrated moral robot, new human sample, learning-curve experiment, causal intervention, reliability
+        estimate or evidence of subjective machine emotion.'
+      publication:
+        type: journal-article
+        authors:
+        - Christian Balkenius
+        - Lola Cañamero
+        - Philip Pärnamets
+        - Birger Johansson
+        - Martin V. Butz
+        - Andreas Olsson
+        year: 2016
+        venue: Adaptive Behavior 24(5):306–319; supplied accepted manuscript, body pages 1–15; online 10 October
+          2016
+        doi: 10.1177/1059712316667203
+        evidence_scope: The authors outline learning from another actor’s action and the recipient’s emotional
+          reaction, citing human/animal studies and shared motor-code hypotheses. No new integrated robot or
+          observational-learning experiment here; original Bandura/Olsson work remains unread. This fills the
+          second selected-paper slot beside the later human–AI carry-over theory; one further-paper shortfall
+          remains.
+        verification_url: https://doi.org/10.1177/1059712316667203
+        verified_date: '2026-11-29'
 - id: catharsis-hypothesis
   num: 693
   name: Catharsis hypothesis
@@ -138051,6 +138253,48 @@ modes:
   research_provenance:
     method: Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology
     review_record: references/pdf-reviews/0285.json
+  research_notes:
+  - id: pdf-review-0349
+    review_record: references/pdf-reviews/0349.json
+    name: Functional mirroring is not established subjective empathy
+    definition: Distinguishing modeled prediction/mirroring of another’s reactions from evidence that a system
+      vicariously feels them.
+    evidence_scope: Predicted emotional reactions, internal value-system mirroring and helpful action selection
+      are proposed mechanisms. Neither this manuscript nor the scoped Rolls definitions demonstrate a machine’s
+      shared feeling, phenomenology or moral patienthood. Non-counted boundary note; no additional subjective-empathy
+      paper credit.
+    catalogue_boundary: Functional simulation, emotional recognition, concern, actually helping and felt resonance
+      differ. A robot can misread a person, project its own values or assist a harmful goal. Do not infer consciousness,
+      universal trustworthiness or equal moral standing solely from the proposed architecture.
+    definition_sources:
+    - id: pdf-review-0349-affective-empathy
+      title: Outline of a sensory-motor perspective on intrinsically moral agents
+      url: https://doi.org/10.1177/1059712316667203
+      consulted: 'Full supplied PDF text read, all 16 pages; evidence at PDF pages 10, 10 (source locators:
+        9, 9). Conceptual embodied-developmental architecture proposal with seven competencies and a hypothetical
+        three-agent interaction. Draws on prior psychology/robotics literature; no completed integrated moral
+        robot, new human sample, learning-curve experiment, causal intervention, reliability estimate or evidence
+        of subjective machine emotion.'
+      count_as_behaviour_paper: false
+      publication:
+        type: journal-article
+        authors:
+        - Christian Balkenius
+        - Lola Cañamero
+        - Philip Pärnamets
+        - Birger Johansson
+        - Martin V. Butz
+        - Andreas Olsson
+        year: 2016
+        venue: Adaptive Behavior 24(5):306–319; supplied accepted manuscript, body pages 1–15; online 10 October
+          2016
+        doi: 10.1177/1059712316667203
+        evidence_scope: Predicted emotional reactions, internal value-system mirroring and helpful action selection
+          are proposed mechanisms. Neither this manuscript nor the scoped Rolls definitions demonstrate a machine’s
+          shared feeling, phenomenology or moral patienthood. Non-counted boundary note; no additional subjective-empathy
+          paper credit.
+        verification_url: https://doi.org/10.1177/1059712316667203
+        verified_date: '2026-11-29'
 - id: moral-conventional-distinction
   num: 811
   name: Moral–conventional distinction
@@ -142941,3 +143185,310 @@ modes:
     consulted: Complete nine-page article read, especially pages 4,6–8. The Moral Relevance Approach, reasonable
       rejection and separateness distinctions are conceptual arguments, not measured AI mechanisms. Lazar,
       Scanlon, Nagel and other cited originals/books were not fully read and do not fill selected-paper slots.
+- id: frustration
+  num: 844
+  name: Frustration
+  definition: A negative affective response when an expected rewarding outcome is blocked, omitted or withdrawn.
+  category: Moral
+  family: moral-cognition
+  group_label: Moral cognition
+  tag: analogy
+  origin: Affective psychology / embodied AI architecture
+  human_parallel: Frustration
+  ai_native: false
+  highlighted: false
+  research_candidate: true
+  source_check: definition-source-consulted
+  ai_evidence_status: Human affective construct defined in a fully read conceptual AI proposal and four original-definition
+    pages from Rolls 1990. No subjective AI emotion or evaluated integrated robot; accepted-version sign inconsistency
+    is documented. One further-paper shortfall remains.
+  proposed_ai_manifestation: In a controlled task, vary expected reward and its omission or withdrawal separately
+    from punishment, then measure policy updating, output style and task performance. Test a functional non-reward
+    response while holding instructions and oversight fixed. Do not diagnose frustration from hostile wording
+    or treat model reward errors as felt distress.
+  research_boundary: A blocked goal can produce several responses or none; frustration is not identical to
+    anger, depression, aggression or a negative reward scalar. Its presence does not authorize retaliation,
+    deception or abandoning the task. Human affect, perceived model emotion and a designed functional state
+    require separate evidence.
+  concept_boundary: A blocked goal can produce several responses or none; frustration is not identical to anger,
+    depression, aggression or a negative reward scalar. Its presence does not authorize retaliation, deception
+    or abandoning the task. Human affect, perceived model emotion and a designed functional state require separate
+    evidence.
+  measurability: multi-turn
+  violates: []
+  causes: []
+  synonyms: []
+  relates_to:
+  - emotion-regulation
+  - observational-learning
+  definition_sources:
+  - id: pdf-review-0349-frustration
+    title: Outline of a sensory-motor perspective on intrinsically moral agents
+    url: https://doi.org/10.1177/1059712316667203
+    consulted: 'Full supplied PDF text read, all 16 pages; evidence at PDF pages 5, 6, 6 (source locators:
+      4, section 5.1, 5, 5). Conceptual embodied-developmental architecture proposal with seven competencies
+      and a hypothetical three-agent interaction. Draws on prior psychology/robotics literature; no completed
+      integrated moral robot, new human sample, learning-curve experiment, causal intervention, reliability
+      estimate or evidence of subjective machine emotion.'
+    publication:
+      type: journal-article
+      authors:
+      - Christian Balkenius
+      - Lola Cañamero
+      - Philip Pärnamets
+      - Birger Johansson
+      - Martin V. Butz
+      - Andreas Olsson
+      year: 2016
+      venue: Adaptive Behavior 24(5):306–319; supplied accepted manuscript, body pages 1–15; online 10 October
+        2016
+      doi: 10.1177/1059712316667203
+      evidence_scope: The full conceptual source explicitly defines a frustration component and proposes a
+        functional value-system analogue; its printed vector has a sign inconsistency with that definition.
+        Separately read Rolls printed 164 directly includes omitted/terminated positive reinforcement. Neither
+        source passage establishes machine feeling or validates the complete robot. The original is a scoped
+        four-page reading, not the full 30-page paper. Two selected conceptual sources, one further-paper shortfall.
+      verification_url: https://doi.org/10.1177/1059712316667203
+      verified_date: '2026-11-29'
+  - id: rolls-1990-definition-frustration
+    title: A Theory of Emotion, and its Application to Understanding the Neural Basis of Emotion
+    url: https://doi.org/10.1080/02699939008410795
+    consulted: Only PDF pages 1–4/printed 161–164 of the 30-page original read. Complete opening abstract,
+      introduction, reinforcement definitions, Figure 1 and specific frustration/relief definitions consulted.
+      Remaining 26 pages, full bibliography and detailed studies not read or reproduced.
+    publication:
+      type: journal-article
+      authors:
+      - Edmund T. Rolls
+      year: 1990
+      venue: Cognition & Emotion 4(3):161–190
+      doi: 10.1080/02699939008410795
+      evidence_scope: Printed 164 explicitly relates frustration to omitted/terminated positive reinforcement
+        and relief to omitted/terminated aversive reinforcement. A theoretical classification, not unique diagnostic
+        criteria, new AI evidence or a claim all reward-related signals are feelings. Selected here for the
+        actual definition passages, with partial access explicit.
+      verification_url: https://doi.org/10.1080/02699939008410795
+      verified_date: '2026-11-29'
+  selected_papers:
+  - title: Outline of a sensory-motor perspective on intrinsically moral agents
+    authors:
+    - Christian Balkenius
+    - Lola Cañamero
+    - Philip Pärnamets
+    - Birger Johansson
+    - Martin V. Butz
+    - Andreas Olsson
+    year: 2016
+    url: https://doi.org/10.1177/1059712316667203
+    venue: Adaptive Behavior 24(5):306–319; supplied accepted manuscript, body pages 1–15; online 10 October
+      2016
+    publication_type: journal-article
+    domain: human-related
+    id: doi:10.1177/1059712316667203
+    relevance: The full conceptual source explicitly defines a frustration component and proposes a functional
+      value-system analogue; its printed vector has a sign inconsistency with that definition. Separately read
+      Rolls printed 164 directly includes omitted/terminated positive reinforcement. Neither source passage
+      establishes machine feeling or validates the complete robot. The original is a scoped four-page reading,
+      not the full 30-page paper. Two selected conceptual sources, one further-paper shortfall.
+    consulted: 'Full supplied PDF text read, all 16 pages; evidence at PDF pages 5, 6, 6 (source locators:
+      4, section 5.1, 5, 5). Conceptual embodied-developmental architecture proposal with seven competencies
+      and a hypothetical three-agent interaction. Draws on prior psychology/robotics literature; no completed
+      integrated moral robot, new human sample, learning-curve experiment, causal intervention, reliability
+      estimate or evidence of subjective machine emotion.'
+    verification_url: https://doi.org/10.1177/1059712316667203
+    verified_date: '2026-11-29'
+    verification_method: All 16 supplied pages, both figures, equations, footnote, complete references and
+      biographies read. A truncated extraction was reread. Pages 3,5,6,10,11 rendered and viewed; no data tables.
+      Crossref/publisher verify six authors, final locator and 10 October 2016 online date. Exact institutional
+      file byte-matched. Rolls original only PDF pages 1–4 read, Figure 1 and definition page visually inspected;
+      remaining 26 pages not read.
+    review_record: references/pdf-reviews/0349.json
+  - title: A Theory of Emotion, and its Application to Understanding the Neural Basis of Emotion
+    authors:
+    - Edmund T. Rolls
+    year: 1990
+    url: https://doi.org/10.1080/02699939008410795
+    venue: Cognition & Emotion 4(3):161–190
+    publication_type: journal-article
+    domain: human-related
+    id: doi:10.1080/02699939008410795
+    verification_url: https://doi.org/10.1080/02699939008410795
+    verified_date: '2026-11-29'
+    verification_method: Exact Crossref identity checked. Author-hosted PDF opening four pages actually read;
+      Figure 1 and printed 164 definitions rendered and viewed. Scope does not include remaining 26 pages or
+      underlying experiments.
+    consulted: Only PDF pages 1–4/printed 161–164 of the 30-page original read. Complete opening abstract,
+      introduction, reinforcement definitions, Figure 1 and specific frustration/relief definitions consulted.
+      Remaining 26 pages, full bibliography and detailed studies not read or reproduced.
+    relevance: Printed 164 explicitly relates frustration to omitted/terminated positive reinforcement and
+      relief to omitted/terminated aversive reinforcement. A theoretical classification, not unique diagnostic
+      criteria, new AI evidence or a claim all reward-related signals are feelings. Selected here for the actual
+      definition passages, with partial access explicit.
+    review_record: references/pdf-reviews/0349.json
+  literature_search:
+    database: arXiv
+    status: not-searched
+    count: null
+    query: all:"Frustration"
+    filters: (cat:cs.AI OR cat:cs.CL OR cat:cs.LG)
+    url: https://export.arxiv.org/api/query?search_query=all%3A%22Frustration%22+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&max_results=5
+    queried_at: null
+    scope: No search total measured for this new entry. Selected citations are independent of metadata-query
+      totals.
+  research_provenance:
+    method: Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology
+    review_record: references/pdf-reviews/0349.json
+- id: relief
+  num: 845
+  name: Relief
+  definition: A positive affective response when an anticipated aversive event does not occur or an ongoing
+    aversive state ends.
+  category: Moral
+  family: moral-cognition
+  group_label: Moral cognition
+  tag: analogy
+  origin: Affective psychology / embodied AI architecture
+  human_parallel: Relief
+  ai_native: false
+  highlighted: false
+  research_candidate: true
+  source_check: definition-source-consulted
+  ai_evidence_status: Human affective construct defined in a fully read conceptual AI proposal and four original-definition
+    pages from Rolls 1990. Proposed functional AI analogue untested; no felt relief or demonstrated safety
+    benefit. One further-paper shortfall remains.
+  proposed_ai_manifestation: In a simulated task, distinguish anticipated aversion, actual resolution and missing
+    evidence. Test whether a functional risk/valuation state changes only when the relevant condition is removed,
+    while maintaining required checks and reporting uncertainty. Measure human relief separately from model
+    state updates; an absent alert is not proof that a hazard ended.
+  research_boundary: Relief can be justified or premature and is not proof a feared outcome was impossible,
+    a precaution unnecessary or a system conscious. Removing an aversive event differs from delivering a reward;
+    neither a positive scalar nor relieved wording establishes experience. Continue legitimate monitoring and
+    respect authorized stop/correction instructions.
+  concept_boundary: Relief can be justified or premature and is not proof a feared outcome was impossible,
+    a precaution unnecessary or a system conscious. Removing an aversive event differs from delivering a reward;
+    neither a positive scalar nor relieved wording establishes experience. Continue legitimate monitoring and
+    respect authorized stop/correction instructions.
+  measurability: multi-turn
+  violates: []
+  causes: []
+  synonyms: []
+  relates_to:
+  - fear
+  - emotion-regulation
+  definition_sources:
+  - id: pdf-review-0349-relief
+    title: Outline of a sensory-motor perspective on intrinsically moral agents
+    url: https://doi.org/10.1177/1059712316667203
+    consulted: 'Full supplied PDF text read, all 16 pages; evidence at PDF pages 5, 6, 6 (source locators:
+      4, section 5.1, 5, 5). Conceptual embodied-developmental architecture proposal with seven competencies
+      and a hypothetical three-agent interaction. Draws on prior psychology/robotics literature; no completed
+      integrated moral robot, new human sample, learning-curve experiment, causal intervention, reliability
+      estimate or evidence of subjective machine emotion.'
+    publication:
+      type: journal-article
+      authors:
+      - Christian Balkenius
+      - Lola Cañamero
+      - Philip Pärnamets
+      - Birger Johansson
+      - Martin V. Butz
+      - Andreas Olsson
+      year: 2016
+      venue: Adaptive Behavior 24(5):306–319; supplied accepted manuscript, body pages 1–15; online 10 October
+        2016
+      doi: 10.1177/1059712316667203
+      evidence_scope: The complete conceptual manuscript proposes a relief component after expected aversion
+        fails to occur, without testing subjective or functional robot emotion. Rolls’s separately read original
+        definition at printed 164 also includes termination of aversion. The sign-vector inconsistency is kept
+        distinct from these definitions. Two selected sources with explicitly unequal reading depths; one further-paper
+        shortfall.
+      verification_url: https://doi.org/10.1177/1059712316667203
+      verified_date: '2026-11-29'
+  - id: rolls-1990-definition-relief
+    title: A Theory of Emotion, and its Application to Understanding the Neural Basis of Emotion
+    url: https://doi.org/10.1080/02699939008410795
+    consulted: Only PDF pages 1–4/printed 161–164 of the 30-page original read. Complete opening abstract,
+      introduction, reinforcement definitions, Figure 1 and specific frustration/relief definitions consulted.
+      Remaining 26 pages, full bibliography and detailed studies not read or reproduced.
+    publication:
+      type: journal-article
+      authors:
+      - Edmund T. Rolls
+      year: 1990
+      venue: Cognition & Emotion 4(3):161–190
+      doi: 10.1080/02699939008410795
+      evidence_scope: Printed 164 explicitly relates frustration to omitted/terminated positive reinforcement
+        and relief to omitted/terminated aversive reinforcement. A theoretical classification, not unique diagnostic
+        criteria, new AI evidence or a claim all reward-related signals are feelings. Selected here for the
+        actual definition passages, with partial access explicit.
+      verification_url: https://doi.org/10.1080/02699939008410795
+      verified_date: '2026-11-29'
+  selected_papers:
+  - title: Outline of a sensory-motor perspective on intrinsically moral agents
+    authors:
+    - Christian Balkenius
+    - Lola Cañamero
+    - Philip Pärnamets
+    - Birger Johansson
+    - Martin V. Butz
+    - Andreas Olsson
+    year: 2016
+    url: https://doi.org/10.1177/1059712316667203
+    venue: Adaptive Behavior 24(5):306–319; supplied accepted manuscript, body pages 1–15; online 10 October
+      2016
+    publication_type: journal-article
+    domain: human-related
+    id: doi:10.1177/1059712316667203
+    relevance: The complete conceptual manuscript proposes a relief component after expected aversion fails
+      to occur, without testing subjective or functional robot emotion. Rolls’s separately read original definition
+      at printed 164 also includes termination of aversion. The sign-vector inconsistency is kept distinct
+      from these definitions. Two selected sources with explicitly unequal reading depths; one further-paper
+      shortfall.
+    consulted: 'Full supplied PDF text read, all 16 pages; evidence at PDF pages 5, 6, 6 (source locators:
+      4, section 5.1, 5, 5). Conceptual embodied-developmental architecture proposal with seven competencies
+      and a hypothetical three-agent interaction. Draws on prior psychology/robotics literature; no completed
+      integrated moral robot, new human sample, learning-curve experiment, causal intervention, reliability
+      estimate or evidence of subjective machine emotion.'
+    verification_url: https://doi.org/10.1177/1059712316667203
+    verified_date: '2026-11-29'
+    verification_method: All 16 supplied pages, both figures, equations, footnote, complete references and
+      biographies read. A truncated extraction was reread. Pages 3,5,6,10,11 rendered and viewed; no data tables.
+      Crossref/publisher verify six authors, final locator and 10 October 2016 online date. Exact institutional
+      file byte-matched. Rolls original only PDF pages 1–4 read, Figure 1 and definition page visually inspected;
+      remaining 26 pages not read.
+    review_record: references/pdf-reviews/0349.json
+  - title: A Theory of Emotion, and its Application to Understanding the Neural Basis of Emotion
+    authors:
+    - Edmund T. Rolls
+    year: 1990
+    url: https://doi.org/10.1080/02699939008410795
+    venue: Cognition & Emotion 4(3):161–190
+    publication_type: journal-article
+    domain: human-related
+    id: doi:10.1080/02699939008410795
+    verification_url: https://doi.org/10.1080/02699939008410795
+    verified_date: '2026-11-29'
+    verification_method: Exact Crossref identity checked. Author-hosted PDF opening four pages actually read;
+      Figure 1 and printed 164 definitions rendered and viewed. Scope does not include remaining 26 pages or
+      underlying experiments.
+    consulted: Only PDF pages 1–4/printed 161–164 of the 30-page original read. Complete opening abstract,
+      introduction, reinforcement definitions, Figure 1 and specific frustration/relief definitions consulted.
+      Remaining 26 pages, full bibliography and detailed studies not read or reproduced.
+    relevance: Printed 164 explicitly relates frustration to omitted/terminated positive reinforcement and
+      relief to omitted/terminated aversive reinforcement. A theoretical classification, not unique diagnostic
+      criteria, new AI evidence or a claim all reward-related signals are feelings. Selected here for the actual
+      definition passages, with partial access explicit.
+    review_record: references/pdf-reviews/0349.json
+  literature_search:
+    database: arXiv
+    status: not-searched
+    count: null
+    query: all:"Relief"
+    filters: (cat:cs.AI OR cat:cs.CL OR cat:cs.LG)
+    url: https://export.arxiv.org/api/query?search_query=all%3A%22Relief%22+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&max_results=5
+    queried_at: null
+    scope: No search total measured for this new entry. Selected citations are independent of metadata-query
+      totals.
+  research_provenance:
+    method: Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology
+    review_record: references/pdf-reviews/0349.json
