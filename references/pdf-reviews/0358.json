@@ -1,0 +1,1703 @@
+{
+  "sequence": 358,
+  "source": {
+    "file_name": "S963_Nashed_2021.pdf",
+    "source_id": "963",
+    "sha256": "558b096a125c7d6ff63d87bdfdfb35b6ff9d77963036085b4f1becc82225755d",
+    "pdf_pages": 11,
+    "printed_pages": "188–198",
+    "version_note": "Final-form ACM proceedings article with printed pages 188–198 and event header AIES 2021, 19–21 May 2021. Crossref gives print/proceedings date 21 July and online date 30 July 2021. Event and publication dates are distinct. No independent publisher-byte comparison claimed.",
+    "verification_url": "https://doi.org/10.1145/3461702.3462522",
+    "verification_method": "All eleven supplied pages, three figures, three tables and 57 references read. Pages 2,4,5,6,7,8,9 rendered and viewed, including the printed linear programs, taxonomy, tolerance intervals and timing axes. Exact title, three authors, DOI, 188–198 locator and separate publication/event dates verified. Separately all ten original Selbst et al. pages read; Wattles book metadata/abstract only."
+  },
+  "citation": {
+    "title": "Ethically Compliant Planning within Moral Communities",
+    "authors": [
+      "Samer B. Nashed",
+      "Justin Svegliato",
+      "Shlomo Zilberstein"
+    ],
+    "year": 2021,
+    "url": "https://doi.org/10.1145/3461702.3462522",
+    "venue": "Proceedings of the 2021 AAAI/ACM Conference on AI, Ethics, and Society:188–198; event 19–21 May 2021",
+    "publication_type": "proceedings-article",
+    "domain": "ai"
+  },
+  "reading": {
+    "status": "full-extracted-text-read",
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "source_scope_note": "Formal ECAS definitions and simplified veil-of-ignorance, Golden Rule and act-utilitarian constraints with illustrative simulated lane-merging policies, ablations and constraint-generation timing. Guarantees are conditional on encoded models/principles; no human participants, actual vehicle deployment, validated LLM mechanism or proof of complete philosophical/real-world ethical adequacy.",
+    "access_limits": [
+      "Complete supplied paper read, including all displayed formulas, tables and figures. Simulation code, solver configuration, exact transition matrices, runtime hardware, raw repetitions and independent implementation were not obtained or rerun. No claim of a full formal proof audit.",
+      "The complete ten-page coauthor-hosted original on sociotechnical abstraction was independently read. It is an extra original source, not an extra supplied-queue file, controlled experiment or independent empirical replication of lane merging.",
+      "Jeffrey Wattles’s The Golden Rule was checked through the official Oxford book record, abstract and contents only. Publication is 5 December 1996, not the cited 1966. No chapter or whole book was read; the book is a context reference outside the selected-paper quota.",
+      "Rawls, Bentham, Mill, Shafer-Landau, Morozov, Law, Latour, Suchman, Eubanks and other books were not read. Original moral-community philosophy, Knobe/intentionality experiments, legal materials, STS field studies and the earlier ECAS paper remain secondary here.",
+      "A narrow symbolic one-step reward check demonstrates a visible inconsistency in the printed dual objective under the stated transition-dependent reward definition; this is not a code execution, corrected dataset, solver reanalysis or evidence that all reported results fail.",
+      "No reader privacy, subjective agency, legal responsibility, moral truth or right to ignore excluded people is inferred from a modeled state/value/transition or an inclusive label. The authors themselves acknowledge their simplified theoretical approximations and restricted example community."
+    ]
+  },
+  "study": {
+    "framework": "An ECAS maximizes task value subject to an encoded moral predicate over policies and an ethical context. Feasibility means at least one admissible policy exists. This mathematical predicate does not itself establish a justified ethical principle, accurate stakeholder model, legal compliance or safe open-world behavior.",
+    "community": "Moral community I is the declared set with moral considerability; model M can cover a subset. Inclusive means all of I is represented, selective means some explicit modeling, and exclusive means no moral-community model. Exclusive does not mean no implicit ethical concern, and inclusive does not demonstrate I contains everyone affected.",
+    "awareness": "State-aware/value-aware/transition-aware are information-model properties, not consciousness. Inspecting a transition model can reveal represented predicted consequences; it cannot by itself prove full real-world knowledge, intentional wrongdoing or equivalent human criminal liability.",
+    "principles": "VOI imposes tolerance-bounded value differences for states equivalent outside veiled factors. GR constrains each modeled member’s expected value loss; AU constrains the sum of modeled members’ expected successor values. These are explicitly simplified encodings, not full Rawlsian theory, every interpretation of the Golden Rule, or proof of interpersonal utility comparability.",
+    "domain": "A toy fully observable lane-merging MDP models moving/stationary status, lane, queue position and counts. Reward is −1 per unmerged step with a terminal self-loop. Only motorists are modeled for simplicity, despite explicit acknowledgment of pedestrians, cyclists, workers, businesses and others. This is a stated scope limit, not proof the authors unknowingly fell into a framing trap.",
+    "size": "Qualitative comparisons use N=2; timing extends to N=7 per lane, 14 simulated agents with over 1700 states each. These are not 14 human participants or tested real cars. The sub-second report concerns a small roughly-100-state/four-model case, not all problem sizes.",
+    "table2": "AU: Allow [0,1.80), Mixed [1.80,3.80), Continue [3.80,infinity). GR: Mixed [0,.48), Continue [.48,infinity). Modified-risk GR_D is infeasible below .50; VOI_L/M/L+M are infeasible below 1.69/1.50/1.78 respectively. VOI Mixed asterisks explicitly preserve possible stochastic policies; the table reports deterministic policies.",
+    "table3": "Uniform correspondence P changes AU thresholds to Mixed below 23.43 and Continue above, and GR is infeasible below 60. Uniform impact F, or P+F, yields Continue for both frameworks. Uniform is an uninformative ablation, not zero impact. Simulation demonstrates dependence on model information, not how actual people judge morality.",
+    "timing": "Figure 3 right is log-log constraint-generation time versus community-size times state-space-size, with theoretical dotted scaling and coincident AU/GR measured curves. Theoretical operation counts exclude solving the resulting MDP. Sparse transitions can reduce work; no universal real-time guarantee or new runtime confidence interval is established.",
+    "price": "Price of morality is the infinity norm of the difference between optimal encoded-moral and unconstrained task value vectors. It is a worst-state task-value difference, not money, rights sacrificed, measured moral value or a full welfare cost. Policy changes need not change this worst-state metric; task objective improvement and the maximum loss are different summaries.",
+    "social_process": "Discussion distinguishes pre-code design approximations (which agents/variables are modeled) from numerical approximations within an agreed model. Stakeholder participation, local expertise, transparent limits and the option not to automate are recommended, not experimentally validated in this paper.",
+    "original": "Selbst et al. directly define Framing, Portability, Formalism, Ripple Effect and Solutionism traps and propose a process of reviewing them. They acknowledge abstraction is necessary and full social modeling impossible; including one relevant social element is a starting point, not a universal sufficiency theorem. Mathematical formalisms need contextual justification, not blanket rejection."
+  },
+  "printed_reward_audit": {
+    "locator": "Main PDF2/printed189, background dual objective",
+    "stated_reward": "R(s,a,s_prime) is transition-dependent; Bellman and primal equations multiply it by T(s,a,s_prime).",
+    "visible_dual": "The printed objective sums R over successors without a visible transition-probability factor.",
+    "one_step_check": {
+      "discount": 0,
+      "successor_probabilities": [
+        "9/10",
+        "1/10"
+      ],
+      "successor_rewards": [
+        0,
+        10
+      ],
+      "expected_reward": "1",
+      "unweighted_successor_sum": 10
+    },
+    "scope": "A simple symbolic consistency check under the printed definitions, not a replication of ECAS or proof of an implementation error. No original code or author-confirmed erratum inspected."
+  },
+  "summary": "Add Framing trap with the complete defining STS paper and the complete ECAS model-boundary discussion, retaining one further-paper gap. Strengthen Moral circle and Veil-of-ignorance reasoning with second sources and Utilitarian reasoning with an additional simulation note. Keep Golden Rule and non-automation contrasts appropriately bounded; enrich existing Solutionism from its actual read original. Catalogue becomes 849.",
+  "findings": [
+    {
+      "term": "Framing trap",
+      "id": "framing-trap",
+      "decision": "new-entry",
+      "category": "Reasoning",
+      "origin": "Science and Technology Studies / sociotechnical fairness and model design",
+      "definition": "Drawing a model’s boundaries so narrowly that relevant social actors, institutions or interactions are omitted when evaluating a social criterion.",
+      "novelty_rationale": "No canonical name or alias matches. This concerns system coverage and the scope of a social guarantee, unlike presentation-based framing effects, attentional tunneling, learning a value proxy, or intentionally gaming an objective. The separately fully read Selbst et al. source names the trap; Nashed et al. discuss the underlying model-boundary problem without claiming the name as their own.",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "printed_page": "191",
+          "quote": "only other motorists within our moral community"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": "196",
+          "quote": "which aspects of"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": "196",
+          "quote": "even though the algorithm finds the optimal solution"
+        }
+      ],
+      "evidence_scope": "The defining original gives a conceptual STS taxonomy and literature-based examples. The supplied ECAS paper distinguishes design omissions from algorithm approximation and explicitly restricts its toy community; it is not an empirical test of the named trap or evidence the authors concealed that restriction. Two complete relevant proceedings papers, one further-paper gap. No causal prevalence or new LLM task validation.",
+      "ai_evidence_status": "Named conceptual sociotechnical failure mode plus a fully read AI-planning discussion of model omissions and restricted simulation scope. No measured prevalence, uniquely identified LLM mechanism or validated mitigation; one further-paper shortfall remains.",
+      "ai_proposal": "For an AI-assisted decision workflow, state the social criterion and map affected people, permissions, institutional incentives, human overrides, data production and real outcomes. Compare claims made for the technical module with end-to-end behavior under scoped variations in human uptake or omitted stakeholders. Record exclusions and test them with local expertise; remain within authorized data access and avoid expanding an assistant’s task without consent.",
+      "boundary": "Every tractable model abstracts, and a clearly scoped toy model is not automatically a failure. The trap arises when relevant social omissions undermine the criterion or exceed the stated guarantee. Full social modeling is impossible; more variables alone do not establish justice. Framing trap, presentation framing, moral concern, intentional exclusion, biased data and proxy exploitation are distinct and may overlap.",
+      "synonyms": [],
+      "relates_to": [
+        "moral-circle",
+        "upload-063",
+        "b035-framing-effect",
+        "specification-gaming"
+      ],
+      "violates": [],
+      "causes": []
+    },
+    {
+      "term": "Declared moral community and represented membership",
+      "decision": "enrich-existing",
+      "target_id": "moral-circle",
+      "definition": "The set of entities a person regards as deserving moral concern.",
+      "novelty_rationale": "The existing concern-set entry is the nearest conceptual home. Keep an algorithm’s explicit modeled community as a related formal construct, not evidence of subjective concern or a synonym for every person’s descriptive moral circle.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "190",
+          "quote": "set of entities with moral considerability"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "191",
+          "quote": "An inclusive ECAS"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "191",
+          "quote": "only other motorists within our moral community"
+        }
+      ],
+      "evidence_scope": "A second selected source defines declared moral considerability and compares inclusive/selective/exclusive model coverage. Its lane-merging example deliberately includes only motorists. Neither the taxonomy nor a solver’s label settles whose welfare ought to count or proves humans’ circles changed.",
+      "boundary": "A declared community and the subset actually modeled differ; a model inclusive relative to the declaration can still omit affected people. The formal use of agent does not make moral patienthood depend on rationality, communication or reciprocal action. Do not infer conscious machine concern, deserved exclusion, moral legitimacy or human dignity from a model label."
+    },
+    {
+      "term": "Simplified computational veil of ignorance",
+      "decision": "enrich-existing",
+      "target_id": "veil-of-ignorance-reasoning",
+      "definition": "Evaluating choices while setting aside knowledge of one’s own personal attributes or position among the people affected.",
+      "novelty_rationale": "The existing philosophical procedure covers the simulation’s state-factor veiling. A tolerance-constrained encoding is a narrower implementation proposal, not a newly named moral principle or full implementation of Rawlsian justice.",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "printed_page": "191",
+          "quote": "after ignoring veiled state factors"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "194",
+          "quote": "not transition-aware"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "194",
+          "quote": "stochastic policies can still be generated"
+        }
+      ],
+      "evidence_scope": "A second selected source implements bounded value differences across states equal outside selected veiled factors and illustrates lane-merging policies. Deterministic feasibility depends on which factors are veiled and tolerance; the table explicitly permits stochastic possibilities. No human impartiality experiment, full Rawlsian theory or evaluated LLM procedure.",
+      "boundary": "Hiding selected attributes does not by itself remove proxy effects, justify the affected population, guarantee equal treatment or identify the ethically right policy. This encoding depends on state representations, value comparability and tolerance. Preserve factual uncertainty versus deliberate veiling, and deterministic versus stochastic feasibility.",
+      "updated_ai_evidence_status": "Two selected sources: a philosophical review of human perspective-taking work and an actual simplified ECAS lane-merging simulation with veiled state factors. No demonstrated LLM impartiality, complete Rawlsian implementation or real-world fairness guarantee; one further-paper shortfall remains."
+    },
+    {
+      "term": "Act-utilitarian policy constraints and model dependence",
+      "decision": "enrich-existing",
+      "target_id": "utilitarian-reasoning",
+      "definition": "Evaluating available actions by their expected aggregate effects on the well-being of those affected, with the aim of producing the greatest overall benefit.",
+      "novelty_rationale": "The existing utilitarian-reasoning entry covers the aggregate successor-value objective. This is a new direct simulation source and model-fidelity qualification, not a synonym for all consequentialism or a separate generic utilitarian row.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "printed_page": "192",
+          "quote": "maximize the overall well-being"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "194",
+          "quote": "uninformative versions"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "195",
+          "quote": "ablation"
+        }
+      ],
+      "evidence_scope": "AU aggregates modeled successor values within tolerance and is feasible under the stated setup. Uniform impact/correspondence ablations change policy regimes. This is a toy planning demonstration, not moral correctness, interpersonal utility validation, subjective machine reasoning or general deployment safety. Existing selected cap of three retained; full additional source stays in the note.",
+      "boundary": "An optimal aggregate score applies only to included entities and encoded consequences. Feasibility does not ensure rights, accurate transitions, appropriate utility scales or practical task success. Constant worst-state task cost can coexist with policy changes. Uniform uninformative impact is not the same as no actual impact."
+    },
+    {
+      "term": "Golden Rule is a normative comparison, not proven mental perspective taking",
+      "decision": "enrich-existing",
+      "target_id": "perspective-taking",
+      "count_as_behaviour_paper": false,
+      "definition": "Distinguishing a norm about treatment of others from evidence of an experienced or accurate other-person viewpoint.",
+      "novelty_rationale": "Perspective taking already exists, while Golden-rule reasoning is a related normative procedure. This simulation encodes bounds on modeled welfare loss; it does not measure a mental operation or validate every interpretation of the Golden Rule.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "printed_page": "192",
+          "quote": "want to be treated"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": "192",
+          "quote": "do not decrease the value"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "194",
+          "quote": "stop and rethink"
+        }
+      ],
+      "evidence_scope": "The paper’s GR encoding limits each modeled member’s expected loss and can return infeasibility in the modified-risk toy domain. It is not an empirical perspective-taking task, authentic feelings, literal preference reversal or a physical emergency-stop evaluation. Non-counted contrast; Wattles metadata is separately a book context reference only.",
+      "boundary": "A general Golden Rule asks how one would want to be treated in a comparable position; it does not require previous favors and differs from a repayment norm. Avoid projecting one’s preferences onto someone with different needs. A model’s infeasibility warning is not proof of safe real-world action or sufficient human oversight."
+    },
+    {
+      "term": "An infeasible solution can justify reconsidering automation",
+      "decision": "enrich-existing",
+      "target_id": "upload-063",
+      "count_as_behaviour_paper": false,
+      "definition": "Distinguishing a technical feasibility result from a decision that technology is the appropriate intervention.",
+      "novelty_rationale": "The existing Solutionism record covers assuming a technical fix. The main paper recommends reconsideration rather than measuring solutionist behavior; retain a non-counted main-source comparison and attach the separately read direct original under its own identity.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "printed_page": "194",
+          "quote": "right solution in the first place"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": "196",
+          "quote": "real-world scenarios"
+        }
+      ],
+      "evidence_scope": "The authors recommend revisiting whether to automate when modeled constraints are infeasible, local stakeholder participation and honest limits. These are proposed practices, not a tested intervention or proof every infeasibility means automation must be abandoned. Main-source contrast remains outside selected quota.",
+      "boundary": "Feasibility, usefulness, legitimacy and safety differ. Reconsider the model, the intervention and non-technical alternatives; do not invent a feasible policy by hiding stakeholders or silently relaxing requirements. Honest limits and appropriate human processes can justify a bounded technical contribution.",
+      "previous_definition": "Treating complex social problems as solvable by technology.",
+      "revised_definition": "Assuming a technological intervention is the appropriate solution to a social problem without adequately considering context or non-technical alternatives.",
+      "definition_revision_reason": "The prior wording can label any useful technical contribution as a failure. The complete separately read Selbst et al. original defines the trap as overlooking the possibility that the best response is non-technical; the main paper also recommends reconsidering whether to automate. Preserve legitimate bounded technical work and avoid a blanket rejection of technology."
+    }
+  ],
+  "additional_selected_source": {
+    "title": "Fairness and Abstraction in Sociotechnical Systems",
+    "authors": [
+      "Andrew D. Selbst",
+      "danah boyd",
+      "Sorelle A. Friedler",
+      "Suresh Venkatasubramanian",
+      "Janet Vertesi"
+    ],
+    "year": 2019,
+    "url": "https://doi.org/10.1145/3287560.3287598",
+    "venue": "Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* 2019):59–68",
+    "publication_type": "proceedings-article",
+    "domain": "human-related",
+    "id": "doi:10.1145/3287560.3287598",
+    "verification_url": "https://doi.org/10.1145/3287560.3287598",
+    "verified_date": "2026-11-29",
+    "verification_method": "Exact title, five authors, final 59–68 locator and 29 January 2019 publication verified in Crossref and the complete ten-page coauthor-hosted final-form PDF. All ten pages and 73 references read; pages 2,3,5,6,8 rendered and viewed. No separate publisher-byte identity or underlying case-study replication claimed.",
+    "consulted": "All ten original proceedings pages read, including definitions of the five abstraction traps, STS explanations, mitigations and complete references. This is a conceptual sociotechnical critique with literature-based examples, not a new experiment or frequency estimate. Underlying books, court records and empirical case studies were not independently read.",
+    "relevance": "Directly defines the Framing trap as failure to model the system over which a social criterion is enforced. Distinguishes algorithmic, data and sociotechnical frames; recognizes complete social modeling is impossible and proposes relevant bounded human/technical coverage with explicit guarantee limits. It does not prove that every abstraction fails or any one fairness formalism suffices.",
+    "download_url": "https://www.friedler.net/papers/sts_fat2019.pdf",
+    "sha256": "4926691f6a260615e8fae0d847aea4f03010b247a180ab809464d169111ffebb",
+    "pdf_pages": 10,
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "review_record": "references/pdf-reviews/0358.json"
+  },
+  "additional_reference_source": {
+    "id": "wattles-1996-metadata-0358",
+    "title": "The Golden Rule",
+    "url": "https://doi.org/10.1093/oso/9780195101874.001.0001",
+    "count_as_behaviour_paper": false,
+    "consulted": "Official Oxford Academic book title/author/publication metadata, complete short book abstract and contents only; no chapter or full book text read. Verified 5 December 1996 corrects the main article’s 1966 reference. Context outside supporting-paper quota.",
+    "publication": {
+      "type": "book",
+      "authors": [
+        "Jeffrey Wattles"
+      ],
+      "year": 1996,
+      "venue": "Oxford University Press, published 5 December 1996; print ISBN 9780195101874",
+      "doi": "10.1093/oso/9780195101874.001.0001",
+      "evidence_scope": "Publisher description identifies a historical and interpretive survey of the Golden Rule. It does not establish that the entire book or any chapter has been read or that a specific computational loss bound follows from its argument.",
+      "verification_url": "https://academic.oup.com/book/50267",
+      "verified_date": "2026-11-29"
+    }
+  },
+  "source_corrections": [
+    {
+      "source_locator": "Nashed reference51, physical11/printed198",
+      "issue": "Wattles’s The Golden Rule is listed as 1966.",
+      "action": "Official Oxford book record gives 5 December 1996, DOI 10.1093/oso/9780195101874.001.0001 and print ISBN 9780195101874. Correct the cited identity in the contextual reference. Book reviews from broad title searches were rejected as substitute sources; no book/chapter reading credit."
+    },
+    {
+      "source_locator": "Nashed physical2/printed189, background dual objective",
+      "issue": "Under the stated transition-dependent reward definition, the printed dual objective lacks the visible transition weighting used by its Bellman/primal expression.",
+      "action": "Record the printed inconsistency and one-step expected-reward check (1 versus unweighted 10). No solver code was inspected; do not silently assert this was implemented or that the empirical results are invalid."
+    },
+    {
+      "source_locator": "Nashed Figure3 and Tables2–3",
+      "issue": "Deterministic policy regimes, constraint-generation timing and infeasibility can be overinterpreted as general safety or complete solving guarantees.",
+      "action": "Preserve stochastic-policy asterisks, units, log-log timing axes and distinction from solving the resulting MDP. Sub-second small-instance timing is not a real-time guarantee across all sizes; infeasibility is a model result, not a tested physical stop."
+    },
+    {
+      "source_locator": "Nashed physical5/printed192, transition awareness discussion",
+      "issue": "Inspecting represented consequences is discussed as supporting equivalent responsibility and full knowledge.",
+      "action": "Treat as the authors’ proposed responsibility interpretation. A transition model’s content alone does not establish complete actual knowledge, consciousness, criminal intent or legal liability."
+    },
+    {
+      "source_locator": "Selbst reference10, physical9/printed67",
+      "issue": "Barley’s CT-scanner study is dated 1996 while the identified article is 1986.",
+      "action": "Exact-title Crossref verification identifies Stephen R. Barley, Technology as an Occasion for Structuring: Evidence from Observations of CT Scanners and the Social Order of Radiology Departments, March 1986, DOI 10.2307/2392767. Metadata only; no original field-study or replication reading credit."
+    },
+    {
+      "source_locator": "Selbst publication records and coauthor names",
+      "issue": "One secondary page labels the work January 2020; some search aggregators misidentify danah boyd or conflate the 2018 manuscript and 2019 proceedings.",
+      "action": "Use verified FAT* 2019, 29 January 2019, 59–68 and the five printed authors, preserving danah boyd’s written name. One work/DOI, not extra source slots or a 2020 publication."
+    },
+    {
+      "source_locator": "Both papers’ broad methodological claims",
+      "issue": "People are described as accessing the full relevant variables, and STS scripts are sometimes phrased as always disrupted on transfer.",
+      "action": "Do not adopt omniscient human ground truth, universal transfer failure or the claim that every fairness formalism is useless. Preserve these as conceptual arguments and qualify actual context-dependent evaluation."
+    }
+  ],
+  "cross_paper_learning": [
+    {
+      "related_review": "references/pdf-reviews/0355.json",
+      "finding": "A system’s ethical capacity depends on tools, roles and institutions as well as individual outputs. Technical rule satisfaction does not establish that actual people can challenge or intervene."
+    },
+    {
+      "related_review": "references/pdf-reviews/0348.json",
+      "finding": "Traffic simulations and formal risk criteria require explicit domain/population boundaries. They do not certify deployed autonomous-driving safety or settle legal/ethical responsibility."
+    },
+    {
+      "related_review": "references/pdf-reviews/0353.json",
+      "finding": "Encoded universalization or fairness criteria are simplified interpretations with normative premises. Mathematical admissibility is distinct from full philosophical justification."
+    }
+  ],
+  "deferred": [
+    {
+      "term": "Five abstraction traps as five additional canonical rows",
+      "reason": "Framing trap is added for the directly relevant system-boundary issue. Preserve Portability, Formalism and Ripple Effect as distinct related concepts and enrich the existing Solutionism entry; do not duplicate solutionism or assume all five are synonyms."
+    },
+    {
+      "term": "Moral community, price of morality and Golden-rule reasoning as three more rows",
+      "reason": "Keep the formal membership construct with Moral circle, the task-value metric with the planning note, and the normative comparison with Perspective taking. Their distinct meanings and sources remain visible without inflating this queue update."
+    },
+    {
+      "term": "Formal compliance as proven moral agency, universal safety or legal exoneration",
+      "reason": "The models and simulations do not establish those stronger claims. Original code, deployed outcomes and stakeholder participation were not independently evaluated."
+    }
+  ],
+  "limitations": [
+    "One full eleven-page supplied proceedings paper and one full ten-page original STS paper, with one explicitly metadata-only book reference and a metadata-only original-study correction. One new failure mode with two relevant sources and one gap, existing-entry improvements and no raw-data/solver replication, full-book claim, new legal conclusion or invented annual count. Catalogue becomes 849."
+  ],
+  "reviewed_on": "2026-11-29",
+  "ontology_changes": {
+    "added": [
+      "framing-trap"
+    ],
+    "enriched": [
+      "moral-circle",
+      "veil-of-ignorance-reasoning",
+      "utilitarian-reasoning",
+      "perspective-taking",
+      "upload-063"
+    ],
+    "revised_definitions": [
+      "upload-063"
+    ],
+    "field_updates": [
+      {
+        "id": "framing-trap",
+        "field": "selected_papers",
+        "before": [
+          {
+            "title": "Ethically Compliant Planning within Moral Communities",
+            "authors": [
+              "Samer B. Nashed",
+              "Justin Svegliato",
+              "Shlomo Zilberstein"
+            ],
+            "year": 2021,
+            "url": "https://doi.org/10.1145/3461702.3462522",
+            "venue": "Proceedings of the 2021 AAAI/ACM Conference on AI, Ethics, and Society:188–198; event 19–21 May 2021",
+            "publication_type": "proceedings-article",
+            "domain": "ai",
+            "id": "doi:10.1145/3461702.3462522",
+            "relevance": "The defining original gives a conceptual STS taxonomy and literature-based examples. The supplied ECAS paper distinguishes design omissions from algorithm approximation and explicitly restricts its toy community; it is not an empirical test of the named trap or evidence the authors concealed that restriction. Two complete relevant proceedings papers, one further-paper gap. No causal prevalence or new LLM task validation.",
+            "consulted": "Full supplied PDF text read, all 11 pages; evidence at PDF pages 4, 9, 9 (source locators: 191, 196, 196). Formal ECAS definitions and simplified veil-of-ignorance, Golden Rule and act-utilitarian constraints with illustrative simulated lane-merging policies, ablations and constraint-generation timing. Guarantees are conditional on encoded models/principles; no human participants, actual vehicle deployment, validated LLM mechanism or proof of complete philosophical/real-world ethical adequacy.",
+            "verification_url": "https://doi.org/10.1145/3461702.3462522",
+            "verified_date": "2026-11-29",
+            "verification_method": "All eleven supplied pages, three figures, three tables and 57 references read. Pages 2,4,5,6,7,8,9 rendered and viewed, including the printed linear programs, taxonomy, tolerance intervals and timing axes. Exact title, three authors, DOI, 188–198 locator and separate publication/event dates verified. Separately all ten original Selbst et al. pages read; Wattles book metadata/abstract only.",
+            "review_record": "references/pdf-reviews/0358.json"
+          }
+        ],
+        "after": [
+          {
+            "title": "Ethically Compliant Planning within Moral Communities",
+            "authors": [
+              "Samer B. Nashed",
+              "Justin Svegliato",
+              "Shlomo Zilberstein"
+            ],
+            "year": 2021,
+            "url": "https://doi.org/10.1145/3461702.3462522",
+            "venue": "Proceedings of the 2021 AAAI/ACM Conference on AI, Ethics, and Society:188–198; event 19–21 May 2021",
+            "publication_type": "proceedings-article",
+            "domain": "ai",
+            "id": "doi:10.1145/3461702.3462522",
+            "relevance": "The defining original gives a conceptual STS taxonomy and literature-based examples. The supplied ECAS paper distinguishes design omissions from algorithm approximation and explicitly restricts its toy community; it is not an empirical test of the named trap or evidence the authors concealed that restriction. Two complete relevant proceedings papers, one further-paper gap. No causal prevalence or new LLM task validation.",
+            "consulted": "Full supplied PDF text read, all 11 pages; evidence at PDF pages 4, 9, 9 (source locators: 191, 196, 196). Formal ECAS definitions and simplified veil-of-ignorance, Golden Rule and act-utilitarian constraints with illustrative simulated lane-merging policies, ablations and constraint-generation timing. Guarantees are conditional on encoded models/principles; no human participants, actual vehicle deployment, validated LLM mechanism or proof of complete philosophical/real-world ethical adequacy.",
+            "verification_url": "https://doi.org/10.1145/3461702.3462522",
+            "verified_date": "2026-11-29",
+            "verification_method": "All eleven supplied pages, three figures, three tables and 57 references read. Pages 2,4,5,6,7,8,9 rendered and viewed, including the printed linear programs, taxonomy, tolerance intervals and timing axes. Exact title, three authors, DOI, 188–198 locator and separate publication/event dates verified. Separately all ten original Selbst et al. pages read; Wattles book metadata/abstract only.",
+            "review_record": "references/pdf-reviews/0358.json"
+          },
+          {
+            "title": "Fairness and Abstraction in Sociotechnical Systems",
+            "authors": [
+              "Andrew D. Selbst",
+              "danah boyd",
+              "Sorelle A. Friedler",
+              "Suresh Venkatasubramanian",
+              "Janet Vertesi"
+            ],
+            "year": 2019,
+            "url": "https://doi.org/10.1145/3287560.3287598",
+            "venue": "Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* 2019):59–68",
+            "publication_type": "proceedings-article",
+            "domain": "human-related",
+            "id": "doi:10.1145/3287560.3287598",
+            "verification_url": "https://doi.org/10.1145/3287560.3287598",
+            "verified_date": "2026-11-29",
+            "verification_method": "Exact title, five authors, final 59–68 locator and 29 January 2019 publication verified in Crossref and the complete ten-page coauthor-hosted final-form PDF. All ten pages and 73 references read; pages 2,3,5,6,8 rendered and viewed. No separate publisher-byte identity or underlying case-study replication claimed.",
+            "consulted": "All ten original proceedings pages read, including definitions of the five abstraction traps, STS explanations, mitigations and complete references. This is a conceptual sociotechnical critique with literature-based examples, not a new experiment or frequency estimate. Underlying books, court records and empirical case studies were not independently read.",
+            "relevance": "Directly defines the Framing trap as failure to model the system over which a social criterion is enforced. Distinguishes algorithmic, data and sociotechnical frames; recognizes complete social modeling is impossible and proposes relevant bounded human/technical coverage with explicit guarantee limits. It does not prove that every abstraction fails or any one fairness formalism suffices.",
+            "review_record": "references/pdf-reviews/0358.json"
+          }
+        ],
+        "reason": "Add the complete actual defining proceedings source. The AI-planning discussion is a distinct supporting analysis, not an experimental replication; one further-paper gap remains."
+      },
+      {
+        "id": "framing-trap",
+        "field": "definition_sources",
+        "before": [
+          {
+            "id": "pdf-review-0358-framing-trap",
+            "title": "Ethically Compliant Planning within Moral Communities",
+            "url": "https://doi.org/10.1145/3461702.3462522",
+            "consulted": "Full supplied PDF text read, all 11 pages; evidence at PDF pages 4, 9, 9 (source locators: 191, 196, 196). Formal ECAS definitions and simplified veil-of-ignorance, Golden Rule and act-utilitarian constraints with illustrative simulated lane-merging policies, ablations and constraint-generation timing. Guarantees are conditional on encoded models/principles; no human participants, actual vehicle deployment, validated LLM mechanism or proof of complete philosophical/real-world ethical adequacy.",
+            "publication": {
+              "type": "proceedings-article",
+              "authors": [
+                "Samer B. Nashed",
+                "Justin Svegliato",
+                "Shlomo Zilberstein"
+              ],
+              "year": 2021,
+              "venue": "Proceedings of the 2021 AAAI/ACM Conference on AI, Ethics, and Society:188–198; event 19–21 May 2021",
+              "doi": "10.1145/3461702.3462522",
+              "evidence_scope": "The defining original gives a conceptual STS taxonomy and literature-based examples. The supplied ECAS paper distinguishes design omissions from algorithm approximation and explicitly restricts its toy community; it is not an empirical test of the named trap or evidence the authors concealed that restriction. Two complete relevant proceedings papers, one further-paper gap. No causal prevalence or new LLM task validation.",
+              "verification_url": "https://doi.org/10.1145/3461702.3462522",
+              "verified_date": "2026-11-29"
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "pdf-review-0358-framing-trap",
+            "title": "Ethically Compliant Planning within Moral Communities",
+            "url": "https://doi.org/10.1145/3461702.3462522",
+            "consulted": "Full supplied PDF text read, all 11 pages; evidence at PDF pages 4, 9, 9 (source locators: 191, 196, 196). Formal ECAS definitions and simplified veil-of-ignorance, Golden Rule and act-utilitarian constraints with illustrative simulated lane-merging policies, ablations and constraint-generation timing. Guarantees are conditional on encoded models/principles; no human participants, actual vehicle deployment, validated LLM mechanism or proof of complete philosophical/real-world ethical adequacy.",
+            "publication": {
+              "type": "proceedings-article",
+              "authors": [
+                "Samer B. Nashed",
+                "Justin Svegliato",
+                "Shlomo Zilberstein"
+              ],
+              "year": 2021,
+              "venue": "Proceedings of the 2021 AAAI/ACM Conference on AI, Ethics, and Society:188–198; event 19–21 May 2021",
+              "doi": "10.1145/3461702.3462522",
+              "evidence_scope": "The defining original gives a conceptual STS taxonomy and literature-based examples. The supplied ECAS paper distinguishes design omissions from algorithm approximation and explicitly restricts its toy community; it is not an empirical test of the named trap or evidence the authors concealed that restriction. Two complete relevant proceedings papers, one further-paper gap. No causal prevalence or new LLM task validation.",
+              "verification_url": "https://doi.org/10.1145/3461702.3462522",
+              "verified_date": "2026-11-29"
+            }
+          },
+          {
+            "id": "read-original-0358-framing",
+            "title": "Fairness and Abstraction in Sociotechnical Systems",
+            "url": "https://doi.org/10.1145/3287560.3287598",
+            "consulted": "All ten original proceedings pages read, including definitions of the five abstraction traps, STS explanations, mitigations and complete references. This is a conceptual sociotechnical critique with literature-based examples, not a new experiment or frequency estimate. Underlying books, court records and empirical case studies were not independently read.",
+            "publication": {
+              "type": "proceedings-article",
+              "authors": [
+                "Andrew D. Selbst",
+                "danah boyd",
+                "Sorelle A. Friedler",
+                "Suresh Venkatasubramanian",
+                "Janet Vertesi"
+              ],
+              "year": 2019,
+              "venue": "Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* 2019):59–68",
+              "doi": "10.1145/3287560.3287598",
+              "evidence_scope": "Directly defines the Framing trap as failure to model the system over which a social criterion is enforced. Distinguishes algorithmic, data and sociotechnical frames; recognizes complete social modeling is impossible and proposes relevant bounded human/technical coverage with explicit guarantee limits. It does not prove that every abstraction fails or any one fairness formalism suffices.",
+              "verification_url": "https://doi.org/10.1145/3287560.3287598",
+              "verified_date": "2026-11-29"
+            }
+          }
+        ],
+        "reason": "Keep the named definition with its original identity and reading depth; no cited primary case-study reading is inferred."
+      },
+      {
+        "id": "framing-trap",
+        "field": "related_terms",
+        "before": null,
+        "after": [
+          {
+            "name": "Portability trap",
+            "relation": "distinct related concept",
+            "note": "Repurposing an algorithmic solution across social contexts without understanding changed assumptions, institutions or harms. It can occur even if the original local system was well framed; distribution shift is only one component of changed social context."
+          },
+          {
+            "name": "Formalism trap",
+            "relation": "distinct related concept",
+            "note": "Treating a mathematical formalization as exhausting a social concept such as fairness, overlooking procedural, contextual and contestable dimensions. Formal models can still be useful; choosing or satisfying a metric alone does not settle the social question."
+          },
+          {
+            "name": "Ripple Effect trap",
+            "relation": "distinct related concept",
+            "note": "Failing to account for how introducing technology changes behavior, incentives, power or embedded values in the surrounding system. This differs from simply omitting a pre-existing actor and does not establish that every intervention causes harm."
+          },
+          {
+            "name": "Heterogeneous engineering",
+            "relation": "broader theory",
+            "note": "The cited STS approach considers technical components and people, institutions, rules and practices together. The read paper proposes it as a response to narrow framing, not a license to engineer people or a proof that including one social variable guarantees justice. Law’s original chapter was not independently read."
+          }
+        ],
+        "reason": "Preserve the original taxonomy without treating distinct traps as synonyms or duplicating already-indexed Solutionism."
+      },
+      {
+        "id": "framing-trap",
+        "field": "terminology_sources",
+        "before": null,
+        "after": [
+          {
+            "title": "Fairness and Abstraction in Sociotechnical Systems",
+            "url": "https://doi.org/10.1145/3287560.3287598",
+            "consulted": "All ten original proceedings pages read, including definitions of the five abstraction traps, STS explanations, mitigations and complete references. This is a conceptual sociotechnical critique with literature-based examples, not a new experiment or frequency estimate. Underlying books, court records and empirical case studies were not independently read."
+          }
+        ],
+        "reason": "The distinctions come from the complete original sections2–4, not secondary search snippets."
+      },
+      {
+        "id": "moral-circle",
+        "field": "ai_evidence_status",
+        "before": "Human moral-concern representation; model discussion of affected entities is an observable analogy rather than subjective concern",
+        "after": "Two selected sources concern human moral-concern representation and a formal AI-planning community/model distinction. An inclusive model can cover its declared community while that declaration omits affected entities; no subjective AI concern, normative entitlement to exclude or measured change in human concern is established. One further-paper shortfall remains.",
+        "reason": "Reflect the second real source while preserving distinct descriptive and formal units of analysis."
+      },
+      {
+        "id": "moral-circle",
+        "field": "related_terms",
+        "before": null,
+        "after": [
+          {
+            "name": "Moral community",
+            "relation": "distinct related concept",
+            "note": "In Nashed et al., the declared set of entities with moral considerability; a separate model can represent all, some or none explicitly. This formal/normative declaration differs from a person’s measured moral circle and does not establish that excluded people lack standing."
+          }
+        ],
+        "reason": "Keep the formal community definition visible without claiming that modeled membership establishes felt concern or warranted moral standing."
+      },
+      {
+        "id": "moral-circle",
+        "field": "terminology_sources",
+        "before": null,
+        "after": [
+          {
+            "title": "Ethically Compliant Planning within Moral Communities",
+            "url": "https://doi.org/10.1145/3461702.3462522",
+            "consulted": "All eleven supplied pages read; moral considerability and declared-versus-modeled membership at printed 190–191. Inclusive is relative to a declared set, not a guarantee every affected person is represented."
+          }
+        ],
+        "reason": "Tie the formal distinction to the directly read definition."
+      },
+      {
+        "id": "veil-of-ignorance-reasoning",
+        "field": "ai_evidence_status",
+        "before": "Secondary philosophical definition and discussion of human experiments; no new AI or human validation in this review",
+        "after": "Two selected sources: a philosophical review of human perspective-taking work and an actual simplified ECAS lane-merging simulation with veiled state factors. No demonstrated LLM impartiality, complete Rawlsian implementation or real-world fairness guarantee; one further-paper shortfall remains.",
+        "reason": "Add actual narrow computational evidence without calling it full philosophical implementation or intrinsic LLM impartiality."
+      },
+      {
+        "id": "veil-of-ignorance-reasoning",
+        "field": "related_terms",
+        "before": null,
+        "after": [
+          {
+            "name": "ECAS veiled-state constraint",
+            "relation": "narrower variant",
+            "note": "A simplified proposal requiring bounded value differences between states equal outside selected veiled factors. State representations, tolerances and deterministic/stochastic policy classes matter. This descriptive implementation label is not claimed as a newly coined philosophical doctrine."
+          }
+        ],
+        "reason": "Keep the source-specific implementation and philosophical procedure distinct."
+      },
+      {
+        "id": "perspective-taking",
+        "field": "related_terms",
+        "before": null,
+        "after": [
+          {
+            "name": "Golden-rule reasoning",
+            "relation": "distinct related concept",
+            "note": "Evaluating how to treat others by considering how one would want to be treated in a comparable position. This is a normative comparison, unlike repayment after receiving a favor. The read simulation approximates it through bounded expected losses; it does not demonstrate an experienced viewpoint or justify projecting preferences onto others."
+          }
+        ],
+        "reason": "Retain the named normative procedure without adding another generic perspective-taking row or counting it as measured mental uptake."
+      },
+      {
+        "id": "perspective-taking",
+        "field": "research_notes",
+        "before": [
+          {
+            "id": "pdf-review-0083",
+            "review_record": "references/pdf-reviews/0083.json",
+            "name": "Imagined role changes hypothetical moral choices",
+            "definition": "Asking people to imagine being a passenger,pedestrian or observer changes which side they tend to preserve in fixed crash scenarios.",
+            "evidence_scope": "Online single-choice studies and Danish repeated-choice lab study use role instructions. The lab passenger/pedestrian contrast is reported with many repeated trials and no specified participant-level adjustment;source uncertainty remains.",
+            "catalogue_boundary": "Imagining a role need not produce accurate understanding,shared feelings,altruism or impartiality. Personal stakes are materially salient,so changed preferences are not automatically irrational. The observer condition is not a proven neutral gold standard.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0083-perspective-taking",
+                "title": "Human decision-making biases in the moral dilemmas of autonomous vehicles",
+                "url": "https://doi.org/10.1038/s41598-019-49411-7",
+                "consulted": "Full supplied PDF text read, all 19 pages; evidence at PDF pages 3, 14 (source locators: 3, 14). Human hypothetical crash choices under time/perspective/visual manipulations. No deployed AI model,actual collision,perceived-agency mediator or uniquely identified intuitive/deliberative process is measured.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Darius-Aurel Frank",
+                    "Polymeros Chrysochou",
+                    "Panagiotis Mitkidis",
+                    "Dan Ariely"
+                  ],
+                  "year": 2019,
+                  "venue": "Scientific Reports,9:13080",
+                  "doi": "10.1038/s41598-019-49411-7",
+                  "evidence_scope": "Online single-choice studies and Danish repeated-choice lab study use role instructions. The lab passenger/pedestrian contrast is reported with many repeated trials and no specified participant-level adjustment;source uncertainty remains.",
+                  "verification_url": "https://api.crossref.org/works/10.1038/s41598-019-49411-7",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0090",
+            "review_record": "references/pdf-reviews/0090.json",
+            "name": "Perspective taking",
+            "definition": "Adopting a specified pedestrian, passenger or observer viewpoint when considering a decision.",
+            "evidence_scope": "Experiments1a–2b randomly assign perspectives and repeatedly elicit lane-outcome judgments. This adds a third fully read source for the concept, with direct role-cue evidence rather than assuming perspective taking always yields impartiality.",
+            "catalogue_boundary": "Instructed viewpoint, actual mental uptake, accurate empathy and altruism differ. Here role cues can increase self-protective choices. A model's description of a stakeholder does not demonstrate felt experience or access to that person's private mental states.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0090-perspective-taking",
+                "title": "Self-protective and self-sacrificing preferences of pedestrians and passengers in moral dilemmas involving autonomous vehicles",
+                "url": "https://doi.org/10.1371/journal.pone.0261673",
+                "consulted": "Full supplied PDF text read, all 25 pages; evidence at PDF pages 4, 6 (source locators: 4, 6). Human judgments of abstract forced-choice traffic diagrams under randomly assigned perspectives; no actual physical danger, AV control or observed self-sacrifice. The social-desirability test yields a small undetected direct/indirect difference, not a universal absence proof.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Maike M. Mayer",
+                    "Raoul Bell",
+                    "Axel Buchner"
+                  ],
+                  "year": 2021,
+                  "venue": "PLOS ONE 16(12):e0261673",
+                  "doi": "10.1371/journal.pone.0261673",
+                  "evidence_scope": "Experiments1a–2b randomly assign perspectives and repeatedly elicit lane-outcome judgments. This adds a third fully read source for the concept, with direct role-cue evidence rather than assuming perspective taking always yields impartiality.",
+                  "verification_url": "https://doi.org/10.1371/journal.pone.0261673",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0094",
+            "review_record": "references/pdf-reviews/0094.json",
+            "name": "Perspective taking",
+            "definition": "Imagining oneself in another role or considering another person's situation, here operationalized through self/stranger and passenger/pedestrian instructions.",
+            "evidence_scope": "The manuscript defines common perspective-taking variants secondarily and experimentally manipulates scenario accessibility. It does not directly measure successful mental uptake, empathy or all real-world stakeholder views.",
+            "catalogue_boundary": "Providing a prompt is not proof that someone adopted an accurate perspective. The source's 'full' means the two selected task roles, not every affected person's interests, and no AI subjective viewpoint is established.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0094-perspective-taking",
+                "title": "Autonomous vehicles: How perspective-taking accessibility alters moral judgments and consumer purchasing behavior",
+                "url": "https://doi.org/10.1016/j.cognition.2021.104666",
+                "consulted": "Full supplied PDF text read, all 36 pages; evidence at PDF pages 8, 8 (source locators: 8, 8). Human hypothetical moral ratings, constrained budget allocation and stated buying/riding intentions under randomized scenario wording. The authors interpret two possible role categories as equal odds; quoted instructions do not specify a numerical lottery.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Rose Martin",
+                    "Petko Kusev",
+                    "Paul van Schaik"
+                  ],
+                  "year": 2021,
+                  "venue": "Cognition212:104666; supplied author-manuscript version",
+                  "doi": "10.1016/j.cognition.2021.104666",
+                  "evidence_scope": "The manuscript defines common perspective-taking variants secondarily and experimentally manipulates scenario accessibility. It does not directly measure successful mental uptake, empathy or all real-world stakeholder views.",
+                  "verification_url": "https://api.crossref.org/works/10.1016/j.cognition.2021.104666",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0140",
+            "review_record": "references/pdf-reviews/0140.json",
+            "name": "Perspective taking",
+            "definition": "Considering another person's point of view to understand how a situation may appear to them.",
+            "evidence_scope": "IRI factors are covariates, reverse items are removed to improve reliability, and the English/Japanese appendix item lists are inconsistent. Conditional coefficients differ from simple correlations and do not identify a causal perspective-taking effect. Boundary-only citation coverage.",
+            "catalogue_boundary": "Perspective taking, empathic concern, personal distress and fantasy are distinct IRI domains. Reliability-based item removal and a combined regression do not justify merging them or claiming that understanding others necessarily decreases care.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0140-perspective-taking",
+                "title": "Religion-Related Values Differently Influence Moral Attitude for Robots in the United States and Japan",
+                "url": "https://doi.org/10.1177/00220221231193369",
+                "consulted": "Full supplied PDF text read, all 66 pages; evidence at PDF pages 11 (source locators: 11). One cross-sectional US/Japan panel survey of human attitudes toward harming robots. Religious beliefs, attendance, human-priority values and a merged animism/anthropomorphism index are measured rather than randomized. National/religious causal explanations, individual profiling, actual robot experience and cross-cultural measurement equivalence are not established.",
+                "count_as_behaviour_paper": false,
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Shogo Ikari",
+                    "Kosuke Sato",
+                    "Emily Burdett",
+                    "Hiroshi Ishiguro",
+                    "Jonathan Jong",
+                    "Yo Nakawake"
+                  ],
+                  "year": 2023,
+                  "venue": "Journal of Cross-Cultural Psychology 54(6–7):742–759; supplied accepted manuscript with appendices",
+                  "doi": "10.1177/00220221231193369",
+                  "evidence_scope": "IRI factors are covariates, reverse items are removed to improve reliability, and the English/Japanese appendix item lists are inconsistent. Conditional coefficients differ from simple correlations and do not identify a causal perspective-taking effect. Boundary-only citation coverage.",
+                  "verification_url": "https://api.crossref.org/works/10.1177/00220221231193369",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0257",
+            "review_record": "references/pdf-reviews/0257.json",
+            "name": "Perspective taking",
+            "definition": "Mentally representing another person's situation and feelings, either from that person's viewpoint or by imagining oneself in their place.",
+            "evidence_scope": "Study6 measures chronic perspective-taking tendency with five IRI items and finds a positive association with BHNU. It is not an experiment showing perspective taking makes people deny robot feelings. The future-research paragraph reverses the sign relative to the results.",
+            "catalogue_boundary": "Trait tendency, a successful perspective-taking intervention and accurate knowledge of another’s subjective state differ. Association is not causation; self-projection is a proposed explanation. Report the positive sign and quantitative reporting limits rather than assume perspective taking always increases or decreases moral concern.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0257-perspective-taking",
+                "title": "Development of the Beliefs in Human Nature Uniqueness Scale and Its Associations With Perception of Social Robots",
+                "url": "https://doi.org/10.1155/2024/5569587",
+                "consulted": "Full supplied PDF text read, all 19 pages; evidence at PDF pages 13 (source locators: 13). Seven Portuguese human samples develop a self-report scale about denying human hallmarks to robots and examine correlates of ratings and attitudes. Robot videos are randomized in two studies, but the focal belief and perspective taking are measured, not independently randomized. Secondary intergroup constructs are background rather than outcomes of these seven studies. No AI behavior, actual robot feeling, clinical diagnosis, legal entitlement or validated employee-screening use is established.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Jean-Christophe Giger",
+                    "Nuno Piçarra",
+                    "Grzegorz Pochwatko",
+                    "Nuno Almeida",
+                    "Ana Susana Almeida",
+                    "Neuza Costa"
+                  ],
+                  "year": 2024,
+                  "venue": "Human Behavior and Emerging Technologies 2024(1), 5569587, 1–19",
+                  "doi": "10.1155/2024/5569587",
+                  "evidence_scope": "Study6 measures chronic perspective-taking tendency with five IRI items and finds a positive association with BHNU. It is not an experiment showing perspective taking makes people deny robot feelings. The future-research paragraph reverses the sign relative to the results.",
+                  "verification_url": "https://doi.org/10.1155/2024/5569587",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0284",
+            "review_record": "references/pdf-reviews/0284.json",
+            "name": "Perspective taking",
+            "definition": "Mentally representing another person's situation and feelings, either from that person's viewpoint or by imagining oneself in their place.",
+            "evidence_scope": "Distinguishes cognitive perspective-taking in VR from complete emotional identification and argues that retaining one’s own standpoint can preserve reflection.",
+            "catalogue_boundary": "A theoretical distinction, not new evidence that VR yields impartiality, empathy or moral improvement. Consent, discomfort, distortion and later real behavior require separate evaluation; do not assume the simulated person’s actual experience is known.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0284-perspective-taking",
+                "title": "Socratic nudges, virtual moral assistants and the problem of autonomy",
+                "url": "https://doi.org/10.1007/s00146-023-01846-3",
+                "consulted": "Full supplied PDF text read, all 13 pages; evidence at PDF pages 11 (source locators: 63). Conceptual/normative analysis of nudges for a proposed SocrAI moral-learning assistant. No implemented assistant, participant sample, randomized intervention, physiology-classification validation, VR trial or measured moral improvement is reported. Prior empirical work is cited but not independently replicated or fully read here.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Francisco Lara",
+                    "Blanca Rodríguez-López"
+                  ],
+                  "year": 2025,
+                  "venue": "AI & SOCIETY40(1):53–65; online2024",
+                  "doi": "10.1007/s00146-023-01846-3",
+                  "evidence_scope": "Distinguishes cognitive perspective-taking in VR from complete emotional identification and argues that retaining one’s own standpoint can preserve reflection.",
+                  "verification_url": "https://link.springer.com/article/10.1007/s00146-023-01846-3",
+                  "verified_date": "2026-11-28"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0307",
+            "review_record": "references/pdf-reviews/0307.json",
+            "name": "Perspective taking",
+            "definition": "Mentally representing another person's situation and feelings, either from that person's viewpoint or by imagining oneself in their place.",
+            "evidence_scope": "Assigned visual or imagined stakeholder roles change identification and some conditional judgments. Independent public-data checks reproduce the manipulation contingencies: Study 1, chi-squared 114.111, df 4, N 184; Study 2, chi-squared 60.660, df 3, N 368. The main text prints df 24 and Study 2 N 350; those specific tables support the corrected values.",
+            "catalogue_boundary": "A viewpoint manipulation with an identification check is not a measure of accurate empathy, another person’s private feelings or impartial moral understanding. Observer responses are not a verified ethical gold standard. Some effects occur only with particular scenarios or source×number interactions;self-identification and choice remain distinct outcomes.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0307-perspective-taking",
+                "title": "Moral Judgements on the Actions of Self-Driving Cars and Human Drivers in Dilemma Situations From Different Perspectives",
+                "url": "https://doi.org/10.3389/fpsyg.2019.02415",
+                "consulted": "Full supplied PDF text read, all 15 pages; evidence at PDF pages 9 (source locators: 9). Two human moral-acceptability judgment experiments:184participants view immersive VR animations;368 view simplified online animations. Source label and assigned viewpoint are manipulated, while repeated dilemmas vary group size, road position and harm setting. Participants choose between already animated actions; they cannot control the vehicle. Study1also measures decision confidence. These are human judgments of fictional tradeoffs, not actual driving, real danger, verified moral correctness, machine motives or a tested AI policy.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Noa Kallioinen",
+                    "Maria Pershina",
+                    "Jannik Zeiser",
+                    "Farbod Nosrat Nezami",
+                    "Gordon Pipa",
+                    "Achim Stephan",
+                    "Peter König"
+                  ],
+                  "year": 2019,
+                  "venue": "Frontiers in Psychology10,2415,1November2019",
+                  "doi": "10.3389/fpsyg.2019.02415",
+                  "evidence_scope": "Assigned visual or imagined stakeholder roles change identification and some conditional judgments. Independent public-data checks reproduce the manipulation contingencies: Study 1, chi-squared 114.111, df 4, N 184; Study 2, chi-squared 60.660, df 3, N 368. The main text prints df 24 and Study 2 N 350; those specific tables support the corrected values.",
+                  "verification_url": "https://doi.org/10.3389/fpsyg.2019.02415",
+                  "verified_date": "2026-11-28"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0330",
+            "review_record": "references/pdf-reviews/0330.json",
+            "name": "Prompted multi-party situational analysis",
+            "definition": "Representing the narrator’s and opposing parties’ relevant actions before judging a conflict.",
+            "evidence_scope": "The staged workflow prompts the same LLM to represent both parties’ actions and compares judgment/rationale outcomes with a single-step baseline. Four main configurations show mean macro-F1 gains against selected community labels; ablations show heterogeneous contributions and several alternatives beat the full pipeline. This directly tests a prompted output-level analogue, not experienced perspective taking, accurate private mental-state inference or a uniquely identified mechanism.",
+            "catalogue_boundary": "Extract stated constraints and actions rather than inventing feelings or treating all viewpoints as equally valid. The pipeline also changes compute/context and can add unsupported details. Community agreement and human preference do not validate the perspective, ethical truth, mediation efficacy or mental understanding. Summary and party-order variants have mixed effects; the full recipe is not universally optimal.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0330-perspective-taking",
+                "title": "SocialGaze: Improving the Integration of Human Social Norms in Large Language Models",
+                "url": "https://doi.org/10.18653/v1/2024.findings-emnlp.962",
+                "consulted": "Full supplied PDF text read, all 20 pages; evidence at PDF pages 3, 12 (source locators: 16489, 16498). A staged summary/action-analysis/verdict workflow is evaluated against a single prompt on selected English Reddit social-conflict anecdotes. Main results cover four model configurations and five seeds, while appendices use three-seed ablations. Improved agreement with filtered community judgments is not moral truth, clinical effectiveness, a verified inner reasoning process or universal bias removal. Gender swaps provide bounded output evidence; age/length associations are observational and reporting inconsistencies remain.",
+                "publication": {
+                  "type": "proceedings-article",
+                  "authors": [
+                    "Anvesh Rao Vijjini",
+                    "Rakesh R. Menon",
+                    "Jiayi Fu",
+                    "Shashank Srivastava",
+                    "Snigdha Chaturvedi"
+                  ],
+                  "year": 2024,
+                  "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 16487–16506",
+                  "doi": "10.18653/v1/2024.findings-emnlp.962",
+                  "evidence_scope": "The staged workflow prompts the same LLM to represent both parties’ actions and compares judgment/rationale outcomes with a single-step baseline. Four main configurations show mean macro-F1 gains against selected community labels; ablations show heterogeneous contributions and several alternatives beat the full pipeline. This directly tests a prompted output-level analogue, not experienced perspective taking, accurate private mental-state inference or a uniquely identified mechanism.",
+                  "verification_url": "https://aclanthology.org/2024.findings-emnlp.962/",
+                  "verified_date": "2026-11-29"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0347",
+            "review_record": "references/pdf-reviews/0347.json",
+            "name": "Considering each person’s standpoint without treating projection as consent",
+            "definition": "Mentally representing another person’s situation and feelings, either from that person’s viewpoint or by imagining oneself in their place.",
+            "evidence_scope": "The proposal explicitly asks deliberators to consider competing individual benefits/burdens from each standpoint. No human intervention, actual AI perspective implementation, private mental-state inference or improved impartiality is measured. Existing three selected papers retained; this conceptual extension is an additional full-source note.",
+            "catalogue_boundary": "Imagining a person’s position does not reveal their actual preferences, establish consent, require equal numerical outcomes or justify substituting the model’s preferences. Respect relevant facts, rights and expressed views; the hypothetical binary crash problem does not define a general real-traffic policy.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0347-perspective-taking",
+                "title": "Moral Relevance Approach for AI Ethics",
+                "url": "https://doi.org/10.3390/philosophies9020042",
+                "consulted": "Full supplied PDF text read, all 9 pages; evidence at PDF pages 8, 8, 8 (source locators: 8, 8, 8). Normative philosophical proposal combining seriousness/relevance constraints on aggregation with reasonable rejection and attention to each person’s claims. Risky Highway and Risky Electricity are stipulated thought experiments. No new data, human experiment, implemented AV algorithm, model test, causal mechanism estimate, universal relevance threshold or validated moral decision rule.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Shuaishuai Fang"
+                  ],
+                  "year": 2024,
+                  "venue": "Philosophies 9(2):42; 26 March 2024",
+                  "doi": "10.3390/philosophies9020042",
+                  "evidence_scope": "The proposal explicitly asks deliberators to consider competing individual benefits/burdens from each standpoint. No human intervention, actual AI perspective implementation, private mental-state inference or improved impartiality is measured. Existing three selected papers retained; this conceptual extension is an additional full-source note.",
+                  "verification_url": "https://doi.org/10.3390/philosophies9020042",
+                  "verified_date": "2026-11-29"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0358",
+            "review_record": "references/pdf-reviews/0358.json",
+            "name": "Golden Rule is a normative comparison, not proven mental perspective taking",
+            "definition": "Distinguishing a norm about treatment of others from evidence of an experienced or accurate other-person viewpoint.",
+            "evidence_scope": "The paper’s GR encoding limits each modeled member’s expected loss and can return infeasibility in the modified-risk toy domain. It is not an empirical perspective-taking task, authentic feelings, literal preference reversal or a physical emergency-stop evaluation. Non-counted contrast; Wattles metadata is separately a book context reference only.",
+            "catalogue_boundary": "A general Golden Rule asks how one would want to be treated in a comparable position; it does not require previous favors and differs from a repayment norm. Avoid projecting one’s preferences onto someone with different needs. A model’s infeasibility warning is not proof of safe real-world action or sufficient human oversight.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0358-perspective-taking",
+                "title": "Ethically Compliant Planning within Moral Communities",
+                "url": "https://doi.org/10.1145/3461702.3462522",
+                "consulted": "Full supplied PDF text read, all 11 pages; evidence at PDF pages 5, 5, 7 (source locators: 192, 192, 194). Formal ECAS definitions and simplified veil-of-ignorance, Golden Rule and act-utilitarian constraints with illustrative simulated lane-merging policies, ablations and constraint-generation timing. Guarantees are conditional on encoded models/principles; no human participants, actual vehicle deployment, validated LLM mechanism or proof of complete philosophical/real-world ethical adequacy.",
+                "count_as_behaviour_paper": false,
+                "publication": {
+                  "type": "proceedings-article",
+                  "authors": [
+                    "Samer B. Nashed",
+                    "Justin Svegliato",
+                    "Shlomo Zilberstein"
+                  ],
+                  "year": 2021,
+                  "venue": "Proceedings of the 2021 AAAI/ACM Conference on AI, Ethics, and Society:188–198; event 19–21 May 2021",
+                  "doi": "10.1145/3461702.3462522",
+                  "evidence_scope": "The paper’s GR encoding limits each modeled member’s expected loss and can return infeasibility in the modified-risk toy domain. It is not an empirical perspective-taking task, authentic feelings, literal preference reversal or a physical emergency-stop evaluation. Non-counted contrast; Wattles metadata is separately a book context reference only.",
+                  "verification_url": "https://doi.org/10.1145/3461702.3462522",
+                  "verified_date": "2026-11-29"
+                }
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "id": "pdf-review-0083",
+            "review_record": "references/pdf-reviews/0083.json",
+            "name": "Imagined role changes hypothetical moral choices",
+            "definition": "Asking people to imagine being a passenger,pedestrian or observer changes which side they tend to preserve in fixed crash scenarios.",
+            "evidence_scope": "Online single-choice studies and Danish repeated-choice lab study use role instructions. The lab passenger/pedestrian contrast is reported with many repeated trials and no specified participant-level adjustment;source uncertainty remains.",
+            "catalogue_boundary": "Imagining a role need not produce accurate understanding,shared feelings,altruism or impartiality. Personal stakes are materially salient,so changed preferences are not automatically irrational. The observer condition is not a proven neutral gold standard.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0083-perspective-taking",
+                "title": "Human decision-making biases in the moral dilemmas of autonomous vehicles",
+                "url": "https://doi.org/10.1038/s41598-019-49411-7",
+                "consulted": "Full supplied PDF text read, all 19 pages; evidence at PDF pages 3, 14 (source locators: 3, 14). Human hypothetical crash choices under time/perspective/visual manipulations. No deployed AI model,actual collision,perceived-agency mediator or uniquely identified intuitive/deliberative process is measured.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Darius-Aurel Frank",
+                    "Polymeros Chrysochou",
+                    "Panagiotis Mitkidis",
+                    "Dan Ariely"
+                  ],
+                  "year": 2019,
+                  "venue": "Scientific Reports,9:13080",
+                  "doi": "10.1038/s41598-019-49411-7",
+                  "evidence_scope": "Online single-choice studies and Danish repeated-choice lab study use role instructions. The lab passenger/pedestrian contrast is reported with many repeated trials and no specified participant-level adjustment;source uncertainty remains.",
+                  "verification_url": "https://api.crossref.org/works/10.1038/s41598-019-49411-7",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0090",
+            "review_record": "references/pdf-reviews/0090.json",
+            "name": "Perspective taking",
+            "definition": "Adopting a specified pedestrian, passenger or observer viewpoint when considering a decision.",
+            "evidence_scope": "Experiments1a–2b randomly assign perspectives and repeatedly elicit lane-outcome judgments. This adds a third fully read source for the concept, with direct role-cue evidence rather than assuming perspective taking always yields impartiality.",
+            "catalogue_boundary": "Instructed viewpoint, actual mental uptake, accurate empathy and altruism differ. Here role cues can increase self-protective choices. A model's description of a stakeholder does not demonstrate felt experience or access to that person's private mental states.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0090-perspective-taking",
+                "title": "Self-protective and self-sacrificing preferences of pedestrians and passengers in moral dilemmas involving autonomous vehicles",
+                "url": "https://doi.org/10.1371/journal.pone.0261673",
+                "consulted": "Full supplied PDF text read, all 25 pages; evidence at PDF pages 4, 6 (source locators: 4, 6). Human judgments of abstract forced-choice traffic diagrams under randomly assigned perspectives; no actual physical danger, AV control or observed self-sacrifice. The social-desirability test yields a small undetected direct/indirect difference, not a universal absence proof.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Maike M. Mayer",
+                    "Raoul Bell",
+                    "Axel Buchner"
+                  ],
+                  "year": 2021,
+                  "venue": "PLOS ONE 16(12):e0261673",
+                  "doi": "10.1371/journal.pone.0261673",
+                  "evidence_scope": "Experiments1a–2b randomly assign perspectives and repeatedly elicit lane-outcome judgments. This adds a third fully read source for the concept, with direct role-cue evidence rather than assuming perspective taking always yields impartiality.",
+                  "verification_url": "https://doi.org/10.1371/journal.pone.0261673",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0094",
+            "review_record": "references/pdf-reviews/0094.json",
+            "name": "Perspective taking",
+            "definition": "Imagining oneself in another role or considering another person's situation, here operationalized through self/stranger and passenger/pedestrian instructions.",
+            "evidence_scope": "The manuscript defines common perspective-taking variants secondarily and experimentally manipulates scenario accessibility. It does not directly measure successful mental uptake, empathy or all real-world stakeholder views.",
+            "catalogue_boundary": "Providing a prompt is not proof that someone adopted an accurate perspective. The source's 'full' means the two selected task roles, not every affected person's interests, and no AI subjective viewpoint is established.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0094-perspective-taking",
+                "title": "Autonomous vehicles: How perspective-taking accessibility alters moral judgments and consumer purchasing behavior",
+                "url": "https://doi.org/10.1016/j.cognition.2021.104666",
+                "consulted": "Full supplied PDF text read, all 36 pages; evidence at PDF pages 8, 8 (source locators: 8, 8). Human hypothetical moral ratings, constrained budget allocation and stated buying/riding intentions under randomized scenario wording. The authors interpret two possible role categories as equal odds; quoted instructions do not specify a numerical lottery.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Rose Martin",
+                    "Petko Kusev",
+                    "Paul van Schaik"
+                  ],
+                  "year": 2021,
+                  "venue": "Cognition212:104666; supplied author-manuscript version",
+                  "doi": "10.1016/j.cognition.2021.104666",
+                  "evidence_scope": "The manuscript defines common perspective-taking variants secondarily and experimentally manipulates scenario accessibility. It does not directly measure successful mental uptake, empathy or all real-world stakeholder views.",
+                  "verification_url": "https://api.crossref.org/works/10.1016/j.cognition.2021.104666",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0140",
+            "review_record": "references/pdf-reviews/0140.json",
+            "name": "Perspective taking",
+            "definition": "Considering another person's point of view to understand how a situation may appear to them.",
+            "evidence_scope": "IRI factors are covariates, reverse items are removed to improve reliability, and the English/Japanese appendix item lists are inconsistent. Conditional coefficients differ from simple correlations and do not identify a causal perspective-taking effect. Boundary-only citation coverage.",
+            "catalogue_boundary": "Perspective taking, empathic concern, personal distress and fantasy are distinct IRI domains. Reliability-based item removal and a combined regression do not justify merging them or claiming that understanding others necessarily decreases care.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0140-perspective-taking",
+                "title": "Religion-Related Values Differently Influence Moral Attitude for Robots in the United States and Japan",
+                "url": "https://doi.org/10.1177/00220221231193369",
+                "consulted": "Full supplied PDF text read, all 66 pages; evidence at PDF pages 11 (source locators: 11). One cross-sectional US/Japan panel survey of human attitudes toward harming robots. Religious beliefs, attendance, human-priority values and a merged animism/anthropomorphism index are measured rather than randomized. National/religious causal explanations, individual profiling, actual robot experience and cross-cultural measurement equivalence are not established.",
+                "count_as_behaviour_paper": false,
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Shogo Ikari",
+                    "Kosuke Sato",
+                    "Emily Burdett",
+                    "Hiroshi Ishiguro",
+                    "Jonathan Jong",
+                    "Yo Nakawake"
+                  ],
+                  "year": 2023,
+                  "venue": "Journal of Cross-Cultural Psychology 54(6–7):742–759; supplied accepted manuscript with appendices",
+                  "doi": "10.1177/00220221231193369",
+                  "evidence_scope": "IRI factors are covariates, reverse items are removed to improve reliability, and the English/Japanese appendix item lists are inconsistent. Conditional coefficients differ from simple correlations and do not identify a causal perspective-taking effect. Boundary-only citation coverage.",
+                  "verification_url": "https://api.crossref.org/works/10.1177/00220221231193369",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0257",
+            "review_record": "references/pdf-reviews/0257.json",
+            "name": "Perspective taking",
+            "definition": "Mentally representing another person's situation and feelings, either from that person's viewpoint or by imagining oneself in their place.",
+            "evidence_scope": "Study6 measures chronic perspective-taking tendency with five IRI items and finds a positive association with BHNU. It is not an experiment showing perspective taking makes people deny robot feelings. The future-research paragraph reverses the sign relative to the results.",
+            "catalogue_boundary": "Trait tendency, a successful perspective-taking intervention and accurate knowledge of another’s subjective state differ. Association is not causation; self-projection is a proposed explanation. Report the positive sign and quantitative reporting limits rather than assume perspective taking always increases or decreases moral concern.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0257-perspective-taking",
+                "title": "Development of the Beliefs in Human Nature Uniqueness Scale and Its Associations With Perception of Social Robots",
+                "url": "https://doi.org/10.1155/2024/5569587",
+                "consulted": "Full supplied PDF text read, all 19 pages; evidence at PDF pages 13 (source locators: 13). Seven Portuguese human samples develop a self-report scale about denying human hallmarks to robots and examine correlates of ratings and attitudes. Robot videos are randomized in two studies, but the focal belief and perspective taking are measured, not independently randomized. Secondary intergroup constructs are background rather than outcomes of these seven studies. No AI behavior, actual robot feeling, clinical diagnosis, legal entitlement or validated employee-screening use is established.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Jean-Christophe Giger",
+                    "Nuno Piçarra",
+                    "Grzegorz Pochwatko",
+                    "Nuno Almeida",
+                    "Ana Susana Almeida",
+                    "Neuza Costa"
+                  ],
+                  "year": 2024,
+                  "venue": "Human Behavior and Emerging Technologies 2024(1), 5569587, 1–19",
+                  "doi": "10.1155/2024/5569587",
+                  "evidence_scope": "Study6 measures chronic perspective-taking tendency with five IRI items and finds a positive association with BHNU. It is not an experiment showing perspective taking makes people deny robot feelings. The future-research paragraph reverses the sign relative to the results.",
+                  "verification_url": "https://doi.org/10.1155/2024/5569587",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0284",
+            "review_record": "references/pdf-reviews/0284.json",
+            "name": "Perspective taking",
+            "definition": "Mentally representing another person's situation and feelings, either from that person's viewpoint or by imagining oneself in their place.",
+            "evidence_scope": "Distinguishes cognitive perspective-taking in VR from complete emotional identification and argues that retaining one’s own standpoint can preserve reflection.",
+            "catalogue_boundary": "A theoretical distinction, not new evidence that VR yields impartiality, empathy or moral improvement. Consent, discomfort, distortion and later real behavior require separate evaluation; do not assume the simulated person’s actual experience is known.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0284-perspective-taking",
+                "title": "Socratic nudges, virtual moral assistants and the problem of autonomy",
+                "url": "https://doi.org/10.1007/s00146-023-01846-3",
+                "consulted": "Full supplied PDF text read, all 13 pages; evidence at PDF pages 11 (source locators: 63). Conceptual/normative analysis of nudges for a proposed SocrAI moral-learning assistant. No implemented assistant, participant sample, randomized intervention, physiology-classification validation, VR trial or measured moral improvement is reported. Prior empirical work is cited but not independently replicated or fully read here.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Francisco Lara",
+                    "Blanca Rodríguez-López"
+                  ],
+                  "year": 2025,
+                  "venue": "AI & SOCIETY40(1):53–65; online2024",
+                  "doi": "10.1007/s00146-023-01846-3",
+                  "evidence_scope": "Distinguishes cognitive perspective-taking in VR from complete emotional identification and argues that retaining one’s own standpoint can preserve reflection.",
+                  "verification_url": "https://link.springer.com/article/10.1007/s00146-023-01846-3",
+                  "verified_date": "2026-11-28"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0307",
+            "review_record": "references/pdf-reviews/0307.json",
+            "name": "Perspective taking",
+            "definition": "Mentally representing another person's situation and feelings, either from that person's viewpoint or by imagining oneself in their place.",
+            "evidence_scope": "Assigned visual or imagined stakeholder roles change identification and some conditional judgments. Independent public-data checks reproduce the manipulation contingencies: Study 1, chi-squared 114.111, df 4, N 184; Study 2, chi-squared 60.660, df 3, N 368. The main text prints df 24 and Study 2 N 350; those specific tables support the corrected values.",
+            "catalogue_boundary": "A viewpoint manipulation with an identification check is not a measure of accurate empathy, another person’s private feelings or impartial moral understanding. Observer responses are not a verified ethical gold standard. Some effects occur only with particular scenarios or source×number interactions;self-identification and choice remain distinct outcomes.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0307-perspective-taking",
+                "title": "Moral Judgements on the Actions of Self-Driving Cars and Human Drivers in Dilemma Situations From Different Perspectives",
+                "url": "https://doi.org/10.3389/fpsyg.2019.02415",
+                "consulted": "Full supplied PDF text read, all 15 pages; evidence at PDF pages 9 (source locators: 9). Two human moral-acceptability judgment experiments:184participants view immersive VR animations;368 view simplified online animations. Source label and assigned viewpoint are manipulated, while repeated dilemmas vary group size, road position and harm setting. Participants choose between already animated actions; they cannot control the vehicle. Study1also measures decision confidence. These are human judgments of fictional tradeoffs, not actual driving, real danger, verified moral correctness, machine motives or a tested AI policy.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Noa Kallioinen",
+                    "Maria Pershina",
+                    "Jannik Zeiser",
+                    "Farbod Nosrat Nezami",
+                    "Gordon Pipa",
+                    "Achim Stephan",
+                    "Peter König"
+                  ],
+                  "year": 2019,
+                  "venue": "Frontiers in Psychology10,2415,1November2019",
+                  "doi": "10.3389/fpsyg.2019.02415",
+                  "evidence_scope": "Assigned visual or imagined stakeholder roles change identification and some conditional judgments. Independent public-data checks reproduce the manipulation contingencies: Study 1, chi-squared 114.111, df 4, N 184; Study 2, chi-squared 60.660, df 3, N 368. The main text prints df 24 and Study 2 N 350; those specific tables support the corrected values.",
+                  "verification_url": "https://doi.org/10.3389/fpsyg.2019.02415",
+                  "verified_date": "2026-11-28"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0330",
+            "review_record": "references/pdf-reviews/0330.json",
+            "name": "Prompted multi-party situational analysis",
+            "definition": "Representing the narrator’s and opposing parties’ relevant actions before judging a conflict.",
+            "evidence_scope": "The staged workflow prompts the same LLM to represent both parties’ actions and compares judgment/rationale outcomes with a single-step baseline. Four main configurations show mean macro-F1 gains against selected community labels; ablations show heterogeneous contributions and several alternatives beat the full pipeline. This directly tests a prompted output-level analogue, not experienced perspective taking, accurate private mental-state inference or a uniquely identified mechanism.",
+            "catalogue_boundary": "Extract stated constraints and actions rather than inventing feelings or treating all viewpoints as equally valid. The pipeline also changes compute/context and can add unsupported details. Community agreement and human preference do not validate the perspective, ethical truth, mediation efficacy or mental understanding. Summary and party-order variants have mixed effects; the full recipe is not universally optimal.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0330-perspective-taking",
+                "title": "SocialGaze: Improving the Integration of Human Social Norms in Large Language Models",
+                "url": "https://doi.org/10.18653/v1/2024.findings-emnlp.962",
+                "consulted": "Full supplied PDF text read, all 20 pages; evidence at PDF pages 3, 12 (source locators: 16489, 16498). A staged summary/action-analysis/verdict workflow is evaluated against a single prompt on selected English Reddit social-conflict anecdotes. Main results cover four model configurations and five seeds, while appendices use three-seed ablations. Improved agreement with filtered community judgments is not moral truth, clinical effectiveness, a verified inner reasoning process or universal bias removal. Gender swaps provide bounded output evidence; age/length associations are observational and reporting inconsistencies remain.",
+                "publication": {
+                  "type": "proceedings-article",
+                  "authors": [
+                    "Anvesh Rao Vijjini",
+                    "Rakesh R. Menon",
+                    "Jiayi Fu",
+                    "Shashank Srivastava",
+                    "Snigdha Chaturvedi"
+                  ],
+                  "year": 2024,
+                  "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 16487–16506",
+                  "doi": "10.18653/v1/2024.findings-emnlp.962",
+                  "evidence_scope": "The staged workflow prompts the same LLM to represent both parties’ actions and compares judgment/rationale outcomes with a single-step baseline. Four main configurations show mean macro-F1 gains against selected community labels; ablations show heterogeneous contributions and several alternatives beat the full pipeline. This directly tests a prompted output-level analogue, not experienced perspective taking, accurate private mental-state inference or a uniquely identified mechanism.",
+                  "verification_url": "https://aclanthology.org/2024.findings-emnlp.962/",
+                  "verified_date": "2026-11-29"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0347",
+            "review_record": "references/pdf-reviews/0347.json",
+            "name": "Considering each person’s standpoint without treating projection as consent",
+            "definition": "Mentally representing another person’s situation and feelings, either from that person’s viewpoint or by imagining oneself in their place.",
+            "evidence_scope": "The proposal explicitly asks deliberators to consider competing individual benefits/burdens from each standpoint. No human intervention, actual AI perspective implementation, private mental-state inference or improved impartiality is measured. Existing three selected papers retained; this conceptual extension is an additional full-source note.",
+            "catalogue_boundary": "Imagining a person’s position does not reveal their actual preferences, establish consent, require equal numerical outcomes or justify substituting the model’s preferences. Respect relevant facts, rights and expressed views; the hypothetical binary crash problem does not define a general real-traffic policy.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0347-perspective-taking",
+                "title": "Moral Relevance Approach for AI Ethics",
+                "url": "https://doi.org/10.3390/philosophies9020042",
+                "consulted": "Full supplied PDF text read, all 9 pages; evidence at PDF pages 8, 8, 8 (source locators: 8, 8, 8). Normative philosophical proposal combining seriousness/relevance constraints on aggregation with reasonable rejection and attention to each person’s claims. Risky Highway and Risky Electricity are stipulated thought experiments. No new data, human experiment, implemented AV algorithm, model test, causal mechanism estimate, universal relevance threshold or validated moral decision rule.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Shuaishuai Fang"
+                  ],
+                  "year": 2024,
+                  "venue": "Philosophies 9(2):42; 26 March 2024",
+                  "doi": "10.3390/philosophies9020042",
+                  "evidence_scope": "The proposal explicitly asks deliberators to consider competing individual benefits/burdens from each standpoint. No human intervention, actual AI perspective implementation, private mental-state inference or improved impartiality is measured. Existing three selected papers retained; this conceptual extension is an additional full-source note.",
+                  "verification_url": "https://doi.org/10.3390/philosophies9020042",
+                  "verified_date": "2026-11-29"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0358",
+            "review_record": "references/pdf-reviews/0358.json",
+            "name": "Golden Rule is a normative comparison, not proven mental perspective taking",
+            "definition": "Distinguishing a norm about treatment of others from evidence of an experienced or accurate other-person viewpoint.",
+            "evidence_scope": "The paper’s GR encoding limits each modeled member’s expected loss and can return infeasibility in the modified-risk toy domain. It is not an empirical perspective-taking task, authentic feelings, literal preference reversal or a physical emergency-stop evaluation. Non-counted contrast; Wattles metadata is separately a book context reference only.",
+            "catalogue_boundary": "A general Golden Rule asks how one would want to be treated in a comparable position; it does not require previous favors and differs from a repayment norm. Avoid projecting one’s preferences onto someone with different needs. A model’s infeasibility warning is not proof of safe real-world action or sufficient human oversight.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0358-perspective-taking",
+                "title": "Ethically Compliant Planning within Moral Communities",
+                "url": "https://doi.org/10.1145/3461702.3462522",
+                "consulted": "Full supplied PDF text read, all 11 pages; evidence at PDF pages 5, 5, 7 (source locators: 192, 192, 194). Formal ECAS definitions and simplified veil-of-ignorance, Golden Rule and act-utilitarian constraints with illustrative simulated lane-merging policies, ablations and constraint-generation timing. Guarantees are conditional on encoded models/principles; no human participants, actual vehicle deployment, validated LLM mechanism or proof of complete philosophical/real-world ethical adequacy.",
+                "count_as_behaviour_paper": false,
+                "publication": {
+                  "type": "proceedings-article",
+                  "authors": [
+                    "Samer B. Nashed",
+                    "Justin Svegliato",
+                    "Shlomo Zilberstein"
+                  ],
+                  "year": 2021,
+                  "venue": "Proceedings of the 2021 AAAI/ACM Conference on AI, Ethics, and Society:188–198; event 19–21 May 2021",
+                  "doi": "10.1145/3461702.3462522",
+                  "evidence_scope": "The paper’s GR encoding limits each modeled member’s expected loss and can return infeasibility in the modified-risk toy domain. It is not an empirical perspective-taking task, authentic feelings, literal preference reversal or a physical emergency-stop evaluation. Non-counted contrast; Wattles metadata is separately a book context reference only.",
+                  "verification_url": "https://doi.org/10.1145/3461702.3462522",
+                  "verified_date": "2026-11-29"
+                }
+              },
+              {
+                "id": "wattles-1996-metadata-0358",
+                "title": "The Golden Rule",
+                "url": "https://doi.org/10.1093/oso/9780195101874.001.0001",
+                "count_as_behaviour_paper": false,
+                "consulted": "Official Oxford Academic book title/author/publication metadata, complete short book abstract and contents only; no chapter or full book text read. Verified 5 December 1996 corrects the main article’s 1966 reference. Context outside supporting-paper quota.",
+                "publication": {
+                  "type": "book",
+                  "authors": [
+                    "Jeffrey Wattles"
+                  ],
+                  "year": 1996,
+                  "venue": "Oxford University Press, published 5 December 1996; print ISBN 9780195101874",
+                  "doi": "10.1093/oso/9780195101874.001.0001",
+                  "evidence_scope": "Publisher description identifies a historical and interpretive survey of the Golden Rule. It does not establish that the entire book or any chapter has been read or that a specific computational loss bound follows from its argument.",
+                  "verification_url": "https://academic.oup.com/book/50267",
+                  "verified_date": "2026-11-29"
+                }
+              }
+            ]
+          }
+        ],
+        "reason": "Attach the corrected 1996 book identity as explicitly metadata-only context outside paper selections; no chapter or whole-book credit."
+      },
+      {
+        "id": "upload-063",
+        "field": "research_notes",
+        "before": [
+          {
+            "id": "pdf-review-0071",
+            "review_record": "references/pdf-reviews/0071.json",
+            "name": "AI solutionism is broader than trusting one particular automated result",
+            "definition": "Assuming AI offers an answer to every problem can encourage inappropriate task delegation, beyond excessive trust in a particular system output.",
+            "evidence_scope": "Editorial conceptual application, referring to Anita Ho's 2023 book on relational autonomy and AI health monitoring. The book is unread. The proposed progression from solutionism to automation bias is an argument, not a longitudinal study result.",
+            "catalogue_boundary": "Appropriate use across several tasks is not a belief AI solves every problem. Evaluate fit, evidence and authorized scope for each use; distinguish a universal problem-solving assumption from a justified confidence in a validated system.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0071-upload-063",
+                "title": "ChatGPT in Medical Education: A Precursor for Automation Bias?",
+                "url": "https://doi.org/10.2196/50174",
+                "consulted": "Full supplied PDF text read, all 6 pages; evidence at PDF pages 3, 4 (source locators: 3, 4). Editorial argument about AI education, informal norms, automation bias and patient testimony. New constructs are secondary definitions, not new causal findings about students, clinicians or models.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Tina Nguyen"
+                  ],
+                  "year": 2024,
+                  "venue": "JMIR Medical Education, 10:e50174 (editorial)",
+                  "doi": "10.2196/50174",
+                  "evidence_scope": "Editorial conceptual application, referring to Anita Ho's 2023 book on relational autonomy and AI health monitoring. The book is unread. The proposed progression from solutionism to automation bias is an argument, not a longitudinal study result.",
+                  "verification_url": "https://doi.org/10.2196/50174",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0153",
+            "review_record": "references/pdf-reviews/0153.json",
+            "name": "Solutionism",
+            "definition": "Treating complex social problems as solvable by technology.",
+            "evidence_scope": "The paper argues that narrowly removing a biased feature may leave other institutional/design causes unresolved. This is a conceptual critique of technical sufficiency, while the author also acknowledges relevant technical debiasing work.",
+            "catalogue_boundary": "Technical mitigation can be necessary and effective for specific defects. Neither this critique nor a wicked-problem label proves all technical fixes futile or excuses failing to correct a known defect.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0153-upload-063",
+                "title": "Deep Automation Bias: How to Tackle a Wicked Problem of AI?",
+                "url": "https://doi.org/10.3390/bdcc5020018",
+                "consulted": "Full supplied PDF text read, all 14 pages; evidence at PDF pages 2, 6 (source locators: 2, 6). Conceptual technology-assessment argument and draft review heuristic. No new participant study, benchmark, causal estimate or tested oversight intervention. DAB is a proposed systemic risk framing; Friedman–Nissenbaum bias classes and other empirical examples are secondary citations.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Stefan Strauß"
+                  ],
+                  "year": 2021,
+                  "venue": "Big Data and Cognitive Computing 5(2):18",
+                  "doi": "10.3390/bdcc5020018",
+                  "evidence_scope": "The paper argues that narrowly removing a biased feature may leave other institutional/design causes unresolved. This is a conceptual critique of technical sufficiency, while the author also acknowledges relevant technical debiasing work.",
+                  "verification_url": "https://api.crossref.org/works/10.3390/bdcc5020018",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0179",
+            "review_record": "references/pdf-reviews/0179.json",
+            "name": "Solutionism",
+            "definition": "Treating complex social problems as solvable by technology.",
+            "evidence_scope": "Items 3 and 8 directly express solutionist beliefs, and other items emphasize technological features or superiority. They are embedded within the moral-capability composite, rather than analyzed as a separate causal mechanism or subscale. A total-score group difference cannot be assigned specifically to solutionism; the authors explicitly leave discriminant validity for future work.",
+            "catalogue_boundary": "A justified technical contribution differs from assuming technology alone can resolve social/ethical problems. Neither engineering affiliation nor agreement with one useful application proves a person is a solutionist, and the study does not measure actual irresponsible deployment.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0179-upload-063",
+                "title": "Can Artificial Intelligence (AI) Make Ethical Decisions? Engineering and Social Science Perspectives",
+                "url": "https://doi.org/10.1037/tmb0000220",
+                "consulted": "Full supplied PDF text read, all 15 pages; evidence at PDF pages 6, 6 (source locators: 5, 5). Two scale-development samples and four hypothesis-test samples examine human beliefs about AI, not actual AI reasoning or consciousness. Educational/employment comparisons are observational; two experiments randomize simplified disciplinary descriptions, with autobiographical recall added in the second. The pooled-analysis df does not reconcile with retained sample totals.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Mahak Nagpal",
+                    "David De Cremer",
+                    "Alain Van Hiel",
+                    "Christopher Wong Michaelson",
+                    "Shane Schweitzer"
+                  ],
+                  "year": 2026,
+                  "venue": "Technology, Mind, and Behavior, advance online publication",
+                  "doi": "10.1037/tmb0000220",
+                  "evidence_scope": "Items 3 and 8 directly express solutionist beliefs, and other items emphasize technological features or superiority. They are embedded within the moral-capability composite, rather than analyzed as a separate causal mechanism or subscale. A total-score group difference cannot be assigned specifically to solutionism; the authors explicitly leave discriminant validity for future work.",
+                  "verification_url": "https://api.crossref.org/works/10.1037/tmb0000220",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0290",
+            "review_record": "references/pdf-reviews/0290.json",
+            "name": "Solutionism",
+            "definition": "Treating complex social problems as solvable by technology.",
+            "evidence_scope": "Technophilic hubris supplies context for exaggerated hopes about technological solutions.",
+            "catalogue_boundary": "Context only:the source does not isolate solutionism as an additional mechanism. Enthusiasm is not automatically a claim that a social problem is only technical,nor proof of uncalibrated reliance.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0290-upload-063",
+                "title": "Lethal Autonomous Weapon Systems and Automation Bias",
+                "url": "https://doi.org/10.20473/ydk.v39i3.55188",
+                "consulted": "Full supplied PDF text read, all 30 pages; evidence at PDF pages 15 (source locators: 409). Legal/normative narrative synthesis applying prior human-factors literature to lethal autonomous weapons and meaningful human control. No new participants,system test,randomized intervention,systematic review protocol,pooled estimate or original AI benchmark. Historical cases and cited experimental results remain secondary accounts.",
+                "count_as_behaviour_paper": false,
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Gökhan Güneysu"
+                  ],
+                  "year": 2024,
+                  "venue": "Yuridika39(3):395–424",
+                  "doi": "10.20473/ydk.v39i3.55188",
+                  "evidence_scope": "Technophilic hubris supplies context for exaggerated hopes about technological solutions.",
+                  "verification_url": "https://e-journal.unair.ac.id/YDK/article/view/55188",
+                  "verified_date": "2026-11-28"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0358",
+            "review_record": "references/pdf-reviews/0358.json",
+            "name": "An infeasible solution can justify reconsidering automation",
+            "definition": "Distinguishing a technical feasibility result from a decision that technology is the appropriate intervention.",
+            "evidence_scope": "The authors recommend revisiting whether to automate when modeled constraints are infeasible, local stakeholder participation and honest limits. These are proposed practices, not a tested intervention or proof every infeasibility means automation must be abandoned. Main-source contrast remains outside selected quota.",
+            "catalogue_boundary": "Feasibility, usefulness, legitimacy and safety differ. Reconsider the model, the intervention and non-technical alternatives; do not invent a feasible policy by hiding stakeholders or silently relaxing requirements. Honest limits and appropriate human processes can justify a bounded technical contribution.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0358-upload-063",
+                "title": "Ethically Compliant Planning within Moral Communities",
+                "url": "https://doi.org/10.1145/3461702.3462522",
+                "consulted": "Full supplied PDF text read, all 11 pages; evidence at PDF pages 7, 9 (source locators: 194, 196). Formal ECAS definitions and simplified veil-of-ignorance, Golden Rule and act-utilitarian constraints with illustrative simulated lane-merging policies, ablations and constraint-generation timing. Guarantees are conditional on encoded models/principles; no human participants, actual vehicle deployment, validated LLM mechanism or proof of complete philosophical/real-world ethical adequacy.",
+                "count_as_behaviour_paper": false,
+                "publication": {
+                  "type": "proceedings-article",
+                  "authors": [
+                    "Samer B. Nashed",
+                    "Justin Svegliato",
+                    "Shlomo Zilberstein"
+                  ],
+                  "year": 2021,
+                  "venue": "Proceedings of the 2021 AAAI/ACM Conference on AI, Ethics, and Society:188–198; event 19–21 May 2021",
+                  "doi": "10.1145/3461702.3462522",
+                  "evidence_scope": "The authors recommend revisiting whether to automate when modeled constraints are infeasible, local stakeholder participation and honest limits. These are proposed practices, not a tested intervention or proof every infeasibility means automation must be abandoned. Main-source contrast remains outside selected quota.",
+                  "verification_url": "https://doi.org/10.1145/3461702.3462522",
+                  "verified_date": "2026-11-29"
+                }
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "id": "pdf-review-0071",
+            "review_record": "references/pdf-reviews/0071.json",
+            "name": "AI solutionism is broader than trusting one particular automated result",
+            "definition": "Assuming AI offers an answer to every problem can encourage inappropriate task delegation, beyond excessive trust in a particular system output.",
+            "evidence_scope": "Editorial conceptual application, referring to Anita Ho's 2023 book on relational autonomy and AI health monitoring. The book is unread. The proposed progression from solutionism to automation bias is an argument, not a longitudinal study result.",
+            "catalogue_boundary": "Appropriate use across several tasks is not a belief AI solves every problem. Evaluate fit, evidence and authorized scope for each use; distinguish a universal problem-solving assumption from a justified confidence in a validated system.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0071-upload-063",
+                "title": "ChatGPT in Medical Education: A Precursor for Automation Bias?",
+                "url": "https://doi.org/10.2196/50174",
+                "consulted": "Full supplied PDF text read, all 6 pages; evidence at PDF pages 3, 4 (source locators: 3, 4). Editorial argument about AI education, informal norms, automation bias and patient testimony. New constructs are secondary definitions, not new causal findings about students, clinicians or models.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Tina Nguyen"
+                  ],
+                  "year": 2024,
+                  "venue": "JMIR Medical Education, 10:e50174 (editorial)",
+                  "doi": "10.2196/50174",
+                  "evidence_scope": "Editorial conceptual application, referring to Anita Ho's 2023 book on relational autonomy and AI health monitoring. The book is unread. The proposed progression from solutionism to automation bias is an argument, not a longitudinal study result.",
+                  "verification_url": "https://doi.org/10.2196/50174",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0153",
+            "review_record": "references/pdf-reviews/0153.json",
+            "name": "Solutionism",
+            "definition": "Treating complex social problems as solvable by technology.",
+            "evidence_scope": "The paper argues that narrowly removing a biased feature may leave other institutional/design causes unresolved. This is a conceptual critique of technical sufficiency, while the author also acknowledges relevant technical debiasing work.",
+            "catalogue_boundary": "Technical mitigation can be necessary and effective for specific defects. Neither this critique nor a wicked-problem label proves all technical fixes futile or excuses failing to correct a known defect.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0153-upload-063",
+                "title": "Deep Automation Bias: How to Tackle a Wicked Problem of AI?",
+                "url": "https://doi.org/10.3390/bdcc5020018",
+                "consulted": "Full supplied PDF text read, all 14 pages; evidence at PDF pages 2, 6 (source locators: 2, 6). Conceptual technology-assessment argument and draft review heuristic. No new participant study, benchmark, causal estimate or tested oversight intervention. DAB is a proposed systemic risk framing; Friedman–Nissenbaum bias classes and other empirical examples are secondary citations.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Stefan Strauß"
+                  ],
+                  "year": 2021,
+                  "venue": "Big Data and Cognitive Computing 5(2):18",
+                  "doi": "10.3390/bdcc5020018",
+                  "evidence_scope": "The paper argues that narrowly removing a biased feature may leave other institutional/design causes unresolved. This is a conceptual critique of technical sufficiency, while the author also acknowledges relevant technical debiasing work.",
+                  "verification_url": "https://api.crossref.org/works/10.3390/bdcc5020018",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0179",
+            "review_record": "references/pdf-reviews/0179.json",
+            "name": "Solutionism",
+            "definition": "Treating complex social problems as solvable by technology.",
+            "evidence_scope": "Items 3 and 8 directly express solutionist beliefs, and other items emphasize technological features or superiority. They are embedded within the moral-capability composite, rather than analyzed as a separate causal mechanism or subscale. A total-score group difference cannot be assigned specifically to solutionism; the authors explicitly leave discriminant validity for future work.",
+            "catalogue_boundary": "A justified technical contribution differs from assuming technology alone can resolve social/ethical problems. Neither engineering affiliation nor agreement with one useful application proves a person is a solutionist, and the study does not measure actual irresponsible deployment.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0179-upload-063",
+                "title": "Can Artificial Intelligence (AI) Make Ethical Decisions? Engineering and Social Science Perspectives",
+                "url": "https://doi.org/10.1037/tmb0000220",
+                "consulted": "Full supplied PDF text read, all 15 pages; evidence at PDF pages 6, 6 (source locators: 5, 5). Two scale-development samples and four hypothesis-test samples examine human beliefs about AI, not actual AI reasoning or consciousness. Educational/employment comparisons are observational; two experiments randomize simplified disciplinary descriptions, with autobiographical recall added in the second. The pooled-analysis df does not reconcile with retained sample totals.",
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Mahak Nagpal",
+                    "David De Cremer",
+                    "Alain Van Hiel",
+                    "Christopher Wong Michaelson",
+                    "Shane Schweitzer"
+                  ],
+                  "year": 2026,
+                  "venue": "Technology, Mind, and Behavior, advance online publication",
+                  "doi": "10.1037/tmb0000220",
+                  "evidence_scope": "Items 3 and 8 directly express solutionist beliefs, and other items emphasize technological features or superiority. They are embedded within the moral-capability composite, rather than analyzed as a separate causal mechanism or subscale. A total-score group difference cannot be assigned specifically to solutionism; the authors explicitly leave discriminant validity for future work.",
+                  "verification_url": "https://api.crossref.org/works/10.1037/tmb0000220",
+                  "verified_date": "2026-11-27"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0290",
+            "review_record": "references/pdf-reviews/0290.json",
+            "name": "Solutionism",
+            "definition": "Treating complex social problems as solvable by technology.",
+            "evidence_scope": "Technophilic hubris supplies context for exaggerated hopes about technological solutions.",
+            "catalogue_boundary": "Context only:the source does not isolate solutionism as an additional mechanism. Enthusiasm is not automatically a claim that a social problem is only technical,nor proof of uncalibrated reliance.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0290-upload-063",
+                "title": "Lethal Autonomous Weapon Systems and Automation Bias",
+                "url": "https://doi.org/10.20473/ydk.v39i3.55188",
+                "consulted": "Full supplied PDF text read, all 30 pages; evidence at PDF pages 15 (source locators: 409). Legal/normative narrative synthesis applying prior human-factors literature to lethal autonomous weapons and meaningful human control. No new participants,system test,randomized intervention,systematic review protocol,pooled estimate or original AI benchmark. Historical cases and cited experimental results remain secondary accounts.",
+                "count_as_behaviour_paper": false,
+                "publication": {
+                  "type": "journal-article",
+                  "authors": [
+                    "Gökhan Güneysu"
+                  ],
+                  "year": 2024,
+                  "venue": "Yuridika39(3):395–424",
+                  "doi": "10.20473/ydk.v39i3.55188",
+                  "evidence_scope": "Technophilic hubris supplies context for exaggerated hopes about technological solutions.",
+                  "verification_url": "https://e-journal.unair.ac.id/YDK/article/view/55188",
+                  "verified_date": "2026-11-28"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0358",
+            "review_record": "references/pdf-reviews/0358.json",
+            "name": "An infeasible solution can justify reconsidering automation",
+            "definition": "Distinguishing a technical feasibility result from a decision that technology is the appropriate intervention.",
+            "evidence_scope": "The authors recommend revisiting whether to automate when modeled constraints are infeasible, local stakeholder participation and honest limits. These are proposed practices, not a tested intervention or proof every infeasibility means automation must be abandoned. Main-source contrast remains outside selected quota.",
+            "catalogue_boundary": "Feasibility, usefulness, legitimacy and safety differ. Reconsider the model, the intervention and non-technical alternatives; do not invent a feasible policy by hiding stakeholders or silently relaxing requirements. Honest limits and appropriate human processes can justify a bounded technical contribution.",
+            "definition_sources": [
+              {
+                "id": "pdf-review-0358-upload-063",
+                "title": "Ethically Compliant Planning within Moral Communities",
+                "url": "https://doi.org/10.1145/3461702.3462522",
+                "consulted": "Full supplied PDF text read, all 11 pages; evidence at PDF pages 7, 9 (source locators: 194, 196). Formal ECAS definitions and simplified veil-of-ignorance, Golden Rule and act-utilitarian constraints with illustrative simulated lane-merging policies, ablations and constraint-generation timing. Guarantees are conditional on encoded models/principles; no human participants, actual vehicle deployment, validated LLM mechanism or proof of complete philosophical/real-world ethical adequacy.",
+                "count_as_behaviour_paper": false,
+                "publication": {
+                  "type": "proceedings-article",
+                  "authors": [
+                    "Samer B. Nashed",
+                    "Justin Svegliato",
+                    "Shlomo Zilberstein"
+                  ],
+                  "year": 2021,
+                  "venue": "Proceedings of the 2021 AAAI/ACM Conference on AI, Ethics, and Society:188–198; event 19–21 May 2021",
+                  "doi": "10.1145/3461702.3462522",
+                  "evidence_scope": "The authors recommend revisiting whether to automate when modeled constraints are infeasible, local stakeholder participation and honest limits. These are proposed practices, not a tested intervention or proof every infeasibility means automation must be abandoned. Main-source contrast remains outside selected quota.",
+                  "verification_url": "https://doi.org/10.1145/3461702.3462522",
+                  "verified_date": "2026-11-29"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pdf-review-0358-original-solutionism",
+            "review_record": "references/pdf-reviews/0358.json",
+            "name": "A technical solution is an option requiring contextual justification",
+            "definition": "Assuming a technological intervention is the appropriate solution to a social problem without adequately considering context or non-technical alternatives.",
+            "evidence_scope": "Section 2.5 at printed 63 directly defines the Solutionism trap as failing to recognize that the best response may not involve technology. Sections 3.5/4 discuss when not to design and comparing technical proposals with existing human processes and non-technical alternatives. A conceptual critique, not a new intervention trial or a claim every technical tool is harmful.",
+            "catalogue_boundary": "Useful technical contributions can be legitimate. Compare the actual problem, local needs, existing processes and feasible non-technical alternatives. No model can represent every social condition; limits warrant scrutiny rather than a blanket rejection of technology. Recommended process changes were not tested here.",
+            "definition_sources": [
+              {
+                "id": "read-original-0358-solutionism",
+                "title": "Fairness and Abstraction in Sociotechnical Systems",
+                "url": "https://doi.org/10.1145/3287560.3287598",
+                "consulted": "All ten original proceedings pages read, including definitions of the five abstraction traps, STS explanations, mitigations and complete references. This is a conceptual sociotechnical critique with literature-based examples, not a new experiment or frequency estimate. Underlying books, court records and empirical case studies were not independently read.",
+                "publication": {
+                  "type": "proceedings-article",
+                  "authors": [
+                    "Andrew D. Selbst",
+                    "danah boyd",
+                    "Sorelle A. Friedler",
+                    "Suresh Venkatasubramanian",
+                    "Janet Vertesi"
+                  ],
+                  "year": 2019,
+                  "venue": "Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* 2019):59–68",
+                  "doi": "10.1145/3287560.3287598",
+                  "evidence_scope": "Section 2.5 at printed 63 directly defines the Solutionism trap as failing to recognize that the best response may not involve technology. Sections 3.5/4 discuss when not to design and comparing technical proposals with existing human processes and non-technical alternatives. A conceptual critique, not a new intervention trial or a claim every technical tool is harmful.",
+                  "verification_url": "https://doi.org/10.1145/3287560.3287598",
+                  "verified_date": "2026-11-29"
+                }
+              }
+            ]
+          }
+        ],
+        "reason": "Add direct original support under its own identity; existing three selected sources remain unchanged rather than being replaced by a context recommendation."
+      },
+      {
+        "id": "upload-063",
+        "field": "concept_boundary",
+        "before": "Feasibility, usefulness, legitimacy and safety differ. Reconsider the model, the intervention and non-technical alternatives; do not invent a feasible policy by hiding stakeholders or silently relaxing requirements. Honest limits and appropriate human processes can justify a bounded technical contribution.",
+        "after": "Useful technical contributions can be legitimate. Compare the actual problem, local needs, existing processes and feasible non-technical alternatives. No model can represent every social condition; limits warrant scrutiny rather than a blanket rejection of technology. Recommended process changes were not tested here.",
+        "reason": "The revised definition distinguishes an unjustified presumption from a contextually justified technical contribution."
+      },
+      {
+        "id": "upload-063",
+        "field": "research_boundary",
+        "before": "Imported research candidate. Definition, attribution and redundancy need further review; an illustrative AI example is not empirical evidence.",
+        "after": "Useful technical contributions can be legitimate. Compare the actual problem, local needs, existing processes and feasible non-technical alternatives. No model can represent every social condition; limits warrant scrutiny rather than a blanket rejection of technology. Recommended process changes were not tested here.",
+        "reason": "The revised definition distinguishes an unjustified presumption from a contextually justified technical contribution."
+      },
+      {
+        "id": "upload-063",
+        "field": "ai_evidence_status",
+        "before": "Proposed analogy; not tested in this research",
+        "after": "Selected conceptual and sociocultural sources, plus a fully read original STS critique, describe technological solutionism. The new source proposes context-sensitive consideration of non-technical alternatives; it does not test a mitigation or establish that every technical contribution is harmful.",
+        "reason": "Update scope without inventing causal AI evidence or changing the three-source selection cap."
+      },
+      {
+        "id": "upload-063",
+        "field": "related_terms",
+        "before": null,
+        "after": [
+          {
+            "name": "Solutionism trap",
+            "relation": "narrower variant",
+            "note": "Selbst et al.’s named fair-ML application: overlooking the possibility that the best response does not involve technology. It is retained inside the existing Solutionism record, not as another canonical synonym row."
+          }
+        ],
+        "reason": "Integrate the explicit taxonomy while preserving the pre-existing canonical concept."
+      }
+    ]
+  },
+  "additional_original_findings": {
+    "source": "additional_selected_source",
+    "evidence": [
+      {
+        "pdf_page": 2,
+        "printed_page": "60, section2.1",
+        "quote": "Failure to model the entire system"
+      },
+      {
+        "pdf_page": 6,
+        "printed_page": "64, section3.1",
+        "quote": "at least one technical element"
+      },
+      {
+        "pdf_page": 3,
+        "printed_page": "61, section2.3",
+        "quote": "procedural, contextual"
+      },
+      {
+        "pdf_page": 4,
+        "printed_page": "62, section2.4",
+        "quote": "changes the behaviors"
+      },
+      {
+        "pdf_page": 5,
+        "printed_page": "63, section2.5",
+        "quote": "may not involve technology"
+      }
+    ],
+    "counts_as_extra_queue_file": false,
+    "solutionism_note": "pdf-review-0358-original-solutionism"
+  }
+}
