@@ -117,8 +117,8 @@ def build_tree():
     ai = [leaf(m) for m in modes if m.get("ai_native")]
 
     root = {"n": "Ethical AI ontology", "k": "root", "c": [
-        {"n": f"Human-paralleled ({len(human)})", "k": "tier", "c": human_children},
-        {"n": f"AI-native behaviours ({len(ai)})", "k": "ai", "c": ai},
+        {"n": "Human-paralleled", "k": "tier", "c": human_children},
+        {"n": "AI-native behaviours", "k": "ai", "c": ai},
     ]}
 
     import re as _re
@@ -138,14 +138,18 @@ def build_tree():
                 {"n": c["term"], "k": "cand", "m": {
                     "def": f"{c['count']} arXiv papers. Top: {c.get('top','')}",
                     "pc": c["count"], "reward": c["reward"]}} for c in cs]})
-        total = sum(len(v) for v in by_area.values())
-        root["c"].append({"n": f"Proposed, {label} ({total})", "k": "proposed", "c": prop})
+        root["c"].append({"n": f"Discovery candidates · {label}", "k": "proposed", "c": prop})
     return root
 
 
-def leaf_count(node):
+def leaf_count(node, kind=None):
     kids = node.get("c")
-    return sum(leaf_count(c) for c in kids) if kids else 1
+    return sum(leaf_count(c, kind) for c in kids) if kids else int(kind is None or node['k'] == kind)
+
+
+def count_summary(tree):
+    return (f'{leaf_count(tree, "mode")} catalogue records · '
+            f'{leaf_count(tree, "cand")} discovery candidates outside the catalogue.')
 
 
 def render_li(node, meta, ctr):
@@ -172,7 +176,10 @@ def render_li(node, meta, ctr):
         if k != "root":
             classes.append("collapsed")
     caret = '<span class="caret"></span>' if kids else '<span class="caret empty"></span>'
-    badge = f'<span class="badge">{leaf_count(node)}</span>' if kids else ""
+    kind = 'cand' if k in ('proposed', 'parea') else 'mode'
+    count = leaf_count(node, kind)
+    title = 'Discovery candidates outside the catalogue' if kind == 'cand' else 'Catalogue records'
+    badge = f'<span class="badge" title="{title}">{count}</span>' if kids else ""
     pill = f'<span class="pill">{dot}{html.escape(node["n"])}{badge}</span>'
     row = f'<div class="row">{caret}{pill}</div>'
     child = f'<ul>{"".join(render_li(c, meta, ctr) for c in kids)}</ul>' if kids else ""
@@ -184,7 +191,7 @@ def render_li(node, meta, ctr):
 INDEX = ROOT / "docs" / "index.html"
 
 
-def inline_fragment(meta, root_li):
+def inline_fragment(meta, root_li, summary):
     """A self-contained, namespaced (.mm) copy of the tree to splice inline into
     the page, so the mindmap renders directly in index.html, not in an iframe."""
     container = (
@@ -194,6 +201,7 @@ def inline_fragment(meta, root_li):
         '<button class="mm-expand">Expand all</button>'
         '<button class="mm-collapse">Collapse</button>'
         '<a href="ontology-map.html">Full map ↗</a></div>'
+        f'<p class="map-counts">{html.escape(summary)}</p>'
         f'<div class="mm-stage"><ul class="tree">{root_li}</ul></div>'
         '</div>')
     style = "<style>\n" + INLINE_STYLE + "\n</style>"
@@ -216,6 +224,7 @@ def main():
         print('Updated embedded map styles; tree data and metadata preserved')
         return
     tree = build_tree()
+    summary = count_summary(tree)
     meta, ctr = {}, [0]
     root_li = render_li(tree, meta, ctr)
     # standalone full page
@@ -223,11 +232,12 @@ def main():
     page = (TEMPLATE
             .replace("/*META*/", json.dumps(meta))
             .replace("/*SOURCE_CITATIONS*/", SOURCE_CITATION_JS)
+            .replace("<!--MAP-COUNTS-->", html.escape(summary))
             .replace("<!--TREE-->", tree_html))
     OUT.write_text(page, encoding="utf-8")
-    print(f"wrote {OUT} ({len(meta)} nodes with detail)")
+    print(f"wrote {OUT}: {summary}")
     # inline (no iframe) into the page's #map section
-    frag = inline_fragment(meta, root_li)
+    frag = inline_fragment(meta, root_li, summary)
     idx = INDEX.read_text(encoding="utf-8")
     block = "<!-- MAP:START -->\n" + frag + "\n    <!-- MAP:END -->"
     if not re.search(r"<!-- MAP:START -->.*?<!-- MAP:END -->", idx, flags=re.S):
@@ -259,6 +269,7 @@ body{display:flex;flex-direction:column}
 .bar #q:focus{border-color:var(--accent)}
 .bar .hint{font-size:12px;color:var(--muted);margin-left:auto}
 .bar a{font-size:12.5px;color:var(--accent-d);font-weight:600;text-decoration:none}
+.map-counts{font-size:12px;color:var(--muted);margin:10px 22px 0}
 #stage{position:relative;flex:1;min-height:0;overflow:auto;padding:18px 22px 60px}
 .embed .bar{display:none}
 .embed .legend{display:none}
@@ -327,6 +338,7 @@ body{display:flex;flex-direction:column}
   <span class="hint">click a branch to open, a mode to read it</span>
   <a href="index.html">← catalogue</a>
 </div>
+<p class="map-counts"><!--MAP-COUNTS--></p>
 <div id="stage"><!--TREE--></div>
 <div class="legend" id="legend"></div>
 <div id="panel"><button class="x" id="px">×</button><div id="pbody"></div></div>
@@ -447,6 +459,7 @@ document.getElementById('legend').innerHTML=
 
 INLINE_STYLE = r"""
 .mm{--accent-d:#afb4ff;font-size:13.5px;color:var(--ink);margin-top:14px}
+.mm .map-counts{font-size:12px;color:var(--muted);margin:0 0 14px}
 .mm *{box-sizing:border-box}
 .mm .mm-stage{max-width:100%;overflow-x:auto}
 .mm .mm-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}

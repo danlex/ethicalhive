@@ -27,6 +27,10 @@
       }).then(function (data) {
         if (data.schema_version !== 1 || !Array.isArray(data.records)) throw new Error('Invalid timeline format');
         data.byId = new Map(data.records.map(function (record) { return [record.id, record]; }));
+        var catalogue = document.querySelectorAll('details.concept');
+        if (data.byId.size !== data.records.length || data.byId.size !== catalogue.length ||
+            Array.from(catalogue).some(function (entry) { return !data.byId.has(entry.id); }))
+          throw new Error('Timeline and catalogue versions do not match');
         return data;
       }).catch(function (error) { dataPromise = null; throw error; });
     }
@@ -87,6 +91,8 @@
     var scale = choose('Scale', [['linear', 'Linear'], ['log', 'Logarithmic']], 'timeline-scale');
     controls.append(period.label, scale.label);
     mount.appendChild(controls);
+    var summary = element('p', 'timeline-note timeline-total');
+    mount.appendChild(summary);
     var chart = svg('svg', {viewBox: '0 0 600 250', class: 'timeline-plot', role: 'group', tabindex: '0'});
     var helpId = 'timeline-help-' + (++serial);
     chart.setAttribute('aria-label', record.name + ': yearly matching publications');
@@ -138,6 +144,9 @@
     function draw() {
       var lower = period.select.value === 'recent' ? record.end_year - 9 : (period.select.value === '2000' ? 2000 : record.start_year);
       visible = record.years.filter(function (point) { return point.year >= lower; });
+      summary.textContent = 'Full snapshot: ' + number.format(record.total) + ' matching publications (' +
+        record.start_year + '–' + record.end_year + '). Visible years: ' +
+        number.format(visible.reduce(function (sum, point) { return sum + point.count; }, 0)) + '.';
       chart.replaceChildren(svg('title', {}, record.name + ': matching publications per year'));
       bars = [];
       renderedWidth = Math.max(220, Math.round(mount.getBoundingClientRect().width));
@@ -221,7 +230,8 @@
     var records = data.records.filter(validate);
     if (!records.length) {
       widget.dataset.overviewState = 'unavailable';
-      mount.appendChild(element('p', '', 'Complete yearly series are unavailable. Missing data is not shown as zero.'));
+      mount.appendChild(element('p', '', 'Annual data: 0 of ' + data.records.length +
+        ' catalogue terms. Complete yearly series are unavailable. Missing data is not shown as zero.'));
       return;
     }
     var byId = new Map(records.map(function (record) {
@@ -232,7 +242,7 @@
     var selected = ranked.slice(0, 5).map(function (record) { return record.id; });
     var colors = ['#6554d9', '#007b83', '#b74413', '#a72a85', '#386fb4', '#64731d'];
     var controls = element('div', 'timeline-controls');
-    var mode = choose('View', [['combined', 'All terms combined'], ['compare', 'Compare terms']], 'overview-mode');
+    var mode = choose('View', [['combined', 'Measured terms combined'], ['compare', 'Compare terms']], 'overview-mode');
     var period = choose('Years', [['all', 'All available years'], ['recent', 'Last 10 years'], ['2000', 'Since 2000']], 'overview-period');
     var scale = choose('Scale', [['linear', 'Linear'], ['log', 'Logarithmic']], 'overview-scale');
     controls.append(mode.label, period.label, scale.label); mount.appendChild(controls);
@@ -291,7 +301,8 @@
       inspected = Math.max(0, Math.min(index, points.length - 1));
       var point = points[inspected];
       output.textContent = point.year + (point.partial ? ' · partial year' : '') + (mode.select.value === 'combined' ?
-        ': ' + (point.covered ? number.format(point.total) + ' paper–term matches' : 'data unavailable') : ' · term comparison');
+        ': ' + (point.covered ? number.format(point.total) + ' paper–term matches' : 'data unavailable') +
+        ' · ' + point.covered + ' of ' + data.records.length + ' terms covered' : ' · term comparison');
       values.replaceChildren();
       if (mode.select.value === 'compare') active.forEach(function (record, i) {
         var count = record.points.get(point.year);
@@ -375,6 +386,7 @@
       });
       var unavailable = data.records.length - records.length;
       coverage.textContent = (compare && !active.length ? 'Choose a term to display. ' : '') +
+        'Annual data: ' + records.length + ' of ' + data.records.length + ' catalogue terms. ' +
         (unavailable ? unavailable + ' searches lack complete data and are excluded. ' : 'All catalogue searches have complete series for their recorded dates. ') +
         'Missing years are unavailable, not zero.' + (log ? ' Logarithmic scale uses log10(1 + count).' : '');
       inspect(inspected < 0 ? points.length - 1 : Math.min(inspected, points.length - 1));
