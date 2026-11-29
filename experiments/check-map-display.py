@@ -4,6 +4,7 @@ import argparse
 import functools
 import hashlib
 import http.server
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -27,6 +28,14 @@ CONTRAST=r'''nodes=>{
 
 def check(baseline=None,live=None):
     from playwright.sync_api import sync_playwright
+    modes=json.loads((ROOT/'docs/behaviours.json').read_text())['modes']
+    def check_counts(tree):
+        assert tree.locator('li.mode').count()==len(modes)
+        assert tree.locator('li.root>.row .badge').inner_text()==str(len(modes))
+        for branch in tree.locator('li.branch').all():
+            candidate=branch.evaluate("n=>n.classList.contains('proposed')||n.classList.contains('parea')")
+            expected=branch.locator('li.cand' if candidate else 'li.mode').count()
+            assert branch.locator(':scope>.row .badge').inner_text()==str(expected)
     if baseline:
         current=(ROOT/'docs/index.html').read_text()
         previous=subprocess.check_output(['git','show',baseline+':docs/index.html'],cwd=ROOT,text=True)
@@ -44,6 +53,7 @@ def check(baseline=None,live=None):
                 errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
                 page.goto(base,wait_until='domcontentloaded')
                 page.add_style_tag(content='html{scroll-behavior:auto!important}')
+                check_counts(page.locator('#mm .tree'))
                 page.locator('.mm-expand').click()
                 pills=page.locator('#mm .pill:visible')
                 assert pills.count()>400
@@ -67,6 +77,11 @@ def check(baseline=None,live=None):
                 assert page.locator('#mm .mm-detail').count()==0
                 assert not errors,errors
                 page.close()
+            page=browser.new_page()
+            page.goto(base.rstrip('/')+'/ontology-map.html',wait_until='domcontentloaded')
+            check_counts(page.locator('#tree'))
+            assert f'{len(modes)} catalogue records' in page.locator('.map-counts').inner_text()
+            page.close()
             browser.close()
     finally:server.shutdown()
     if live:
@@ -74,7 +89,7 @@ def check(baseline=None,live=None):
         digest=hashlib.sha256(expected).hexdigest()
         with urlopen(live.rstrip('/')+'/index.html?map='+digest[:16],timeout=45) as response:
             assert hashlib.sha256(response.read()).hexdigest()==digest
-    print('PASS: map label/detail contrast, mobile wrapping, search, expand/collapse and no overflow at 390/768/1440px.')
+    print('PASS: catalogue/candidate and branch counts in both maps; label/detail contrast, mobile wrapping, search, expand/collapse and no overflow at 390/768/1440px.')
 
 
 if __name__=='__main__':

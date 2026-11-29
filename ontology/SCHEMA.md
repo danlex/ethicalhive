@@ -177,8 +177,14 @@ search is actually performed; the previous dated series remain unchanged.
 `docs/literature-timelines.json` and `.csv` contain a separate, dated annual-search
 snapshot keyed by stable mode ID. `experiments/literature-timelines.py fetch`
 collects the actual scoped arXiv query recorded in `literature_search.url`;
-`build` produces the public files. The existing catalogue row totals retain their
-own retrieval dates. Different snapshots need not have identical totals.
+`build` produces the public files. Run `python3 experiments/sync-literature-counts.py
+--write` before rebuilding the catalogue and map to align row totals with newer,
+complete annual snapshots of the identical query. The command validates source,
+query hash, continuity, totals and dates; it preserves previous row snapshots in
+`references/literature-count-sync-YYYY-MM-DD.json` (with a time suffix for another
+sync on the same day). It never runs a provider query
+or fills unavailable annual data. An older annual snapshot cannot overwrite a
+newer row total; those separate dates remain visible.
 
 The unit is matching publications per year of **first arXiv submission**, within
 cs.AI, cs.CL and cs.LG. This is neither a count of individual word occurrences nor

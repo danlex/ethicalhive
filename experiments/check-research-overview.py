@@ -52,9 +52,16 @@ def check(baseline=None):
                 page.goto(url,wait_until='domcontentloaded')
                 assert not any('literature-timelines.json' in u for u in requests)
                 widget=ready(page)
+                assert f'Annual data: {len(complete)} of {len(data["records"])} catalogue terms.' in widget.locator('.overview-coverage').inner_text()
+                assert widget.locator('.overview-mode option[value="combined"]').inner_text()=='Measured terms combined'
                 assert 'paper matching several searches is counted in each' in widget.inner_text()
                 assert widget.locator('.timeline-bar').count()==end-data['start_year']+1
                 assert f'{total:,} paper–term matches' in widget.locator('.overview-readout').inner_text()
+                for cells in widget.locator('tbody tr').evaluate_all('rows=>rows.map(row=>Array.from(row.cells,cell=>cell.textContent))'):
+                    year=int(cells[0].rstrip('*'))
+                    expected=sum(p['count'] for r in complete for p in r['years'] if p['year']==year)
+                    covered=sum(any(p['year']==year for p in r['years']) for r in complete)
+                    assert cells[1:]==[f'{expected:,}',str(covered)]
                 assert widget.locator('.timeline-year-label').evaluate_all('''nodes=>nodes.every((n,i)=>
                     i===0 || nodes[i-1].getBoundingClientRect().right<n.getBoundingClientRect().left)''')
                 widget.locator('.overview-period').select_option('recent')
@@ -67,6 +74,14 @@ def check(baseline=None):
                 widget.locator('.overview-data summary').click()
                 latest=widget.locator('tbody tr').first.locator('td').all_text_contents()
                 assert latest==[str(end)+'*',f'{total:,}',str(len(complete))]
+                # Every visible year must equal the independently summed snapshot,
+                # including complete zero searches in the coverage denominator.
+                actual=widget.locator('tbody tr').evaluate_all('rows=>rows.map(row=>Array.from(row.cells,cell=>cell.textContent))')
+                for cells in actual:
+                    year=int(cells[0].rstrip('*'))
+                    expected=sum(p['count'] for r in complete for p in r['years'] if p['year']==year)
+                    covered=sum(any(p['year']==year for p in r['years']) for r in complete)
+                    assert cells[1:]==[f'{expected:,}',str(covered)]
                 if width==1440:
                     widget.screenshot(path='/tmp/ethicalai-research-overview-desktop.png')
                 widget.locator('.overview-mode').select_option('compare')
@@ -119,6 +134,15 @@ def check(baseline=None):
             page.wait_for_function('document.getElementById("research-timeline").dataset.overviewState==="error"')
             assert page.locator('#research-timeline .timeline-bar').count()==0
             page.unroute('**/literature-timelines.json');page.locator('#research-timeline .timeline-retry').click();ready(page)
+            page.close()
+            # A stale export with a different ID set must not display a smaller
+            # catalogue denominator or a misleading aggregate.
+            stale={**data,'records':data['records'][:-1]}
+            page=browser.new_page()
+            page.route('**/literature-timelines.json',lambda route:route.fulfill(content_type='application/json',body=json.dumps(stale)))
+            page.goto(url,wait_until='domcontentloaded');page.locator('#research-timeline').scroll_into_view_if_needed()
+            page.wait_for_function('document.getElementById("research-timeline").dataset.overviewState==="error"')
+            assert page.locator('#research-timeline .timeline-bar').count()==0
             page.close()
             # No valid series: show unavailability, never an empty zero total.
             for record in payload['records']:record.update(status='partial',years=None,total=None)

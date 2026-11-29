@@ -129,6 +129,12 @@ def check_snapshot(require_complete=False, baseline=None):
             assert [p['year'] for p in record['years']]==list(range(record['start_year'],record['end_year']+1))
             assert all(type(p['count']) is int and p['count']>=0 for p in record['years'])
             assert sum(p['count'] for p in record['years'])==record['total']
+            search=by_id[record['id']]['literature_search']
+            assert record['catalogue_total']==search['count']
+            assert record['catalogue_queried_at']==search['queried_at']
+            assert record['queried_at']<=search['queried_at'],'Apply sync-literature-counts.py --write before rebuilding the site'
+            if record['queried_at']==search['queried_at']:
+                assert record['total']==search['count']
         else: assert record['years'] is None and record['total'] is None
     rows=list(csv.DictReader((ROOT/'docs/literature-timelines.csv').open()))
     for record in data['records']:
@@ -166,6 +172,8 @@ def check_browser(data):
                 widget.scroll_into_view_if_needed()
                 page.wait_for_function('(id)=>document.querySelector("[data-timeline-term=\\""+id+"\\"]").dataset.timelineState==="ready"',arg=positive['id'])
                 assert widget.locator('.timeline-bar').count()==len(positive['years'])
+                assert f'Full snapshot: {positive["total"]:,} matching publications' in widget.locator('.timeline-total').inner_text()
+                assert page.locator('details#'+positive['id']).get_attribute('data-paper-total')==str(positive['total'])
                 assert widget.locator('.timeline-year-label').evaluate_all('''nodes=>nodes.every((node,i)=>
                     i===0 || nodes[i-1].getBoundingClientRect().right<node.getBoundingClientRect().left)''')
                 widget.locator('.timeline-period').select_option('recent')
