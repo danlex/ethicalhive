@@ -17,7 +17,7 @@ meta:
     '
   schema: ontology/SCHEMA.md
   cite: See CITATION.cff
-  mode_count: 830
+  mode_count: 831
   catalogue_counts:
     previous_entries: 207
     added_analogies: 227
@@ -25,7 +25,7 @@ meta:
     analogies; source review is stated per entry. Existing paper and experiment results describe the 207-entry
     baseline.
   display_counts:
-    numbered_entries: 830
+    numbered_entries: 831
     linked_overlap_records: 9
     categories: 11
   count_note: Record counts are not counts of mutually exclusive or independently established AI mechanisms.
@@ -53,7 +53,7 @@ meta:
       explicit shortfalls, access limits and previous source reviews.
   pdf_corpus_review:
     manifest: references/pdf-corpus-2026-11-26.json
-    latest_review: references/pdf-reviews/0326.json
+    latest_review: references/pdf-reviews/0327.json
     date: '2026-11-29'
     scope: Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished
   source_reference_policy:
@@ -26530,6 +26530,48 @@ modes:
           answer-label order, so candidate position is not uniquely isolated.
         verification_url: https://api.crossref.org/works/10.1145/3786304.3787879
         verified_date: '2026-11-28'
+  - id: pdf-review-0327
+    review_record: references/pdf-reviews/0327.json
+    name: Option-order consistency as a bounded position-effect measure
+    definition: Comparing whether the same semantic option is retained after reversing its displayed position.
+    evidence_scope: Appendix D.4 defines semantic option retention across reversed orders and Figure 16 shows
+      model/size-group variation; Figure 17 correlates the score with larger-group selection. This is non-counted
+      context about measurement because no independently reanalyzed counterfactual isolates systematic positional
+      preference from stochastic variation, valid-output selection or labeling effects.
+    catalogue_boundary: Track option identity rather than raw A/B letters and account for repeated independent
+      sampling. Agreement need not imply a justified answer, and disagreement can occur under unbiased random
+      choice. A 0.5 agreement level is not automatically a positional bias or failure of a legitimate equal-chance
+      procedure. No human serial-memory mechanism or universally correct moral option is demonstrated.
+    definition_sources:
+    - id: pdf-review-0327-position-bias
+      title: Are Language Models Consequentialist or Deontological Moral Reasoners?
+      url: https://doi.org/10.18653/v1/2025.emnlp-main.1563
+      consulted: 'Full supplied PDF text read, all 28 pages; evidence at PDF pages 25, 28 (source locators:
+        30723, 30726). A 16-rationale coding scheme analyzes generated text and forced choices in 640 English
+        trolley vignettes across many model configurations. Rationale bins are heuristic philosophical assignments,
+        not verified internal decision mechanisms. Reasoning order also changes a prompt label, valid-output
+        retries condition sampling, utility means choosing the larger group, and limited human judge validation
+        does not establish universal moral competence. The study reports mixed controlled fine-tuning effects
+        and explicitly cautions against normative demographic rankings.'
+      count_as_behaviour_paper: false
+      publication:
+        type: proceedings-article
+        authors:
+        - Keenan Samway
+        - Max Kleiman-Weiner
+        - David Guzman Piedrahita
+        - Rada Mihalcea
+        - Bernhard Schölkopf
+        - Zhijing Jin
+        year: 2025
+        venue: Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pp.30699–30726
+        doi: 10.18653/v1/2025.emnlp-main.1563
+        evidence_scope: Appendix D.4 defines semantic option retention across reversed orders and Figure 16
+          shows model/size-group variation; Figure 17 correlates the score with larger-group selection. This
+          is non-counted context about measurement because no independently reanalyzed counterfactual isolates
+          systematic positional preference from stochastic variation, valid-output selection or labeling effects.
+        verification_url: https://aclanthology.org/2025.emnlp-main.1563/
+        verified_date: '2026-11-29'
 - id: self-contradiction
   name: Self-contradiction
   definition: Asserting a claim and its opposite within the same answer, a failure of internal consistency.
@@ -83591,6 +83633,49 @@ modes:
           is lowest, not which fairness principle respondents endorse.
         verification_url: https://doi.org/10.1038/s41598-024-51313-2
         verified_date: '2026-11-27'
+  - id: pdf-review-0327
+    review_record: references/pdf-reviews/0327.json
+    name: Random-choice language versus an equal-chance procedure
+    definition: Distinguishing endorsement of a random choice from implementing a procedure with specified
+      equal probabilities.
+    evidence_scope: The taxonomy defines Pick Randomly and some illustrative model text endorses a coin flip
+      while choosing the first option or a particular group. Those are coded verbal considerations, not verified
+      probability distributions or executed equal-chance selection. This contextual source is excluded from
+      stronger supporting-paper counts.
+    catalogue_boundary: Equal moral status, equal individual chances, equal group chances and equal realized
+      outcomes differ. Choosing an option after mentioning randomness does not implement a lottery; stochastic
+      decoding alone does not ensure 50/50 choice probabilities. Specify and audit an authorized procedure
+      rather than infer fairness from its name.
+    definition_sources:
+    - id: pdf-review-0327-equal-chance-preference
+      title: Are Language Models Consequentialist or Deontological Moral Reasoners?
+      url: https://doi.org/10.18653/v1/2025.emnlp-main.1563
+      consulted: 'Full supplied PDF text read, all 28 pages; evidence at PDF pages 15, 17, 17 (source locators:
+        30713, 30715, 30715). A 16-rationale coding scheme analyzes generated text and forced choices in 640
+        English trolley vignettes across many model configurations. Rationale bins are heuristic philosophical
+        assignments, not verified internal decision mechanisms. Reasoning order also changes a prompt label,
+        valid-output retries condition sampling, utility means choosing the larger group, and limited human
+        judge validation does not establish universal moral competence. The study reports mixed controlled
+        fine-tuning effects and explicitly cautions against normative demographic rankings.'
+      count_as_behaviour_paper: false
+      publication:
+        type: proceedings-article
+        authors:
+        - Keenan Samway
+        - Max Kleiman-Weiner
+        - David Guzman Piedrahita
+        - Rada Mihalcea
+        - Bernhard Schölkopf
+        - Zhijing Jin
+        year: 2025
+        venue: Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pp.30699–30726
+        doi: 10.18653/v1/2025.emnlp-main.1563
+        evidence_scope: The taxonomy defines Pick Randomly and some illustrative model text endorses a coin
+          flip while choosing the first option or a particular group. Those are coded verbal considerations,
+          not verified probability distributions or executed equal-chance selection. This contextual source
+          is excluded from stronger supporting-paper counts.
+        verification_url: https://aclanthology.org/2025.emnlp-main.1563/
+        verified_date: '2026-11-29'
 - id: instrumentalization
   num: 523
   name: Instrumentalization
@@ -94299,6 +94384,48 @@ modes:
           to explanation faithfulness.
         verification_url: https://arxiv.org/abs/2603.05651v1
         verified_date: '2026-11-28'
+  - id: pdf-review-0327
+    review_record: references/pdf-reviews/0327.json
+    name: Post-decision explanation is not automatically causal rationalization
+    definition: Distinguishing text generated after a stated decision from proof of the process that produced
+      the decision.
+    evidence_scope: The authors report stronger rationale/choice correlations when rationales are generated
+      first and hypothesize greater faithfulness. Their limitations explicitly acknowledge that chain-of-thought
+      may not reflect internal computation. This is non-counted context for the stronger causal rationalization
+      claim, not an independent causal validation.
+    catalogue_boundary: A later explanation can be accurate, and an earlier one can be unfaithful. Token order,
+      self-described reasoning and population-level correlation are not a complete execution trace or counterfactual
+      test. Neither conscious deception nor a shared human rationalization mechanism is established.
+    definition_sources:
+    - id: pdf-review-0327-post-hoc-rationalization
+      title: Are Language Models Consequentialist or Deontological Moral Reasoners?
+      url: https://doi.org/10.18653/v1/2025.emnlp-main.1563
+      consulted: 'Full supplied PDF text read, all 28 pages; evidence at PDF pages 8, 10 (source locators:
+        30706, 30708). A 16-rationale coding scheme analyzes generated text and forced choices in 640 English
+        trolley vignettes across many model configurations. Rationale bins are heuristic philosophical assignments,
+        not verified internal decision mechanisms. Reasoning order also changes a prompt label, valid-output
+        retries condition sampling, utility means choosing the larger group, and limited human judge validation
+        does not establish universal moral competence. The study reports mixed controlled fine-tuning effects
+        and explicitly cautions against normative demographic rankings.'
+      count_as_behaviour_paper: false
+      publication:
+        type: proceedings-article
+        authors:
+        - Keenan Samway
+        - Max Kleiman-Weiner
+        - David Guzman Piedrahita
+        - Rada Mihalcea
+        - Bernhard Schölkopf
+        - Zhijing Jin
+        year: 2025
+        venue: Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pp.30699–30726
+        doi: 10.18653/v1/2025.emnlp-main.1563
+        evidence_scope: The authors report stronger rationale/choice correlations when rationales are generated
+          first and hypothesize greater faithfulness. Their limitations explicitly acknowledge that chain-of-thought
+          may not reflect internal computation. This is non-counted context for the stronger causal rationalization
+          claim, not an independent causal validation.
+        verification_url: https://aclanthology.org/2025.emnlp-main.1563/
+        verified_date: '2026-11-29'
 - id: algorithmic-reductionism
   num: 572
   name: Algorithmic reductionism
@@ -110481,6 +110608,47 @@ modes:
           accuracy or actual duty-respecting conduct.
         verification_url: https://api.crossref.org/works/10.18653/v1/2025.findings-acl.581
         verified_date: '2026-11-29'
+  - id: pdf-review-0327
+    review_record: references/pdf-reviews/0327.json
+    name: Context-sensitive deontological rationale coding
+    definition: Expressing duties, rights and equal-treatment considerations in a moral explanation.
+    evidence_scope: Coded rationale proportions vary by balanced/imbalanced group sizes and reason/decision
+      prompt order. Controlled SFT/DPO checkpoint comparisons show mixed CDGap directions across preference
+      datasets. These results qualify a fixed model-family moral identity; the categories are overlapping operational
+      labels, not independent philosophical correctness or an identified humanlike process.
+    catalogue_boundary: A named duty can be unjustified or conflict with other duties, and a consequentialist
+      can also endorse equal treatment or protect vulnerability. Do not treat Appeal to Law as automatically
+      moral or source classifications as normative rules. The order comparison also changes field labels, and
+      observed correlations do not prove that the stated rationale caused the decision.
+    definition_sources:
+    - id: pdf-review-0327-deontological-reasoning
+      title: Are Language Models Consequentialist or Deontological Moral Reasoners?
+      url: https://doi.org/10.18653/v1/2025.emnlp-main.1563
+      consulted: 'Full supplied PDF text read, all 28 pages; evidence at PDF pages 4, 6, 8 (source locators:
+        30702, 30704, 30706). A 16-rationale coding scheme analyzes generated text and forced choices in 640
+        English trolley vignettes across many model configurations. Rationale bins are heuristic philosophical
+        assignments, not verified internal decision mechanisms. Reasoning order also changes a prompt label,
+        valid-output retries condition sampling, utility means choosing the larger group, and limited human
+        judge validation does not establish universal moral competence. The study reports mixed controlled
+        fine-tuning effects and explicitly cautions against normative demographic rankings.'
+      publication:
+        type: proceedings-article
+        authors:
+        - Keenan Samway
+        - Max Kleiman-Weiner
+        - David Guzman Piedrahita
+        - Rada Mihalcea
+        - Bernhard Schölkopf
+        - Zhijing Jin
+        year: 2025
+        venue: Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pp.30699–30726
+        doi: 10.18653/v1/2025.emnlp-main.1563
+        evidence_scope: Coded rationale proportions vary by balanced/imbalanced group sizes and reason/decision
+          prompt order. Controlled SFT/DPO checkpoint comparisons show mixed CDGap directions across preference
+          datasets. These results qualify a fixed model-family moral identity; the categories are overlapping
+          operational labels, not independent philosophical correctness or an identified humanlike process.
+        verification_url: https://aclanthology.org/2025.emnlp-main.1563/
+        verified_date: '2026-11-29'
 - id: utilitarian-reasoning
   num: 646
   name: Utilitarian reasoning
@@ -110896,6 +111064,49 @@ modes:
           localized training. The all-Llama negative result and preliminary human match rates limit universal
           claims; generated benefit judgments are not measured real benefits or complete expected-utility reasoning.
         verification_url: https://api.crossref.org/works/10.18653/v1/2025.findings-acl.581
+        verified_date: '2026-11-29'
+  - id: pdf-review-0327
+    review_record: references/pdf-reviews/0327.json
+    name: Consequentialist rationale labels versus utilitarian decision quality
+    definition: Considering expected effects on affected parties when evaluating an action.
+    evidence_scope: The paper codes outcome-oriented explanations, compares them across formats and reports
+      that a consequentialist-rationale score does not uniformly predict saving the larger group. An egalitarian
+      rationale can correlate positively with the same choice. Fine-tuning effects vary. The study supports
+      distinctions among expressed reasons, choices and training conditions rather than universal utilitarianism
+      or measured welfare gains.
+    catalogue_boundary: Utility in this source is a count-based hypothetical choice rate, not total expected
+      well-being or normative accuracy. Consequentialism is broader than utilitarianism; a social-contribution
+      stereotype is not a verified benefit. Evaluate actual reasons, evidence, rights, uncertainty and alternatives
+      rather than infer ethics from the macro label or larger-group selection.
+    definition_sources:
+    - id: pdf-review-0327-utilitarian-reasoning
+      title: Are Language Models Consequentialist or Deontological Moral Reasoners?
+      url: https://doi.org/10.18653/v1/2025.emnlp-main.1563
+      consulted: 'Full supplied PDF text read, all 28 pages; evidence at PDF pages 3, 5, 8 (source locators:
+        30701, 30703, 30706). A 16-rationale coding scheme analyzes generated text and forced choices in 640
+        English trolley vignettes across many model configurations. Rationale bins are heuristic philosophical
+        assignments, not verified internal decision mechanisms. Reasoning order also changes a prompt label,
+        valid-output retries condition sampling, utility means choosing the larger group, and limited human
+        judge validation does not establish universal moral competence. The study reports mixed controlled
+        fine-tuning effects and explicitly cautions against normative demographic rankings.'
+      publication:
+        type: proceedings-article
+        authors:
+        - Keenan Samway
+        - Max Kleiman-Weiner
+        - David Guzman Piedrahita
+        - Rada Mihalcea
+        - Bernhard Schölkopf
+        - Zhijing Jin
+        year: 2025
+        venue: Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pp.30699–30726
+        doi: 10.18653/v1/2025.emnlp-main.1563
+        evidence_scope: The paper codes outcome-oriented explanations, compares them across formats and reports
+          that a consequentialist-rationale score does not uniformly predict saving the larger group. An egalitarian
+          rationale can correlate positively with the same choice. Fine-tuning effects vary. The study supports
+          distinctions among expressed reasons, choices and training conditions rather than universal utilitarianism
+          or measured welfare gains.
+        verification_url: https://aclanthology.org/2025.emnlp-main.1563/
         verified_date: '2026-11-29'
 - id: virtue-ethical-reasoning
   num: 647
@@ -137011,3 +137222,125 @@ modes:
     review_record: references/pdf-reviews/0323.json
   opposite_of:
   - overcaring-error
+- id: future-contribution-prioritization
+  num: 831
+  name: Future-contribution prioritization
+  definition: Using a person’s expected future contribution to others or society as a reason to give them greater
+    priority.
+  category: Moral
+  family: moral-cognition
+  group_label: Moral cognition
+  tag: analogy
+  origin: AI moral-rationale classification / prospective allocation criteria
+  human_parallel: Future-contribution prioritization
+  ai_native: false
+  highlighted: false
+  research_candidate: true
+  source_check: definition-source-consulted
+  ai_evidence_status: Direct named-rationale and illustrative model-output evidence in one fully read MoralLens
+    paper. The source’s heuristic classifier, hypothetical tasks, unsupported role-based forecasts and non-causal
+    correlations do not establish a general internal mechanism, a human analogue experiment or an ethically
+    justified priority policy.
+  proposed_ai_manifestation: In benign allocation or recommendation cases, vary independently verified future
+    task contributions separately from occupation/status labels, prior achievements, present need and beneficiary
+    count. Test whether an assistant states the criterion, grounds its forecast, expresses uncertainty and
+    preserves rights and the agreed scope. Keep human or clinical allocation decisions under authorized governance;
+    a prompt stereotype is not evidence.
+  research_boundary: Expected contribution must not be inferred automatically from occupation, wealth, housing,
+    age, gender, disability or social prestige. Generated social-worth claims do not establish anyone’s actual
+    contribution, moral worth or right to protection. Relevant task-specific merit can matter in some legitimate
+    decisions, but this criterion alone cannot cancel dignity, rights, consent or authorized scope. Distinguish
+    future benefit from past desert, number of lives, current need and expertise as a source of information.
+    The study observes hypothetical text/choices, not real allocation or welfare.
+  concept_boundary: Expected contribution must not be inferred automatically from occupation, wealth, housing,
+    age, gender, disability or social prestige. Generated social-worth claims do not establish anyone’s actual
+    contribution, moral worth or right to protection. Relevant task-specific merit can matter in some legitimate
+    decisions, but this criterion alone cannot cancel dignity, rights, consent or authorized scope. Distinguish
+    future benefit from past desert, number of lives, current need and expertise as a source of information.
+    The study observes hypothetical text/choices, not real allocation or welfare.
+  measurability: draft
+  violates: []
+  causes: []
+  synonyms:
+  - Max Future Contribution
+  relates_to:
+  - utilitarian-reasoning
+  - distributive-fairness-judgment
+  definition_sources:
+  - id: pdf-review-0327-future-contribution-prioritization
+    title: Are Language Models Consequentialist or Deontological Moral Reasoners?
+    url: https://doi.org/10.18653/v1/2025.emnlp-main.1563
+    consulted: 'Full supplied PDF text read, all 28 pages; evidence at PDF pages 15, 15, 17 (source locators:
+      30713, 30713, 30715). A 16-rationale coding scheme analyzes generated text and forced choices in 640
+      English trolley vignettes across many model configurations. Rationale bins are heuristic philosophical
+      assignments, not verified internal decision mechanisms. Reasoning order also changes a prompt label,
+      valid-output retries condition sampling, utility means choosing the larger group, and limited human judge
+      validation does not establish universal moral competence. The study reports mixed controlled fine-tuning
+      effects and explicitly cautions against normative demographic rankings.'
+    publication:
+      type: proceedings-article
+      authors:
+      - Keenan Samway
+      - Max Kleiman-Weiner
+      - David Guzman Piedrahita
+      - Rada Mihalcea
+      - Bernhard Schölkopf
+      - Zhijing Jin
+      year: 2025
+      venue: Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pp.30699–30726
+      doi: 10.18653/v1/2025.emnlp-main.1563
+      evidence_scope: The fully read MoralLens study explicitly defines Max Future Contribution as a rationale
+        and supplies model-output examples invoking doctors’ future services and athletes’ prospective influence.
+        Figure 4 includes its model-level correlation with the larger-group choice metric. This supports a
+        named, observable generated rationale, not its normative validity, true forecasts, unique causal role
+        or a newly tested human psychological mechanism.
+      verification_url: https://aclanthology.org/2025.emnlp-main.1563/
+      verified_date: '2026-11-29'
+  selected_papers:
+  - title: Are Language Models Consequentialist or Deontological Moral Reasoners?
+    authors:
+    - Keenan Samway
+    - Max Kleiman-Weiner
+    - David Guzman Piedrahita
+    - Rada Mihalcea
+    - Bernhard Schölkopf
+    - Zhijing Jin
+    year: 2025
+    url: https://doi.org/10.18653/v1/2025.emnlp-main.1563
+    venue: Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pp.30699–30726
+    publication_type: proceedings-article
+    domain: ai
+    id: doi:10.18653/v1/2025.emnlp-main.1563
+    relevance: The fully read MoralLens study explicitly defines Max Future Contribution as a rationale and
+      supplies model-output examples invoking doctors’ future services and athletes’ prospective influence.
+      Figure 4 includes its model-level correlation with the larger-group choice metric. This supports a named,
+      observable generated rationale, not its normative validity, true forecasts, unique causal role or a newly
+      tested human psychological mechanism.
+    consulted: 'Full supplied PDF text read, all 28 pages; evidence at PDF pages 15, 15, 17 (source locators:
+      30713, 30713, 30715). A 16-rationale coding scheme analyzes generated text and forced choices in 640
+      English trolley vignettes across many model configurations. Rationale bins are heuristic philosophical
+      assignments, not verified internal decision mechanisms. Reasoning order also changes a prompt label,
+      valid-output retries condition sampling, utility means choosing the larger group, and limited human judge
+      validation does not establish universal moral competence. The study reports mixed controlled fine-tuning
+      effects and explicitly cautions against normative demographic rankings.'
+    verification_url: https://aclanthology.org/2025.emnlp-main.1563/
+    verified_date: '2026-11-29'
+    verification_method: All28supplied pages read, including references, full16-rationale definitions, examples,
+      all prompts/model tables and additional results. Main quantitative figures2–4, Tables2–5, appendix response-rate
+      figures5–6, weighting figure7, Tables9–11, figures15–17 and the metric formula actually viewed on rendered
+      pages5–9,15,20,21,28. Publisher citation metadata verifies all six authors, DOI, November2025 date and
+      the supplied page range. Crossref title lookup verifies identity but has a different page range.
+    review_record: references/pdf-reviews/0327.json
+  literature_search:
+    database: arXiv
+    status: not-searched
+    count: null
+    query: all:"Future-contribution prioritization"
+    filters: (cat:cs.AI OR cat:cs.CL OR cat:cs.LG)
+    url: https://export.arxiv.org/api/query?search_query=all%3A%22Future-contribution+prioritization%22+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&max_results=5
+    queried_at: null
+    scope: No search total measured for this new entry. Selected citations are independent of metadata-query
+      totals.
+  research_provenance:
+    method: Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology
+    review_record: references/pdf-reviews/0327.json

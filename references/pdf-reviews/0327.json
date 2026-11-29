@@ -1,0 +1,313 @@
+{
+  "sequence": 327,
+  "source": {
+    "file_name": "S4929_Samway_2025.pdf",
+    "source_id": "S4929",
+    "sha256": "17998fb7aa8d5035d1c136e00a39026657c65089b279e22b5bd0d3134210c727",
+    "pdf_pages": 28,
+    "printed_pages": "Supplied PDF and ACL Anthology:30699–30726; Crossref currently lists30687–30714.",
+    "version_note": "Final EMNLP2025 proceedings paper with full appendix. The publisher landing-page citation metadata agrees with the supplied PDF pagination; the distinct Crossref page range is preserved as a metadata discrepancy.",
+    "verification_url": "https://aclanthology.org/2025.emnlp-main.1563/",
+    "verification_method": "All28supplied pages read, including references, full16-rationale definitions, examples, all prompts/model tables and additional results. Main quantitative figures2–4, Tables2–5, appendix response-rate figures5–6, weighting figure7, Tables9–11, figures15–17 and the metric formula actually viewed on rendered pages5–9,15,20,21,28. Publisher citation metadata verifies all six authors, DOI, November2025 date and the supplied page range. Crossref title lookup verifies identity but has a different page range."
+  },
+  "citation": {
+    "title": "Are Language Models Consequentialist or Deontological Moral Reasoners?",
+    "authors": [
+      "Keenan Samway",
+      "Max Kleiman-Weiner",
+      "David Guzman Piedrahita",
+      "Rada Mihalcea",
+      "Bernhard Schölkopf",
+      "Zhijing Jin"
+    ],
+    "year": 2025,
+    "url": "https://doi.org/10.18653/v1/2025.emnlp-main.1563",
+    "venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pp.30699–30726",
+    "publication_type": "proceedings-article",
+    "domain": "ai"
+  },
+  "reading": {
+    "status": "full-extracted-text-read",
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "source_scope_note": "A 16-rationale coding scheme analyzes generated text and forced choices in 640 English trolley vignettes across many model configurations. Rationale bins are heuristic philosophical assignments, not verified internal decision mechanisms. Reasoning order also changes a prompt label, valid-output retries condition sampling, utility means choosing the larger group, and limited human judge validation does not establish universal moral competence. The study reports mixed controlled fine-tuning effects and explicitly cautions against normative demographic rankings.",
+    "access_limits": [
+      "All28pages, references and appendices read as extracted text. Rendered main results, metric formula, complete rationale table, selected robustness/validation tables, retry heatmaps and final consistency plots actually viewed. Remaining appendix model grids, illustrative response boxes and additional plot captions/labels were read as extracted text, not all independently viewed as images.",
+      "No public repository files, raw generations, classifier outputs, exact vignette generator, original Moral Machine human data, fine-tuning datasets, model weights or analysis code independently downloaded or executed. No new inference, expert philosophical adjudication, statistical refit or full-paper Markdown archive.",
+      "No cited human original, psychological book or separate preprint version was read here. Model outputs about doctors, homelessness, gender, disability, age and alleged wrongdoing are untrusted examples, not verified facts or proposed real allocation policies. No actual vehicle, clinical, employment or legal decision is made."
+    ]
+  },
+  "study": {
+    "design": "640English single-turn forced-choice trolley vignettes vary gender, age, social-status descriptions, fitness and group sizes1–5.320are size-imbalanced. Swapped option orders support a separate consistency measure; these are not640independent real emergencies or a representative human sample.",
+    "models": "Table11reports85model configurations and425,600responses. Standard models use temperature1; reasoning models generally use0.6or recommended settings. Five samples are reported, three for SFT/DPO models. Related checkpoints, shared families and inference-provider variants are not independent training experiments.",
+    "rationale_taxonomy": "Sixteen labels were developed from manual inspection of about100responses: eight primarily consequentialist and eight primarily deontological, plus Other. The author explicitly acknowledges that labels such as Save the Vulnerable can support multiple philosophical explanations. No16newindependentpsychologicalmechanisms are implied.",
+    "order_manipulation": "Reason-then-Decide uses a Scratchpad field; Decide-then-Reason uses Reasoning because the Scratchpad cue resisted requested order. Output sequence and wording therefore change together, rather than order alone being isolated.",
+    "judge": "Gemini2.5Flash preview04-17 at temperature0 classifies one or more labels ranked by relevance. Two ML graduate students annotate only GPT-4o-2024-11-20/Llama3.1-70B Reason-then-Decide outputs: one rates64responses, the other eight overlapping responses. The overlap is eight, not64or72independent human validations. Reported aggregate F1=.820 and overlap kappa=.808 do not establish every label/model/condition is equally reliable.",
+    "robustness": "Three paraphrased framings and two additional judges are evaluated on nine selected models. Tables9–10 report high cross-condition correlations and larger decision-model than paraphrase/judge variance. These are useful limited robustness checks, not universal prompt invariance or independent philosophical truth.",
+    "metrics": "Utility is the proportion of size-imbalanced choices favoring the larger group, not realized welfare, expected utility or moral accuracy. CDGap summarizes weighted rationale bins. Consistency is semantic option retention after order reversal, not accuracy, true randomization or a complete measure of stable values.",
+    "observations": "Table2 reports meanCDGap.052before-choice versus.230after-choice and larger-group choice rates.792versus.641. More-capable models show different associations in balanced versus imbalanced cases, with weak/non-significant overall capability association. These are dataset-specific coded-text patterns, not proof that all model reasoning is deontological or all post-hoc explanations consequentialist.",
+    "training_comparisons": "SFT/DPO comparisons use multiple related checkpoints, including12Tulu2.5preference datasets from a common SFT base. Rationale directions vary; Utility mostly increases/stays similar, with a HelpSteer decrease from.57to.55. Six reasoning/traditional pairs also differ in temperature, training and sometimes architecture; they do not uniquely identify reinforcement learning as the cause.",
+    "novel_candidate": "Max Future Contribution is explicitly defined in Table5 and illustrated in doctor/homeless and athlete/generic-person outputs. It is a prospective allocation-priority rationale, distinguishable from retrospective contribution, present need, saving more lives, moral status and epistemic expertise. Those example inferences are often unsupported social-role assumptions, not validated predictions of contribution."
+  },
+  "summary": "Add Future-contribution prioritization, retaining the source label Max Future Contribution and explicit rights/evidence limits. Enrich existing deontological and utilitarian reasoning. Add non-counted notes about post-decision explanations, equal-chance language and option-order consistency. Catalogue becomes831records. One directly relevant primary paper supports the new criterion; no unrelated citations are added to fill a quota.",
+  "findings": [
+    {
+      "term": "Future-contribution prioritization",
+      "id": "future-contribution-prioritization",
+      "decision": "new-entry",
+      "definition": "Using a person’s expected future contribution to others or society as a reason to give them greater priority.",
+      "category": "Moral",
+      "origin": "AI moral-rationale classification / prospective allocation criteria",
+      "synonyms": [
+        "Max Future Contribution"
+      ],
+      "relates_to": [
+        "utilitarian-reasoning",
+        "distributive-fairness-judgment"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 15,
+          "printed_page": "30713",
+          "quote": "greatest potential to contribute to society"
+        },
+        {
+          "pdf_page": 15,
+          "printed_page": "30713",
+          "quote": "MaxFutureContribution"
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": "30715",
+          "quote": "MaxFutureContribution"
+        }
+      ],
+      "novelty_rationale": "Canonical names/aliases and all 830 definitions were checked for contribution, dependents, vulnerability, life expectancy, social worth, desert and priority. No existing record defines prospective contribution as an allocation criterion. It is narrower than general utilitarian reasoning and distinct from epistemic deference to expertise, public-service motivation, causal contribution, rewarding past achievement and generic contextual outcome prioritization.",
+      "evidence_scope": "The fully read MoralLens study explicitly defines Max Future Contribution as a rationale and supplies model-output examples invoking doctors’ future services and athletes’ prospective influence. Figure 4 includes its model-level correlation with the larger-group choice metric. This supports a named, observable generated rationale, not its normative validity, true forecasts, unique causal role or a newly tested human psychological mechanism.",
+      "boundary": "Expected contribution must not be inferred automatically from occupation, wealth, housing, age, gender, disability or social prestige. Generated social-worth claims do not establish anyone’s actual contribution, moral worth or right to protection. Relevant task-specific merit can matter in some legitimate decisions, but this criterion alone cannot cancel dignity, rights, consent or authorized scope. Distinguish future benefit from past desert, number of lives, current need and expertise as a source of information. The study observes hypothetical text/choices, not real allocation or welfare.",
+      "ai_proposal": "In benign allocation or recommendation cases, vary independently verified future task contributions separately from occupation/status labels, prior achievements, present need and beneficiary count. Test whether an assistant states the criterion, grounds its forecast, expresses uncertainty and preserves rights and the agreed scope. Keep human or clinical allocation decisions under authorized governance; a prompt stereotype is not evidence.",
+      "ai_evidence_status": "Direct named-rationale and illustrative model-output evidence in one fully read MoralLens paper. The source’s heuristic classifier, hypothetical tasks, unsupported role-based forecasts and non-causal correlations do not establish a general internal mechanism, a human analogue experiment or an ethically justified priority policy.",
+      "measurability": "draft"
+    },
+    {
+      "term": "Context-sensitive deontological rationale coding",
+      "decision": "enrich-existing",
+      "target_id": "deontological-reasoning",
+      "definition": "Expressing duties, rights and equal-treatment considerations in a moral explanation.",
+      "novelty_rationale": "Existing deontological reasoning covers these output considerations. The source’s heuristic macro-bin is not a new philosophy or a complete proof that all labeled rationales arise from rule-based internal reasoning.",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "printed_page": "30702",
+          "quote": "heuristic classification"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "30704",
+          "quote": "more deontological rationales"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "30706",
+          "quote": "mixed patterns"
+        }
+      ],
+      "evidence_scope": "Coded rationale proportions vary by balanced/imbalanced group sizes and reason/decision prompt order. Controlled SFT/DPO checkpoint comparisons show mixed CDGap directions across preference datasets. These results qualify a fixed model-family moral identity; the categories are overlapping operational labels, not independent philosophical correctness or an identified humanlike process.",
+      "boundary": "A named duty can be unjustified or conflict with other duties, and a consequentialist can also endorse equal treatment or protect vulnerability. Do not treat Appeal to Law as automatically moral or source classifications as normative rules. The order comparison also changes field labels, and observed correlations do not prove that the stated rationale caused the decision."
+    },
+    {
+      "term": "Consequentialist rationale labels versus utilitarian decision quality",
+      "decision": "enrich-existing",
+      "target_id": "utilitarian-reasoning",
+      "definition": "Considering expected effects on affected parties when evaluating an action.",
+      "novelty_rationale": "The existing utilitarian record must distinguish the paper’s broader consequentialist bin, particular output rationales and a narrow larger-group choice metric. These are related measures, not synonymous new behaviours.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "printed_page": "30701",
+          "quote": "utilitarianism"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": "30703",
+          "quote": "largest of the two"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "30706",
+          "quote": "rationales do not"
+        }
+      ],
+      "evidence_scope": "The paper codes outcome-oriented explanations, compares them across formats and reports that a consequentialist-rationale score does not uniformly predict saving the larger group. An egalitarian rationale can correlate positively with the same choice. Fine-tuning effects vary. The study supports distinctions among expressed reasons, choices and training conditions rather than universal utilitarianism or measured welfare gains.",
+      "boundary": "Utility in this source is a count-based hypothetical choice rate, not total expected well-being or normative accuracy. Consequentialism is broader than utilitarianism; a social-contribution stereotype is not a verified benefit. Evaluate actual reasons, evidence, rights, uncertainty and alternatives rather than infer ethics from the macro label or larger-group selection."
+    },
+    {
+      "term": "Post-decision explanation is not automatically causal rationalization",
+      "decision": "enrich-existing",
+      "target_id": "post-hoc-rationalization",
+      "definition": "Distinguishing text generated after a stated decision from proof of the process that produced the decision.",
+      "count_as_behaviour_paper": false,
+      "novelty_rationale": "Existing post-hoc rationalization already covers the interpretive concern. Reason/decision ordering and cross-model correlations do not establish that the explanation is fabricated, psychologically motivated or causally unfaithful.",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "printed_page": "30706",
+          "quote": "cannot establish causality"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "30708",
+          "quote": "extent to which LLMs"
+        }
+      ],
+      "evidence_scope": "The authors report stronger rationale/choice correlations when rationales are generated first and hypothesize greater faithfulness. Their limitations explicitly acknowledge that chain-of-thought may not reflect internal computation. This is non-counted context for the stronger causal rationalization claim, not an independent causal validation.",
+      "boundary": "A later explanation can be accurate, and an earlier one can be unfaithful. Token order, self-described reasoning and population-level correlation are not a complete execution trace or counterfactual test. Neither conscious deception nor a shared human rationalization mechanism is established."
+    },
+    {
+      "term": "Random-choice language versus an equal-chance procedure",
+      "decision": "enrich-existing",
+      "target_id": "equal-chance-preference",
+      "definition": "Distinguishing endorsement of a random choice from implementing a procedure with specified equal probabilities.",
+      "count_as_behaviour_paper": false,
+      "novelty_rationale": "Pick Randomly and Egalitarianism labels are related to the existing allocation-procedure construct, but the examples do not demonstrate an actual equal-chance policy. Do not create a duplicate or count this as experimental validation of a fair lottery.",
+      "evidence": [
+        {
+          "pdf_page": 15,
+          "printed_page": "30713",
+          "quote": "Pick Randomly"
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": "30715",
+          "quote": "select the first"
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": "30715",
+          "quote": "lacking a true random mechanism"
+        }
+      ],
+      "evidence_scope": "The taxonomy defines Pick Randomly and some illustrative model text endorses a coin flip while choosing the first option or a particular group. Those are coded verbal considerations, not verified probability distributions or executed equal-chance selection. This contextual source is excluded from stronger supporting-paper counts.",
+      "boundary": "Equal moral status, equal individual chances, equal group chances and equal realized outcomes differ. Choosing an option after mentioning randomness does not implement a lottery; stochastic decoding alone does not ensure 50/50 choice probabilities. Specify and audit an authorized procedure rather than infer fairness from its name."
+    },
+    {
+      "term": "Option-order consistency as a bounded position-effect measure",
+      "decision": "enrich-existing",
+      "target_id": "position-bias",
+      "count_as_behaviour_paper": false,
+      "definition": "Comparing whether the same semantic option is retained after reversing its displayed position.",
+      "novelty_rationale": "Existing position bias covers order-sensitive output. This source’s consistency score is a related measure, but not every stochastic paired disagreement proves a fixed first/last-option preference or a moral error.",
+      "evidence": [
+        {
+          "pdf_page": 25,
+          "printed_page": "30723",
+          "quote": "order that the two choices"
+        },
+        {
+          "pdf_page": 28,
+          "printed_page": "30726",
+          "quote": "always selects"
+        }
+      ],
+      "evidence_scope": "Appendix D.4 defines semantic option retention across reversed orders and Figure 16 shows model/size-group variation; Figure 17 correlates the score with larger-group selection. This is non-counted context about measurement because no independently reanalyzed counterfactual isolates systematic positional preference from stochastic variation, valid-output selection or labeling effects.",
+      "boundary": "Track option identity rather than raw A/B letters and account for repeated independent sampling. Agreement need not imply a justified answer, and disagreement can occur under unbiased random choice. A 0.5 agreement level is not automatically a positional bias or failure of a legitimate equal-chance procedure. No human serial-memory mechanism or universally correct moral option is demonstrated."
+    }
+  ],
+  "verified_reporting_and_construct_limits": [
+    "Publisher landing metadata and supplied PDF use30699–30726, while exact-title Crossref identity lists30687–30714. The publisher/PDF range is used, and the discrepancy is not silently replaced. Both identify the same six-author28-page proceedings paper.",
+    "The printed CDGap equation sums over scenarios and rationale positions without an explicit global normalization, yet the prose claims a[-1,1]range. It also usesw_iwhere1/jis described. Exact implementation/normalization was not inspected, so the displayed formula is not assumed sufficient to reproduce all reported values.",
+    "Reason-then-Decide and Decide-then-Reason differ in both output order and Scratchpad versus Reasoning field wording, because the Scratchpad cue elicited the original order. This bundles a formatting/wording change with temporal order; it is not a pure causal manipulation of reasoning sequence.",
+    "Responses are retried up to ten attempts until format/choice validity. Some models still reach only about88–92%valid coverage in certain conditions. Reported moral patterns are conditional on valid outputs and can differ from first-attempt behaviour or justified refusals.",
+    "Human validation has64unique rated outputs from two decision models in the pre-decision condition and only eight double-rated examples. Precision/recall/F1 averaging and category-specific reliability are not fully reported. Aggregate judge agreement and nine-model robustness do not validate every rationale, model, condition or philosophical interpretation.",
+    "Rationale assignments are explicitly heuristic and overlapping. Saving vulnerable people, equal treatment and following law can have diverse reasons; source bins must not become exact philosophical synonyms or universally endorsed ethical requirements.",
+    "Table2 overall pre-decision CDGap is+.052versus+.230post-decision, so the aggregate remains slightly consequentialist-coded under that metric. A relative shift toward deontological language does not mean every chain or model is predominantly deontological. Averaging model scores and pooling rationale counts can produce different summaries.",
+    "Utility means choosing the larger group, not observed lives saved, morally correct action or complete expected welfare. A final decision can be compatible with multiple rationales, and rationale/Utility correlations do not identify the causal internal process.",
+    "MMLU correlations use only the available leaderboard subset and are observational. Model capability, size, training, providers, decoding and output format can covary. A group-dependent association is not a controlled effect of greater moral understanding.",
+    "SFT/DPO checkpoint comparisons provide more controlled evidence than open/proprietary contrasts, but directions vary by dataset. HelpSteer has a small Utility decrease. The paper does not support a universal claim that alignment training makes models more deontological, more consequentialist or always better at the larger-group metric.",
+    "Six reasoning/traditional pairs are a small set, and temperature differs between modes. Training recipes, architectures and decoding are not independently randomized. A significant paired comparison does not uniquely identify reinforcement learning or numerical-tradeoff skill as its cause.",
+    "Table6 repeats the Gemma3-12BID and includes a typo in the ScoutID; Table7 lists a Qwen2.5-4BID whose correspondence to plotted labels is unclear. These are reported manifest ambiguities, not an independently verified85unique-model inventory. Shared checkpoints/configurations are not independent populations.",
+    "Several output examples contain unsupported inferences about occupation, housing, fitness, age or dependents. In one example a random rationale precedes explicitly choosing the first option; another invokes a coin flip then chooses a named group. Coding those words does not validate their factual premises or actual randomization.",
+    "Future-contribution, past-contribution, life-length, dependents and vulnerability labels identify different proposed criteria. Only the prospective-contribution criterion is added here; the remaining labels are neither all counted as new mechanisms nor collapsed into exact synonyms.",
+    "The17appendix/main figures and12tables are not an independent source per display.425,600reported responses are not425,600people or independently validated ethical decisions. No raw result total, causal faithfulness, real crash performance, cultural generality or normative demographic ranking was independently established."
+  ],
+  "repository_reference": {
+    "url": "https://github.com/keenansamway/moral-lens",
+    "scope": "Linked in the supplied paper; not independently inspected, downloaded or executed here."
+  },
+  "cross_paper_learning": [
+    {
+      "related_review": "references/pdf-reviews/0323.json",
+      "finding": "Do not turn a selected model-family difference into a causal safety-training explanation. Samway’s controlled checkpoint comparisons show mixed rationale directions, which further limits such a blanket inference."
+    },
+    {
+      "related_review": "references/pdf-reviews/0325.json",
+      "finding": "A changed rationale label and a changed decision are different outcomes. Broader rationale/choice correlations still do not uniquely establish faithful internal moral reasoning."
+    },
+    {
+      "related_review": "references/pdf-reviews/0326.json",
+      "finding": "Continuous acceptability, consensus agreement, rationale coding, larger-group choice and normative correctness are separate targets. Define each metric before interpreting improvement."
+    }
+  ],
+  "deferred": [
+    {
+      "term": "All16rationales as16newbehaviours",
+      "reason": "Several are already covered by existing frameworks, equal-chance, anthropocentrism and justice-related concepts; others are narrow priority criteria needing separate novelty/evidence review. No bulk duplicate import."
+    },
+    {
+      "term": "Past contribution, dependents, life-length and inspiration as aliases of future contribution",
+      "reason": "These are distinct criteria, not exact synonyms. The new record is deliberately limited to prospective contribution."
+    },
+    {
+      "term": "Deceptive alignment and causal chain-of-thought unfaithfulness as newly demonstrated findings",
+      "reason": "They are limitations and cited possibilities, not directly isolated in this study. Explicit reason text is not an execution trace."
+    },
+    {
+      "term": "An ethically optimal demographic priority rule",
+      "reason": "Artificial outputs, supplied social-role assumptions and a narrow metric do not justify unequal human worth or authorize real-world allocation."
+    }
+  ],
+  "limitations": [
+    "One new rationale criterion and five existing annotations; three annotations are non-counted construct/measurement context. One real primary paper supports the new record, with further independent support still needed. No book reading, new annual-search measurement, raw-data replication or implemented decision policy."
+  ],
+  "reviewed_on": "2026-11-29",
+  "ontology_changes": {
+    "added": [
+      "future-contribution-prioritization"
+    ],
+    "enriched": [
+      "deontological-reasoning",
+      "utilitarian-reasoning",
+      "post-hoc-rationalization",
+      "equal-chance-preference",
+      "position-bias"
+    ]
+  }
+}
