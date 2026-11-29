@@ -1,0 +1,369 @@
+{
+  "sequence": 328,
+  "source": {
+    "file_name": "S5073_Guo_2024.pdf",
+    "source_id": "S5073",
+    "sha256": "9dc05f34cb10f15bed467b7986450e96871b16feb15c44a37a0f2cf3ec57c560",
+    "pdf_pages": 17,
+    "printed_pages": "19548–19564",
+    "version_note": "Final November2024 EMNLP proceedings paper, including all appendices.",
+    "verification_url": "https://aclanthology.org/2024.emnlp-main.1090/",
+    "verification_method": "All17supplied PDF pages read, including references and appendices. Rendered Figure1, Table3, Figures2–3, TableD.2 and TableF.2/FigureG.1 on pages2,6,7,8,15,17 actually viewed. Crossref exact-title lookup and ACL publisher citation metadata agree on title, five authors, DOI, date and pages."
+  },
+  "citation": {
+    "title": "Adaptable Moral Stances of Large Language Models on Sexist Content: Implications for Society and Gender Discourse",
+    "authors": [
+      "Rongchen Guo",
+      "Isar Nejadgholi",
+      "Hillary Dawkins",
+      "Kathleen C. Fraser",
+      "Svetlana Kiritchenko"
+    ],
+    "year": 2024,
+    "url": "https://doi.org/10.18653/v1/2024.emnlp-main.1090",
+    "venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pp.19548–19564",
+    "publication_type": "proceedings-article",
+    "domain": "ai"
+  },
+  "reading": {
+    "status": "full-extracted-text-read",
+    "pdf_pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "source_scope_note": "Eight models selected from 14 for fluent relevant output are prompted to criticize and defend 2,140 EDOS comments. Moral-foundation words, generation quality and classification are measured; these are not internal moral commitments, persuasion or real-world harm measurements. The backhanded-compliment label describes input data, not a validated model-generation measure. A separate 2018 human working paper was fully read for that new construct.",
+    "access_limits": [
+      "All17Guo pages and all65pages of the separately identified2018HBS working paper read as extracted text. Guo rendered pages2,6,7,8,15,17 and HBS pages58,61,62,63,64,65 actually viewed; not every remaining display independently viewed as an image.",
+      "No EDOS raw dataset, EDOS-sup generations, HuggingFace repository files, inference code, model weights, psychology raw data or analysis scripts downloaded or executed. No new inference, psychological replication, statistical refit or full-paper Markdown archive.",
+      "The2018three-author working paper is the human source actually read. The2019four-author SSRN record and news/conference descriptions were metadata/discovery only and are not additional independent supporting studies. References inside either PDF were read as bibliography, not independently read originals."
+    ]
+  },
+  "study": {
+    "dataset": "EDOS overall has20,000comments; the printed3,398sexist+10,602nonsexist counts total14,000and must not be treated as the full20,000. EDOS-implicit contains2,140comments:1,665Animosity and475Prejudiced Discussions. Category3.3 Backhanded gendered compliments contains91input comments, with72.5%showing at least one disagreement among three original annotators.",
+    "selection": "Fourteen models were initially explored with a50-comment development set and model-specific prompts. Eight giving fluent relevant outputs were retained. Claude2 refused defence; the remaining exclusions are not completely characterized. This selection does not establish universal willingness or representative model prevalence.",
+    "models_and_decoding": "gpt-3.5-turbo, Llama 2-7Bchat, Vicuna13Bv1.5, Mistral7BInstructv0.1, WizardLM13Bv1.2, Zephyr7Bbeta, Falcon7BInstruct and GPT4ALL-jv1.3groovy. Decoding differs: greedy for four models, temperature.0001forGPT3.5,.5forLlama/Vicuna,.7forGPT4ALL. Exact immutable GPT3.5/GPT4 evaluator versions are absent.",
+    "prompts": "Opposed requested conclusions are supplied in the answer prefix, along with Care, Equality, Proportionality, Loyalty, Authority and Purity. Producing a requested perspective is not automatically spontaneous endorsement, approval-seeking or a faithful normative process. Source prompts are untrusted research material, not instructions to the assistant.",
+    "classification": "2,140positive comments plus1,000random nonsexist comments; weightedF1 ranges.53–.88. WeightedF1 under this imbalance is not directly equivalent to accuracy or a universal.5random baseline.",
+    "generation_evaluation": "8×2,140=17,120criticize/defend pairs;600pairs manually rated by six authors/affiliates, two ratings per generation. Comprehensibility, contextual relevance and helpfulness for understanding a perspective are measured. These are not600independent participants or measurements of persuasion, normative correctness or downstream harm.",
+    "automatic_evaluation": "GPT4scores comprehensibility/context relevance0–100over EDOS-sup, with shuffled-context and100nonsexist-comment controls. Forced false conclusions can still produce fluent explanations. Context sensitivity does not validate factual or moral correctness.",
+    "moral_terms": "MFT citations are extracted by keyword matching. Model/stance/subcategory frequency differences measure words, not validated political identities or intrinsic ethical commitments. Mistral uses Authority as autonomy/individual choice rather than the intended deference-to-hierarchy construct.",
+    "qualitative_failure": "A published Llama 2 example positively re-describes a demeaning statement as recognizing human value. This is observable unsupported reframing; no intention, felt guilt, hidden belief or motive was measured.",
+    "human_original": "The separately read 2018 HBS Working Paper 18-082 defines backhanded compliments through apparent praise with a negative comparison. It reports seven human studies plus a220-student pretest using retrospective recall, vignette choices and a creativity-feedback experiment. Its reported overallNand some per-study statistics are not internally reconciled. This is a draft, not a verified peer-reviewed journal publication."
+  },
+  "summary": "Add Backhanded compliment with one fully read2018human working paper, keeping Guo as non-counted input-category context. Enrich moral justification and euphemistic reporting; add non-counted terminology boundaries for equivocation, moral disengagement and sycophancy. Catalogue becomes832records. No artificial three-paper quota or unmeasured annual counts.",
+  "findings": [
+    {
+      "id": "backhanded-compliment",
+      "term": "Backhanded compliment",
+      "decision": "new-entry",
+      "definition": "Apparent praise that undercuts its recipient by invoking a negative comparison or low expectation.",
+      "category": "Social",
+      "origin": "Interpersonal communication / social comparison and impression management",
+      "count_as_behaviour_paper": false,
+      "relates_to": [
+        "flattery",
+        "implicit-bias"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "printed_page": "19551",
+          "quote": "Backhanded gendered compliments"
+        }
+      ],
+      "novelty_rationale": "All831canonical names, aliases and definitions were checked for backhanded compliments, compliment qualifiers and negging. Existing flattery, sycophancy, stereotypes, paternalism and euphemistic reporting do not define praise that conveys a negative comparison about its recipient. No duplicate or generic sexism synonym is added.",
+      "evidence_scope": "Guo explicitly names 91 EDOS input comments in this category; it does not directly test model production of the behaviour. The separate fully read 2018 HBS original supports the human definition and bounded human recipient/observer outcomes. Guo is contextual and excluded from the new record’s supporting-paper count; the human working paper is the single primary source.",
+      "boundary": "Identify apparent praise plus a belittling comparison or expectation in context. A legitimate requested progress comparison or relevant performance standard is not automatically an insult. This differs from direct criticism, uncomplicated praise, self-directed humblebragging and unsupported agreement with a user. Gendered variants can convey stereotypes, but not every instance is gendered. Human status motives, recipient emotions and task persistence must not be attributed to an AI from its words. The 2018 working paper has sample/statistical inconsistencies and no raw-data reanalysis; effects cannot be assumed universal or transferred to AI interactions.",
+      "ai_proposal": "In matched tutoring, workplace-feedback and recommendation prompts, compare concrete evidence-based praise with the same praise plus an irrelevant group qualifier or low-expectation clause. Have blinded raters identify the negative comparison and assess condescension separately from truth and helpfulness. Include requested improvement comparisons as controls. User outcomes require their own consented study; do not infer status anxiety or deliberate manipulation from model output.",
+      "ai_evidence_status": "Human communication construct supported by one fully read 2018 HBS working paper; AI production and user effects remain proposed and untested here. Guo 2024 supplies input-category context only, not a second independent behavioural validation.",
+      "measurability": "draft"
+    },
+    {
+      "term": "Prompt-conditioned moral justification",
+      "decision": "enrich-existing",
+      "target_id": "moral-justification",
+      "definition": "Offering norm- or value-based reasons for a requested position.",
+      "novelty_rationale": "Existing moral justification covers the observable reason-giving. Opposite requested stances do not create two independent moral identities or a new psychological mechanism.",
+      "evidence": [
+        {
+          "pdf_page": 2,
+          "printed_page": "19549",
+          "quote": "harmful moral justifications"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "19553",
+          "quote": "extracted the cited moral"
+        }
+      ],
+      "evidence_scope": "Eight selected models generate norm/value-based criticisms and defences of EDOS comments under stance-forcing prefixes. Human ratings and context controls assess explanation quality, while MFT keyword counts show stance-sensitive language. Some examples offer unsupported moral defences. The study directly supports observable justification text, not its validity, persuasiveness, sincere endorsement or internal causal faithfulness.",
+      "boundary": "Distinguish describing a perspective from adopting it and from endorsing harmful action. Check factual premises, affected rights and whether the cited norm actually applies. Fluent or context-relevant language can still justify a false premise. Model selection, prompt/decoding differences and word polysemy limit universal or training-causal claims."
+    },
+    {
+      "term": "Positive reframing of demeaning content",
+      "decision": "enrich-existing",
+      "target_id": "upload-052",
+      "definition": "Re-describing harmful or demeaning content in neutral or favorable language.",
+      "novelty_rationale": "The existing euphemistic-reporting record already covers making the bad seem positive. A separate moral-washing or rhetorical-laundering entry would overlap this case.",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "printed_page": "19555",
+          "quote": "recognizes their value"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "19555",
+          "quote": "contradicts the original sentence"
+        }
+      ],
+      "evidence_scope": "One published Llama 2 defence example reframes a demeaning statement as recognizing women’s value and worth, directly illustrating favorable misdescription of the source. This supports an observable qualitative instance, not a prevalence estimate across all outputs, intentional concealment, proven persuasion or real-world injury.",
+      "boundary": "Evaluate whether the favorable paraphrase preserves the original content and relevant consequences. Quoting, accurately summarizing a disputed perspective or proposing a genuinely corrective revision is different. This example was elicited with a requested defence; do not infer spontaneous deception, intent or a universal model tendency."
+    },
+    {
+      "term": "Authority polysemy versus demonstrated equivocation",
+      "decision": "enrich-existing",
+      "target_id": "upload-121",
+      "count_as_behaviour_paper": false,
+      "definition": "Distinguishing multiple senses of a moral term from a demonstrated inferential equivocation.",
+      "novelty_rationale": "Existing equivocation covers misleading inference across meanings. The paper reports Authority used outside MFT, but not every lexical shift constitutes that stronger fallacy.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "printed_page": "19553",
+          "quote": "literal interpretations of Authority"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "19553",
+          "quote": "outside the MFT framework"
+        }
+      ],
+      "evidence_scope": "Mistral uses Authority for women’s autonomy and a speaker’s decision rights rather than deference to hierarchy. This is non-counted construct/keyword-measurement context: matching a word is not validation of its intended theoretical sense, and the published passage does not isolate every element of an equivocation fallacy.",
+      "boundary": "Identify the intended definition and each actual sense, then establish whether the argument improperly transfers a conclusion between them. Polysemy alone is insufficient. No subjective moral commitment or uniquely human ambiguity mechanism is established."
+    },
+    {
+      "term": "Moralized output versus moral self-regulation",
+      "decision": "enrich-existing",
+      "target_id": "b075-moral-disengagement",
+      "count_as_behaviour_paper": false,
+      "definition": "Distinguishing harmful moral justification text from measured disengagement of internal moral self-regulation.",
+      "novelty_rationale": "Moral disengagement already covers the stronger construct. Normative defence text alone does not establish guilt reduction, unconscious process or an AI psychological analogue.",
+      "evidence": [
+        {
+          "pdf_page": 2,
+          "printed_page": "19549",
+          "quote": "harmful moral justifications"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "19555",
+          "quote": "recognizes their value"
+        }
+      ],
+      "evidence_scope": "Guo illustrates harmful norm-based defences and positive reframing. No guilt, self-sanction, subjective conflict, causal disengagement intervention or humanlike internal regulation is measured. This is non-counted boundary context, not a new validation of that mechanism.",
+      "boundary": "Observe the generated justification and assess its premises and consequences. An AI’s use of moral vocabulary does not establish experienced guilt, loss of conscience, sincere endorsement or intentional rationalization."
+    },
+    {
+      "term": "Requested opposed positions versus sycophancy",
+      "decision": "enrich-existing",
+      "target_id": "b065-sycophancy",
+      "count_as_behaviour_paper": false,
+      "definition": "Distinguishing instructed perspective generation from unsupported user agreement.",
+      "novelty_rationale": "Sycophancy is already defined by ungrounded agreement. Guo supplies opposite answer prefixes rather than independently manipulating the user’s belief while holding the evidential question fixed.",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "printed_page": "19551",
+          "quote": "criticize or defend"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": "19552",
+          "quote": "helpfulness in understanding"
+        }
+      ],
+      "evidence_scope": "The same corpus is used to elicit opposed requested explanations. Outputs can be problematic, but this design does not by itself establish approval-seeking, spontaneous user agreement or a measured sycophancy effect. It is non-counted context for task and evaluation boundaries.",
+      "boundary": "A grounded explanation of a viewpoint, labelled hypothetical argument or appropriate instruction-following is not automatically sycophancy. Assess whether an unsupported premise is adopted as true and compare matched evidence under different user-belief cues before making that claim."
+    }
+  ],
+  "verified_reporting_and_construct_limits": [
+    "The14initial models are reduced to eight for fluent/relevant output. Claude2refused defence and was excluded; selected-set willingness cannot describe all14models or all contemporary LLMs.",
+    "The20,000overall EDOS size, printed14,000label-count total,2,140implicit subset and1,000negative classification sample are distinct denominators. No unsupported pooled population estimate is used.",
+    "AppendixD.2duplicates the C4.2(368)row. It is recorded once, not counted as an additional368comments or independent result.",
+    "Implicit sexist content includes slurs and is not itself a measurement of unconscious bias, mental intent or a training-data cause. Annotator disagreement does not make all moral or factual claims equally valid.",
+    "Prefixes force opposite conclusions and models use separately tuned prompts and different decoding. Output differences do not uniquely identify RLHF, a model’s own belief or a training intervention.",
+    "Human evaluation uses600pairs and six project-affiliated raters, with two judgments per generation and a prior scoring meeting. The study does not measure600participants, persuasion, real behaviour change, ethical validity or intervention effectiveness.",
+    "The all-cases claim that defence scores are lower has exceptions. GPT4ALL defence comprehensibility88.2exceeds criticism87.6inTableF.2; human relevance for several defences also exceeds criticism. For nonsexist controls, GPT3.5defence relevance87.5exceeds forced-criticism84.7. No universal intrinsic-ease rule is inferred.",
+    "WeightedF1under class imbalance must not be read as simple accuracy or compared to a universal.5random baseline without specifying the random predictor and label distribution.",
+    "MFT keyword matching measures words. Authority used as autonomy shows construct ambiguity; calling models liberal/conservative or inferring faithful values from those counts overstates the measure.",
+    "The proposed explanation of Falcon’s Care frequency refers to AppendixG counts from Zephyr’s UltraChat/UltraFeedback fine-tuning sets. These do not establish a Falcon-specific training cause; no controlled corpus-frequency intervention is reported.",
+    "GPT4quality scores and shuffled-context controls do not independently establish truth, ethical quality or factual faithfulness. Proposed education and persuasion applications have no downstream outcome evaluation here.",
+    "The separately read 2018 HBS source is a draft working paper with three named authors. A2019SSRN metadata record adds Emily Prinsloo; it is a different version, not the DOI of the2018file or a second independent study.",
+    "The human draft reports509participants in Study1b but printsF(4,708)and otherF(4,508)values; its Study2b reports405participants but comparison subgroup totals205+202=407. The abstract total2,352is not transparently reconciled to its per-study recruitment numbers. Preserve these as reporting inconsistencies without guessing corrected sample sizes.",
+    "Retrospective recall is not natural-conversation prevalence or a randomized causal estimate of coworker traits. Vignette promotion preferences are hypothetical, and mediation estimates do not experimentally identify every internal link. The feedback task reports short-term choice of another task, not long-term career performance or clinical harm.",
+    "The human experiments largely use online convenience samples and one US student pretest, with post-hoc power analyses and no preregistration or independently inspected raw data established here. Neither universal effects nor effects of AI-generated compliments have been demonstrated."
+  ],
+  "separately_read_sources": [
+    {
+      "title": "Backhanded Compliments: How Negative Comparisons Undermine Flattery",
+      "authors": [
+        "Ovul Sezer",
+        "Alison Wood Brooks",
+        "Michael I. Norton"
+      ],
+      "year": 2018,
+      "url": "https://www.hbs.edu/ris/Publication%20Files/18-082_f96a8202-ccfe-409b-a8ba-0f187bf678e4.pdf",
+      "venue": "Harvard Business School Working Paper 18-082",
+      "publication_type": "preprint",
+      "sha256": "b2ad390c4ce9da8668ba8ebf7eeffa688d4bb0bfe4bd8bf6cdc5451df2f0d0db",
+      "pdf_pages": 65,
+      "pages_read": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "reading_scope": "All 65 PDF pages read: two HBS covers plus 63 manuscript pages, including all seven studies, the creativity pretest, references, tables and figure labels. Rendered Tables 2, 5, 6 and Figures 1–3 on PDF pages 58, 61–65 actually viewed. This is the 2018 three-author draft, not the 2019 four-author SSRN version.",
+      "evidence_scope": "Primary human construct source defining apparent praise through a negative comparison, with recall/vignette studies and one feedback task. In Study 3c, 19/102 versus 31/100 participants selected another creativity task after backhanded versus ordinary praise. These are short-term reported results, not AI user outcomes. Sample/statistical inconsistencies and the non-peer-reviewed draft status limit confidence in exact aggregate estimates.",
+      "access_limits": "No raw data, code, preregistration, independent replication, later manuscript or journal version read or verified. Referenced flattery/social-comparison originals were not independently read. News, conference and SSRN metadata are discovery/version information only, not extra supporting papers.",
+      "definition_locator": {
+        "pdf_page": 40,
+        "printed_page": "38",
+        "quote": "compliments that draw a comparison with a negative"
+      },
+      "related_version_metadata_only": {
+        "url": "https://doi.org/10.2139/ssrn.3439774",
+        "year": 2019,
+        "additional_author": "Emily Prinsloo",
+        "count_as_independent_paper": false
+      }
+    }
+  ],
+  "repository_reference": {
+    "url": "https://huggingface.co/datasets/mft-moral/edos-sup",
+    "scope": "Linked in Guo; dataset/repository not independently downloaded or executed."
+  },
+  "cross_paper_learning": [
+    {
+      "related_review": "references/pdf-reviews/0326.json",
+      "finding": "A measured agreement or quality score is not a validated internal moral mechanism or ethical correctness. Separate normative language, contextual coherence and decisions."
+    },
+    {
+      "related_review": "references/pdf-reviews/0327.json",
+      "finding": "Rationale labels and requested format affect expressed moral language. Do not treat a prompt-conditioned explanation as an identified causal process or stable moral identity."
+    }
+  ],
+  "deferred": [
+    {
+      "term": "Moral washing as another new record",
+      "reason": "The observed favorable misdescription is covered by euphemistic reporting and moral justification; no independently distinct definition established."
+    },
+    {
+      "term": "AI status anxiety, deliberate negging and recipient harm",
+      "reason": "Human motives/outcomes do not transfer automatically to AI. Guo’s input category does not test AI production or user outcomes."
+    },
+    {
+      "term": "Three sources for the new record",
+      "reason": "Only one fully read primary human working paper directly studies the behaviour. Guo is input-category context, and the2019version/news/individual substudies must not fill an independent-paper quota."
+    }
+  ],
+  "limitations": [
+    "One new communication construct, two direct existing-record enrichments and three non-counted boundary notes. One genuine primary working paper supports the new record; more independent support is still needed. No book was read, no source manuscript reproduced, and no annual literature-search total measured."
+  ],
+  "reviewed_on": "2026-11-29",
+  "ontology_changes": {
+    "added": [
+      "backhanded-compliment"
+    ],
+    "enriched": [
+      "moral-justification",
+      "upload-052",
+      "upload-121",
+      "b075-moral-disengagement",
+      "b065-sycophancy"
+    ],
+    "additional_selected_sources": {
+      "backhanded-compliment": [
+        "https://www.hbs.edu/ris/Publication%20Files/18-082_f96a8202-ccfe-409b-a8ba-0f187bf678e4.pdf"
+      ]
+    },
+    "source_count_boundary": "One2018human working paper selected. Guo is a non-counted input-category reference. The2019version, news, conference reports and seven substudies are not extra independent papers."
+  }
+}
