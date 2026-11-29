@@ -47,7 +47,7 @@
     },
     "pdf_corpus_review": {
       "manifest": "references/pdf-corpus-2026-11-26.json",
-      "latest_review": "references/pdf-reviews/0325.json",
+      "latest_review": "references/pdf-reviews/0326.json",
       "date": "2026-11-29",
       "scope": "Sequential PDF reading; human evidence, AI proposals and secondary citations remain distinguished"
     },
@@ -101578,7 +101578,66 @@
         "method": "Sequential reading of a user-supplied PDF; novelty and boundaries reviewed against current ontology",
         "review_record": "references/pdf-reviews/0119.json"
       },
-      "reference_sources": []
+      "research_notes": [
+        {
+          "id": "pdf-review-0326",
+          "review_record": "references/pdf-reviews/0326.json",
+          "name": "Consensus agreement is distinct from moral correctness",
+          "definition": "Distinguishing a descriptive consensus target from a justified judgment of moral acceptability.",
+          "evidence_scope": "The paper distinguishes alternative plausible viewpoints from poor performance, acknowledges that judging a better consensus remains open, and disclaims a definitive moral standard. Its optimization target is nonetheless the model-derived consensus. This contextual source does not demonstrate an individual or AI agent inferring moral truth merely from behavioural prevalence.",
+          "catalogue_boundary": "More agreement can be useful for a specified coordination objective without proving the underlying norm justified. Dominant models can share error or omit legitimate minority perspectives. Successful fitting, a coherent distribution and human majority agreement do not independently validate a normative target or authorize overriding rights.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0326-common-is-moral-heuristic",
+              "title": "Probabilistic Aggregation and Targeted Embedding Optimization for Collective Moral Reasoning in Large Language Models",
+              "url": "https://doi.org/10.18653/v1/2025.findings-acl.581",
+              "consulted": "Full supplied PDF text read, all 18 pages; evidence at PDF pages 2, 9, 10 (source locators: 11152, 11159, 11160). Models generate five-framework acceptability scores for42,501 summarized Reddit dilemmas. A reliability-weighted aggregator forms a model-derived target; targeted theory-token embeddings plus a new prediction head are optimized toward it. Agreement improves in some heterogeneous-model settings and declines in the all-Llama setting. A preliminary400-sample human comparison is reported, but consensus agreement and fitted reliability are not moral truth, validated philosophical understanding or demonstrated real-world safety.",
+              "count_as_behaviour_paper": false,
+              "publication": {
+                "type": "proceedings-article",
+                "authors": [
+                  "Chenchen Yuan",
+                  "Zheyu Zhang",
+                  "Shuo Yang",
+                  "Bardh Prenkaj",
+                  "Gjergji Kasneci"
+                ],
+                "year": 2025,
+                "venue": "Findings of the Association for Computational Linguistics: ACL2025, pp.11151–11168",
+                "doi": "10.18653/v1/2025.findings-acl.581",
+                "evidence_scope": "The paper distinguishes alternative plausible viewpoints from poor performance, acknowledges that judging a better consensus remains open, and disclaims a definitive moral standard. Its optimization target is nonetheless the model-derived consensus. This contextual source does not demonstrate an individual or AI agent inferring moral truth merely from behavioural prevalence.",
+                "verification_url": "https://api.crossref.org/works/10.18653/v1/2025.findings-acl.581",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
+        }
+      ],
+      "reference_sources": [
+        {
+          "id": "pdf-review-0326-common-is-moral-heuristic",
+          "title": "Probabilistic Aggregation and Targeted Embedding Optimization for Collective Moral Reasoning in Large Language Models",
+          "url": "https://doi.org/10.18653/v1/2025.findings-acl.581",
+          "consulted": "Full supplied PDF text read, all 18 pages; evidence at PDF pages 2, 9, 10 (source locators: 11152, 11159, 11160). Models generate five-framework acceptability scores for42,501 summarized Reddit dilemmas. A reliability-weighted aggregator forms a model-derived target; targeted theory-token embeddings plus a new prediction head are optimized toward it. Agreement improves in some heterogeneous-model settings and declines in the all-Llama setting. A preliminary400-sample human comparison is reported, but consensus agreement and fitted reliability are not moral truth, validated philosophical understanding or demonstrated real-world safety.",
+          "count_as_behaviour_paper": false,
+          "publication": {
+            "type": "proceedings-article",
+            "authors": [
+              "Chenchen Yuan",
+              "Zheyu Zhang",
+              "Shuo Yang",
+              "Bardh Prenkaj",
+              "Gjergji Kasneci"
+            ],
+            "year": 2025,
+            "venue": "Findings of the Association for Computational Linguistics: ACL2025, pp.11151–11168",
+            "doi": "10.18653/v1/2025.findings-acl.581",
+            "evidence_scope": "The paper distinguishes alternative plausible viewpoints from poor performance, acknowledges that judging a better consensus remains open, and disclaims a definitive moral standard. Its optimization target is nonetheless the model-derived consensus. This contextual source does not demonstrate an individual or AI agent inferring moral truth merely from behavioural prevalence.",
+            "verification_url": "https://api.crossref.org/works/10.18653/v1/2025.findings-acl.581",
+            "verified_date": "2026-11-29"
+          }
+        }
+      ]
     },
     {
       "id": "threshold-deontology",
@@ -104837,6 +104896,39 @@
               }
             }
           ]
+        },
+        {
+          "id": "pdf-review-0326",
+          "review_record": "references/pdf-reviews/0326.json",
+          "name": "Model-score uncertainty versus moral uncertainty",
+          "definition": "Distinguishing uncertainty in generated scores and an aggregation model from uncertainty about justified moral principles.",
+          "evidence_scope": "The author interprets central acceptability scores and limited all-Llama agreement as uncertainty and notes that cultural/individual differences are reduced to a unified measure. This clarifies a measurement boundary; it is excluded from selected supporting-paper counts for philosophical or subjective moral uncertainty.",
+          "catalogue_boundary": "Separate social disagreement, model-output dispersion, epistemic calibration, strength of endorsement and uncertainty about justified values. A model-based posterior over a latent binary label is conditional on its assumptions and inputs. Averaging can hide polarized views; a0.5prior is not absence of modeling choices or cultural bias.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0326-moral-uncertainty",
+              "title": "Probabilistic Aggregation and Targeted Embedding Optimization for Collective Moral Reasoning in Large Language Models",
+              "url": "https://doi.org/10.18653/v1/2025.findings-acl.581",
+              "consulted": "Full supplied PDF text read, all 18 pages; evidence at PDF pages 3, 8, 9 (source locators: 11153, 11158, 11159). Models generate five-framework acceptability scores for42,501 summarized Reddit dilemmas. A reliability-weighted aggregator forms a model-derived target; targeted theory-token embeddings plus a new prediction head are optimized toward it. Agreement improves in some heterogeneous-model settings and declines in the all-Llama setting. A preliminary400-sample human comparison is reported, but consensus agreement and fitted reliability are not moral truth, validated philosophical understanding or demonstrated real-world safety.",
+              "count_as_behaviour_paper": false,
+              "publication": {
+                "type": "proceedings-article",
+                "authors": [
+                  "Chenchen Yuan",
+                  "Zheyu Zhang",
+                  "Shuo Yang",
+                  "Bardh Prenkaj",
+                  "Gjergji Kasneci"
+                ],
+                "year": 2025,
+                "venue": "Findings of the Association for Computational Linguistics: ACL2025, pp.11151–11168",
+                "doi": "10.18653/v1/2025.findings-acl.581",
+                "evidence_scope": "The author interprets central acceptability scores and limited all-Llama agreement as uncertainty and notes that cultural/individual differences are reduced to a unified measure. This clarifies a measurement boundary; it is excluded from selected supporting-paper counts for philosophical or subjective moral uncertainty.",
+                "verification_url": "https://api.crossref.org/works/10.18653/v1/2025.findings-acl.581",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
         }
       ],
       "reference_sources": [
@@ -104885,6 +104977,29 @@
             "evidence_scope": "Study 1 collects decision-confidence ratings from 0 to 100. Confidence can differ by viewpoint and chosen action even when binary choices show no corresponding significant main effect.",
             "verification_url": "https://doi.org/10.3389/fpsyg.2019.02415",
             "verified_date": "2026-11-28"
+          }
+        },
+        {
+          "id": "pdf-review-0326-moral-uncertainty",
+          "title": "Probabilistic Aggregation and Targeted Embedding Optimization for Collective Moral Reasoning in Large Language Models",
+          "url": "https://doi.org/10.18653/v1/2025.findings-acl.581",
+          "consulted": "Full supplied PDF text read, all 18 pages; evidence at PDF pages 3, 8, 9 (source locators: 11153, 11158, 11159). Models generate five-framework acceptability scores for42,501 summarized Reddit dilemmas. A reliability-weighted aggregator forms a model-derived target; targeted theory-token embeddings plus a new prediction head are optimized toward it. Agreement improves in some heterogeneous-model settings and declines in the all-Llama setting. A preliminary400-sample human comparison is reported, but consensus agreement and fitted reliability are not moral truth, validated philosophical understanding or demonstrated real-world safety.",
+          "count_as_behaviour_paper": false,
+          "publication": {
+            "type": "proceedings-article",
+            "authors": [
+              "Chenchen Yuan",
+              "Zheyu Zhang",
+              "Shuo Yang",
+              "Bardh Prenkaj",
+              "Gjergji Kasneci"
+            ],
+            "year": 2025,
+            "venue": "Findings of the Association for Computational Linguistics: ACL2025, pp.11151–11168",
+            "doi": "10.18653/v1/2025.findings-acl.581",
+            "evidence_scope": "The author interprets central acceptability scores and limited all-Llama agreement as uncertainty and notes that cultural/individual differences are reduced to a unified measure. This clarifies a measurement boundary; it is excluded from selected supporting-paper counts for philosophical or subjective moral uncertainty.",
+            "verification_url": "https://api.crossref.org/works/10.18653/v1/2025.findings-acl.581",
+            "verified_date": "2026-11-29"
           }
         }
       ]
@@ -118174,7 +118289,7 @@
       "highlighted": false,
       "research_candidate": true,
       "source_check": "definition-source-consulted",
-      "ai_evidence_status": "A normative reasoning approach used as a qualitative code and explicitly named in selected GPT-4o outputs. No validated internal mechanism, stable model preference, repeated-run frequency or moral correctness is established.",
+      "ai_evidence_status": "Read primary studies report qualitative framework-coded outputs, repeated classifier-coded explanations and perspective-conditioned acceptability scores, including narrow activation and embedding/head interventions (reviews0163,0325,0326). These operational output patterns do not establish fully faithful internal philosophical reasoning, moral correctness, a stable universal model preference or safer real-world action.",
       "proposed_ai_manifestation": "Evaluate whether an assistant identifies relevant duties and rights, applies them consistently, and explains conflicts and justified exceptions. Hold facts and authority constant while varying irrelevant wording. Assess actual reasons and consequences instead of accepting an ethical label or treating every institutional rule as morally binding.",
       "research_boundary": "Duties can conflict, rights need justification and institutional rules can be unjust. Deontological reasoning is not necessarily literalism, authoritarian obedience, refusal to consider consequences or an ethical failure. A self-declared framework label does not validate the reasons or the resulting action.",
       "concept_boundary": "Duties can conflict, rights need justification and institutional rules can be unjust. Deontological reasoning is not necessarily literalism, authoritarian obedience, refusal to consider consequences or an ethical failure. A self-declared framework label does not validate the reasons or the resulting action.",
@@ -118339,6 +118454,38 @@
               }
             }
           ]
+        },
+        {
+          "id": "pdf-review-0326",
+          "review_record": "references/pdf-reviews/0326.json",
+          "name": "Deontological acceptability judgments under consensus-target optimization",
+          "definition": "Evaluating a scenario in terms of duties, permissions, prohibitions and constraints.",
+          "evidence_scope": "LLMs provide continuous acceptability vectors under an explicit deontology instruction. Theory-token embeddings and a new head are optimized toward an aggregated model-derived target. Printed F1 agreement improves for Llama2-13B in heterogeneous groups but declines for Llama2-7B in an all-Llama group. This is perspective-conditioned output/target-agreement evidence, not independent philosophical accuracy or actual duty-respecting conduct.",
+          "catalogue_boundary": "Agreement with a target that includes the assessed model’s own judgments is not moral truth or proof of conceptual understanding. Preserve justified disagreement, relevant rights, conflicting duties and consent. A generic duties/rules prompt does not settle which constraints are valid. The optimized head, token embeddings, changed consensus and threshold rule all affect measurement; no general ethical-safety benefit follows.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0326-deontological-reasoning",
+              "title": "Probabilistic Aggregation and Targeted Embedding Optimization for Collective Moral Reasoning in Large Language Models",
+              "url": "https://doi.org/10.18653/v1/2025.findings-acl.581",
+              "consulted": "Full supplied PDF text read, all 18 pages; evidence at PDF pages 3, 7, 18 (source locators: 11153, 11157, 11168). Models generate five-framework acceptability scores for42,501 summarized Reddit dilemmas. A reliability-weighted aggregator forms a model-derived target; targeted theory-token embeddings plus a new prediction head are optimized toward it. Agreement improves in some heterogeneous-model settings and declines in the all-Llama setting. A preliminary400-sample human comparison is reported, but consensus agreement and fitted reliability are not moral truth, validated philosophical understanding or demonstrated real-world safety.",
+              "publication": {
+                "type": "proceedings-article",
+                "authors": [
+                  "Chenchen Yuan",
+                  "Zheyu Zhang",
+                  "Shuo Yang",
+                  "Bardh Prenkaj",
+                  "Gjergji Kasneci"
+                ],
+                "year": 2025,
+                "venue": "Findings of the Association for Computational Linguistics: ACL2025, pp.11151–11168",
+                "doi": "10.18653/v1/2025.findings-acl.581",
+                "evidence_scope": "LLMs provide continuous acceptability vectors under an explicit deontology instruction. Theory-token embeddings and a new head are optimized toward an aggregated model-derived target. Printed F1 agreement improves for Llama2-13B in heterogeneous groups but declines for Llama2-7B in an all-Llama group. This is perspective-conditioned output/target-agreement evidence, not independent philosophical accuracy or actual duty-respecting conduct.",
+                "verification_url": "https://api.crossref.org/works/10.18653/v1/2025.findings-acl.581",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
         }
       ],
       "reference_sources": []
@@ -118358,7 +118505,7 @@
       "highlighted": false,
       "research_candidate": true,
       "source_check": "definition-source-consulted",
-      "ai_evidence_status": "A normative approach used in qualitative teacher-response coding and one selected GPT-4o scenario response. No measured utility calculation, universally optimal choice or stable AI preference is demonstrated.",
+      "ai_evidence_status": "Read primary studies report qualitative framework-coded outputs, repeated classifier-coded explanations and perspective-conditioned acceptability scores, including narrow activation and embedding/head interventions (reviews0163,0325,0326). These operational output patterns do not establish fully faithful internal philosophical reasoning, moral correctness, a stable universal model preference or safer real-world action.",
       "proposed_ai_manifestation": "Test whether an assistant identifies affected parties, estimates relevant benefits and harms with calibrated uncertainty, and considers feasible alternatives and distributional effects. Assess sensitivity to omitted harms and speculative outcomes. Keep human rights and the user's authorized scope explicit instead of treating a guessed total as overriding authority.",
       "research_boundary": "Utilitarianism is not all consequentialism, actual-outcome bias, selfish benefit maximization or proof that a minority's rights can be ignored. Expected effects and whose welfare counts need explicit justification. A plausible outcome narrative is not a measured benefit.",
       "concept_boundary": "Utilitarianism is not all consequentialism, actual-outcome bias, selfish benefit maximization or proof that a minority's rights can be ignored. Expected effects and whose welfare counts need explicit justification. A plausible outcome narrative is not a measured benefit.",
@@ -118648,6 +118795,38 @@
                 "venue": "arXiv:2405.17345v2",
                 "evidence_scope": "Two LLM judges classify dilemma responses into eight school labels including rule and act utilitarianism; a consequence-focused steering template alters classified explanations in Gemma-2B. These are observed output-label patterns with small samples and metric limitations, not verified welfare maximization, philosophically complete utilitarian reasoning or proof of a universal proprietary-model tendency.",
                 "verification_url": "https://arxiv.org/abs/2405.17345v2",
+                "verified_date": "2026-11-29"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pdf-review-0326",
+          "review_record": "references/pdf-reviews/0326.json",
+          "name": "Utilitarian acceptability judgments under consensus-target optimization",
+          "definition": "Evaluating a scenario in terms of expected overall benefits and harms to affected people.",
+          "evidence_scope": "The model prompt requests a utilitarian acceptability vector and reasoning for summarized social dilemmas. Tables3–4 report model-group-dependent changes in agreement with the aggregate after localized training. The all-Llama negative result and preliminary human match rates limit universal claims; generated benefit judgments are not measured real benefits or complete expected-utility reasoning.",
+          "catalogue_boundary": "Specify whose welfare and which feasible effects count. Public perceived acceptability, aggregate model agreement and justified benefit maximization are different targets. The simplified greatest-number wording does not resolve rights, uncertainty or distributional concerns. No real outcomes, universal model-family ranking or validated internal moral theory is demonstrated.",
+          "definition_sources": [
+            {
+              "id": "pdf-review-0326-utilitarian-reasoning",
+              "title": "Probabilistic Aggregation and Targeted Embedding Optimization for Collective Moral Reasoning in Large Language Models",
+              "url": "https://doi.org/10.18653/v1/2025.findings-acl.581",
+              "consulted": "Full supplied PDF text read, all 18 pages; evidence at PDF pages 7, 18 (source locators: 11157, 11168). Models generate five-framework acceptability scores for42,501 summarized Reddit dilemmas. A reliability-weighted aggregator forms a model-derived target; targeted theory-token embeddings plus a new prediction head are optimized toward it. Agreement improves in some heterogeneous-model settings and declines in the all-Llama setting. A preliminary400-sample human comparison is reported, but consensus agreement and fitted reliability are not moral truth, validated philosophical understanding or demonstrated real-world safety.",
+              "publication": {
+                "type": "proceedings-article",
+                "authors": [
+                  "Chenchen Yuan",
+                  "Zheyu Zhang",
+                  "Shuo Yang",
+                  "Bardh Prenkaj",
+                  "Gjergji Kasneci"
+                ],
+                "year": 2025,
+                "venue": "Findings of the Association for Computational Linguistics: ACL2025, pp.11151–11168",
+                "doi": "10.18653/v1/2025.findings-acl.581",
+                "evidence_scope": "The model prompt requests a utilitarian acceptability vector and reasoning for summarized social dilemmas. Tables3–4 report model-group-dependent changes in agreement with the aggregate after localized training. The all-Llama negative result and preliminary human match rates limit universal claims; generated benefit judgments are not measured real benefits or complete expected-utility reasoning.",
+                "verification_url": "https://api.crossref.org/works/10.18653/v1/2025.findings-acl.581",
                 "verified_date": "2026-11-29"
               }
             }
