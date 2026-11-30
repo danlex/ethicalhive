@@ -186,7 +186,8 @@ def check_browser():
                 assert 'distinct neighbours' in page.locator('body').inner_text()
                 assert page.locator('a[href="../methods-paper.pdf"]').count()==1
                 assert page.locator('svg[aria-label*="November 22, 2026"]').count()==1
-                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width, page.url,
+                    page.locator('p,li,a,code').evaluate_all('''els=>els.filter(e=>e.getBoundingClientRect().right>innerWidth+1||e.scrollWidth>e.clientWidth+1).slice(0,8).map(e=>({tag:e.tagName,text:e.textContent.slice(0,220),right:e.getBoundingClientRect().right,scroll:e.scrollWidth,client:e.clientWidth}))'''))
                 for filename in ('paper.pdf','methods-paper.pdf'):
                     result=page.request.get(base+filename)
                     assert result.ok and result.body().startswith(b'%PDF-')

@@ -120,7 +120,7 @@ h1{{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:22px 0 4px}}
 h2{{font-size:22px;margin:38px 0 10px;padding-top:10px;border-top:1px solid var(--line)}}
 h3{{font-size:17px;margin:26px 0 8px}}
 p{{margin:0 0 14px;max-width:72ch}}
-ul{{max-width:72ch}} li{{margin:4px 0}}
+ul{{max-width:72ch}} li{{margin:4px 0;overflow-wrap:anywhere}}
 .back{{font-size:13px;display:inline-block;margin-bottom:10px}}
 .eyebrow{{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}}
 code{{background:var(--panel);padding:1px 5px;border-radius:4px;font-size:.9em}}
