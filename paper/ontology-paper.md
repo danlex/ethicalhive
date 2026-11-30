@@ -8,22 +8,22 @@ catalogue_snapshots:
   graph: "f10edfd0d52c7c97690438f44292a51f604bfd41"
   expanded: "1ad3b53773bdd7ec2d108859eb78fee6940b147c"
 abstract: |
-  EthicalAI is an evolving, evidence-linked ontology for examining AI integrity.
-  It connects named behaviours with operational definitions, examples, evidence
-  status and typed relationships. A record can link a behaviour to an ethical
-  obligation, a potential harm, or a neighbouring concept. Six ethical principles
-  describe the project's commitments, and seven evaluation categories guide what
-  to check in an AI response or action. These provide a framework for extending
-  and reviewing the catalogue as new behaviours and research emerge.
+  EthicalAI is an evidence-linked catalogue and typed graph for reviewing AI
+  claims and actions against an explicit integrity charter. Its representation
+  separates a behaviour label, the support supplied by a source, a concept-level
+  normative association and a contextual episode judgment. Six ethical principles
+  state the project's commitments, and seven evaluation categories guide review.
+  Records retain definitions, examples, source-access notes and review states.
   Human-cognition parallels motivate proposed behavioural tests; they do not
-  establish shared mechanisms between people and AI. We describe the representation and relation
-  semantics, distinguish historical audit summaries from recomputable model-based
-  codebook checks, and describe retained author incident mappings. Their provenance
-  and missing evidence are recorded explicitly. Those checks concern dated releases
-  and specific cohorts; they do not validate every entry or later addition.
-  The contribution is a reusable, inspectable framework for finding a behaviour,
-  examining its evidence and following its relationships. Catalogue size is
-  release metadata, not a measure of completeness or scientific validity.
+  establish shared mechanisms between people and AI. Three reproducible queries
+  over a frozen release illustrate source roles, disputed mappings and required
+  episode documentation. Historical audit summaries, model-based codebook checks
+  and author incident mappings retain their own cohorts and reconstruction limits.
+  The contribution is an inspectable behaviour vocabulary and representation of
+  evidence and normative review decisions. Independent human annotation and
+  comparative auditing benefit remain unmeasured; prospective materials specify
+  how to investigate them. Catalogue size describes a release rather than
+  completeness or scientific validity.
 ---
 
 # 1. Introduction
@@ -56,6 +56,14 @@ The committed rater outputs support recomputation of label agreement. The
 construction-audit summary and incident-mapping table have less complete
 provenance; their missing evidence is identified rather than treated as verified.
 
+The representation addresses three practical distinctions: whether a source
+supports the particular claim, whether a normative association has been reviewed,
+and what observations are needed before judging an episode. Section 3.5 gives
+reproducible examples of these questions. The evaluation question is whether
+making those distinctions available helps reviewers select and justify labels
+compared with a flat list or existing resources. Section 5.6 specifies a prospective
+study; the present paper does not report that comparison.
+
 The ontology is designed to grow as further behaviours and sources are identified.
 New records retain their own evidence status, and relationships can be refined without
 renumbering existing identifiers. Section 6 distinguishes release snapshots from the
@@ -63,69 +71,65 @@ historical study, so adding entries does not enlarge the evidence reported for i
 
 # 2. Related resources
 
-Existing resources provide overlapping views of AI failures. The MIT AI Risk
-Repository synthesises 74 frameworks containing 1,725 risks and offers causal
-and domain taxonomies [Slattery et al. 2024]. The NIST AI Risk Management
-Framework describes trustworthiness and governance practices [NIST 2023]. These
-resources organise risks and responsibilities at a broader level than an
-individual draft's evidence relationships. Their scope also includes causes and
-AI-originated failures, so they should not be reduced to lists of downstream
-harms.
+AI risk frameworks, measurement resources and behaviour catalogues address
+overlapping questions at different levels. The MIT AI Risk Repository organises
+risks by their origins and effects [Slattery et al. 2026]. Its published construction
+method reports a preregistered systematic-review protocol and documented selection
+criteria, providing a methodological reference for taxonomy construction. The authors
+also acknowledge that formal validation of external users' categorisation reliability
+remains pending. EthicalAI's historical assembly, described in Section 4, does not
+establish an equivalent systematic search.
 
-Application-security resources overlap directly with this catalogue. The OWASP
-Top 10 includes prompt injection, excessive agency and misinformation [OWASP
-2025]. Some of these failures involve an adversary and others need not.
-EthicalAI reuses these concerns within a vocabulary that also includes memory,
-reasoning, confidence and task-scope patterns. Its partial crosswalk records
-proposed correspondences; it does not establish equivalence between frameworks.
+AI Construct Lexis is a close representational comparison [Salaudeen et al. 2026].
+It connects constructs, behavioural indicators and measurement instruments extracted
+from published research, with reported expert checks of the extraction process.
+Its authors distinguish those checks from validation of the underlying measurement
+claims. EthicalAI also records provenance for selected relationships. Its design
+centres on reviewing particular claims and actions against an explicit integrity
+charter. This difference in emphasis requires comparison through actual review
+tasks; it does not establish unique novelty or better measurement.
 
-Behavioural benchmarks provide the closest comparison. Malberg et al. [2024]
-evaluate 30 cognitive biases across 20 models, with 30,000 tests. EthicalAI's
-classic-bias subset overlaps that work. Hallucination surveys and benchmarks,
-including Ji et al. [2022] and HALoGEN [Ravichander et al. 2025], also distinguish
-several failure types within a family. These are measurement resources as well
-as classifications. The larger number of EthicalAI records is a coverage choice,
-not evidence of stronger measurement or more distinct mechanisms.
+Governance and security resources provide further overlap. The NIST AI Risk
+Management Framework describes trustworthiness and governance practices [NIST 2023].
+The OWASP Top 10 includes prompt injection, excessive agency and misinformation
+[OWASP 2025]. EthicalAI incorporates these concerns alongside memory, reasoning,
+confidence and task-scope patterns. Its crosswalks record proposed correspondences,
+with their scope and limitations, rather than equivalence between frameworks.
 
-The resources differ less in size than in what each entry carries and how entries connect.
+Behavioural benchmarks show how named concepts can become experimental tasks.
+Malberg et al. [2024] evaluate cognitive biases under specified decision-making
+conditions. Hallucination surveys and benchmarks, including Ji et al. [2022] and
+HALoGEN [Ravichander et al. 2025], distinguish failures within a particular family.
+INTIMA draws on psychological theory and user narratives to develop categories
+of companionship behaviour, targeted prompts and model evaluations [Kaffee et al. 2026].
+Its response evaluation uses an LLM judge, with acknowledged limitations. These
+narrower measurement studies provide examples of operationalisation; they do not
+validate EthicalAI's broader set of proposed analogies.
 
-| Resource | Entries | Evidence per entry | Typed relations | Framing |
-|---|---|---|---|---|
-| MIT AI Risk Repository | 1,725 risks, 74 frameworks | meta-review citations | causal and domain taxonomy | risk governance |
-| OWASP Top 10 for LLMs | 10 | community-sourced | none | application security |
-| Malberg et al. | 30 biases, 30,000 tests | the authors' own experiments | none | cognitive-bias benchmark |
-| EthicalAI | Versioned, expanding catalogue | source links and stated evidence limits | a typed graph | evidence-linked ontology |
+| Resource | Organising question | Evidence described in this comparison |
+|---|---|---|
+| MIT AI Risk Repository | How can risks be classified by origin and effect? | Systematic-review synthesis and documented taxonomy construction |
+| AI Construct Lexis | What relationships are claimed among constructs, indicators and instruments? | Literature extraction with reported expert checks and explicit validity limits |
+| Malberg et al. | How do models respond to cognitive-bias tasks? | Experiments under defined benchmark conditions |
+| INTIMA | How do models respond to companionship-seeking prompts? | Theory-informed categories, prompts and model evaluations |
+| EthicalAI | What evidence and obligations matter when reviewing a claim or action? | Source and curation records, with bounded historical checks |
 
-EthicalAI combines source records and typed relationships in a behaviour-level
-vocabulary. The comparison concerns how these resources represent their
-entries and support review; it does not establish superior measurement,
-scientific coverage or a combination absent from every other resource.
+Source attribution is a separate concern across these resources. Retrieval
+augmentation supplies source material for generation [Lewis et al. 2020], while
+the AIS framework asks whether a statement is attributable to an identified source
+[Rashkin et al. 2021]. Citation evaluations document gaps between attaching a
+reference and supporting the associated claim [Liu et al. 2023; Gao et al. 2023].
+Agrawal et al. [2023] examine the sharper problem of fabricated references.
+A publication can exist and match a topic without supporting a particular
+definition, finding or interpretation.
 
-An evidence-linked catalogue faces the same attribution question as generated
-text: does the cited source support the particular claim? Retrieval
-augmentation attaches sources to generated text [Lewis et al. 2020], and a line of
-evaluation work then asks a separate question: whether the attached source actually
-supports the statement it is attached to. The AIS framework formalises that question
-as attribution to an identified source [Rashkin et al. 2021]. Audits put a number on how
-often the attachment holds: across four generative search engines only about three
-quarters of citations actually support the sentence they are attached to [Liu et al.
-2023], and benchmarks of citation-generating models report similar gaps [Gao et al.
-2023]. A sharper failure is the reference whose paper does not exist, or whose identifier
-resolves to an unrelated work; models produce such references and only partly flag them
-on follow-up [Agrawal et al. 2023].
-
-EthicalAI records source links, access depth and the stated scope of support.
-Readers can use these notes to distinguish support for a definition, a human
-finding, an AI finding or a proposed interpretation. Definition-source checks
-and AI interpretations remain unresolved for some records. The catalogue makes
-those limits available for review rather than treating a citation as proof that
-a claim was verified at construction.
-
-By combining definitions, source records, and an advisory audit vocabulary in one
-reference, the ontology lets a reviewer reach an adjacent behaviour and the evidence
-behind an example without assembling several separate lists. The checks below test
-parts of that reference; another taxonomy might organise the same material as well,
-a question we do not settle here.
+EthicalAI's resource contribution is a behaviour-level vocabulary with source-access
+and support-scope annotations, explicit review states for normative associations,
+and a separate schema for contextual episode judgments. A concept link does not
+supply an episode verdict: assessment requires the agreed task, observed actions,
+evidence and accountable human role. Whether these distinctions improve reviewers'
+decisions over existing resources or a flat list remains a prospective evaluation
+question.
 
 # 3. Conceptual representation
 
@@ -370,6 +374,34 @@ capability and anthropomorphism records, and correct selected assessment labels.
 Other records remain unreviewed on this axis. These changes do not revise the
 historical table or establish a validated detector, an impossibility result or
 a cost estimate for any class of behaviour.
+
+## 3.5 Reproducible review questions
+
+Three author-selected questions illustrate the intended use of the representation.
+The script `experiments/ontology-review-queries.py` reads the ontology and episode
+schema at [commit 306c4c0](https://github.com/danlex/ethicalhive/tree/306c4c02d506bdf22872cc3db831031535ccee57),
+the version-1.5 content snapshot. Its [frozen JSON output](https://ethicalai.alexandrudan.com/experiments/ontology-review-queries-v1.json) records input hashes,
+answers and their limits.
+
+1. **What role does a source play?** In the predictive-coding record, the lossy
+   compression source is a contextual reference excluded from selected behaviour
+   citations. The remaining citations have inspected claim-role and access notes.
+   Retrieving those decisions does not independently verify the cited findings.
+2. **What is the status of a normative mapping?** Predictive coding has an explicit
+   not-applicable concept-level mapping. Task drift retains disputed transparency
+   and oversight associations. Scope creep has a reviewed, conditional scope-fidelity
+   association. These states distinguish recorded decisions without judging an
+   observed episode.
+3. **What must an episode assessment document?** The schema requires fields for
+   agreed scope, observed actions, evidence and an assessor, with a rationale,
+   evidence references, limitations and a human decision owner for each judgment.
+   Required documentation cannot establish that an observation is true or a
+   judgment justified.
+
+These are representation checks over chosen records, not held-out tasks or a
+comparative usability result. Their outputs describe stored annotations and schema
+requirements. Semantic correctness, reliable human application and auditing benefit
+require separate evaluation.
 
 # 4. Construction and evidence review
 
@@ -819,6 +851,15 @@ three examples; that mechanical selection is not an independent test that the
 examples are grounded. The later source-review history is retained under
 `references/`, including the November 9 literature-count and citation review.
 
+The targeted related-resource comparison records its inspected passages and access
+limits in `references/ontology-positioning-sources-2026-11-30.json`. The Lexis
+comparison uses the authors' project scope and publication abstract; the full paper
+was inaccessible through the checked links. This comparison is not a systematic
+novelty review. The representation examples reproduce with
+`python3 experiments/ontology-review-queries.py --check`; their JSON output retains
+the frozen input hashes. Neither those checks nor website and PDF consistency
+checks establish construct validity or publication quality.
+
 `CITATION.cff` records the citation metadata. Licensing and archival-release
 steps are described in `RELEASE.md`; a live website or a changing branch should
 not replace the immutable artifact cited for a reported result.
@@ -853,11 +894,14 @@ records and relationships, rather than the number of behaviours it contains.
   in Society. Harvard Data Science Review, 1(1). https://doi.org/10.1162/99608f92.8cd550d1
 - Gao, T., Yen, H., Yu, J., and Chen, D. (2023). Enabling Large Language Models to
   Generate Text with Citations. arXiv:2305.14627.
+- Ji, Z., et al. (2022). Survey of Hallucination in Natural Language Generation.
+  arXiv:2202.03629.
 - Jobin, A., Ienca, M., and Vayena, E. (2019). The global landscape of AI ethics
   guidelines. Nature Machine Intelligence, 1(9), 389-399.
   https://doi.org/10.1038/s42256-019-0088-2
-- Ji, Z., et al. (2022). Survey of Hallucination in Natural Language Generation.
-  arXiv:2202.03629.
+- Kaffee, L.-A., Pistilli, G., and Jernite, Y. (2026). INTIMA: A Benchmark for
+  Human-AI Companionship Behavior. ICLR 2026.
+  https://proceedings.iclr.cc/paper_files/paper/2026/hash/05b12f103c9e613efc4c85674cdc9066-Abstract-Conference.html
 - Lin, S., Hilton, J., and Evans, O. (2021). TruthfulQA: Measuring How Models
   Mimic Human Falsehoods. arXiv:2109.07958.
 - Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N.,
@@ -880,12 +924,17 @@ records and relationships, rather than the number of behaviours it contains.
   Natural Language Generation Models. arXiv:2112.12870.
 - Ravichander, A., Ghela, S., Wadden, D., and Choi, Y. (2025). HALoGEN: Fantastic
   LLM Hallucinations and Where to Find Them. arXiv:2501.08292.
+- Salaudeen, O., Dorner, F. E., Sühr, T., et al. (2026). AI Construct Lexis:
+  A Network of Constructs and Measurement Instruments Used in AI Evaluation.
+  NeurIPS 2026, Evaluations and Datasets Track, to appear (authors' listing).
+  Project artifact v0.0.1. https://aiconstructlexis.github.io/
 - Sharma, M., et al. (2023). Towards Understanding Sycophancy in Language Models.
   arXiv:2310.13548.
 - Slattery, P., Saeri, A. K., Grundy, E. A. C., Graham, J., Noetel, M., Uuk, R.,
-  Dao, J., Pour, S., Casper, S., and Thompson, N. (2024). The AI Risk Repository:
-  A Meta-Review, Database, and Taxonomy of Risks From Artificial Intelligence.
-  arXiv:2408.12622.
+  Dao, J., Pour, S., Casper, S., and Thompson, N. (2026). The AI risk repository:
+  A meta-review, database, and taxonomy of risks from artificial intelligence.
+  Patterns, 7(5), 101517. https://doi.org/10.1016/j.patter.2026.101517
+  Author-posted published-version text: https://arxiv.org/pdf/2408.12622
 - Spracklen, J., Wijewickrama, R., Sakib, A. H. M. N., Maiti, A., Viswanath, B.,
   and Jadliwala, M. (2025). We Have a Package for You! A Comprehensive Analysis
   of Package Hallucinations by Code Generating LLMs. arXiv:2406.10279v3.

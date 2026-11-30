@@ -60,8 +60,9 @@ def check_links():
         assert not [key for key,n in Counter(page.ids).items() if n>1],name
         for link in page.links:
             u=urlsplit(link)
-            if u.scheme or u.netloc:continue
-            target=(root/unquote(u.path).lstrip('/')) if u.path.startswith('/') else (path.parent/unquote(u.path) if u.path else path)
+            absolute_local=u.scheme=='https' and u.netloc=='ethicalai.alexandrudan.com'
+            if (u.scheme or u.netloc) and not absolute_local:continue
+            target=(root/unquote(u.path).lstrip('/')) if absolute_local or u.path.startswith('/') else (path.parent/unquote(u.path) if u.path else path)
             if target.is_dir():target=target/'index.html'
             target=target.resolve();target.relative_to(root)
             assert target.is_file(),(name,link)
@@ -75,7 +76,11 @@ def check_links():
 
 def check_live(base,assets):
     assert urlsplit(base).scheme=='https','Live verification requires HTTPS'
-    revision=hashlib.sha256((ROOT/'docs/index.html').read_bytes()).hexdigest()[:16]
+    fingerprint=hashlib.sha256()
+    for path in sorted(assets):
+        fingerprint.update(path.relative_to(ROOT/'docs').as_posix().encode())
+        fingerprint.update(hashlib.sha256(path.read_bytes()).digest())
+    revision=fingerprint.hexdigest()[:16]
     for path in sorted(assets):
         name=path.relative_to(ROOT/'docs').as_posix()
         url=urljoin(base.rstrip('/')+'/',name)+'?paper-revision='+revision
@@ -181,7 +186,8 @@ def check_browser():
                 assert 'distinct neighbours' in page.locator('body').inner_text()
                 assert page.locator('a[href="../methods-paper.pdf"]').count()==1
                 assert page.locator('svg[aria-label*="November 22, 2026"]').count()==1
-                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width, page.url,
+                    page.locator('p,li,a,code').evaluate_all('''els=>els.filter(e=>e.getBoundingClientRect().right>innerWidth+1||e.scrollWidth>e.clientWidth+1).slice(0,8).map(e=>({tag:e.tagName,text:e.textContent.slice(0,220),right:e.getBoundingClientRect().right,scroll:e.scrollWidth,client:e.clientWidth}))'''))
                 for filename in ('paper.pdf','methods-paper.pdf'):
                     result=page.request.get(base+filename)
                     assert result.ok and result.body().startswith(b'%PDF-')

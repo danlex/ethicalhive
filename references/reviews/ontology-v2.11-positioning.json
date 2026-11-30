@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-30",
+  "version": "v2.11",
+  "baseline_commit": "9040c71eccaa74af7426fc4b5c1d599f90071071",
+  "paper_content_commit": "c9489a532e1d9ff95d10f607b5142e43420b5dc1",
+  "paper_sha256": "9fdf428c200ff2beea113f77010ed58184120d2354160001a98e12a2909053d2",
+  "scope": "Focused related-work and contribution revision, plus reproducible representation examples. No new behaviours, human participants, independent gold labels or comparative benefit results.",
+  "source_access_record": "references/ontology-positioning-sources-2026-11-30.json",
+  "representation_examples": {
+    "script": "experiments/ontology-review-queries.py",
+    "output": "experiments/ontology-review-queries-v1.json",
+    "definition_snapshot": "306c4c02d506bdf22872cc3db831031535ccee57",
+    "interpretation": "Author-selected examples of stored roles, mapping states and schema requirements; not semantic validation or an independent evaluation."
+  },
+  "writing_council": {
+    "type": "Model-assisted integrity and prose review, not independent human peer review or a publication-readiness verdict.",
+    "writer": "ontology_positioning_writer; drafted Section 2 only, lead integrated the revision",
+    "judges": {"OVR": "PASS", "SEL": "PASS", "SRC": "PASS", "CNF": "PASS", "ANC": "PASS", "SYC": "PASS"},
+    "rounds": 1,
+    "prose_score": "2/10 PASS; optional provenance wording and new-reference ordering refinements applied",
+    "required_readings": ["paper/proposal.md", "references/prior-art.md", "experiments/seed-selective-evidence.md", "contracts/paper-writing-contract.md", "contracts/ai-integrity-contract.md"],
+    "unresolved": []
+  },
+  "contract_check": {
+    "applicability": "Ontology resource paper; companion-specific thesis, section order, ablation metrics and 4-8-page budget do not apply. Existing contracts unchanged.",
+    "PAP-SCO-03": "PASS: no SOTA, unique-novelty or superiority claim",
+    "PAP-SRC-01..05": "PASS within recorded access scope; current primary-source descriptions and bibliography checked; no invented metrics or full-paper reading",
+    "PAP-FMT-01..05": "PASS: plain language, aliases, no em/en dashes, bounded representation examples",
+    "PAP-QUA-01..03": "PASS: six integrity judges and prose review; no required correction remains"
+  },
+  "validation": [
+    {"command": "python3 experiments/ontology-review-queries.py --write --check", "result": "PASS: frozen query output and public copy reproduce"},
+    {"command": "python3 experiments/check-ontology-methods.py", "result": "PASS: historical cohorts, scores and stated evidence limits reconcile"},
+    {"command": "python3 experiments/check-project-consistency.py", "result": "PASS: canonical exports, metadata, licences, map fields and overwrite guards reconcile"},
+    {"command": "python3 experiments/check-research-papers.py --browser --rebuild", "result": "PASS: source/PDF/HTML/archive parity, all 63 internal targets, deterministic rebuild, no-JS and 390/768/1440-pixel checks"}
+  ],
+  "resolved_publication_issue": "The first browser check found overflow from long bibliography URLs at 390 pixels. The shared paper renderer now wraps list content. Paper and archive browser checks and the complete reproducibility check subsequently passed; the companion page receives the same CSS-only wrapping correction.",
+  "preserved": ["Catalogue records and IDs", "Historical results and Appendix B/C snapshots", "Frozen reference-study-v1 materials", "Companion manuscript and PDF", "Earlier paper archive bodies"],
+  "human_work_pending": ["Independent annotation and adjudication", "Fresh held-out cases for confirmatory evaluation", "Controlled auditing-utility study with justified sample size and analysis"]
+}
