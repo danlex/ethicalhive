@@ -42,6 +42,14 @@ def check_content():
     home = plain(home_source)
     article = plain((ROOT/'docs/paper/ontology-paper.html').read_text())
     raw = subprocess.check_output(['pdftotext', str(ROOT/'docs/paper.pdf'), '-'], text=True)
+    # A statement can cross a page boundary. Remove only the matching page footer,
+    # which pdftotext otherwise inserts inside its sentence; retain body numbers.
+    pages = []
+    for number, page in enumerate(raw.split('\f'), 1):
+        lines = page.rstrip().splitlines()
+        if lines and lines[-1].strip() == str(number): lines.pop()
+        pages.append('\n'.join(lines))
+    raw = '\n'.join(pages)
     pdf = ' '.join(re.sub(r'(\w)-\s*\n\s*(\w)', r'\1\2', raw).split())
     for p in ethical + categories:
         assert p['statement'] in ' '.join(md.split()), p['name']
