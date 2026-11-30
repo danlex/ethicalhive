@@ -2,6 +2,7 @@
   "date": "2026-11-30",
   "version": "v2.12",
   "baseline_commit": "a916782a39f37b5970254e05e0807a55eade8ed0",
+  "paper_content_commit": "013212500cd84281eb414b1d4a2fa8bcc8888502",
   "paper_sha256": "3eed9b0de1539085cfe2a327530f3d2319aa3f0f146d9ad0735e0b4346d02e68",
   "scope": "Three draft assessment protocols attached to existing catalogue records, two interpreters, a local prototype, authored development contrasts and prospective evaluation materials. No new behaviours or empirical utility results.",
   "source_access_record": "ontology/assessment-protocols-v1.json",
@@ -51,7 +52,8 @@
     {"command": "python3 experiments/check-literature-timelines.py", "result": "PASS: 15 collection tests and snapshot parity; 434 available and 421 unavailable timelines."},
     {"command": "python3 experiments/check-unified-catalogue.py", "result": "PASS: stable references, categories, source lists, overlaps, filters, map, mobile and no-JS reading."},
     {"command": "python3 experiments/check-map-evidence.py", "result": "PASS: both maps expose the three draft protocol links, retain source/status details, handle retry and unsafe text, and fit three widths."},
-    {"command": "python3 experiments/check-ethical-framework.py --browser", "result": "PASS: exact ethical statements, source hash, six principle cards, seven evaluation cards, no-JS reading and three widths."}
+    {"command": "python3 experiments/check-ethical-framework.py --browser", "result": "PASS: exact ethical statements, source hash, six principle cards, seven evaluation cards, no-JS reading and three widths."},
+    {"command": "python3 experiments/check-research-papers.py --browser --rebuild", "result": "PASS: manuscript/PDF/HTML/archive parity, all 70 internal targets, byte-identical repeated builds, no-JS reading and no overflow at three widths."}
   ],
   "resolved_publication_checks": [
     "The added map assertion initially clicked the already open scope record and closed its panel. Removed the duplicate setup click, retaining protocol-link assertions for all three records in both maps.",
