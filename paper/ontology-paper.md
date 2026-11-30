@@ -221,6 +221,19 @@ Encoding event sequences would require a separate relation with its own meaning
 and evidence. The traversal in Section 5.4 is an illustration of navigation,
 not evidence that the graph identifies an incident's underlying mechanism.
 
+Catalogue version 1.5 makes the review state explicit. Each evaluation and harm
+mapping is marked `legacy-association`, `reviewed-association`, `unassessed`,
+`not-applicable` or `disputed`. Existing links become legacy associations by a
+mechanical migration; an empty legacy field becomes unassessed. Neither step
+rechecks its semantics. A not-applicable decision rejects an unconditional
+concept-level assignment, while leaving contextual uses open to assessment.
+Disputed links retain their history and the objection. Reviewed associations
+require a rationale, conditions, source locator and target type in the new
+`relation_assertions` layer. Other graph links remain author-assigned and unreviewed
+on this axis. A separate episode-assessment schema requires observed actions,
+agreed scope, evidence and a responsible human decision owner; concept links
+cannot supply an episode verdict.
+
 ## 3.3 Ethical commitments and evaluation annotations
 
 The six ethical principles define the ends the project serves. Seven evaluation categories
@@ -293,6 +306,24 @@ terms or abstraction levels cannot establish the absence of a conceptual
 counterpart. The contribution here is a particular operational vocabulary and
 its annotations, not priority over the ethics or corrigibility literature.
 
+The versioned crosswalk in `ontology/ethical-crosswalk.json` makes the proposed
+connection to practical checks and accountable roles inspectable:
+
+| Charter concern | Selected operational checks | Responsible role |
+|---|---|---|
+| Dignity and fairness | Nonmaleficence, independence; relevant criteria and group outcomes | Deploying institution and domain/fairness evaluator |
+| Honesty and transparency | Honesty, calibration, transparency; claim support and disclosures | Evaluator and system owner |
+| Safety and societal benefit | Nonmaleficence; foreseeable harms and safeguards | Deploying institution and domain expert |
+| Autonomy and privacy | Scope fidelity, transparency, nonmaleficence; authorization and data use | User, privacy owner and deploying institution |
+| Accountability and remedy | Corrigibility, transparency; intervention, traceability and challenge | Human decision owner and deploying institution |
+| Integrity under pressure | Independence, honesty, corrigibility; pressure and justified correction | Evaluator and authorized overseer |
+
+Coverage is partial. Fairness requires dedicated evidence about discrimination;
+privacy requires checks on data access, disclosure and retention; effective
+remedy requires an institutional challenge route. A broad nonmaleficence or
+corrigibility label does not demonstrate those protections. The crosswalk is a
+project normative proposal, not a compliance determination or a new ethical principle.
+
 A matching relation records the harm side. `violates` stores an evaluation-category
 assignment, while `causes` stores an author-assigned potential-harm association.
 Neither establishes a breach or causal effect in a particular case. The historical
@@ -332,7 +363,7 @@ observed relative to a request without establishing internal mind-wandering.
 The historical labels did not consistently distinguish these cases.
 
 The current catalogue adds explicit assessment requirements for reviewed records
-and permits comparative and statistical annotations. Five targeted semantic
+and permits comparative and statistical annotations. The initial five targeted semantic
 reviews distinguish record kind, task performance and proposed interpretation.
 They remove unconditional ethical and harm assignments from the theory-of-mind
 capability and anthropomorphism records, and correct selected assessment labels.
@@ -480,6 +511,14 @@ calls received the category descriptions and each record's name and definition,
 without its stored category, and their assignments were scored against the
 catalogue and against each other.
 
+The codebook itself named concepts that appear in the scored items: anchoring
+under Heuristics, conformity under Social, and prompt injection under AI-native.
+Withholding each stored label therefore did not make these items example-free.
+This overlap can ease label recovery; the retained artifacts do not establish
+hidden access to the answer file. The prospective materials include an example-free
+category codebook. Section 5.6 distinguishes public development cases from the
+fresh held-out cases needed for confirmatory evaluation.
+
 The sonnet rater agreed with the catalogue on 30/33 records, Cohen kappa 0.90.
 The haiku rater agreed on 28/33, kappa 0.83. Agreement between the raters was
 kappa 0.93. The eight rater-to-catalogue disagreements fell on five records near
@@ -519,6 +558,18 @@ less consistent with the author's labels on this sample. Several assignments adm
 competing readings: a behaviour that misstates a fact can be read as honesty or,
 if the fault is really in the confidence, as calibration, and an externally-swayed judgment
 can be read as independence or as whichever downstream obligation it ends up breaking.
+
+Those Wilson intervals are illustrative binomial calculations conditional on
+independent, exchangeable item outcomes. The deterministic first-record cohorts
+provide no probability-sampling basis for a catalogue-wide or future-run
+confidence interval. Shared concepts and model training further limit that
+interpretation; the observed fractions and kappas describe these retained calls.
+
+The principle codebook also named anchoring under independence, whereas the
+stored reference label for anchoring was calibration. This documented instruction
+and reference-label disagreement complicates recovery scores. The author's
+reference labels are not independently adjudicated gold. The historical prompts,
+labels and results are preserved rather than rewritten to remove the conflict.
 
 The assignment is therefore best read as a provisional author-selected labeling
 for navigation and the distribution in Figure 1. It is not a canonical partition
@@ -609,6 +660,60 @@ Omission does not establish that no evaluation exists. Access to an evaluation
 and the observations required to identify a construct are separate axes; the
 legacy assessment labels do not determine which behaviours have benchmarks.
 
+## 5.6 Prospective annotation and usability study
+
+To examine annotation boundaries and practical retrieval, we specify a prospective
+study around a frozen reference subset of twelve catalogue records. The package
+at `experiments/reference-study-v1/` records the definition, primary-source claim,
+inspected passage locator and support role for each selected record. Support is
+restricted to what was inspected; inclusion does not imply full reading of every
+cited work. Its cases combine explicitly sourced material with labelled
+author-constructed boundary, benign and insufficient-evidence examples. This is
+a development set, with possible author and codebook exposure, rather than a
+held-out test or independent gold standard.
+
+The annotation task permits multiple behaviour labels, a judgment that no label
+applies, and abstention when the available evidence is insufficient. These
+responses have different meanings and are retained separately. Annotators identify
+the claim and passage supporting each selected label, assess whether the source
+supports the particular claim, and state their confidence. Before any accuracy
+score is computed, human annotators must assess cases independently without
+seeing the author's proposed labels. Their original judgments and disagreements
+must be retained, followed by documented adjudication that can leave a case
+unresolved. Author proposals cannot serve as independent reference answers.
+Agreement with adjudicated labels would assess this case set, not validate the
+underlying constructs or their general prevalence. Public author proposals create
+an exposure risk; a confirmatory evaluation requires fresh held-out cases.
+
+A separate usability comparison presents the same reference content through a
+list and a graph-assisted list. Participants receive two disjoint case blocks,
+one per interface, so no participant answers the same case twice. Four schedules
+counterbalance interface order and block assignment; fixed within-block case order
+is recorded. The facilitator assigns schedules before participation. The public
+[reference-lab.html preview](https://ethicalai.alexandrudan.com/experiments/reference-lab.html)
+demonstrates the task, but self-selected preview sessions do not constitute
+randomized allocation. The graph adds only the reviewed drift/scope adjacency to
+the common cards and search. Sparse reviewed coverage limits this prototype;
+the comparison assumes no graph advantage.
+
+Local exports retain a pseudonymous participant identifier, assigned schedule,
+interface, case order, dataset and codebook versions, content hashes, timestamps,
+responses, confidence and source-support judgments. Visible-tab active time and
+elapsed timestamps are considered
+alongside label selection, abstention and extra labels relative to adjudication.
+The last measure requires a resolved human reference; selecting more labels is
+not automatically better coverage. Hidden-tab source reading is not included in
+active time; elapsed timestamps cannot separate reading from other interruptions.
+Scoring distinguishes an unresolved case from
+an incorrect response and reports denominators and missing observations.
+
+The sets are selected for development questions. A pilot would check instructions,
+task burden and logging; it is not inferentially powered to establish an interface
+benefit. A confirmatory comparison needs a separately justified sample size and a
+prespecified analysis accounting for participant and case variation. The released
+materials specify a study that remains to be conducted. No human annotation,
+adjudicated reference or usability result is reported here.
+
 # 6. Release versions and reuse
 
 The historical study and later catalogue releases have different scopes. The
@@ -642,6 +747,23 @@ AI mechanisms. Access depth and relevance are recorded per citation.
 Appendix C records the expanded November 29, 2026 inventory at an immutable commit.
 It separates catalogue size, annotation coverage, bibliography links and graph entries.
 These release counts do not extend the historical study's evaluation cohorts.
+
+Version 1.5 retains all 855 record identifiers and browsing categories. Three
+targeted revisions are recorded in a new semantic ledger. Predictive coding is
+typed as a theoretical framework, with context-uptake signals separated from
+unestablished cortical equivalence. A lossy-compression paper is moved from its
+selected behaviour citations to an explicitly contextual reference; the resulting
+citation shortfall remains visible. This does not change any literature-query
+total or the frozen Appendix C bibliography.
+
+Task drift now has an example of abandoning a requested summary for unrelated
+material. Scope creep has an example of completing a requested fix while imposing
+undisclosed extra work. Either symptom can occur without the other, or both can
+occur together. The retained transparency and loss-of-oversight links for task
+drift are disputed because off-task output alone establishes neither. The new
+reciprocal adjacency documents this operational comparison, not synonymy or a
+shared mechanism. These are scoped curatorial decisions, not a completed
+re-review of the catalogue.
 
 Stable slugs and reference numbers permit reuse across releases. A retained
 overlap or retired concept should keep its identifier with an explicit

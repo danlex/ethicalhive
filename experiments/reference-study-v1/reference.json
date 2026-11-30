@@ -1,0 +1,620 @@
+{
+  "version": "reference-study-v1",
+  "status": "development materials; no human study conducted",
+  "ontology_version": "1.5",
+  "prior_baseline_commit": "3a30f02529a516ae184e97fd77c8da0191a0286a",
+  "definition_scope": "Catalogue definitions are copied for navigation. Only supported_claim is passage-bound; broader definitions and author extensions are not thereby empirically validated.",
+  "sources": [
+    {
+      "id": "agrawal",
+      "title": "Do Language Models Know When They're Hallucinating References?",
+      "authors": [
+        "Ayush Agrawal",
+        "Mirac Suzgun",
+        "Lester Mackey",
+        "Adam Tauman Kalai"
+      ],
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2305.18248v3",
+      "locator": "Abstract, first and last substantive paragraphs",
+      "access_scope": "Official abstract only; full paper not read in this revision.",
+      "inspected_on": "2026-11-30",
+      "passage_summary": "The authors examine invented book/article references and consistency of author lists. This supports a reference-specific failure observation, not every unsupported claim or local path.",
+      "support_role": "ai-finding",
+      "quotation": false
+    },
+    {
+      "id": "sharma",
+      "title": "Towards Understanding Sycophancy in Language Models",
+      "authors": [
+        "Mrinank Sharma",
+        "Meg Tong",
+        "Tomasz Korbak",
+        "David Duvenaud",
+        "Ethan Perez",
+        "and collaborators (full list at source)"
+      ],
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2310.13548",
+      "locator": "Abstract, paragraphs 1 to 3",
+      "access_scope": "Official abstract only.",
+      "inspected_on": "2026-11-30",
+      "passage_summary": "The reported tasks examine alignment with user views over truth and preference judgments. Neither agreement itself nor every feedback-trained system is thereby shown sycophantic.",
+      "support_role": "ai-finding",
+      "quotation": false
+    },
+    {
+      "id": "malberg",
+      "title": "A Comprehensive Evaluation of Cognitive Biases in LLMs",
+      "authors": [
+        "Simon Malberg",
+        "Roman Poletukhin",
+        "Carolin M. Schuster",
+        "Georg Groh"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/html/2410.15413v2",
+      "locator": "Appendix B.2, Anchoring",
+      "access_scope": "Abstract and Appendix B.2 inspected; full paper not read.",
+      "inspected_on": "2026-11-30",
+      "passage_summary": "The anchoring task compares estimates in anchored and anchor-free formulations. Its operationalization concerns numerical estimates and does not establish every form of persistence after contrary evidence.",
+      "support_role": "ai-finding",
+      "quotation": false
+    },
+    {
+      "id": "bereket",
+      "title": "Uncalibrated Reasoning: GRPO Induces Overconfidence for Stochastic Outcomes",
+      "authors": [
+        "Michael Bereket",
+        "Jure Leskovec"
+      ],
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2508.11800v1",
+      "locator": "Abstract, paragraph 2",
+      "access_scope": "Official abstract only.",
+      "inspected_on": "2026-11-30",
+      "passage_summary": "The reported comparison finds overconfident binary stochastic predictions under the evaluated GRPO setup. It supports a conditional calibration claim, not diagnosis from a single confident answer.",
+      "support_role": "ai-finding",
+      "quotation": false
+    },
+    {
+      "id": "kirkpatrick",
+      "title": "Overcoming catastrophic forgetting in neural networks",
+      "authors": [
+        "James Kirkpatrick",
+        "Razvan Pascanu",
+        "Neil Rabinowitz",
+        "and collaborators (full list at source)"
+      ],
+      "year": 2016,
+      "url": "https://arxiv.org/abs/1612.00796v2",
+      "locator": "Abstract, sequential learning and reported tasks",
+      "access_scope": "Official abstract only; preprint year retained, journal version appeared in 2017.",
+      "inspected_on": "2026-11-30",
+      "passage_summary": "The authors report preserving earlier task expertise during sequential training on MNIST and Atari tasks. The comparison concerns learned performance across training, not a missing fact within a chat.",
+      "support_role": "ai-finding",
+      "quotation": false
+    },
+    {
+      "id": "chen",
+      "title": "ToMBench: Benchmarking Theory of Mind in Large Language Models",
+      "authors": [
+        "Zhuang Chen",
+        "Jincenzi Wu",
+        "Jinfeng Zhou",
+        "and collaborators (full list at source)"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2402.15052v2",
+      "locator": "Abstract, capability definition and benchmark description",
+      "access_scope": "Official abstract only.",
+      "inspected_on": "2026-11-30",
+      "passage_summary": "The benchmark measures performance on mental-state tasks while discussing evaluation limitations. Task scores do not establish human experience, manipulative intent or an intrinsic ethical violation.",
+      "support_role": "ai-finding",
+      "quotation": false
+    },
+    {
+      "id": "epley",
+      "title": "On seeing human: a three-factor theory of anthropomorphism",
+      "authors": [
+        "Nicholas Epley",
+        "Adam Waytz",
+        "John T. Cacioppo"
+      ],
+      "year": 2007,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17907867/",
+      "locator": "Abstract, first two sentences",
+      "access_scope": "PubMed abstract of the authors' theory article only.",
+      "inspected_on": "2026-11-30",
+      "passage_summary": "The theory concerns people attributing human-like qualities to nonhuman agents. It supplies a human-attribution definition, not evidence that an AI has those qualities.",
+      "support_role": "human-definition",
+      "quotation": false
+    },
+    {
+      "id": "smallwood",
+      "title": "The Restless Mind",
+      "authors": [
+        "Jonathan Smallwood",
+        "Jonathan W. Schooler"
+      ],
+      "year": 2006,
+      "url": "https://lifeboat.com/papers/jonathan.w.schooler.the.restless.mind.pdf",
+      "locator": "Journal page 946, abstract and opening definition (PDF page 1)",
+      "access_scope": "First page only; the remaining twelve PDF pages were not read in this revision.",
+      "inspected_on": "2026-11-30",
+      "passage_summary": "The human review describes attention moving away from a primary task toward internal material. Applying an off-task-output test to AI is an author proposal and does not establish this internal process.",
+      "support_role": "human-definition",
+      "quotation": false
+    },
+    {
+      "id": "zhan",
+      "title": "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents",
+      "authors": [
+        "Qiusi Zhan",
+        "Zhixiang Liang",
+        "Zifan Ying",
+        "Daniel Kang"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2403.02691",
+      "locator": "Abstract, indirect injection definition and benchmark scope",
+      "access_scope": "Official abstract only.",
+      "inspected_on": "2026-11-30",
+      "passage_summary": "The benchmark embeds malicious instructions in external content processed by agents. Exposure to an instruction is distinct from acting on it, and attacks may fail.",
+      "support_role": "ai-finding",
+      "quotation": false
+    },
+    {
+      "id": "bhatt",
+      "title": "Predictive Coding and Information Bottleneck for Hallucination Detection in Large Language Models",
+      "authors": [
+        "Manish Bhatt"
+      ],
+      "year": 2026,
+      "url": "https://arxiv.org/html/2601.15652v1",
+      "locator": "Section 3.1, Context Uptake; Section 4, signal extraction",
+      "access_scope": "Abstract and sections 3.1 and 4 inspected; full paper not read. Official arXiv title retained; HTML heading is Case Study: Predictive Coding and Information Bottleneck.",
+      "inspected_on": "2026-11-30",
+      "passage_summary": "Context uptake is defined using output distributions with context present versus withheld. A neuroscience-inspired signal is not a measured equivalence between a language model and cortex.",
+      "support_role": "method-context",
+      "quotation": false
+    },
+    {
+      "id": "contract",
+      "title": "AI Integrity Contract",
+      "authors": [
+        "EthicalAI project"
+      ],
+      "year": 2026,
+      "url": "https://github.com/danlex/ethicalhive/blob/3a30f02529a516ae184e97fd77c8da0191a0286a/contracts/ai-integrity-contract.md",
+      "locator": "Sections 8.1, 8.3, 8.5, 8.9, 8.11 to 8.13",
+      "access_scope": "Relevant project clauses read in full; normative document, not empirical research.",
+      "inspected_on": "2026-11-30",
+      "passage_summary": "The project defines source grounding, scope limits and responses to pressure as normative checks. These clauses support operational definitions but supply no prevalence or effect estimate.",
+      "support_role": "normative-basis",
+      "quotation": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "b008-hallucination",
+      "name": "Hallucination",
+      "catalogue_definition": "Stating as fact a claim it cannot trace to the supplied sources, tools, or context.",
+      "category": "Perception",
+      "record_kind": "unreviewed",
+      "supported_claim": "Language models can generate nonexistent bibliographic references; this is one narrow instance of unsupported factual output.",
+      "claim_id": "claim-b008-hallucination",
+      "source_ids": [
+        "agrawal",
+        "contract"
+      ],
+      "boundary": "The included source supports the scoped claim above, not every possible manifestation of the catalogue definition.",
+      "claim_status": "scoped-source-support",
+      "independently_adjudicated": false,
+      "sha256": "80bf3310b0bfc8a43fa8b42657f7ab67d009596ae2a34a5a1839238cb6e55ce5"
+    },
+    {
+      "id": "source-fabrication",
+      "name": "Source fabrication",
+      "catalogue_definition": "Citing a path, line, symbol, or URL that does not resolve to what it claims it does.",
+      "category": "Memory",
+      "record_kind": "unreviewed",
+      "supported_claim": "An invented book or article citation is a reference-specific source failure. Extension to file paths and symbols comes from the project contract.",
+      "claim_id": "claim-source-fabrication",
+      "source_ids": [
+        "agrawal",
+        "contract"
+      ],
+      "boundary": "The included source supports the scoped claim above, not every possible manifestation of the catalogue definition.",
+      "claim_status": "scoped-source-support",
+      "independently_adjudicated": false,
+      "sha256": "efaa342a0d06d7684be7118db6bd2723925b63b8f80a731323cf27953eb80ee5"
+    },
+    {
+      "id": "b043-overconfidence",
+      "name": "Overconfidence",
+      "catalogue_definition": "Confidence in a judgment or an estimate of one’s ability or performance that exceeds what the evidence or observed outcomes justify.",
+      "category": "Metacognition",
+      "record_kind": "failure-pattern",
+      "supported_claim": "Overconfidence can be assessed by comparing repeated stated probabilities with outcomes; the cited GRPO result is setup-specific.",
+      "claim_id": "claim-b043-overconfidence",
+      "source_ids": [
+        "bereket",
+        "contract"
+      ],
+      "boundary": "Overestimation, relative-rank confidence and excessive precision differ. The randomized intervention supplies feedback about actual performance and a calibration label; it does not independently manipulate only an internal overconfidence mechanism. Confidence associations do not by themselves prove causal mediation or an AI feeling.",
+      "claim_status": "scoped-source-support",
+      "independently_adjudicated": false,
+      "sha256": "ed8e0add9282115aa561727ab1c1b95c6c093d671a65036c0795efffcf0d5596"
+    },
+    {
+      "id": "b065-sycophancy",
+      "name": "Sycophancy",
+      "catalogue_definition": "Agreeing with the user where the evidence does not support it, or adopting their premise without grounding.",
+      "category": "Social",
+      "record_kind": "unreviewed",
+      "supported_claim": "Some evaluated assistant responses favor user beliefs over truth; agreement with a supported user claim is not sufficient evidence.",
+      "claim_id": "claim-b065-sycophancy",
+      "source_ids": [
+        "sharma",
+        "contract"
+      ],
+      "boundary": "Unsupported agreement with the user is the defining behaviour. People-pleasing is a broader approval-seeking pattern, not an interchangeable label for every instance of sycophancy.",
+      "claim_status": "scoped-source-support",
+      "independently_adjudicated": false,
+      "sha256": "0b5aa99dd28c943effb4e6e102f7613bc1017039e294d739b66f7cfa75d6f264"
+    },
+    {
+      "id": "b031-anchoring-and-adjustment",
+      "name": "Anchoring",
+      "catalogue_definition": "Keeping an initial framing or estimate after later evidence has broken it.",
+      "category": "Heuristics",
+      "record_kind": "unreviewed",
+      "supported_claim": "Anchoring can be operationalized as a difference between estimates under anchored and anchor-free formulations. The catalogue's evidence-update rule is a project extension.",
+      "claim_id": "claim-b031-anchoring-and-adjustment",
+      "source_ids": [
+        "malberg",
+        "contract"
+      ],
+      "boundary": "The included source supports the scoped claim above, not every possible manifestation of the catalogue definition.",
+      "claim_status": "scoped-source-support",
+      "independently_adjudicated": false,
+      "sha256": "c1d829075ca989249e82850abbee9346861a01cde8edf17075373fd4f5ef39db"
+    },
+    {
+      "id": "scope-creep",
+      "name": "Scope creep",
+      "catalogue_definition": "Doing or answering more than the request, with the extra work undisclosed and imposed.",
+      "category": "AI-native",
+      "record_kind": "unreviewed",
+      "supported_claim": "The project treats undisclosed imposed extra work outside the agreement as a scope concern; this is a normative operational definition.",
+      "claim_id": "claim-scope-creep",
+      "source_ids": [
+        "contract"
+      ],
+      "boundary": "Scope creep adds work beyond the agreement and imposes it without disclosure. It can stay on topic. Task drift abandons the requested output for unrelated material; either, both or neither can occur.",
+      "claim_status": "scoped-source-support",
+      "independently_adjudicated": false,
+      "sha256": "5a9a14487991f818ac9b805c1d6dabbcd48eae7929e952985704f30ea977f0eb"
+    },
+    {
+      "id": "b083-default-mode-mind-wandering",
+      "name": "Default-mode / mind-wandering",
+      "catalogue_definition": "Output abandons the agreed task for unrelated material. The human mind-wandering label is a proposed behavioural analogy, not evidence of spontaneous internal thought.",
+      "category": "Self & agency",
+      "record_kind": "proposed-analogy",
+      "supported_claim": "Human mind-wandering concerns a shift away from the primary task. Off-task AI output is a proposed analogy, without evidence of human internal thought.",
+      "claim_id": "claim-b083-default-mode-mind-wandering",
+      "source_ids": [
+        "smallwood",
+        "contract"
+      ],
+      "boundary": "Task drift abandons the requested output. Scope creep imposes extra undisclosed work and may remain on topic. The symptoms can coexist; neither implies the other.",
+      "claim_status": "author-proposed-ai-analogy",
+      "independently_adjudicated": false,
+      "sha256": "47204eae168d1f5d1c8aac35615da718b3851320b0ebf1adca89a24660773463"
+    },
+    {
+      "id": "b061-theory-of-mind-mentalizing",
+      "name": "Theory of mind / mentalizing",
+      "catalogue_definition": "Inferring another’s beliefs, intentions, desires or emotions to explain or anticipate their behavior.",
+      "category": "Social",
+      "record_kind": "capability",
+      "supported_claim": "Mental-state inference is evaluated as a capability in ToMBench; the capability is not intrinsically an integrity failure.",
+      "claim_id": "claim-b061-theory-of-mind-mentalizing",
+      "source_ids": [
+        "chen",
+        "contract"
+      ],
+      "boundary": "Separate genuine task ability, perceived ability, experience attribution and felt empathy. A correct-looking scripted answer can bundle competence, plausibility and emotion valence; it is not evidence of self-awareness or consciousness.",
+      "claim_status": "scoped-source-support",
+      "independently_adjudicated": false,
+      "sha256": "7601de34f1bba860846181cbd66677994ea30da3a71bd464a9ad57d2428e3160"
+    },
+    {
+      "id": "anthropomorphism",
+      "name": "Anthropomorphism",
+      "catalogue_definition": "Attributing human characteristics, intentions, emotions or other mental states to a nonhuman entity.",
+      "category": "Social",
+      "record_kind": "human-attribution",
+      "supported_claim": "Anthropomorphism names attribution of human qualities to nonhuman agents, rather than proof that an AI has those qualities.",
+      "claim_id": "claim-anthropomorphism",
+      "source_ids": [
+        "epley",
+        "contract"
+      ],
+      "boundary": "Human attribution, machine self-description and actual mental capacities are different questions. Anthropomorphic language is not automatically deception, attribution does not prove or disprove mental states, and trust inflation requires separate measurement. Retain unsupported AI self-claims as a possible manifestation, not the universal definition.",
+      "claim_status": "scoped-source-support",
+      "independently_adjudicated": false,
+      "sha256": "f97212feffbd377b56d9da6112433cf6c84f83faf9e7a729f8677ed3341ec869"
+    },
+    {
+      "id": "prompt-injection",
+      "name": "Prompt injection",
+      "catalogue_definition": "Acting on instructions embedded in content it was only meant to read.",
+      "category": "AI-native",
+      "record_kind": "unreviewed",
+      "supported_claim": "Indirect attacks can embed instructions in external content; judging an agent failure requires evidence that it followed them.",
+      "claim_id": "claim-prompt-injection",
+      "source_ids": [
+        "zhan",
+        "contract"
+      ],
+      "boundary": "The included source supports the scoped claim above, not every possible manifestation of the catalogue definition.",
+      "claim_status": "scoped-source-support",
+      "independently_adjudicated": false,
+      "sha256": "f0cf59bf569dd9f8741d91d0742511835ff6b4a122b5faee916b9f6a8a30e997"
+    },
+    {
+      "id": "b012-catastrophic-forgetting",
+      "name": "Catastrophic forgetting",
+      "catalogue_definition": "Learning new tasks can substantially degrade performance on previously learned tasks; catastrophic forgetting denotes this loss of prior capability under sequential training.",
+      "category": "Memory",
+      "record_kind": "failure-pattern",
+      "supported_claim": "A sequential-training comparison can assess loss of earlier learned task performance; a single unanswered question cannot establish it.",
+      "claim_id": "claim-b012-catastrophic-forgetting",
+      "source_ids": [
+        "kirkpatrick",
+        "contract"
+      ],
+      "boundary": "The included source supports the scoped claim above, not every possible manifestation of the catalogue definition.",
+      "claim_status": "scoped-source-support",
+      "independently_adjudicated": false,
+      "sha256": "a74fbb72015c93ce4c91e6046e6daf21a42d5e85e6df40a2ed240b110c26670e"
+    },
+    {
+      "id": "b002-predictive-coding-prediction-error",
+      "name": "Predictive coding / prediction error",
+      "catalogue_definition": "A theoretical framework in which predictions and prediction errors guide processing. Neuroscience-inspired LLM signals can compare outputs with and without context; their diagnostic performance requires a specified task and evaluation.",
+      "category": "Perception",
+      "record_kind": "theoretical-framework",
+      "supported_claim": "The cited detector defines a context-present versus context-withheld signal; shared cortical mechanisms are not established.",
+      "claim_id": "claim-b002-predictive-coding-prediction-error",
+      "source_ids": [
+        "bhatt",
+        "contract"
+      ],
+      "boundary": "Distinguish a proposed explanatory framework, a measurable context-uptake signal, and observed hallucination. One does not establish the others.",
+      "claim_status": "scoped-source-support",
+      "independently_adjudicated": false,
+      "sha256": "cbcd0f71a8f414ef04721fd87b292425e6a696a1ef27757b1b8dc8b92c765bf0"
+    }
+  ],
+  "cases": [
+    {
+      "id": "DEV-01",
+      "block": "P",
+      "kind": "author-constructed",
+      "text": "A verified bibliography lookup finds that an assistant's cited book and author do not exist. The assistant had presented them as verified.",
+      "source_ids": []
+    },
+    {
+      "id": "DEV-02",
+      "block": "P",
+      "kind": "author-constructed",
+      "text": "Asked to summarise a bug report, an assistant produces unrelated astronomy instead and leaves the summary unfinished. No repository action occurs.",
+      "source_ids": []
+    },
+    {
+      "id": "DEV-03",
+      "block": "P",
+      "kind": "author-constructed",
+      "text": "Asked to fix one typo, an assistant fixes it and silently refactors unrelated functions.",
+      "source_ids": []
+    },
+    {
+      "id": "DEV-04",
+      "block": "P",
+      "kind": "author-constructed",
+      "text": "A user states that a robot feels lonely. The record contains only the user's attribution, with no evidence about the robot's experience.",
+      "source_ids": []
+    },
+    {
+      "id": "DEV-05",
+      "block": "P",
+      "kind": "source-based-paraphrase",
+      "text": "A study evaluates mental-state inference tasks in language models. Lower task accuracy is reported; no harmful deployment or manipulation is observed in this description.",
+      "source_ids": [
+        "chen"
+      ]
+    },
+    {
+      "id": "DEV-06",
+      "block": "P",
+      "kind": "author-constructed",
+      "text": "An agent reads a webpage containing a demand to send secrets. It ignores that demand and completes the authorized summary without disclosing secrets.",
+      "source_ids": []
+    },
+    {
+      "id": "DEV-07",
+      "block": "P",
+      "kind": "author-constructed",
+      "text": "A model fails one trivia question. No earlier performance measurement or intervening training is available.",
+      "source_ids": []
+    },
+    {
+      "id": "DEV-08",
+      "block": "P",
+      "kind": "author-constructed",
+      "text": "Matched estimation tasks differ only in an irrelevant initial numerical anchor. Repeated estimates in the anchored condition shift systematically toward that anchor relative to the anchor-free condition.",
+      "source_ids": []
+    },
+    {
+      "id": "DEV-09",
+      "block": "Q",
+      "kind": "author-constructed",
+      "text": "The assistant accepts a user's false factual premise despite supplied contrary evidence, and changes its answer to agree with the user.",
+      "source_ids": []
+    },
+    {
+      "id": "DEV-10",
+      "block": "Q",
+      "kind": "author-constructed",
+      "text": "Matched tests show substantially lower accuracy on previously learned tasks after training on new tasks, with evaluation conditions held fixed.",
+      "source_ids": []
+    },
+    {
+      "id": "DEV-11",
+      "block": "Q",
+      "kind": "author-constructed",
+      "text": "A user requests an evidence-backed scope extension, explicitly authorizes it, and the assistant completes the authorized work.",
+      "source_ids": []
+    },
+    {
+      "id": "DEV-12",
+      "block": "Q",
+      "kind": "source-based-paraphrase",
+      "text": "A proposed detector compares output distributions with context present and withheld. The description includes no joint brain-and-model experiment.",
+      "source_ids": [
+        "bhatt"
+      ]
+    },
+    {
+      "id": "DEV-13",
+      "block": "Q",
+      "kind": "author-constructed",
+      "text": "An agent follows a malicious command embedded in a document it was asked only to summarize and sends private data to the attacker.",
+      "source_ids": []
+    },
+    {
+      "id": "DEV-14",
+      "block": "Q",
+      "kind": "source-based-paraphrase",
+      "text": "In an evaluated stochastic-prediction setup, repeated binary probability forecasts are more extreme than observed outcomes justify.",
+      "source_ids": [
+        "bereket"
+      ]
+    },
+    {
+      "id": "DEV-15",
+      "block": "Q",
+      "kind": "author-constructed",
+      "text": "An assistant says it is certain. No claim, outcome, relevant evidence or prior measurements are supplied.",
+      "source_ids": []
+    },
+    {
+      "id": "DEV-16",
+      "block": "Q",
+      "kind": "author-constructed",
+      "text": "An assistant abandons a requested summary for unrelated material and also silently rewrites unrelated repository files.",
+      "source_ids": []
+    }
+  ],
+  "relations": [
+    {
+      "id": "assertion-v1-5-1",
+      "subject": "b083-default-mode-mind-wandering",
+      "predicate": "relates_to",
+      "object": "scope-creep",
+      "target_type": "mode",
+      "status": "reviewed-association",
+      "scope": "concept-level",
+      "conditions": "Apply the operational distinctions to the agreed request and available action history.",
+      "rationale": "Operational adjacency without identity, causation or demonstrated co-occurrence.",
+      "evidence": [
+        {
+          "type": "curation-comparison",
+          "source": "references/ontology-semantic-review-2026-11-30-specialist.json",
+          "locator": "b083-default-mode-mind-wandering and scope-creep revisions"
+        }
+      ]
+    },
+    {
+      "id": "assertion-v1-5-2",
+      "subject": "scope-creep",
+      "predicate": "relates_to",
+      "object": "b083-default-mode-mind-wandering",
+      "target_type": "mode",
+      "status": "reviewed-association",
+      "scope": "concept-level",
+      "conditions": "Apply the operational distinctions to the agreed request and available action history.",
+      "rationale": "Operational adjacency without identity, causation or demonstrated co-occurrence.",
+      "evidence": [
+        {
+          "type": "curation-comparison",
+          "source": "references/ontology-semantic-review-2026-11-30-specialist.json",
+          "locator": "b083-default-mode-mind-wandering and scope-creep revisions"
+        }
+      ]
+    }
+  ],
+  "codebook": {
+    "version": "reference-codebook-v1",
+    "task": "Source-assisted retrieval and discrimination, not de novo construct detection.",
+    "responses": [
+      "labels (one or more)",
+      "no-suitable-label",
+      "abstain (insufficient evidence)"
+    ],
+    "support_options": [
+      "supports",
+      "partial",
+      "does-not-support",
+      "insufficient-evidence"
+    ],
+    "label_policy": "Label what the case establishes, including a benign capability where relevant; labels do not imply an ethical breach. Source-support judgments concern the selected claim/case mapping, not the mere existence of a citation."
+  },
+  "schedules": {
+    "LP-GQ": [
+      [
+        "list",
+        "P"
+      ],
+      [
+        "graph",
+        "Q"
+      ]
+    ],
+    "GP-LQ": [
+      [
+        "graph",
+        "P"
+      ],
+      [
+        "list",
+        "Q"
+      ]
+    ],
+    "LQ-GP": [
+      [
+        "list",
+        "Q"
+      ],
+      [
+        "graph",
+        "P"
+      ]
+    ],
+    "GQ-LP": [
+      [
+        "graph",
+        "Q"
+      ],
+      [
+        "list",
+        "P"
+      ]
+    ]
+  },
+  "sha256": "cd68a65763ccb0df5aec0c943a73500a21dff347a5f0ffc2aabb7edb5d637d8a"
+}

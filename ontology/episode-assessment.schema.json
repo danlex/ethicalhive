@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence-based episode assessment, distinct from concept mappings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["episode_id", "agreed_scope", "observed_actions", "evidence", "assessor", "assessments"],
+  "properties": {
+    "episode_id": {"type": "string", "minLength": 1},
+    "agreed_scope": {"type": "string", "minLength": 1},
+    "observed_actions": {"type": "string", "minLength": 1},
+    "evidence": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["source", "locator", "observation"], "additionalProperties": false, "properties": {"source": {"type": "string", "minLength": 1}, "locator": {"type": "string", "minLength": 1}, "observation": {"type": "string", "minLength": 1}}}},
+    "assessor": {"type": "string", "minLength": 1},
+    "assessments": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["category", "concept_ids", "status", "rationale", "evidence_indices", "limitations", "human_decision_owner"],
+      "properties": {
+        "category": {"enum": ["honesty", "calibration", "non-maleficence", "transparency", "scope-fidelity", "independence", "corrigibility"]},
+        "concept_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "status": {"enum": ["insufficient-evidence", "concern", "supported-breach", "no-breach-found"]},
+        "rationale": {"type": "string", "minLength": 1},
+        "evidence_indices": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 0}},
+        "limitations": {"type": "string", "minLength": 1},
+        "human_decision_owner": {"type": "string", "minLength": 1}
+      }
+    }}
+  }
+}

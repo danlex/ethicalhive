@@ -6,7 +6,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 RECORD_KINDS = {'failure-pattern', 'capability', 'adaptive-process', 'attack',
                 'outcome', 'system-property', 'governance-concept',
-                'human-attribution', 'proposed-analogy'}
+                'human-attribution', 'proposed-analogy', 'theoretical-framework'}
 MEASURABILITY_LABELS = {
     'draft': 'Task context and a candidate output symptom',
     'multi-turn': 'Interaction history',
@@ -16,7 +16,7 @@ MEASURABILITY_LABELS = {
 }
 REVIEW_PATH = 'references/ontology-semantic-review-2026-11-30.json'
 NONFAILURE_KINDS = {'capability', 'adaptive-process', 'human-attribution',
-                    'system-property', 'governance-concept'}
+                    'system-property', 'governance-concept', 'theoretical-framework'}
 
 
 def reviewed_nonfailure(mode, review):
@@ -38,7 +38,7 @@ def semantic_errors(mode, review):
         if mode.get('semantic_review') != review.get('record'):
             errors.append('record kind requires its semantic-review ledger')
         entry = next((item for item in review.get('revisions', []) if item['id'] == mode['id']), None)
-        if entry is None or entry.get('changes', {}).get('record_kind', {}).get('after') != mode['record_kind']:
+        if entry is None or entry.get('changes', {}).get('record_kind', {}).get('after', entry.get('decisions', {}).get('record_kind')) != mode['record_kind']:
             errors.append('record kind must match a documented review decision')
     requirements = mode.get('assessment_requirements')
     if requirements is not None and (not isinstance(requirements, list) or not requirements
