@@ -97,7 +97,8 @@ def render_papers(mode):
             citation=', '.join(paper.get('authors',[]))
             citation+=' ('+str(paper['year'])+'). '+paper.get('venue','')
             out.append('<li><a href="'+esc(paper['url'])+'">'+esc(paper['title'])+'</a><br><small>'+esc(citation)+
-                '</small><br><small>Relevance: '+esc(paper['relevance'])+'</small><br><small>Access: '+esc(paper['consulted'])+'</small></li>')
+                '</small><br><small>Relevance: '+esc(paper['relevance'])+'</small><br><small>Access: '+esc(paper['consulted'])+'</small>'+
+                ('<br><small>Claim role: '+esc(paper['support_role'])+' · '+esc(paper['claim_locator'])+'</small>' if paper.get('support_role') else '')+'</li>')
         out.append('</ul>')
     if len(papers)<3:
         out.append('<p class="paper-gap">'+str(3-len(papers))+' further relevant paper citation'+('s are' if len(papers)<2 else ' is')+' still needed. Book and reference sources are listed separately.</p>')
@@ -122,11 +123,19 @@ MODE_NAME = {}  # id -> name, for relates_to links
 SUBTYPES = {}  # broader mode id -> narrower modes
 MIT_NAME = {}   # mitigation id -> name, for detected_by
 GROUPED = {}    # primary id -> retained overlapping records
+RELATION_ASSERTIONS = []
 
 
 def meta_block(mode):
     """Surface the ontology metadata in the expanded body."""
     rows = [("Reference ID", esc(mode['num']))]
+    for field, label in [('evaluation_mapping_status', 'Evaluation mapping status'), ('harm_mapping_status', 'Potential-harm mapping status')]:
+        rows.append((label, esc(mode[field].replace('-', ' '))))
+    if mode.get('mapping_rationale'):
+        rows.append(('Mapping rationale', esc(mode['mapping_rationale'])))
+    assertions = [a for a in RELATION_ASSERTIONS if a['subject'] == mode['id']]
+    if assertions:
+        rows.append(('Reviewed relation bases', '<ul>'+''.join('<li>'+esc(a['predicate']+' → '+a['object']+'. '+a['rationale']+' Conditions: '+a['conditions'])+'<br>'+esc('; '.join(e['source']+' ('+e['locator']+')' for e in a['evidence']))+'</li>' for a in assertions)+'</ul>'))
     if mode.get("is_a"):
         links = ", ".join(f'<a href="#{r}">{esc(MODE_NAME.get(r, r))}</a>' for r in mode["is_a"])
         rows.append(("Type of", links))
@@ -305,6 +314,8 @@ def research_block(mode):
 
 
 def export_catalogue(onto):
+    for name in ('ethical-crosswalk.json', 'episode-assessment.schema.json'):
+        (ROOT/'docs'/name).write_bytes((ROOT/'ontology'/name).read_bytes())
     public=copy.deepcopy(onto)
     public['modes']=sorted(public['modes'],key=lambda m:m['num'])
     for mode in public['modes']:
@@ -313,7 +324,7 @@ def export_catalogue(onto):
     public['meta']['mode_count']=len(public['modes'])
     (ROOT/'docs/behaviours.json').write_text(json.dumps(public,ensure_ascii=False,indent=2)+'\n')
     buffer=io.StringIO(newline='')
-    fields=['id','num','name','definition','category','tag','record_kind','semantic_review','measurability','assessment_requirements','research_candidate','source_check','ai_evidence_status','proposed_ai_manifestation','definition_sources','source_access','research_papers','reference_sources','literature_search','selected_papers','grouped_under','grouping_reason','synonyms','is_a','relates_to','concept_boundary','related_terms','terminology_sources']
+    fields=['id','num','name','definition','category','tag','record_kind','semantic_review','measurability','assessment_requirements','evaluation_mapping_status','harm_mapping_status','mapping_rationale','research_candidate','source_check','ai_evidence_status','proposed_ai_manifestation','definition_sources','source_access','research_papers','reference_sources','literature_search','selected_papers','grouped_under','grouping_reason','synonyms','is_a','relates_to','concept_boundary','related_terms','terminology_sources']
     writer=csv.DictWriter(buffer,fieldnames=fields,lineterminator='\n');writer.writeheader()
     for mode in sorted(onto['modes'],key=lambda m:m['num']):
         row={k:mode.get(k,'') for k in fields}
@@ -427,6 +438,7 @@ def main():
     args = ap.parse_args()
 
     onto = yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8"))
+    RELATION_ASSERTIONS[:] = onto.get('relation_assertions', [])
     PRIN_NAME.update({p["id"]: p["name"] for p in onto.get("principles", [])})
     HARM_NAME.update({h["id"]: h["name"] for h in onto.get("harm_types", [])})
     MODE_NAME.update({m["id"]: m["name"] for m in onto["modes"]})

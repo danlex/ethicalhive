@@ -54,8 +54,8 @@ def check():
                     assert 'human counterparts may exist' in detail.inner_text()
                     detail=open_record(page,'b061-theory-of-mind-mentalizing',standalone)
                     assert 'Record kind' in detail.text_content() and 'capability' in detail.inner_text()
-                    assert 'Evaluation category: unassigned' in detail.inner_text()
-                    assert 'Associated potential harm: unassigned' in detail.inner_text()
+                    assert 'Evaluation category: not-applicable' in detail.inner_text()
+                    assert 'Associated potential harm: not-applicable' in detail.inner_text()
                     for requirement in modes['b061-theory-of-mind-mentalizing']['assessment_requirements']:
                         assert requirement in detail.inner_text()
                     detail=open_record(page,'anthropomorphism',standalone)

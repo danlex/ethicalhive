@@ -9,6 +9,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = 'b66467a96faf29fd808be14dd8be63e8882104a5'
+REVIEWED = 'f83921c64207e81027fd70f61231c8c3745f5574'
 TARGET = ROOT/'references/ontology-semantic-review-2026-11-30.json'
 REASONS = {
     'b012-catastrophic-forgetting': 'A forgetting claim compares earlier capability before and after new learning; one incorrect answer does not establish capability loss.',
@@ -21,7 +22,7 @@ REASONS = {
 
 def generated():
     old = yaml.load(subprocess.check_output(['git', 'show', BASELINE+':ontology/ethical-ai.yaml'], cwd=ROOT), Loader=yaml.CSafeLoader)
-    new = yaml.load((ROOT/'ontology/ethical-ai.yaml').read_text(), Loader=yaml.CSafeLoader)
+    new = yaml.load(subprocess.check_output(['git', 'show', REVIEWED+':ontology/ethical-ai.yaml'], cwd=ROOT), Loader=yaml.CSafeLoader)
     before = {mode['id']: mode for mode in old['modes']}
     after = {mode['id']: mode for mode in new['modes']}
     assert set(REASONS) <= before.keys() & after.keys(), 'A reviewed record is missing'

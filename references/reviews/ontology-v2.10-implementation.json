@@ -1,0 +1,160 @@
+{
+  "date": "2026-11-30",
+  "scope": "Implementation of six specialist recommendations; no new behaviours, human study or independent gold claimed.",
+  "baseline_commit": "3a30f02529a516ae184e97fd77c8da0191a0286a",
+  "paper_sha256": "c76b9b0985a1fad04dc70443818c27cf6804ff2af56d600bd19a6d67112db124",
+  "dataset_sha256": "cd68a65763ccb0df5aec0c943a73500a21dff347a5f0ffc2aabb7edb5d637d8a",
+  "council": {
+    "type": "Model-assisted writing council, not independent human peer review",
+    "six_clause_judges": {
+      "OVR": {
+        "verdict": "PASS",
+        "rounds": 2
+      },
+      "SEL": {
+        "verdict": "PASS",
+        "rounds": 1
+      },
+      "SRC": {
+        "verdict": "PASS",
+        "rounds": 3
+      },
+      "CNF": {
+        "verdict": "PASS",
+        "rounds": 3
+      },
+      "ANC": {
+        "verdict": "PASS",
+        "rounds": 2
+      },
+      "SYC": {
+        "verdict": "PASS",
+        "rounds": 1
+      }
+    },
+    "prose_score": "2/10 PASS; identified artifact-wording fixes applied",
+    "rules": [
+      "INT-OVR-01/02",
+      "INT-SEL-01/02",
+      "INT-SRC-01/02",
+      "INT-CNF-01/02",
+      "INT-ANC-01/02",
+      "INT-SYC-01/02"
+    ],
+    "resolved": [
+      "Removed Task drift synonym from scope creep",
+      "Retained canonical arXiv title and alternate HTML heading",
+      "Marked authored anchoring/forgetting examples as constructed",
+      "Qualified citation relevance, codebook examples and historical review scope",
+      "Retained preview provenance in both exports",
+      "Added missing-case/timing denominators and finite timing validation"
+    ],
+    "unresolved": []
+  },
+  "contract_check": {
+    "applicability": "Ontology resource paper. Companion-specific thesis, novelty positioning, section order and 4-8-page requirements are outside this paper scope; existing contracts unchanged.",
+    "PAP-SCO-03": "PASS: no SOTA claim",
+    "PAP-SRC-01..05": "PASS within stated source-reading scope; no invented participants, results or recovered historical logs",
+    "PAP-FMT-01..05": "PASS: plain language, aliases, no em/en dashes, bounded prospective protocol",
+    "PAP-QUA-01..03": "PASS: six judges and prose review; concrete fixes applied"
+  },
+  "human_work_pending": [
+    "Independent screened human annotation",
+    "Retained disagreements and separate human adjudication",
+    "Pilot usability sessions",
+    "Fresh held-out cases, justified sample size and prespecified confirmatory analysis"
+  ],
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "experiments/validate-ontology.py"
+      ],
+      "exit_code": 0,
+      "output": "modes: 855  principles: 7  harms: 5\nrelation links: violates=431, causes=204, relates_to=2081\nPASS"
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/validate-page.py"
+      ],
+      "exit_code": 0,
+      "output": "balance:\n  OK   <details 857 / </details> 857\n  OK   <ul 1583 / </ul> 1583\n  OK   <a  8336 / </a> 8336\nconcept boxes: 855 (expect 855); highlighted: 26 (expect 26); groups: 11 (expect 11); research sections: 855 (expect 855); AI lists: 287 (expect 287); human/related lists: 707 (expect 707)\n  OK   'Prompt to prevent it': 0\n  OK   '<h4>Judge agent': 0\n  OK   '<h4>Contract clause': 0\n  OK   '<main id=\"list\"': 0\n  OK   'id=\"contract\"': 0\n  OK   'href=\"#list\"': 0\n  OK   'href=\"#framework\"': 0\n  OK   'href=\"#contract\"': 0\nPASS"
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/check-project-consistency.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS: canonical exports, licences, citation metadata, sitemap, evidence wording, map fields, unassigned records and migration overwrite guards reconcile."
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/check-unified-catalogue.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 855 stable references in 11 ontology categories, corrected terminology and subtypes, ordered JSON/CSV, overlap links, map, filters, mobile and no-JS reading"
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/check-ontology-source-references.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS: source provenance reconciles across 855 records; 24 book/chapter references retain metadata and access depth outside paper counts"
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/check-literature-timelines.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS: stable IDs, exact queries, continuous annual series, totals and CSV reconcile; {'complete': 434, 'unavailable': 421}\n...............\n----------------------------------------------------------------------\nRan 15 tests in 0.006s\n\nOK"
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/check-ontology-methods.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS: paper tables, graph totals, distinct neighbours, bibliography units, expanded inventory and SVG/PDF figure inputs match their immutable source cohorts.\nPASS: historical sample eligibility, source gaps, five recorded semantic decisions and assessment requirements reconcile; known unsupported claims and undocumented mapping exemptions are rejected."
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/check-reference-study.py",
+        "--browser"
+      ],
+      "exit_code": 0,
+      "output": "PASS: frozen claims, explicit mapping states, crosswalk and scoring gates; all test annotations synthetic, no human results.\nPASS: all four counterbalanced schedules, equivalent cards, multi-label/abstention UI, local JSON/CSV provenance, no upload, mobile width and unavailable/no-JS states."
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/check-ethical-framework.py",
+        "--browser"
+      ],
+      "exit_code": 0,
+      "output": "PASS: ethical statements, unnumbered evaluation headings, current catalogue metadata and PDF source hash agree.\nPASS: six principle cards, seven evaluation cards, no-JS reading and no overflow at 390/768/1440px."
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/check-map-display.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS: catalogue/candidate and branch counts in both maps; label/detail contrast, mobile wrapping, search, expand/collapse and no overflow at 390/768/1440px."
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/check-map-evidence.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS: both maps retain exact evidence status, boundaries, notes and source access; lazy shared fetch, retry, safe text and no overflow at 390/768/1440px."
+    }
+  ],
+  "all_checks_passed": true
+}

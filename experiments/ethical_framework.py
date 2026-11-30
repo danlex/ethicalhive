@@ -2,6 +2,7 @@
 from collections import Counter
 from html import escape
 from pathlib import Path
+import json
 import re
 
 import yaml
@@ -63,6 +64,9 @@ def render_framework():
         f'      <div class="cx-card" data-principle="{escape(p["id"])}">'
         f'<h3>{escape(p["name"])}</h3><p>{escape(p["statement"])}</p></div>'
         for p in categories)
+    crosswalk = json.loads((ROOT/'ontology/ethical-crosswalk.json').read_text())
+    names = {p['id']: p['name'] for p in categories}
+    crosswalk_rows = ''.join('<tr><th scope="row">'+escape(ethical[row['charter']-1]['name'])+'</th><td>'+escape(', '.join(names[c] for c in row['categories']))+'</td><td>'+escape(row['indicator'])+'</td><td>'+escape(row['accountable_role'])+'</td><td>'+escape(row['gap'])+'</td></tr>' for row in crosswalk['rows'])
     evaluation = f'''<section class="cx-sec" id="evaluation-categories">
   <div class="cx-in">
     <span class="cx-badge">Evaluation</span>
@@ -71,6 +75,11 @@ def render_framework():
     <div class="cx-cards">
 {evaluation_cards}
     </div>
+    <details class="charter-crosswalk"><summary>How the charter connects to practical checks</summary>
+      <p>This project crosswalk proposes partial coverage. Fairness, privacy and remedy require dedicated contextual checks; these links do not establish compliance.</p>
+      <div style="overflow-x:auto"><table><caption>Charter, evaluation categories, evidence and responsibility</caption><thead><tr><th>Charter principle</th><th>Categories</th><th>What to inspect</th><th>Accountable role</th><th>Coverage gap</th></tr></thead><tbody>{crosswalk_rows}</tbody></table></div>
+      <p><a href="ethical-crosswalk.json">Download crosswalk</a> · <a href="episode-assessment.schema.json">Episode assessment schema</a> · <a href="experiments/reference-lab.html">Reference study prototype</a></p>
+    </details>
     <p class="cx-more"><a href="paper/ontology-paper.html">Read the ontology paper →</a> · <a href="#catalogue">Explore the behaviour catalogue</a></p>
   </div>
 </section>'''

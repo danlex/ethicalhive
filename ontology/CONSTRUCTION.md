@@ -90,6 +90,28 @@ after revisions. Update exports and current metadata together. Keep historical
 study snapshots immutable. Reassessment of a historical definition or codebook
 is a new analysis, not a reason to rewrite its original experimental outputs.
 
+## Explicit decisions from version 1.5
+
+Store evaluation and harm mapping states separately from their legacy links.
+An empty field begins as unassessed. A not-applicable decision needs a rationale;
+a disputed link is retained with the objection; a reviewed association needs
+scoped relation provenance. The mechanical status migration does not review
+the underlying semantics. Keep concept annotations separate from evidence-based
+episode judgments using `ontology/episode-assessment.schema.json`.
+
+Use the partial charter crosswalk to expose operational gaps and responsible
+human roles. No category assignment alone demonstrates fairness, privacy,
+institutional accountability or effective remedy. A theoretical framework is
+not inherently a failure pattern. Contextual citations must remain outside
+selected behaviour-paper slots when their relevance is only contextual.
+
+`experiments/reference-study-v1/` freezes a scoped, sourced development subset
+with passage locators, blank independent annotation worksheets and a graph-assisted
+list comparison protocol. Author proposals, source-based cases and authored controls
+are explicitly distinguished. The scoring gate requires retained human annotations
+and adjudication; its format checks cannot prove human independence. No human
+study or interface benefit is claimed by supplying this kit.
+
 ## Evidence that cannot be reconstructed
 
 The historical verification summary reports 118 clean, 42 minor and 26 hard-error

@@ -17,6 +17,7 @@ and is validated by `experiments/validate-ontology.py`.
 | `governance` | object | the change-control rules for the catalogue itself |
 | `families` | list | notes on the grouping into ten cognitive domains plus one operational AI-native category |
 | `modes` | list | catalogue records, including failure patterns, adaptive processes, system properties and governance concepts (see below) |
+| `relation_assertions` | list | scoped curatorial provenance for specifically reviewed edges; other stored edges remain legacy annotations |
 
 ## A mode object
 
@@ -32,7 +33,10 @@ and is validated by `experiments/validate-ontology.py`.
 | `tag` | string | yes | catalogue status: `research` (linked to AI research), `analogy` (conceptual or human-process analogy), `shipped` (an EthicalHive check), `page`; access depth and empirical support remain separate fields |
 | `origin` | string | no | provenance note |
 | `measurability` | string | no | provisional author assessment annotation: `draft`, `multi-turn`, `undetectable`, `comparative` or `statistical`; not a validated detection protocol or cost estimate |
-| `record_kind` | string | no | explicitly reviewed kind: failure-pattern, capability, adaptive-process, attack, outcome, system-property, governance-concept, human-attribution or proposed-analogy; absent means unreviewed on this axis |
+| `record_kind` | string | no | explicitly reviewed kind: failure-pattern, capability, adaptive-process, attack, outcome, system-property, governance-concept, human-attribution, proposed-analogy or theoretical-framework; absent means unreviewed on this axis |
+| `evaluation_mapping_status` | string | yes (v1.5 onward) | legacy-association, reviewed-association, unassessed, not-applicable or disputed for `violates` |
+| `harm_mapping_status` | string | yes (v1.5 onward) | same states for `causes` |
+| `mapping_rationale` | string | for a reviewed, disputed or not-applicable decision | reason for the scoped decision; not evidence of an episode breach |
 | `semantic_review` | string | no | committed disposition ledger supporting the reviewed kind and changed annotations |
 | `assessment_requirements` | list | no | observations, comparisons or outcomes required for the stated assessment and its limits |
 | `highlighted` | bool | no | surfaced on the site's highlighted set |
@@ -146,7 +150,28 @@ is labelled as such. Books, chapters, reference pages, book reviews, meeting
 abstracts and registry entries do not fill research-paper slots. Publication
 identity and topical relevance do not establish an AI analogy or alter the
 definition-source status. Legacy `arxiv.papers` and `definition_sources` remain
-unchanged for historical traceability; `source_reference` records their origin.
+available for historical traceability; `source_reference` records their origin. A targeted
+source correction may explicitly move a contextual paper out of selected citations;
+the curation ledger retains its former assignment. `support_role` and `claim_locator`
+are optional reviewed citation fields; their absence means the claim role has not been
+reviewed, rather than inferred positive support.
+
+## Mapping states and reviewed assertions (v1.5)
+
+The mapping states distinguish a retained unreviewed association, a scoped reviewed
+association, applicability not yet assessed, an explicit rejection of an unconditional
+concept-level mapping, and a retained disputed assignment. Populating these states by
+migration does not semantically review the catalogue. Empty fields remain unassessed
+unless a documented curatorial decision says not applicable. A reviewed edge needs a
+`relation_assertions` entry with `id`, `subject`, `predicate`, `object`, `target_type`,
+`status`, `scope`, `conditions`, `rationale`, and typed evidence containing a source and
+locator. The assertion must match the stored edge and its target domain. Normative
+bases, curatorial comparisons and empirical findings are different evidence types.
+
+`ontology/ethical-crosswalk.json` records partial charter coverage, observable questions,
+accountable roles and gaps. `ontology/episode-assessment.schema.json` specifies evidence
+about actual actions, authorization and contextual judgments. It does not derive verdicts
+from concept labels. No completed episode judgments are introduced by this migration.
 
 The CSV includes `selected_papers` and `literature_search` JSON columns. Its older
 `research_papers` column retains the legacy typed human/related source records.

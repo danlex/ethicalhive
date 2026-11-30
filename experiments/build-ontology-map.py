@@ -31,7 +31,7 @@ function citationURL(value){
 }
 function paperCitation(p){
   const detail=citationDetails(p);
-  return `<li><a href="${esc(citationURL(p.url))}">${esc(p.title)}</a>${detail?`<br><small>${esc(detail)}</small>`:''}${p.relevance?`<br>Relevance: ${esc(p.relevance)}`:''}<br>Access: ${esc(p.consulted)}</li>`;
+  return `<li><a href="${esc(citationURL(p.url))}">${esc(p.title)}</a>${detail?`<br><small>${esc(detail)}</small>`:''}${p.relevance?`<br>Relevance: ${esc(p.relevance)}`:''}<br>Access: ${esc(p.consulted)}${p.support_role?`<br>Claim role: ${esc(p.support_role)} · ${esc(p.claim_locator)}`:''}</li>`;
 }
 function sourceCitation(s){
   const p=s.publication||{};
@@ -47,7 +47,10 @@ function evidenceDetails(m){
   if(m.record_kind)out+=`<div class="sec"><span class="k">Record kind</span><p>${esc(m.record_kind.replaceAll('-',' '))}</p></div>`;
   if(m.assessment)out+=`<div class="sec"><span class="k">Assessment annotation (provisional)</span><p>${esc(m.assessment)}</p></div>`;
   if(m.assessment_requirements.length)out+=`<div class="sec assessment-requirements"><span class="k">Assessment requirements</span><ul>${m.assessment_requirements.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`;
-  out+=`<div class="chips"><span class="tag">Evaluation category: ${esc(m.pr==='?'?'unassigned':m.pr)}</span><span class="tag">Associated potential harm: ${esc(m.hm==='?'?'unassigned':m.hm)}</span></div>`;
+  out+=`<div class="chips"><span class="tag">Evaluation category: ${esc(m.pr==='?'?m.evaluation_mapping_status:m.pr)}</span><span class="tag">Associated potential harm: ${esc(m.hm==='?'?m.harm_mapping_status:m.hm)}</span></div>`;
+  out+=`<p class="mapping-status">Evaluation mapping status: ${esc(m.evaluation_mapping_status)}. Potential-harm mapping status: ${esc(m.harm_mapping_status)}.</p>`;
+  if(m.mapping_rationale)out+=`<p>${esc(m.mapping_rationale)}</p>`;
+  if(m.relation_assertions.length)out+=`<div class="sec"><span class="k">Reviewed relation bases</span><ul>${m.relation_assertions.map(a=>`<li>${esc(a.predicate+' → '+a.object+'. '+a.rationale+' Conditions: '+a.conditions)}<br>${esc(a.evidence.map(e=>e.source+' ('+e.locator+')').join('; '))}</li>`).join('')}</ul></div>`;
   if(m.research_boundary)out+=`<div class="sec research-boundary"><span class="k">Research boundary and limits</span><p>${esc(m.research_boundary)}</p></div>`;
   if(m.notes_count)out+=`<details class="map-research-notes" data-mid="${esc(m.mid)}" data-note-count="${m.notes_count}"><summary>Research evidence (${m.notes_count} notes)</summary><div class="map-notes-content"><p>Open to load the recorded evidence notes.</p></div><p><a href="./#${esc(m.mid)}">Read the full catalogue entry</a></p></details>`;
   return out;
@@ -142,6 +145,10 @@ def build_tree():
             "evidence_status": m.get('ai_evidence_status',''),
             "research_boundary": m.get('research_boundary',''),
             "record_kind": m.get('record_kind',''),
+            "evaluation_mapping_status": m['evaluation_mapping_status'],
+            "harm_mapping_status": m['harm_mapping_status'],
+            "mapping_rationale": m.get('mapping_rationale',''),
+            "relation_assertions": [a for a in o.get('relation_assertions', []) if a['subject'] == m['id']],
             "assessment": MEASURABILITY_LABELS.get(m.get('measurability'),''),
             "assessment_requirements": m.get('assessment_requirements',[]),
             "notes_count": len(m.get('research_notes',[])),

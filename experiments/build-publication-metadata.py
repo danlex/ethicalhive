@@ -56,7 +56,8 @@ def generated_files():
     version_date = max(version['date'] for paper in versions['papers'] for version in paper['versions'])
     pages = [('', modified), ('ontology-map.html', str(meta['updated'])),
              ('paper/ontology-paper.html', str(resource['date'])),
-             ('paper/benchmark-paper.html', str(methods['date'])), ('papers.html', version_date)]
+             ('paper/benchmark-paper.html', str(methods['date'])), ('papers.html', version_date),
+             ('experiments/reference-lab.html', '2026-11-30')]
     base = meta['homepage'].rstrip('/')+'/'
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
