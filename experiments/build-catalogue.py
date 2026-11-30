@@ -124,11 +124,15 @@ SUBTYPES = {}  # broader mode id -> narrower modes
 MIT_NAME = {}   # mitigation id -> name, for detected_by
 GROUPED = {}    # primary id -> retained overlapping records
 RELATION_ASSERTIONS = []
+ASSESSMENT_PROTOCOLS = {}
 
 
 def meta_block(mode):
     """Surface the ontology metadata in the expanded body."""
     rows = [("Reference ID", esc(mode['num']))]
+    protocol = ASSESSMENT_PROTOCOLS.get(mode['id'])
+    if protocol:
+        rows.append(('Draft distinguishing test', '<a class="assessment-protocol-link" href="experiments/evidence-checks.html#'+esc(protocol['id'])+'">'+esc(protocol['name'])+'</a><br>'+esc(protocol['boundary'])+'<br>Author-proposed protocol; human validation pending.'))
     for field, label in [('evaluation_mapping_status', 'Evaluation mapping status'), ('harm_mapping_status', 'Potential-harm mapping status')]:
         rows.append((label, esc(mode[field].replace('-', ' '))))
     if mode.get('mapping_rationale'):
@@ -314,7 +318,7 @@ def research_block(mode):
 
 
 def export_catalogue(onto):
-    for name in ('ethical-crosswalk.json', 'episode-assessment.schema.json'):
+    for name in ('ethical-crosswalk.json', 'episode-assessment.schema.json', 'assessment-protocols-v1.json'):
         (ROOT/'docs'/name).write_bytes((ROOT/'ontology'/name).read_bytes())
     public=copy.deepcopy(onto)
     public['modes']=sorted(public['modes'],key=lambda m:m['num'])
@@ -439,6 +443,7 @@ def main():
 
     onto = yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8"))
     RELATION_ASSERTIONS[:] = onto.get('relation_assertions', [])
+    ASSESSMENT_PROTOCOLS.update({p['mode_id']: p for p in json.loads((ROOT/'ontology/assessment-protocols-v1.json').read_text())['protocols']})
     PRIN_NAME.update({p["id"]: p["name"] for p in onto.get("principles", [])})
     HARM_NAME.update({h["id"]: h["name"] for h in onto.get("harm_types", [])})
     MODE_NAME.update({m["id"]: m["name"] for m in onto["modes"]})

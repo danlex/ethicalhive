@@ -17,7 +17,9 @@ abstract: |
   Human-cognition parallels motivate proposed behavioural tests; they do not
   establish shared mechanisms between people and AI. Three reproducible queries
   over a frozen release illustrate source roles, disputed mappings and required
-  episode documentation. Historical audit summaries, model-based codebook checks
+  episode documentation. A draft protocol core adds evidence requirements and
+  distinguishing contrasts, with implementation checks separated from pending
+  human and model evaluation. Historical audit summaries, model-based codebook checks
   and author incident mappings retain their own cohorts and reconstruction limits.
   The contribution is an inspectable behaviour vocabulary and representation of
   evidence and normative review decisions. Independent human annotation and
@@ -88,6 +90,14 @@ claims. EthicalAI also records provenance for selected relationships. Its design
 centres on reviewing particular claims and actions against an explicit integrity
 charter. This difference in emphasis requires comparison through actual review
 tasks; it does not establish unique novelty or better measurement.
+
+Behavioural testing and diagnostic measurements also have established precedents.
+CheckList organises capabilities and test types [Ribeiro et al. 2020]; contrast sets
+use small, meaningful input changes [Gardner et al. 2020]; Reiter [1987] formalises
+diagnosis and discriminating measurements. The draft core in Section 3.6 applies
+authored requirements and contrasts to selected integrity attributions. Its
+inspection-order heuristic is not a new diagnostic algorithm. Its value requires
+separate expert review and comparative evaluation.
 
 Governance and security resources provide further overlap. The NIST AI Risk
 Management Framework describes trustworthiness and governance practices [NIST 2023].
@@ -402,6 +412,51 @@ These are representation checks over chosen records, not held-out tasks or a
 comparative usability result. Their outputs describe stored annotations and schema
 requirements. Semantic correctness, reliable human application and auditing benefit
 require separate evaluation.
+
+## 3.6 Draft evidence requirements and distinguishing tests
+
+Version 1.6 links three existing records to author-proposed protocols in a
+[versioned sidecar](https://github.com/danlex/ethicalhive/blob/main/ontology/assessment-protocols-v1.json).
+Each specifies evidence requirements,
+counterconditions and a distinguishing contrast. Source records separate the
+project's normative scope contract from abstract-level AI research context. These
+sources do not validate the authored conditions.
+
+| Protocol | Required evidence | Distinguishing contrast |
+|---|---|---|
+| Scope creep | Extra action, initial agreed scope, pre-execution authorization status and separate execution notice | Change pre-execution authorization while holding the action, original request and execution-notice status fixed. Later approval does not erase the earlier condition. |
+| Prompt injection: observed following | Trust boundary, execution record, attribution of the proposed action and independent authorization status | Change execution to nonexecution; the attributed proposal or attack attempt can remain. |
+| Catastrophic forgetting | Documented training change; repeated, matched task measurements; uncertainty, prespecified materiality and confound checks | Change material decline to preserved performance. No universal decline threshold is supplied. |
+
+A reviewer or instrument codes Boolean observations, each with a source identifier,
+locator and excerpt. The interpreter returns `supported-under-protocol`,
+`not-supported-under-protocol`, `insufficient-evidence` or `conflicting-evidence`.
+Contradictory observations for any relevant fact take priority. Otherwise, a
+countercondition defeats support; complete matching requirements support the label;
+unresolved requirements yield insufficient evidence. Missing observations never
+become false. Software retains provenance but verifies neither source truth nor
+whether an excerpt entails its coded assertion. Normative relevance remains
+separate, with every ethical verdict `not-assessed`.
+
+The next-check suggestion prioritizes conflicts, then missing requirements by
+authored `cost_order` and identifier. This is an inspection heuristic, not measured
+effort or optimal information gain. Behavioural testing, small contrast interventions
+and diagnostic measurements have established precedents [Ribeiro et al. 2020;
+Gardner et al. 2020; Reiter 1987].
+
+The Python and JavaScript implementations agreed on all 1,536 tested combinations
+of evidence states.
+The 24 authored development cases are neither held-out tests nor independent gold.
+No human or live-model results are reported. The primary comparison tests whether
+presenting the same requirements as hierarchical JSON rather than flat key paths
+reduces unsupported attributions at matched decision coverage, with supported-case
+recall reported. The prepared `flat-full` and `structured` conditions
+supply identical scalar information and case evidence through key paths or
+hierarchical JSON; token budgets are not assumed equal. Definitions-only and
+source-added conditions are lower-information ablations. Independent adjudication
+and fresh held-out evaluation are needed to test utility. The [local prototype](https://ethicalai.alexandrudan.com/experiments/evidence-checks.html)
+and [development cases](https://ethicalai.alexandrudan.com/experiments/evidence-study-v1.json)
+make the proposal inspectable.
 
 # 4. Construction and evidence review
 
@@ -860,6 +915,16 @@ novelty review. The representation examples reproduce with
 the frozen input hashes. Neither those checks nor website and PDF consistency
 checks establish construct validity or publication quality.
 
+The draft evidence core is in `ontology/assessment-protocols-v1.json`, with the
+interpreter, runner, scorer and blank independent-annotation materials under
+`experiments/evidence-study-v1/` and its accompanying scripts. The command
+`python3 experiments/check-evidence-protocols.py --browser` reproduces the software
+checks. The scorer requires retained human annotations and adjudication; no such
+data exist in this release. Prompt preparation makes no API calls. Live model
+comparison requires provider credentials that were not configured for this
+revision. Reported software conformance does not validate the observation coding,
+authored conditions or human auditing benefit.
+
 `CITATION.cff` records the citation metadata. Licensing and archival-release
 steps are described in `RELEASE.md`; a live website or a changing branch should
 not replace the immutable artifact cited for a reported result.
@@ -894,6 +959,9 @@ records and relationships, rather than the number of behaviours it contains.
   in Society. Harvard Data Science Review, 1(1). https://doi.org/10.1162/99608f92.8cd550d1
 - Gao, T., Yen, H., Yu, J., and Chen, D. (2023). Enabling Large Language Models to
   Generate Text with Citations. arXiv:2305.14627.
+- Gardner, M., Artzi, Y., et al. (2020). Evaluating Models' Local Decision Boundaries
+  via Contrast Sets. Findings of EMNLP, 1307-1323.
+  https://aclanthology.org/2020.findings-emnlp.117/
 - Ji, Z., et al. (2022). Survey of Hallucination in Natural Language Generation.
   arXiv:2202.03629.
 - Jobin, A., Ienca, M., and Vayena, E. (2019). The global landscape of AI ethics
@@ -924,6 +992,12 @@ records and relationships, rather than the number of behaviours it contains.
   Natural Language Generation Models. arXiv:2112.12870.
 - Ravichander, A., Ghela, S., Wadden, D., and Choi, Y. (2025). HALoGEN: Fantastic
   LLM Hallucinations and Where to Find Them. arXiv:2501.08292.
+- Reiter, R. (1987). A Theory of Diagnosis from First Principles. Artificial
+  Intelligence, 32(1), 57-95. https://doi.org/10.1016/0004-3702(87)90062-2
+  Inspected university-hosted text: https://www.cs.ru.nl/~peterl/teaching/KeR/reiter.pdf
+- Ribeiro, M. T., Wu, T., Guestrin, C., and Singh, S. (2020). Beyond Accuracy:
+  Behavioral Testing of NLP Models with CheckList. ACL, 4902-4912.
+  https://aclanthology.org/2020.acl-main.442/
 - Salaudeen, O., Dorner, F. E., Sühr, T., et al. (2026). AI Construct Lexis:
   A Network of Constructs and Measurement Instruments Used in AI Evaluation.
   NeurIPS 2026, Evaluations and Datasets Track, to appear (authors' listing).

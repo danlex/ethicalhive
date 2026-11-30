@@ -16,6 +16,7 @@ import yaml
 from catalogue_sources import paper_identifier
 from catalogue_semantics import MEASURABILITY_LABELS, load_review, reviewed_nonfailure, semantic_errors
 from catalogue_mapping import mapping_errors
+from assessment_protocols import protocol_errors
 
 ONTOLOGY = Path(__file__).resolve().parent.parent / "ontology" / "ethical-ai.yaml"
 
@@ -61,7 +62,7 @@ def main():
     mode_ids = {m["id"] for m in modes}
     mit_ids = {m["id"] for m in o.get("mitigations", [])}
     by_id = {m['id']:m for m in modes}
-    errors, warnings = mapping_errors(o), []
+    errors, warnings = mapping_errors(o)+protocol_errors(o), []
 
     seen = set()
     used_prin, used_harm = set(), set()

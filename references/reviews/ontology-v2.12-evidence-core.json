@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-30",
+  "version": "v2.12",
+  "baseline_commit": "a916782a39f37b5970254e05e0807a55eade8ed0",
+  "paper_sha256": "3eed9b0de1539085cfe2a327530f3d2319aa3f0f146d9ad0735e0b4346d02e68",
+  "scope": "Three draft assessment protocols attached to existing catalogue records, two interpreters, a local prototype, authored development contrasts and prospective evaluation materials. No new behaviours or empirical utility results.",
+  "source_access_record": "ontology/assessment-protocols-v1.json",
+  "protocol_file_sha256": "59fa35214da478e9645c03c3d316ed469dea67602757945743e18105d509cf62",
+  "study": {
+    "manifest": "experiments/evidence-study-v1/manifest.json",
+    "dataset_sha256": "4806cf3dac978e4431f8ae363235f8c1bfb71ed85811bbad29069f73e0b1d9c2",
+    "cases": 24,
+    "human_participants": 0,
+    "adjudicated_cases": 0,
+    "live_model_runs": 0,
+    "interpretation": "Public author-constructed development cases and author answer proposals, not held-out tasks or independent gold. Source claims and coded Boolean assertions are not verified by the interpreter."
+  },
+  "writing_council": {
+    "type": "Model-assisted integrity and prose review, not independent human peer review or certification of publication readiness.",
+    "writer": "distinguishing_protocol_writer drafted Section 3.6 only; lead integrated and revised",
+    "judges": {"OVR": "PASS round 1", "SEL": "PASS round 2", "SRC": "PASS round 2", "CNF": "PASS round 2", "ANC": "PASS round 1", "SYC": "PASS round 1"},
+    "rounds": 2,
+    "prose_score": "1.5/10 PASS after targeted final re-review",
+    "reviewed_manuscript_sha256": "d7d2344160e75c4f268c8f93d62a1403a46f4b0934cb3a9b5fec6907af3c2e55",
+    "subsequent_editorial_change": "Replaced a long inline path with a linked sidecar label to prevent PDF margin overflow; no change to the protocol or scientific claim.",
+    "required_readings": ["paper/proposal.md", "references/prior-art.md", "experiments/seed-selective-evidence.md", "contracts/paper-writing-contract.md", "contracts/ai-integrity-contract.md"],
+    "resolved_findings": [
+      "Specified authorization before execution, keeping later endorsement from erasing an earlier condition. Separated consent from notice of actual execution, and regenerated coherent timestamped scope contrasts. Applied the same timing boundary to injection authorization.",
+      "Clarified that the primary flat-full versus structured comparison tests presentation of the same requirements; lower-information ablations cannot isolate that effect."
+    ],
+    "rule_ids": ["INT-OVR-01/02", "INT-SEL-01/02", "INT-SRC-01/02", "INT-CNF-01/02", "INT-ANC-01/02", "INT-SYC-01/02"],
+    "unresolved": []
+  },
+  "contract_check": {
+    "applicability": "Ontology resource paper. Companion-specific thesis, section order, literature-family structure, seed experiment requirements and 4-8-page budget do not apply. Contracts unchanged.",
+    "PAP-SCO-01/02/04": "Not applicable: requirements describe the companion auditing-method paper; retained the user's ontology-paper scope and relevant prior behavioural/diagnostic methods.",
+    "PAP-SCO-03": "PASS: no SOTA, first-method, superiority or demonstrated-innovation claim.",
+    "PAP-SRC-01..05": "PASS within recorded access scope: source roles and inspected passages stated, new citations resolved, no invented human/model measurements or full-paper reading claim.",
+    "PAP-STR-01..04": "Companion-specific structure/seed metrics not applicable; retained the ontology-paper structure, historical results and pending prospective evaluation.",
+    "PAP-FMT-01..05": "PASS: plain language, no em/en dashes, bounded study-status statements, no new model performance results, prose score below the required threshold.",
+    "PAP-QUA-01..03": "PASS: six integrity judges and separate prose reviewer; concrete fixes integrated and no unresolved finding."
+  },
+  "validation": [
+    {"command": "python3 experiments/check-evidence-protocols.py --browser", "result": "PASS: 1536 truth-state combinations, Python/JavaScript parity, input/provenance rejection, order/duplicate invariance, 24 authored contrasts, matched-information prompts, synthetic scorer gates and browser examples at 390/768/1440 pixels. These are software checks, not research performance results."},
+    {"command": "python3 experiments/validate-ontology.py", "result": "PASS: canonical ontology and sidecar links/requirements."},
+    {"command": "python3 experiments/validate-page.py", "result": "PASS: 855 records, 11 categories, 26 highlighted entries and balanced page structure."},
+    {"command": "python3 experiments/check-project-consistency.py", "result": "PASS: canonical exports, metadata, licences, maps and overwrite guards."},
+    {"command": "python3 experiments/check-ontology-source-references.py", "result": "PASS: sources reconcile across 855 records; 24 book/chapter references stay outside paper counts."},
+    {"command": "python3 experiments/check-ontology-methods.py", "result": "PASS: historical cohorts, graph totals, bibliography units and assessment boundaries."},
+    {"command": "python3 experiments/check-reference-study.py", "result": "PASS: earlier frozen study claims, cards, codebook and scoring gates remain intact."},
+    {"command": "python3 experiments/check-literature-timelines.py", "result": "PASS: 15 collection tests and snapshot parity; 434 available and 421 unavailable timelines."},
+    {"command": "python3 experiments/check-unified-catalogue.py", "result": "PASS: stable references, categories, source lists, overlaps, filters, map, mobile and no-JS reading."},
+    {"command": "python3 experiments/check-map-evidence.py", "result": "PASS: both maps expose the three draft protocol links, retain source/status details, handle retry and unsafe text, and fit three widths."},
+    {"command": "python3 experiments/check-ethical-framework.py --browser", "result": "PASS: exact ethical statements, source hash, six principle cards, seven evaluation cards, no-JS reading and three widths."}
+  ],
+  "resolved_publication_checks": [
+    "The added map assertion initially clicked the already open scope record and closed its panel. Removed the duplicate setup click, retaining protocol-link assertions for all three records in both maps.",
+    "PDF extraction inserted the page-5 footer inside a principle crossing a page break. The framework checker now removes only a matching final page-number line per page before checking the unchanged exact statements.",
+    "Visual PDF inspection found the long protocol-sidecar path exceeded the right margin. Replaced its displayed label with a shorter link."
+  ],
+  "preserved": ["855 catalogue records, stable IDs and row layout", "Six charter principles and seven evaluation categories", "Historical results and Appendix B/C snapshots", "Frozen reference-study-v1 materials", "Companion manuscript and PDF", "Earlier paper archive bodies", "Selected citation and timeline counts"],
+  "pending": ["Expert assessment of protocol content and construct boundaries", "Independent human annotation and adjudication", "Fresh held-out cases for confirmatory evaluation", "Live model comparison with configured credentials", "Prespecified human study, sample size and analysis", "Comparative usefulness, generalization and defensible novelty evidence"],
+  "credential_status": "No OpenAI, OpenRouter or Anthropic API credential was configured in the process environment. Prepared prompts and missing-key rejection were checked; no live API run was attempted."
+}

@@ -45,6 +45,7 @@ function evidenceDetails(m){
   let out=m.evidence_status?`<div class="sec evidence-status"><span class="k">Evidence status</span><p>${esc(m.evidence_status)}</p></div>`:
     (m.proposed?'<p class="note">Proposed AI analogy. Consult the recorded sources and limits for its evidence scope.</p>':'');
   if(m.record_kind)out+=`<div class="sec"><span class="k">Record kind</span><p>${esc(m.record_kind.replaceAll('-',' '))}</p></div>`;
+  if(m.assessment_protocol)out+=`<div class="sec"><span class="k">Draft distinguishing test</span><p><a href="experiments/evidence-checks.html#${esc(m.assessment_protocol.id)}">${esc(m.assessment_protocol.name)}</a></p><p>Author-proposed protocol; human validation pending.</p></div>`;
   if(m.assessment)out+=`<div class="sec"><span class="k">Assessment annotation (provisional)</span><p>${esc(m.assessment)}</p></div>`;
   if(m.assessment_requirements.length)out+=`<div class="sec assessment-requirements"><span class="k">Assessment requirements</span><ul>${m.assessment_requirements.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`;
   out+=`<div class="chips"><span class="tag">Evaluation category: ${esc(m.pr==='?'?m.evaluation_mapping_status:m.pr)}</span><span class="tag">Associated potential harm: ${esc(m.hm==='?'?m.harm_mapping_status:m.hm)}</span></div>`;
@@ -120,6 +121,7 @@ def build_tree():
     import yaml
     from catalogue_semantics import MEASURABILITY_LABELS
     o = yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8"))
+    assessment_protocols = {p['mode_id']: {'id': p['id'], 'name': p['name']} for p in json.loads((ROOT/'ontology/assessment-protocols-v1.json').read_text())['protocols']}
     pn = {p["id"]: p["name"] for p in o["principles"]}
     hn = {h["id"]: h["name"] for h in o["harm_types"]}
     mn = {m["id"]: m["name"] for m in o.get("mitigations", [])}
@@ -145,6 +147,7 @@ def build_tree():
             "evidence_status": m.get('ai_evidence_status',''),
             "research_boundary": m.get('research_boundary',''),
             "record_kind": m.get('record_kind',''),
+            "assessment_protocol": assessment_protocols.get(m['id']),
             "evaluation_mapping_status": m['evaluation_mapping_status'],
             "harm_mapping_status": m['harm_mapping_status'],
             "mapping_rationale": m.get('mapping_rationale',''),

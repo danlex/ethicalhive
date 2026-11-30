@@ -13,6 +13,7 @@ def check():
     from playwright.sync_api import sync_playwright
     data=json.loads((ROOT/'docs/behaviours.json').read_text())
     modes={mode['id']:mode for mode in data['modes']}
+    protocols=json.loads((ROOT/'docs/assessment-protocols-v1.json').read_text())['protocols']
     class Handler(http.server.SimpleHTTPRequestHandler):
         def log_message(self,*args):pass
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(ROOT/'docs')))
@@ -50,9 +51,15 @@ def check():
                     page.goto(base+('ontology-map.html' if standalone else ''),wait_until='domcontentloaded')
                     page.add_style_tag(content='html{scroll-behavior:auto!important}')
                     assert not any('behaviours.json' in url for url in requests)
-                    detail=open_record(page,'scope-creep',standalone)
-                    assert 'human counterparts may exist' in detail.inner_text()
+                    for protocol in protocols:
+                        detail=open_record(page,protocol['mode_id'],standalone)
+                        if protocol['mode_id']=='scope-creep':
+                            assert 'human counterparts may exist' in detail.inner_text()
+                        link=detail.locator('a[href="experiments/evidence-checks.html#'+protocol['id']+'"]')
+                        assert link.count()==1 and link.inner_text()==protocol['name']
+                        assert 'Author-proposed protocol; human validation pending.' in detail.inner_text()
                     detail=open_record(page,'b061-theory-of-mind-mentalizing',standalone)
+                    assert detail.locator('a[href^="experiments/evidence-checks.html"]').count()==0
                     assert 'Record kind' in detail.text_content() and 'capability' in detail.inner_text()
                     assert 'Evaluation category: not-applicable' in detail.inner_text()
                     assert 'Associated potential harm: not-applicable' in detail.inner_text()

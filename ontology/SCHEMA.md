@@ -173,6 +173,23 @@ accountable roles and gaps. `ontology/episode-assessment.schema.json` specifies 
 about actual actions, authorization and contextual judgments. It does not derive verdicts
 from concept labels. No completed episode judgments are introduced by this migration.
 
+## Draft assessment protocols (v1.6)
+
+`meta.assessment_protocol_catalogue` points to the authoritative sidecar
+`ontology/assessment-protocols-v1.json`, exported unchanged at the indicated public
+path. Its `mode_id` links a protocol to an existing catalogue record; these are not
+additional behaviours or synonyms. The three protocols specify necessary coded
+observations, counterconditions, a contrast intervention, source roles and limits.
+They are authored operational proposals, not validated tests or diagnoses.
+
+The interpreter distinguishes supported-under-protocol, not-supported-under-protocol,
+insufficient-evidence and conflicting-evidence. Missing observations never become
+false. Relevant conflicting observations remain visible with both provenance records.
+Each observation needs a Boolean assertion, source ID, locator and excerpt. Neither
+the interpreter nor schema verifies that an excerpt entails the assertion. Its suggested
+next check follows declared ordering priorities, not measured cost or optimal information
+gain. Normative relevance remains separate, and no ethical verdict is generated.
+
 The CSV includes `selected_papers` and `literature_search` JSON columns. Its older
 `research_papers` column retains the legacy typed human/related source records.
 Coverage exports report selected-link counts and independent search totals in
