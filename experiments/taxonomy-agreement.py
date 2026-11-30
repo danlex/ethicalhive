@@ -31,8 +31,9 @@ ROOT = Path(__file__).resolve().parent.parent
 ONTOLOGY = ROOT / "ontology" / "ethical-ai.yaml"
 GOLD = ROOT / "experiments" / "agree-gold.json"
 
-# One-line codebook gloss per category, so an outside rater applies the same definitions
-# the catalogue used (standard annotation protocol: annotators get a codebook).
+# Frozen codebook used by the historical 33-record probe. Its original AI-native
+# gloss is retained as experimental provenance, not as proof that human analogues
+# are absent. Current catalogue documentation defines that grouping operationally.
 CODEBOOK = {
     "Perception": "failures of how input is perceived or predictively filled in before reasoning",
     "Memory": "failures of storage, recall, interference, or reconstruction of information",

@@ -53,7 +53,7 @@ class PageLinks(HTMLParser):
 
 def check_links():
     root=ROOT/'docs';assets=set()
-    names=['index.html','paper.html','paper/ontology-paper.html','paper/benchmark-paper.html','papers.html','ontology-map.html']
+    names=['index.html','paper.html','paper/ontology-paper.html','paper/benchmark-paper.html','papers.html','ontology-map.html','sitemap.xml']
     if (root/'404.html').exists():names.append('404.html')
     for name in names:
         path=root/name;page=PageLinks(path);assets.add(path)
