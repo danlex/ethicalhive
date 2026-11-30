@@ -30,6 +30,7 @@ from pathlib import Path
 import yaml
 from catalogue_sources import PAPER_TYPES, research_papers, reference_sources, source_coverage, selected_papers, literature_search
 from literature_timeline_ui import timeline_placeholder, timeline_assets
+from catalogue_semantics import MEASURABILITY_LABELS
 
 ROOT = Path(__file__).resolve().parent.parent
 ONTOLOGY = ROOT / "ontology" / "ethical-ai.yaml"
@@ -104,11 +105,7 @@ def render_papers(mode):
     return ''.join(out)
 
 
-MEAS = {
-    "draft": "a single draft",
-    "multi-turn": "behaviour across turns",
-    "undetectable": "not from a single draft",
-}
+MEAS = MEASURABILITY_LABELS
 ORIGIN = {
     "cognitive-neuroscience": "Cognitive neuroscience",
     "software-engineering": "Software engineering",
@@ -164,7 +161,11 @@ def meta_block(mode):
     if mode.get("origin"):
         rows.append(("Origin", esc(ORIGIN.get(mode["origin"], mode["origin"]))))
     if mode.get("measurability"):
-        rows.append(("Measurable from", esc(MEAS.get(mode["measurability"], mode["measurability"]))))
+        rows.append(("Assessment annotation (provisional)", esc(MEAS.get(mode["measurability"], mode["measurability"]))))
+    if mode.get('record_kind'):
+        rows.append(('Record kind', esc(mode['record_kind'].replace('-', ' '))))
+    if mode.get('assessment_requirements'):
+        rows.append(('Assessment requirements', '<ul>'+''.join('<li>'+esc(item)+'</li>' for item in mode['assessment_requirements'])+'</ul>'))
     if mode.get("tag"):
         rows.append(("Type", esc(TAGL.get(mode["tag"], mode["tag"]))))
     if mode.get("contract_clause"):
@@ -312,7 +313,7 @@ def export_catalogue(onto):
     public['meta']['mode_count']=len(public['modes'])
     (ROOT/'docs/behaviours.json').write_text(json.dumps(public,ensure_ascii=False,indent=2)+'\n')
     buffer=io.StringIO(newline='')
-    fields=['id','num','name','definition','category','tag','research_candidate','source_check','ai_evidence_status','proposed_ai_manifestation','definition_sources','source_access','research_papers','reference_sources','literature_search','selected_papers','grouped_under','grouping_reason','synonyms','is_a','relates_to','concept_boundary','related_terms','terminology_sources']
+    fields=['id','num','name','definition','category','tag','record_kind','semantic_review','measurability','assessment_requirements','research_candidate','source_check','ai_evidence_status','proposed_ai_manifestation','definition_sources','source_access','research_papers','reference_sources','literature_search','selected_papers','grouped_under','grouping_reason','synonyms','is_a','relates_to','concept_boundary','related_terms','terminology_sources']
     writer=csv.DictWriter(buffer,fieldnames=fields,lineterminator='\n');writer.writeheader()
     for mode in sorted(onto['modes'],key=lambda m:m['num']):
         row={k:mode.get(k,'') for k in fields}
@@ -322,7 +323,7 @@ def export_catalogue(onto):
         row['reference_sources']=json.dumps(reference_sources(mode),ensure_ascii=False)
         row['literature_search']=json.dumps(literature_search(mode),ensure_ascii=False)
         row['selected_papers']=json.dumps(selected_papers(mode),ensure_ascii=False)
-        for key in ('synonyms','is_a','relates_to','related_terms','terminology_sources'):
+        for key in ('synonyms','is_a','relates_to','related_terms','terminology_sources','assessment_requirements'):
             row[key]=json.dumps(mode.get(key,[]),ensure_ascii=False)
         writer.writerow(row)
     (ROOT/'docs/behaviours.csv').write_text(buffer.getvalue())

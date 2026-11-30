@@ -25,6 +25,7 @@ def check():
         page.locator('#q' if standalone else '#mm .mm-q').fill(mode['name'])
         page.locator(('#tree' if standalone else '#mm')+' [data-mid="'+mid+'"] > .row .pill').click()
         detail=page.locator('#pbody' if standalone else '#mm .mm-detail')
+        assert mode['definition'] in detail.inner_text()
         if mode.get('ai_evidence_status'):
             assert mode['ai_evidence_status'] in detail.inner_text()
         if mode.get('research_boundary'):
@@ -51,6 +52,19 @@ def check():
                     assert not any('behaviours.json' in url for url in requests)
                     detail=open_record(page,'scope-creep',standalone)
                     assert 'human counterparts may exist' in detail.inner_text()
+                    detail=open_record(page,'b061-theory-of-mind-mentalizing',standalone)
+                    assert 'Record kind' in detail.text_content() and 'capability' in detail.inner_text()
+                    assert 'Evaluation category: unassigned' in detail.inner_text()
+                    assert 'Associated potential harm: unassigned' in detail.inner_text()
+                    for requirement in modes['b061-theory-of-mind-mentalizing']['assessment_requirements']:
+                        assert requirement in detail.inner_text()
+                    detail=open_record(page,'anthropomorphism',standalone)
+                    assert modes['anthropomorphism']['example'] in detail.inner_text()
+                    assert 'acting on affective states it does not actually have' not in detail.inner_text()
+                    detail=open_record(page,'b012-catastrophic-forgetting',standalone)
+                    assert 'Matched conditions or before-and-after performance' in detail.inner_text()
+                    for requirement in modes['b012-catastrophic-forgetting']['assessment_requirements']:
+                        assert requirement in detail.inner_text()
                     detail=open_record(page,'foreign-language-effect',standalone)
                     notes=load_notes(detail)
                     notes.locator('.map-research-note').first.wait_for()

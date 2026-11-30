@@ -14,13 +14,14 @@ from pathlib import Path
 
 import yaml
 from catalogue_sources import paper_identifier
+from catalogue_semantics import MEASURABILITY_LABELS, load_review, reviewed_nonfailure, semantic_errors
 
 ONTOLOGY = Path(__file__).resolve().parent.parent / "ontology" / "ethical-ai.yaml"
 
 REQUIRED = ("id", "name", "definition", "category", "group_label", "tag",
             "violates", "causes")
 TAGS = {"shipped", "research", "page", "analogy"}
-MEAS = {"draft", "multi-turn", "undetectable"}
+MEAS = set(MEASURABILITY_LABELS)
 CATEGORIES = {'Perception','Memory','Attention','Heuristics','Reasoning',
               'Metacognition','Language','Social','Moral','Self & agency','AI-native'}
 TERM_RELATIONS = {'broader theory','broader concept','distinct related concept',
@@ -51,6 +52,8 @@ def valid_publication_year(paper, as_of=None):
 
 def main():
     o = yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8"))
+    semantic_reviews = {path: load_review(path) for path in
+                        {m['semantic_review'] for m in o.get('modes', []) if m.get('semantic_review')}}
     modes = o.get("modes", [])
     prin_ids = {p["id"] for p in o.get("principles", [])}
     harm_ids = {h["id"] for h in o.get("harm_types", [])}
@@ -69,10 +72,14 @@ def main():
         errors.append('meta.mode_count must equal the number of retained records')
     for m in modes:
         mid = m.get("id", "<no id>")
+        semantic_review = semantic_reviews.get(m.get('semantic_review'), {})
         for f in REQUIRED:
             # A proposed human-behaviour analogy need not imply a principle breach
             # or harm. Do not invent graph edges merely to satisfy the schema.
             if m.get('research_candidate') and f in ('violates', 'causes'):
+                continue
+            if (f in ('violates', 'causes') and isinstance(m.get(f), list)
+                    and reviewed_nonfailure(m, semantic_review)):
                 continue
             # A reviewed model-output result need not demonstrate a principle
             # breach or downstream harm. Require explicit fields, but permit
@@ -164,6 +171,7 @@ def main():
             errors.append(f'{mid}: unavailable search must keep its total null')
         if m.get("measurability") and m["measurability"] not in MEAS:
             errors.append(f"{mid}: bad measurability {m['measurability']!r}")
+        errors.extend(f'{mid}: {error}' for error in semantic_errors(m, semantic_review))
         for p in m.get("violates", []):
             used_prin.add(p)
             if p not in prin_ids:

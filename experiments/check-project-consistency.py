@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Guard the eight cross-artifact consistency corrections without changing source data."""
 import hashlib
+import csv
 from importlib import import_module
 import json
 from pathlib import Path
@@ -23,6 +24,13 @@ def main():
     assert ontology['meta']['mode_count']==len(modes)==public['meta']['mode_count']
     for mode in public['modes']:
         assert {k:v for k,v in mode.items() if k!='reference_sources'}==modes[mode['id']]
+    with (ROOT/'docs/behaviours.csv').open() as stream:
+        for row in csv.DictReader(stream):
+            mode=modes[row['id']]
+            assert row['record_kind']==mode.get('record_kind','')
+            assert row['semantic_review']==mode.get('semantic_review','')
+            assert row['measurability']==mode.get('measurability','')
+            assert json.loads(row['assessment_requirements'])==mode.get('assessment_requirements',[])
     for suffix in ('json','csv'):
         for alias in ('100-behaviours','behaviour-candidates'):
             assert (ROOT/f'docs/research/{alias}.{suffix}').read_bytes()==(ROOT/f'docs/behaviours.{suffix}').read_bytes()
@@ -58,10 +66,13 @@ def main():
     visit(builder.build_tree())
     for mid,mode in modes.items():
         node=leaves[mid]
+        assert node['def']==mode['definition'],mid
         assert node['evidence_status']==mode.get('ai_evidence_status',''),mid
         assert node['research_boundary']==mode.get('research_boundary',''),mid
         assert node['notes_count']==len(mode.get('research_notes',[])),mid
         assert node['examples']==(mode.get('examples') or ([mode['example']] if mode.get('example') else [])),mid
+        assert node['record_kind']==mode.get('record_kind',''),mid
+        assert node['assessment_requirements']==mode.get('assessment_requirements',[]),mid
     for filename in ('docs/index.html','docs/ontology-map.html'):
         html=(ROOT/filename).read_text()
         assert 'AI-native: no human analogue.' not in html
