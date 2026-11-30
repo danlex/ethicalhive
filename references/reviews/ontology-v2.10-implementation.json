@@ -154,6 +154,24 @@
       ],
       "exit_code": 0,
       "output": "PASS: both maps retain exact evidence status, boundaries, notes and source access; lazy shared fetch, retry, safe text and no overflow at 390/768/1440px."
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/check-reference-study.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS: frozen claims, explicit mapping states, crosswalk and scoring gates; all test annotations synthetic, no human results."
+    },
+    {
+      "command": [
+        "python3",
+        "experiments/check-research-papers.py",
+        "--browser",
+        "--rebuild"
+      ],
+      "exit_code": 0,
+      "output": "prepared latex-safe markdown\nwrote docs/paper.pdf (252K)\nBuilt paper/benchmark-paper.pdf from canonical Markdown\nwrote docs/paper/ontology-paper.html from paper/ontology-paper.md\n  rendered ethicalai-benchmark-v2.10.html  (EthicalAI: An Evidence-Linked Ontology of AI Integrity Failures)\nwrote docs/papers.html with 31 versions\nPASS: paper tables, graph totals, distinct neighbours, bibliography units, expanded inventory and SVG/PDF figure inputs match their immutable source cohorts.\nPASS: manuscript tables match frozen results; published PDFs match source hashes, abstracts and every top-level section; canonical ontology PDF copies agree.\nPASS: 61 internal page/asset targets and local fragments resolve without duplicate HTML IDs.\nPASS: repeated Markdown-to-PDF/LaTeX/HTML build is byte-identical.\nPASS: public paper page and homepage summaries, PDF downloads, no-JS reading and no overflow at 390/768/1440 px."
     }
   ],
   "all_checks_passed": true
