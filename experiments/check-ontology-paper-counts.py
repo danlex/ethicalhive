@@ -47,7 +47,9 @@ def check(metadata=None, body=None):
     harms = Counter(h for mode in modes for h in mode.get('causes', []))
     assert {row[0].lower().replace(' ', '-'): int(row[1]) for row in get('Harm')[1:]} == harms
     measurability = Counter(mode.get('measurability') for mode in modes)
-    assert [int(row[1]) for row in get('What an evaluator needs')[1:]] == [
+    assessment = get('Historical assessment label')
+    assert [row[0].strip('`') for row in assessment[1:]] == ['draft', 'multi-turn', 'undetectable']
+    assert [int(row[1]) for row in assessment[1:]] == [
         measurability[key] for key in ('draft', 'multi-turn', 'undetectable')]
     section = body.split('## 3.2 Relation semantics', 1)[1].split('## 3.3', 1)[0]
     normalized = re.sub(r'\s+', ' ', section)

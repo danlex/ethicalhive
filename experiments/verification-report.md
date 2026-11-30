@@ -1,20 +1,30 @@
 # Verification sweep
 
+Current interpretation, November 30, 2026: this is a historical model-assisted
+summary, not a complete adjudication dataset or an independently replicated audit.
+The full per-example verdict ledger, source passages and checker configurations
+were not located in the committed evidence examined. Its aggregate partition is
+reported history and cannot be independently reconstructed from this file alone.
+The available corrections and missing evidence are indexed in
+`references/ontology-evidence-manifest-2026-11-30.json`. The original report follows.
+
 An adversarial re-check of the grounded examples: for each mode, a fact-checker
 re-read the cited paper and confirmed whether the specific numbers, model names,
 and claims in each example actually appear in it. Run as a set of workflows
 (`verify-grounding`), one skeptical checker per mode, each instructed to mark
 NOT_FOUND rather than give the benefit of the doubt.
 
-This is the honesty gate on the resource, and it is itself a result: even careful
-grounding from reading the source carries a measurable error rate on exact figures.
+The original report treated this as a source-grounding check on the resource.
+Its summarized judgments are retained below; they do not establish an independently
+reproduced error rate on exact figures.
 
 ## Coverage
 
-**All 186 grounded modes have now been swept**. The 186 were covered by a 50-mode
+The original summary reports **186 grounded modes swept**. It describes a 50-mode
 pilot and two 68-mode batches (50+68+68 = 186); a further 22-mode run re-checked modes
 whose grounding had been cut off by an earlier provider session limit, so the four runs
-overlap and do not partition the cohort. No grounded mode is left unverified.
+overlap and do not partition the cohort. Complete per-record coverage cannot be
+independently reconstructed from the retained summary alone.
 
 ## Result (186 modes swept, ~510 tagged examples)
 
@@ -25,7 +35,7 @@ overlap and do not partition the cohort. No grounded mode is left unverified.
 | **Hard error (a figure contradicted or not in the paper)** | **26** | **14%** |
 | Paper unreachable | 0 | 0% |
 
-All 68 flagged modes were corrected in the same pass. The hard errors were genuine
+The report states that all 68 flagged modes were corrected in the same pass. It describes the hard errors as
 over-reads, not fabrications of whole findings: in almost every case the behaviour
 and the paper were right and the direction held, but a specific number, model name,
 or causal framing was wrong. Six hard errors (gaslighting, dual-process moral
@@ -82,11 +92,10 @@ attack"; Attribute inference top-3 95.8% -> 95.1%. All were corrected in place.
 
 ## Reading
 
-A ~14% hard-error rate on exact figures, from grounding done by actually reading the
-papers, is the same lesson as the citation audit at the next level down: even with
-the right paper in hand, specific numbers and causal framings drift on transcription.
-The sweep converts that from an unknown into a measured, corrected quantity. The
-per-run hard rates (18%, 15%, 7%, 18%) vary, but with roughly 22 to 68 modes per run
-and about 26 hard errors in total that spread is within binomial noise; the pooled 14%
-over the 186 modes is the stable figure, not any single run's rate. The full sweep now
-covers every grounded mode, so this is a figure for this artifact, not an extrapolation.
+The reported 26/186 proportion is approximately 14% for this historical summary.
+Its listed corrections illustrate the distinction between finding a relevant
+paper and supporting a specific number or interpretation. The original source
+passages and complete verdict ledger are unavailable in the committed evidence
+examined, so the classification decisions and completeness cannot be independently
+re-established from this file. This proportion is not a population estimate for
+AI research or a validation measure for later catalogue releases.

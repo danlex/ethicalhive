@@ -44,6 +44,9 @@ function sourceCitation(s){
 function evidenceDetails(m){
   let out=m.evidence_status?`<div class="sec evidence-status"><span class="k">Evidence status</span><p>${esc(m.evidence_status)}</p></div>`:
     (m.proposed?'<p class="note">Proposed AI analogy. Consult the recorded sources and limits for its evidence scope.</p>':'');
+  if(m.record_kind)out+=`<div class="sec"><span class="k">Record kind</span><p>${esc(m.record_kind.replaceAll('-',' '))}</p></div>`;
+  if(m.assessment)out+=`<div class="sec"><span class="k">Assessment annotation (provisional)</span><p>${esc(m.assessment)}</p></div>`;
+  if(m.assessment_requirements.length)out+=`<div class="sec assessment-requirements"><span class="k">Assessment requirements</span><ul>${m.assessment_requirements.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`;
   out+=`<div class="chips"><span class="tag">Evaluation category: ${esc(m.pr==='?'?'unassigned':m.pr)}</span><span class="tag">Associated potential harm: ${esc(m.hm==='?'?'unassigned':m.hm)}</span></div>`;
   if(m.research_boundary)out+=`<div class="sec research-boundary"><span class="k">Research boundary and limits</span><p>${esc(m.research_boundary)}</p></div>`;
   if(m.notes_count)out+=`<details class="map-research-notes" data-mid="${esc(m.mid)}" data-note-count="${m.notes_count}"><summary>Research evidence (${m.notes_count} notes)</summary><div class="map-notes-content"><p>Open to load the recorded evidence notes.</p></div><p><a href="./#${esc(m.mid)}">Read the full catalogue entry</a></p></details>`;
@@ -112,6 +115,7 @@ PRINC = {"honesty": "#6f9bf0", "calibration": "#4fb985", "non-maleficence": "#e0
 
 def build_tree():
     import yaml
+    from catalogue_semantics import MEASURABILITY_LABELS
     o = yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8"))
     pn = {p["id"]: p["name"] for p in o["principles"]}
     hn = {h["id"]: h["name"] for h in o["harm_types"]}
@@ -137,6 +141,9 @@ def build_tree():
             "review": m.get('source_check',''),
             "evidence_status": m.get('ai_evidence_status',''),
             "research_boundary": m.get('research_boundary',''),
+            "record_kind": m.get('record_kind',''),
+            "assessment": MEASURABILITY_LABELS.get(m.get('measurability'),''),
+            "assessment_requirements": m.get('assessment_requirements',[]),
             "notes_count": len(m.get('research_notes',[])),
             "proposal": m.get('proposed_ai_manifestation',''),
             "variants": [{"id":v['id'],"name":v['name']} for v in grouped[m['id']]],

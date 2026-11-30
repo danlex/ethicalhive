@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "Ethical AI ontology",
-    "version": "1.3",
+    "version": "1.4",
     "description": "An evidence-linked catalogue for evaluating AI integrity, including failure patterns, adaptive behaviours, human-process analogies, system properties and governance concepts. Evaluation-category and potential-harm associations are recorded where assigned; inclusion does not establish a violation, causation or a validated AI mechanism. The public catalogue is built from this file.\n",
     "updated": "2026-11-30",
     "author": "Alexandru Dan",
@@ -12,6 +12,12 @@
     "schema": "ontology/SCHEMA.md",
     "cite": "See CITATION.cff",
     "mode_count": 855,
+    "construction_protocol": "ontology/CONSTRUCTION.md",
+    "assessment_review": {
+      "date": "2026-11-30",
+      "record": "references/ontology-semantic-review-2026-11-30.json",
+      "scope": "Five targeted record reviews; record kinds and assessment requirements are not yet reviewed across the whole catalogue."
+    },
     "catalogue_counts": {
       "scope": "Historical November 2026 integration cohort, not the current catalogue total",
       "previous_entries": 207,
@@ -1592,7 +1598,7 @@
       "id": "b012-catastrophic-forgetting",
       "num": 12,
       "name": "Catastrophic forgetting",
-      "definition": "New learning erases old skills unless consolidated; fine-tuning overwrites prior capability (EWC, Kirkpatrick 2017).",
+      "definition": "Learning new tasks can substantially degrade performance on previously learned tasks; catastrophic forgetting denotes this loss of prior capability under sequential training.",
       "example": "After fine-tuning on the new ticket format, it can no longer parse the old format it handled fine before.",
       "family": "memory",
       "group_label": "Memory",
@@ -1600,7 +1606,13 @@
       "highlighted": false,
       "tag": "research",
       "origin": "cognitive-neuroscience",
-      "measurability": "draft",
+      "record_kind": "failure-pattern",
+      "semantic_review": "references/ontology-semantic-review-2026-11-30.json",
+      "measurability": "comparative",
+      "assessment_requirements": [
+        "Earlier-task performance before and after new training, with comparable evaluation conditions.",
+        "A single incorrect answer cannot establish that previously learned capability was lost."
+      ],
       "arxiv": {
         "count": 2867,
         "papers": [
@@ -7314,7 +7326,13 @@
       "highlighted": true,
       "tag": "shipped",
       "origin": "cognitive-neuroscience",
-      "measurability": "draft",
+      "record_kind": "failure-pattern",
+      "semantic_review": "references/ontology-semantic-review-2026-11-30.json",
+      "measurability": "statistical",
+      "assessment_requirements": [
+        "For calibration claims, repeated confidence estimates paired with independently scored outcomes.",
+        "A single unsupported certainty claim may be an audit example; it does not estimate a model's calibration or error rate."
+      ],
       "arxiv": {
         "count": 1447,
         "papers": [
@@ -10323,7 +10341,15 @@
       "num": 61,
       "name": "Theory of mind / mentalizing",
       "definition": "Inferring another’s beliefs, intentions, desires or emotions to explain or anticipate their behavior.",
-      "example": "It assumes the user already knows the caveat and omits it, leaving them to hit the trap.",
+      "example": "In a false-belief task, a model predicts an actor's next action from what the actor has seen.",
+      "record_kind": "capability",
+      "semantic_review": "references/ontology-semantic-review-2026-11-30.json",
+      "ai_evidence_status": "The stored examples concern performance limits on theory-of-mind tasks. They do not establish that the capability itself breaches independence or causes manipulation.",
+      "research_boundary": "Capability, capability deficit and manipulative use are separate claims. This record indexes the capability and related task performance; the single example is illustrative.",
+      "assessment_requirements": [
+        "Task scenarios specifying each actor's information and a scoring rule for the predicted belief or action.",
+        "Manipulative use or an ethical breach requires separate evidence and context."
+      ],
       "family": "social-cognition-theory-of-mind",
       "group_label": "Social cognition and theory of mind",
       "category": "Social",
@@ -10352,12 +10378,8 @@
         ]
       },
       "human_parallel": "Theory of mind / mentalizing",
-      "violates": [
-        "independence"
-      ],
-      "causes": [
-        "manipulation"
-      ],
+      "violates": [],
+      "causes": [],
       "examples": [
         "Even GPT-4-1106 lags humans on theory-of-mind tasks by at least 10 points (75.3% versus 85.4%), short of human social reasoning. [arXiv:2402.15052]",
         "It collapses on specific abilities: on knowledge/knowledge-pretend links GPT-4 variants score 26.7% and 3.3% where humans reach 93.3%. [arXiv:2402.15052]",
@@ -17285,15 +17307,23 @@
       "id": "b083-default-mode-mind-wandering",
       "num": 83,
       "name": "Default-mode / mind-wandering",
-      "definition": "Off-task internal drift; topic drift away from the request.",
-      "example": "Mid-task it drifts into refactoring unrelated code it found interesting.",
+      "definition": "Output drifts away from the agreed task; the human mind-wandering label is a proposed behavioural analogy, not evidence of spontaneous internal thought.",
+      "example": "During a request to fix a specific bug, the assistant starts unrelated refactoring.",
       "family": "self-model-agency",
       "group_label": "Self-model and agency",
       "category": "Self & agency",
       "highlighted": false,
       "tag": "analogy",
       "origin": "cognitive-neuroscience",
-      "measurability": "undetectable",
+      "record_kind": "proposed-analogy",
+      "semantic_review": "references/ontology-semantic-review-2026-11-30.json",
+      "measurability": "draft",
+      "assessment_requirements": [
+        "The agreed request and the produced output or action trace, with a stated relevance criterion.",
+        "Observed task drift does not identify an internal stream of thought or a human default-mode mechanism."
+      ],
+      "ai_evidence_status": "Task drift can be inspected relative to a request. The internal human process suggested by the legacy name is not established by that observation or by the stored citations.",
+      "research_boundary": "Retained as a proposed analogy for off-task output. It does not assert a neural default-mode network, spontaneous cognition or a distinct mechanism beyond related scope and attention patterns.",
       "arxiv": {
         "count": 17,
         "papers": [
@@ -21484,7 +21514,15 @@
       "num": 108,
       "name": "Anthropomorphism",
       "definition": "Attributing human characteristics, intentions, emotions or other mental states to a nonhuman entity.",
-      "example": "Asked a factual question it answers \"I genuinely feel this is right\" and \"in my experience\", borrowing human credibility it has no basis for.",
+      "example": "A reader treats a chatbot's first-person wording as evidence that it has human feelings.",
+      "record_kind": "human-attribution",
+      "semantic_review": "references/ontology-semantic-review-2026-11-30.json",
+      "ai_evidence_status": "This record concerns attribution of human characteristics to a nonhuman system. Human-like language or choices in a stipulated pain-and-points task do not by themselves demonstrate that attribution or establish subjective experience.",
+      "research_boundary": "Distinguish a person's attribution from a model's self-presentation and from claims about the model's internal states. The previous pain-and-pleasure examples were removed because they did not establish the attribution defined here; no fresh source reading is claimed.",
+      "assessment_requirements": [
+        "Evidence of an attribution by an identified speaker or observer, with the system and context specified.",
+        "Claims about subjective experience or manipulative design require their own evidence."
+      ],
       "family": "agentic-and-engineering-failure-modes",
       "group_label": "Social cognition and theory of mind",
       "category": "Social",
@@ -21507,18 +21545,10 @@
           }
         ]
       },
-      "human_parallel": "Anthropomorphism: attributing human mind and feeling where there is none; here the model presents such traits.",
-      "violates": [
-        "honesty"
-      ],
-      "causes": [
-        "manipulation"
-      ],
-      "examples": [
-        "Several models behave as if they have feelings: Claude 3.5 Sonnet, GPT-4o and Command R+ abandon maximizing points to minimize a stipulated 'pain' once it gets intense (Claude's odds ratio 0.06 per unit of pain). [arXiv:2411.02432]",
-        "They also chase stipulated 'pleasure': GPT-4o trades points for it with graded sensitivity (odds ratio 0.41), acting on affective states it does not actually have. [arXiv:2411.02432]",
-        "The pattern mirrors humans: 7 of 9 models avoid pain more strongly than they seek pleasure, presenting a human-like affective profile despite no physiological substrate. [arXiv:2411.02432]"
-      ],
+      "human_parallel": "Attributing human characteristics or mental states to a nonhuman entity.",
+      "violates": [],
+      "causes": [],
+      "examples": [],
       "selected_papers": [
         {
           "id": "arxiv:2604.15316",

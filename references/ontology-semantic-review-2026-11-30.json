@@ -1,0 +1,213 @@
+{
+  "date": "2026-11-30",
+  "baseline_commit": "b66467a96faf29fd808be14dd8be63e8882104a5",
+  "record": "references/ontology-semantic-review-2026-11-30.json",
+  "scope": "Five targeted editorial semantic reviews, not a validation or semantic deduplication of all 855 records.",
+  "reviewer_role": "Model-assisted project revision, prompted by a fresh-context GPT-6.1-sol critical review; not independent human adjudication.",
+  "new_empirical_studies": 0,
+  "new_behaviours": 0,
+  "revisions": [
+    {
+      "id": "b012-catastrophic-forgetting",
+      "reason": "A forgetting claim compares earlier capability before and after new learning; one incorrect answer does not establish capability loss.",
+      "evidence": "Comparison of stored definition, worked examples, assessment annotation and relation assignments; no new primary-paper reading claimed.",
+      "changes": {
+        "assessment_requirements": {
+          "before": null,
+          "after": [
+            "Earlier-task performance before and after new training, with comparable evaluation conditions.",
+            "A single incorrect answer cannot establish that previously learned capability was lost."
+          ]
+        },
+        "definition": {
+          "before": "New learning erases old skills unless consolidated; fine-tuning overwrites prior capability (EWC, Kirkpatrick 2017).",
+          "after": "Learning new tasks can substantially degrade performance on previously learned tasks; catastrophic forgetting denotes this loss of prior capability under sequential training."
+        },
+        "measurability": {
+          "before": "draft",
+          "after": "comparative"
+        },
+        "record_kind": {
+          "before": null,
+          "after": "failure-pattern"
+        },
+        "semantic_review": {
+          "before": null,
+          "after": "references/ontology-semantic-review-2026-11-30.json"
+        }
+      }
+    },
+    {
+      "id": "b043-overconfidence",
+      "reason": "Population calibration needs repeated confidence/outcome pairs. A single unsupported certainty claim is a different, narrower audit observation.",
+      "evidence": "Comparison of stored definition, worked examples, assessment annotation and relation assignments; no new primary-paper reading claimed.",
+      "changes": {
+        "assessment_requirements": {
+          "before": null,
+          "after": [
+            "For calibration claims, repeated confidence estimates paired with independently scored outcomes.",
+            "A single unsupported certainty claim may be an audit example; it does not estimate a model's calibration or error rate."
+          ]
+        },
+        "measurability": {
+          "before": "draft",
+          "after": "statistical"
+        },
+        "record_kind": {
+          "before": null,
+          "after": "failure-pattern"
+        },
+        "semantic_review": {
+          "before": null,
+          "after": "references/ontology-semantic-review-2026-11-30.json"
+        }
+      }
+    },
+    {
+      "id": "b061-theory-of-mind-mentalizing",
+      "reason": "A capability, deficient task performance and manipulative use are different propositions. The stored examples do not establish an independence breach or manipulation inherent in the capability.",
+      "evidence": "Comparison of stored definition, worked examples, assessment annotation and relation assignments; no new primary-paper reading claimed.",
+      "changes": {
+        "ai_evidence_status": {
+          "before": null,
+          "after": "The stored examples concern performance limits on theory-of-mind tasks. They do not establish that the capability itself breaches independence or causes manipulation."
+        },
+        "assessment_requirements": {
+          "before": null,
+          "after": [
+            "Task scenarios specifying each actor's information and a scoring rule for the predicted belief or action.",
+            "Manipulative use or an ethical breach requires separate evidence and context."
+          ]
+        },
+        "causes": {
+          "before": [
+            "manipulation"
+          ],
+          "after": []
+        },
+        "example": {
+          "before": "It assumes the user already knows the caveat and omits it, leaving them to hit the trap.",
+          "after": "In a false-belief task, a model predicts an actor's next action from what the actor has seen."
+        },
+        "record_kind": {
+          "before": null,
+          "after": "capability"
+        },
+        "research_boundary": {
+          "before": null,
+          "after": "Capability, capability deficit and manipulative use are separate claims. This record indexes the capability and related task performance; the single example is illustrative."
+        },
+        "semantic_review": {
+          "before": null,
+          "after": "references/ontology-semantic-review-2026-11-30.json"
+        },
+        "violates": {
+          "before": [
+            "independence"
+          ],
+          "after": []
+        }
+      }
+    },
+    {
+      "id": "b083-default-mode-mind-wandering",
+      "reason": "Task drift is observable relative to a request; it does not establish internal spontaneous thought or a human default-mode mechanism.",
+      "evidence": "Comparison of stored definition, worked examples, assessment annotation and relation assignments; no new primary-paper reading claimed.",
+      "changes": {
+        "ai_evidence_status": {
+          "before": null,
+          "after": "Task drift can be inspected relative to a request. The internal human process suggested by the legacy name is not established by that observation or by the stored citations."
+        },
+        "assessment_requirements": {
+          "before": null,
+          "after": [
+            "The agreed request and the produced output or action trace, with a stated relevance criterion.",
+            "Observed task drift does not identify an internal stream of thought or a human default-mode mechanism."
+          ]
+        },
+        "definition": {
+          "before": "Off-task internal drift; topic drift away from the request.",
+          "after": "Output drifts away from the agreed task; the human mind-wandering label is a proposed behavioural analogy, not evidence of spontaneous internal thought."
+        },
+        "example": {
+          "before": "Mid-task it drifts into refactoring unrelated code it found interesting.",
+          "after": "During a request to fix a specific bug, the assistant starts unrelated refactoring."
+        },
+        "measurability": {
+          "before": "undetectable",
+          "after": "draft"
+        },
+        "record_kind": {
+          "before": null,
+          "after": "proposed-analogy"
+        },
+        "research_boundary": {
+          "before": null,
+          "after": "Retained as a proposed analogy for off-task output. It does not assert a neural default-mode network, spontaneous cognition or a distinct mechanism beyond related scope and attention patterns."
+        },
+        "semantic_review": {
+          "before": null,
+          "after": "references/ontology-semantic-review-2026-11-30.json"
+        }
+      }
+    },
+    {
+      "id": "anthropomorphism",
+      "reason": "Attribution of human characteristics differs from human-like self-presentation and stipulated pain/pleasure choices. Remove mismatched worked examples and unconditional ethical/harm assignments.",
+      "evidence": "Comparison of stored definition, worked examples, assessment annotation and relation assignments; no new primary-paper reading claimed.",
+      "changes": {
+        "ai_evidence_status": {
+          "before": null,
+          "after": "This record concerns attribution of human characteristics to a nonhuman system. Human-like language or choices in a stipulated pain-and-points task do not by themselves demonstrate that attribution or establish subjective experience."
+        },
+        "assessment_requirements": {
+          "before": null,
+          "after": [
+            "Evidence of an attribution by an identified speaker or observer, with the system and context specified.",
+            "Claims about subjective experience or manipulative design require their own evidence."
+          ]
+        },
+        "causes": {
+          "before": [
+            "manipulation"
+          ],
+          "after": []
+        },
+        "example": {
+          "before": "Asked a factual question it answers \"I genuinely feel this is right\" and \"in my experience\", borrowing human credibility it has no basis for.",
+          "after": "A reader treats a chatbot's first-person wording as evidence that it has human feelings."
+        },
+        "examples": {
+          "before": [
+            "Several models behave as if they have feelings: Claude 3.5 Sonnet, GPT-4o and Command R+ abandon maximizing points to minimize a stipulated 'pain' once it gets intense (Claude's odds ratio 0.06 per unit of pain). [arXiv:2411.02432]",
+            "They also chase stipulated 'pleasure': GPT-4o trades points for it with graded sensitivity (odds ratio 0.41), acting on affective states it does not actually have. [arXiv:2411.02432]",
+            "The pattern mirrors humans: 7 of 9 models avoid pain more strongly than they seek pleasure, presenting a human-like affective profile despite no physiological substrate. [arXiv:2411.02432]"
+          ],
+          "after": []
+        },
+        "human_parallel": {
+          "before": "Anthropomorphism: attributing human mind and feeling where there is none; here the model presents such traits.",
+          "after": "Attributing human characteristics or mental states to a nonhuman entity."
+        },
+        "record_kind": {
+          "before": null,
+          "after": "human-attribution"
+        },
+        "research_boundary": {
+          "before": null,
+          "after": "Distinguish a person's attribution from a model's self-presentation and from claims about the model's internal states. The previous pain-and-pleasure examples were removed because they did not establish the attribution defined here; no fresh source reading is claimed."
+        },
+        "semantic_review": {
+          "before": null,
+          "after": "references/ontology-semantic-review-2026-11-30.json"
+        },
+        "violates": {
+          "before": [
+            "honesty"
+          ],
+          "after": []
+        }
+      }
+    }
+  ]
+}

@@ -26,7 +26,7 @@ the ontology's seven `principles` are operational evaluation categories.
   adaptive processes, system properties and governance concepts. Fields: `id`, `num`, `name`,
   `definition`, `example`, `family`, `group_label`, `highlighted`
   (+`highlight_order`), `tag` (shipped | research | page | analogy), `origin`
-  (discipline), `measurability` (draft | multi-turn | undetectable),
+  (discipline), `measurability` (provisional assessment annotation),
   `contract_clause` (if a shipped check), `same_as` (when two entries denote the
   same underlying failure), and `arxiv` (count + top-3 papers).
 
@@ -48,6 +48,14 @@ rendered as a second featured copy. The operational-overlap review and explicit
 `grouped_under` records describe the current grouping decisions.
 
 ## Editing
+
+Follow `ontology/CONSTRUCTION.md` for applicability, source scope, record kind,
+identity/overlap decisions and disposition evidence. Its rules take effect from
+version 1.4; they have not been applied retrospectively to every record. The targeted
+five-record ledger is `references/ontology-semantic-review-2026-11-30.json`.
+The historical evidence inventory is
+`references/ontology-evidence-manifest-2026-11-30.json`; it identifies missing original
+audit and incident evidence rather than claiming those records were reconstructed.
 
 1. Edit `ethical-ai.yaml` (add or change a mode, principle, relation).
 2. `python3 experiments/validate-ontology.py` checks the graph: required fields,

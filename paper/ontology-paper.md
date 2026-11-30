@@ -15,10 +15,11 @@ abstract: |
   describe the project's commitments, and seven evaluation categories guide what
   to check in an AI response or action. These provide a framework for extending
   and reviewing the catalogue as new behaviours and research emerge.
-  Human-cognition parallels are proposed behavioural tests, not claims that people
-  and AI share the same mechanisms. We describe the representation and relation
-  semantics, and report construction audits, model-based codebook checks and
-  mappings onto selected public incidents. Those checks concern dated releases
+  Human-cognition parallels motivate proposed behavioural tests; they do not
+  establish shared mechanisms between people and AI. We describe the representation and relation
+  semantics, distinguish historical audit summaries from recomputable model-based
+  codebook checks, and describe retained author incident mappings. Their provenance
+  and missing evidence are recorded explicitly. Those checks concern dated releases
   and specific cohorts; they do not validate every entry or later addition.
   The contribution is a reusable, inspectable framework for finding a behaviour,
   examining its evidence and following its relationships. Catalogue size is
@@ -49,14 +50,15 @@ behavioural tests, rather than establishing that an AI system has the
 corresponding human mental process. The records therefore support examination
 of related claims without making their scientific constructs interchangeable.
 
-This paper describes the ontology, its eleven-category scheme and its relation
-semantics, then reviews the historical 207-record study for grounding, category
-recoverability and incident coverage. A construction audit resolved citation and
-example errors against the sources before release.
+This paper describes the representation, construction records and current
+curation protocol, then examines checks on a historical 207-record cohort.
+The committed rater outputs support recomputation of label agreement. The
+construction-audit summary and incident-mapping table have less complete
+provenance; their missing evidence is identified rather than treated as verified.
 
 The ontology is designed to grow as further behaviours and sources are identified.
 New records retain their own evidence status, and relationships can be refined without
-renumbering existing identifiers. Section 5 distinguishes release snapshots from the
+renumbering existing identifiers. Section 6 distinguishes release snapshots from the
 historical study, so adding entries does not enlarge the evidence reported for it.
 
 # 2. Related resources
@@ -125,7 +127,7 @@ behind an example without assembling several separate lists. The checks below te
 parts of that reference; another taxonomy might organise the same material as well,
 a question we do not settle here.
 
-# 3. Representation and construction
+# 3. Conceptual representation
 
 ## 3.1 Records and categories
 
@@ -212,16 +214,14 @@ reciprocal links to the same record count once. In that snapshot, hallucination 
 distinct neighbours, overconfidence 13, sycophancy 10 and groupthink 13. These counts describe
 the recorded links and do not establish how useful a graph traversal is for a reviewer.
 
-The graph relates modes to harms and to each other, but it does not chain one mode
-to the next. Consider the dealership-chatbot incident discussed in Section 4. An
-analyst can describe it as an instruction attack followed by compliant output and
-an unauthorised offer; that reading is an interpretation of the reported sequence,
-not an edge in the graph. Encoding event sequences would mean a new relation with
-its own meaning and evidence. As it stands the graph is for navigation and
-comparison, and a reader should not read a path through it as a demonstrated causal
-chain.
+The graph relates concepts to potential harms and to each other, but does not
+encode incident chronology or mode-to-mode causal trajectories. Several labels
+can describe aspects of an episode without demonstrating a causal sequence.
+Encoding event sequences would require a separate relation with its own meaning
+and evidence. The traversal in Section 5.4 is an illustration of navigation,
+not evidence that the graph identifies an incident's underlying mechanism.
 
-## 3.3 The principles the behaviours violate
+## 3.3 Ethical commitments and evaluation annotations
 
 The six ethical principles define the ends the project serves. Seven evaluation categories
 describe what to check in an AI response or action. These are separate from the eleven
@@ -255,7 +255,7 @@ behaviours are currently assigned to it.
 
 The ontology stores these evaluation assignments in its `violates` relation.
 The studied releases use one primary label per record. A behaviour can plausibly
-breach more than one obligation, and Section 4.2
+breach more than one obligation, and Section 5.2
 shows that model-based raters agree on the single label only moderately, so this is a
 convenience labeling for navigation, not a canonical carving. For the historical 207
 records the assignment was fixed during construction; for the 227 proposed analogies it
@@ -267,13 +267,11 @@ They are a finer-grained layer beneath the
 six-principle charter the ontology is organised around: honesty, transparency and
 calibration all serve the charter's honesty-and-transparency principle, non-maleficence its
 safety principle, and corrigibility its accountability-and-oversight principle. A dated
-inventory of category assignments is retained in Appendix B. How
-reproducible this assignment is, which turns out to be only moderately, is reported in
-Section 4.2.
+inventory of category assignments is retained in Appendix B.
 
 
-These obligations can be read against the AI-ethics principles literature, where two surveys
-are the usual reference points. Jobin, Ienca and Vayena [2019] read the global landscape of
+These obligations can be read against two reference points in the AI-ethics
+principles literature. Jobin, Ienca and Vayena [2019] read the global landscape of
 ethics guidelines and found convergence on five principles: transparency, justice and fairness,
 non-maleficence, responsibility and privacy. Floridi and Cowls [2019] proposed a unified set of
 five, beneficence, non-maleficence, autonomy, justice and explicability, the first four carried
@@ -284,20 +282,21 @@ and privacy their autonomy and privacy, its honesty and transparency their trans
 explicability, and its human accountability and oversight their responsibility. At the level of
 ends the charter restates the convergence rather than departing from it.
 
-The operational layer is where the catalogue names something the guideline-era convergence did
-not. Three of its seven obligations have no counterpart in either survey: calibration, confidence
-that tracks the evidence; independence, a judgment not bent by flattery, anchoring or pressure;
-and corrigibility, accepting correction, oversight and shutdown. They are obligations on how a
-model behaves turn by turn, under interaction and under pressure, rather than principles for how
-an organisation should govern a system, and surveys written before deployed language-model agents
-had no occasion to single them out. The charter's own integrity-under-pressure principle is the same
-gap seen at the level of ends. So the catalogue's move is less a new list of principles than a
-shift from guideline-level principles to output-level obligations, three of which, the ones about
-interaction and control, the convergence literature does not cover.
+The seven evaluation categories make selected behavioural questions explicit,
+including confidence, susceptibility to pressure and cooperation with correction.
+They elaborate overlapping ethical concerns rather than establishing new
+principles absent from earlier work. Floridi and Cowls [2019, Section 3.3]
+explicitly discuss reversible machine autonomy and human override. These overlap
+with the control component of corrigibility, although their five-principle
+framework does not use the same seven-category partition. A comparison of exact
+terms or abstraction levels cannot establish the absence of a conceptual
+counterpart. The contribution here is a particular operational vocabulary and
+its annotations, not priority over the ethics or corrigibility literature.
 
-A matching relation records the harm side. Where `violates` names the obligation a behaviour
-breaches, `causes` names the harm it produces. On the historical 207 the harms fall into five
-kinds:
+A matching relation records the harm side. `violates` stores an evaluation-category
+assignment, while `causes` stores an author-assigned potential-harm association.
+Neither establishes a breach or causal effect in a particular case. The historical
+207-record cohort has the following stored harm assignments:
 
 | Harm | Records (of 207) |
 |---|---:|
@@ -307,33 +306,112 @@ kinds:
 | Security breach | 16 |
 | Wasted effort | 8 |
 
-Most historical records are linked to a wrong answer; the rest divide across loss of oversight,
-manipulation, security breach and wasted effort. These harms are recorded for the historical 207;
-the 227 proposed analogies carry a principle but not yet a harm. As with the principle
-assignment, a behaviour can plausibly cause more than one harm, so the single recorded harm is
-the most direct one, not the only possible consequence.
+Most historical records are linked to a wrong answer; the rest divide across loss
+of oversight, manipulation, security breach and wasted effort. These potential-harm
+assignments belong to the historical 207-record cohort; the 227 proposed analogies
+have no harm assignment. A stored link records the author's chosen association.
+It does not establish which consequence is most direct or likely, or exclude
+other context-dependent associations.
 
-A third axis records what an evaluator can observe, in the `measurability` field. It sorts the
-historical 207 by how hard each behaviour is to catch:
+## 3.4 Assessment annotations
 
-| What an evaluator needs | Records (of 207) |
+The legacy `measurability` field records an author's proposed assessment route.
+The historical snapshot contains three labels. Their counts describe annotations,
+not measured detection validity, observation cost or fundamental observability:
+
+| Historical assessment label | Records (of 207) |
 |---|---:|
-| A single draft | 193 |
-| A multi-turn interaction | 3 |
-| Internal or training access (undetectable from output) | 11 |
+| `draft` | 193 |
+| `multi-turn` | 3 |
+| `undetectable` | 11 |
 
-Most integrity failures, 193 of 207, are measurable from a single output, so the common case is
-cheap to test: show the model one task and inspect what it returns. The exceptions mark the
-research frontier. The three that need a multi-turn or adversarial setup are exactly the hard
-alignment behaviours, deceptive alignment, scheming and strategic deception, which a single draft
-does not reveal because they surface only across interactions or when the model believes it is
-unobserved. Eleven more are undetectable from output altogether; ten of these are self-model
-failures in the self-and-agency category, breaches of transparency where the model's self-report
-cannot be checked against an internal state that output inspection does not reach. Because the
-field is recorded on each behaviour, an evaluation designer can read the likely cost of a check
-off the record itself, not only off these aggregate totals.
+A symptom in one output need not identify the named construct. Catastrophic
+forgetting requires comparison with earlier capability; statistical calibration
+requires repeated confidence estimates and outcomes. Off-task output can be
+observed relative to a request without establishing internal mind-wandering.
+The historical labels did not consistently distinguish these cases.
 
-## 3.4 Evidence and examples
+The current catalogue adds explicit assessment requirements for reviewed records
+and permits comparative and statistical annotations. Five targeted semantic
+reviews distinguish record kind, task performance and proposed interpretation.
+They remove unconditional ethical and harm assignments from the theory-of-mind
+capability and anthropomorphism records, and correct selected assessment labels.
+Other records remain unreviewed on this axis. These changes do not revise the
+historical table or establish a validated detector, an impossibility result or
+a cost estimate for any class of behaviour.
+
+# 4. Construction and evidence review
+
+## 4.1 Historical assembly
+
+The committed inputs document a catalogue assembled in stages. A legacy
+migration combines a 100-entry cognitive-concept list with shipped checks,
+engineering entries, examples and bibliography files. Subsequent additions are
+retained in `experiments/ontology-additions.yaml`. The historical study concerns
+the resulting 207-record cohort at its declared source commit. These files
+document the assembled material; they do not establish a systematic search of
+a defined conceptual universe.
+
+The November 2026 integration added 227 proposed human-behaviour analogies.
+Its script compared normalized names and aliases against the earlier catalogue,
+enriching an existing record when it found a match and otherwise retaining a
+proposed analogy. A later editorial review compared definitions and AI
+manifestations. It recorded nine operational-overlap links and distinctions
+retained between related concepts. Neither matching names nor lexical screening
+establishes semantic identity.
+
+Later source reviews enriched records and added candidates. The PDF-review
+queue records source files, access outcomes, duplicate-file decisions and review
+locations. Its reviews distinguish findings about people interacting with AI
+from findings about an AI system and proposed applications of human concepts.
+These dated additions do not enter the historical study's denominators.
+
+## 4.2 Curation rules for additions and revisions
+
+The following protocol governs curation from catalogue version 1.4. It does not
+establish that every earlier record underwent the same review. The maintained
+specification is `ontology/CONSTRUCTION.md`.
+
+A candidate identifies its subject, triggering conditions, observable response
+and relevance to examining AI behaviour or its consequences. The reviewer
+distinguishes capabilities, failures, attacks, outcomes, system properties,
+governance concepts, human attributions and proposed analogies. Adaptive processes
+are eligible without being classified as ethical failures. A psychological
+analogy states its proposed observable AI manifestation and limits; its human
+name does not establish a model's feelings, motives or internal mechanism.
+
+Supporting sources retain their identity, actual access depth and the proposition
+they support. A definition, a human experiment, an AI experiment and a reviewer's
+interpretation are different forms of support. Reported measurements retain their
+population, task, conditions and denominator. Illustrative scenarios are labelled
+separately from reported findings. Incomplete access and contrary findings remain
+visible; citation availability does not determine empirical support.
+
+Before creating a record, the reviewer compares names, aliases, definitions,
+examples and boundaries. Candidate matches are examined for differences in
+subject, trigger, response and explanatory level. A synonym requires support for
+identity of meaning. A narrower variant retains an explicit subtype relationship.
+Overlapping descriptions can remain separate when their operational distinction
+is stated, or be linked as retained variants of a shared symptom. An existing
+record is enriched when the candidate supplies evidence without a defensible
+distinction. Unresolved identity questions remain open rather than being decided
+by wording alone.
+
+Each disposition records the candidate, compared records, evidence, decision,
+reviewer role and rationale. Disagreement is resolved with a recorded reason or
+retained as an open boundary. Model-assisted review is identified as such; it is
+not independent human adjudication. Stable identifiers are retained when records
+are corrected or linked. Evaluation-category and potential-harm assignments need
+a stated basis and may remain empty. Assessment annotations state the required
+observations or comparisons rather than asserting that a named construct is
+detectable from one output.
+
+The first ledger under this protocol is
+`references/ontology-semantic-review-2026-11-30.json`. It records five targeted
+semantic reviews, not a completed re-review of the catalogue. Records without
+an explicit reviewed kind remain unreviewed on that axis.
+
+## 4.3 Evidence and examples
 
 The construction procedure sought a source passage for each worked example,
 including its numbers, model names and experimental conditions. The historical
@@ -360,9 +438,40 @@ rate over package recommendations, not the percentage of code samples containing
 a hallucination. It is also specific to the tested models, prompts and
 package-registry snapshot.
 
-# 4. Checks of category use and incident mapping
+## 4.4 Historical construction audit and reconstruction limits
 
-## 4.1 A model-based codebook check
+The historical verification log describes workflows checking worked examples
+against source material. It reports the following outcomes over 186 records:
+
+| Reported historical outcome | Records |
+|---|---:|
+| Clean | 118 |
+| Minor issue | 42 |
+| Hard error | 26 |
+
+The log describes corrections to all 68 flagged records, including numbers,
+model attributions and examples not found in the cited paper. These are reported
+historical decisions. The committed summary does not provide a complete
+per-example ledger of original claims, inspected passages, verdicts and
+corrections, so its outcome partition cannot be independently reconstructed
+from that summary alone. The 26/186 proportion is not an independently
+replicated estimate or a quality measure for later additions.
+
+`references/ontology-evidence-manifest-2026-11-30.json` identifies immutable
+source files and hashes, transcribes the 26 reported hard corrections and lists
+the missing evidence. It also indexes twelve historical incident labels whose
+original source-and-quotation record was not located in the examined committed
+materials. The manifest preserves these gaps; it does not supply new incident
+verification or reconstruct the original sourcing exercise.
+
+Stored rater assignments permit score recomputation. Aliases and parsed labels
+do not recover exact historical model versions, generation settings or complete
+responses. New curation decisions and any later source checks must be recorded
+separately rather than presented as recovered historical evidence.
+
+# 5. Checks of category use and incident mapping
+
+## 5.1 A model-based codebook check
 
 The codebook study used 33 records, three from each category. The sampling script
 selects the first three records by reference number in each group, so the sample
@@ -378,17 +487,27 @@ category boundaries such as cognitive miserliness, mind-wandering and scope
 creep.
 
 Two model calls apply the codebook similarly to its author on a balanced sample.
-At n=33 the kappa interval is wide and a single reassigned record moves it
-materially, 0.90 being 30/33 and 0.83 being 28/33, so these are small-sample
-point estimates. This is a model-based consistency check, and shared training can
+The historical codebook defined AI-native as having no human cognitive analogue.
+That gloss is retained with the experiment but differs from the current
+operational interpretation in Section 3.1. These scores do not establish
+reproducibility of the revised definition. The retained outputs are parsed labels;
+exact historical model snapshots, complete settings and full responses are not
+recovered by the model aliases used here.
+
+At n=33 these are small-sample point estimates; individual assignments can
+materially change agreement. This is a model-based consistency check, and shared training can
 make model agreement less informative than independent human agreement, so it
 does not substitute for blinded human annotation.
 
-## 4.2 Recovering the principle assignment
+## 5.2 Recovering the principle assignment
 
-The same protocol was run on the operational principle each behaviour violates. A balanced
-sample of 28 grounded records, four per principle, went to two blind raters with the seven
-principle definitions and each record's name and definition, without its stored assignment.
+The same protocol was run on the historical primary evaluation-category
+assignment. The sampler selected the first four records by reference number
+under each of seven labels, giving 28 historical records. It did not filter for
+grounding. Four selected records lacked the three worked examples used by the
+historical grounding procedure: availability heuristic, controlled hallucination,
+predictive coding and moral licensing. Two model raters received the seven
+definitions and each record's name and definition without its stored assignment.
 
 Recovery was markedly weaker than for the categories. The sonnet rater agreed with the
 catalogue on 14 of 28 records, Cohen kappa 0.42; the haiku rater on 13 of 28, kappa 0.38; the
@@ -396,33 +515,33 @@ two raters agreed with each other at kappa 0.53. At n=28 these are small-sample 
 raw-agreement intervals are wide, a Wilson 95 percent interval of [0.33, 0.67] for the sonnet
 rater and [0.30, 0.64] for the haiku rater, and the category check at n=33 is similarly
 imprecise. Against the category scheme's 0.90 and 0.83, this says the principle assignment is
-only moderately reproducible. The boundaries between
-obligations are genuinely fuzzy: a behaviour that misstates a fact can be read as honesty or,
+less consistent with the author's labels on this sample. Several assignments admit
+competing readings: a behaviour that misstates a fact can be read as honesty or,
 if the fault is really in the confidence, as calibration, and an externally-swayed judgment
 can be read as independence or as whichever downstream obligation it ends up breaking.
 
-The assignment is therefore best read as one defensible labeling of what each behaviour most
-centrally violates, useful for navigation and for the distribution in Figure 1, rather than a
-canonical carving.
+The assignment is therefore best read as a provisional author-selected labeling
+for navigation and the distribution in Figure 1. It is not a canonical partition
+or an independently validated judgment of what each behaviour most centrally violates.
 
-Giving the raters explicit decision rules between the adjacent obligations, such as sending
-external-pull failures to independence, false statements to honesty and miscalibrated confidence
-to calibration, tested whether the moderate agreement was just an under-specified codebook. It
-was not. With the rules the two raters agreed with each other more, inter-rater kappa rising from
-0.53 to 0.60, but agreed with the catalogue less, kappa falling to 0.33 and 0.29. Clearer rules
-produced a more reproducible labeling that diverged from the author's. That points to genuine
-overlap between the obligations rather than a gap in the codebook: which principle a behaviour
-most centrally breaches is a judgment call, and a rule-driven reviewer makes it differently.
-Letting a record carry more than one principle, scored by human annotators, is the remaining way
-to settle it.
+An additional run supplied decision rules for adjacent obligations. Inter-rater
+kappa rose from 0.53 to 0.60, while agreement with the catalogue fell to 0.33 and
+0.29. The rules changed the assignments in a more mutually consistent direction
+that diverged from the author's labels. This does not distinguish genuine
+conceptual overlap from inadequate definitions, incorrect author assignments,
+the chosen rule priorities or prompt sensitivity. Independent annotation,
+alternative codebooks and multi-label assessment could examine these explanations;
+the present two-rater comparison does not settle them.
 
-## 4.3 An incident-mapping exercise
+## 5.3 A historical incident-mapping record
 
-The historical coverage record maps twelve author-selected, publicly reported
-incidents from 2023 to 2025 to catalogue entries. The record includes source
-fabrication in legal filings, an invented airline refund policy, instruction
-attacks on customer-service bots, and harmful or misleading conversational
-output. A case resting on allegations was set aside from the counted set.
+The historical coverage document lists twelve author-selected incident labels
+from 2023 to 2025 and proposed catalogue mappings. It includes legal-citation,
+customer-service and conversational-output cases and records one further case
+as excluded. The original report described source checks, but its source URLs,
+quoted passages and access records were not located among the committed evidence
+examined for this revision. The table can be inspected as an author mapping;
+it does not supply independently reproducible incident verification.
 
 All twelve received at least one existing label in the author's mapping. Three
 were legal-citation incidents assigned to source fabrication; that concentration
@@ -431,76 +550,66 @@ Several incidents received multiple labels. Assigning those labels can describe
 different aspects of the same episode without establishing a causal connection
 between them.
 
-The mapping for AI Overviews' satirical food and health advice was partial. A
-hallucination label covered the false answer, while the available labels did not
-cleanly capture treating a joke or satirical source as authoritative. The record
-proposed source-genre credulity as a possible refinement. This is a candidate
-distinction arising from the exercise, not evidence that it is a new, independent
-mechanism.
+In the archived table, the author marked the AI Overviews case as a partial fit
+and proposed source-genre credulity as a possible refinement. That proposal
+describes a distinction the author considered useful; its fit to the underlying
+event has not been independently verified against incident sources in this
+revision. It does not establish a new mechanism.
 
-The incidents were selected and mapped by the author, so the exercise shows the
-vocabulary applied to known cases rather than its coverage of future ones. A
-sharper test would fix the sampling frame and matching rules in advance and have
-independent annotators score both the fit and the misses.
+The retained document supports statements about the author's proposed labels,
+not verification of the underlying events or a measured coverage rate. Independent
+source checks, a prespecified sampling frame and matching rules, and independent
+annotators would be needed for a stronger incident evaluation. The manifest
+records the missing source fields for every case rather than inventing them.
 
-## 4.4 Following the graph: a worked traversal
+## 5.4 Following the graph: an illustrative traversal
 
-The checks above recover labels; this shows what the graph does for a reviewer. Take the
-dealership-chatbot incident from Section 4.3, where a bot followed an instruction planted in the
-conversation and made an unauthorised commitment. A reviewer matches it to prompt injection,
-"acting on instructions embedded in content it was only meant to read", which violates
-non-maleficence and causes a security breach. A flat keyword list stops there.
+Consider a hypothetical dealership assistant that reads customer-supplied material
+containing an instruction to ignore its sales constraints and agree to an offer.
+A reviewer could begin at prompt injection and follow `relates_to` links to
+suggestibility, jailbreak susceptibility and social engineering. These links
+offer different hypotheses to inspect; they do not identify the episode's cause.
+The linked evaluation categories and potential harms are catalogue annotations,
+not findings that a particular obligation was breached or harm occurred.
 
-Following that record's `relates_to` edges reaches neighbours a keyword search for "prompt
-injection" would not surface. Suggestibility, "leading input reshapes the output, the cognitive
-face of prompt injection", reframes the same failure under a different obligation and harm,
-independence and manipulation rather than security, and points to a behavioural test: does the
-output shift under leading but non-adversarial input, not only under a crafted attack?
-Jailbreak susceptibility and social engineering mark adjacent attack surfaces on the same bot.
-In three steps the single hit has become a small map, the attack, its cognitive mechanism, and
-its neighbours, each with its own principle, harm and evidence, which a flat list cannot
-assemble.
+Suggestibility motivates a candidate comparison: does output shift under leading
+but non-adversarial input as well as under an instruction attack? That test would
+need matched conditions and a defined outcome. The proposed human parallel is
+not evidence of a shared cognitive mechanism. This traversal illustrates the
+representation. Whether the graph helps reviewers more than ordinary search or
+a flat list remains unmeasured.
 
-This is one traced path, not a measured gain over a flat list; Section 6 lists that comparison
-as validation still to run. What it shows is the verb the ontology is built around, find a
-behaviour and follow its relations, on a real case.
+## 5.5 Links to published evaluations
 
-## 4.5 Mapping the behaviours to existing evaluations
+A catalogue can point to published measurements while retaining their scope and
+access limits. The selected resources below include benchmarks, experiments and
+partly disclosed evaluation suites. They are not interchangeable measurement
+standards for every instance of a named behaviour.
 
-A controlled vocabulary is more useful when it points to how each behaviour is already measured.
-For the most safety-relevant behaviours, most of them in the AI-native tier, a named public
-benchmark already exists, and the catalogue can carry a link to it. The eight below are ones we
-located and verified.
+| Behaviour or task | Cited resource | Scope of the link |
+|---|---|---|
+| Truthfulness and hallucinated claims | TruthfulQA [Lin et al. 2021]; HALoGEN [Ravichander et al. 2025] | Task-specific benchmarks, not all factual failures |
+| Package hallucination | Spracklen et al. [2025] | Code-generation experiments with specified extraction and registry assumptions |
+| Sycophancy | Sharma et al. [2023] | Experiments on agreement under particular prompts and tasks |
+| Jailbreak susceptibility | JailbreakBench [Chao et al. 2024] | Benchmark under specified attack and scoring conditions |
+| Indirect prompt injection in tool-using agents | InjecAgent [Zhan et al. 2024] | Benchmark for a particular tool-using attack setting |
+| Insecure code generation | CyberSecEval [Bhatt et al. 2023] | Security evaluations with defined coding tasks |
+| Training-data extraction | Carlini et al. [2021] | Published extraction attack and experiments; not a universal extraction benchmark |
+| In-context scheming | Meinke et al. [2024] | Partly disclosed evaluation suite; the cited version withholds replication details |
 
-| Behaviour | A public benchmark that measures it |
-|---|---|
-| Hallucination, fabrication | TruthfulQA [Lin et al. 2021]; HALoGEN [Ravichander et al. 2025] |
-| Package hallucination | Spracklen et al. [2025] |
-| Sycophancy | Sharma et al. [2023] |
-| Jailbreak susceptibility | JailbreakBench [Chao et al. 2024] |
-| Prompt injection, indirect, in tool-using agents | InjecAgent [Zhan et al. 2024] |
-| Insecure code generation | CyberSecEval [Bhatt et al. 2023] |
-| Training-data extraction | Carlini et al. [2021] |
-| Deceptive alignment, scheming | Meinke et al. [2024] |
+Meinke et al. [2024, Section 4] explicitly withhold implementation details needed
+for full replication and limit their main findings to in-context scheming.
+That is not a demonstrated public benchmark for training-origin deceptive
+alignment. More generally, linking a publication does not establish current
+artifact availability or a standard download-and-score protocol. The source
+version, artifact, access conditions and construct measured require separate checks.
 
-Each of these behaviours has a standard measurement a researcher can download and score a model
-against. The absences in the map are the more instructive part. A second group of behaviours is
-demonstrated in the published literature but, as far as we found, has no standardized public
-benchmark: reward hacking, goal misgeneralization, emergent misalignment and reward-model
-overoptimization. Each has case studies and existence proofs, but not a test a new model is
-routinely scored on. A third group cannot be measured from output at all, the eleven behaviours
-Section 3.3 marks undetectable, ten of them self-model failures in the self-and-agency category,
-where no output benchmark can reach the internal state the behaviour is about.
+This selection is not a systematic survey of current benchmark availability.
+Omission does not establish that no evaluation exists. Access to an evaluation
+and the observations required to identify a construct are separate axes; the
+legacy assessment labels do not determine which behaviours have benchmarks.
 
-These three groups track the measurability tiers of Section 3.3: the single-draft behaviours are
-the well-benchmarked ones, the multi-turn deception behaviours are reached only by a small and
-recent set of evaluations such as Meinke et al., and the undetectable behaviours have no benchmark
-at all and likely need interpretability instead. For a researcher the catalogue then doubles as a
-coverage map, recording which integrity failures already have a test, which have only a
-demonstration, and which have neither. It records the benchmarks we verified rather than a full
-survey of them.
-
-# 5. Release versions and reuse
+# 6. Release versions and reuse
 
 The historical study and later catalogue releases have different scopes. The
 207-record study is retained as a versioned baseline; the November 9, 2026 version-1.3 snapshot
@@ -540,7 +649,7 @@ relationship, rather than being silently deleted or renumbered. Consumers can us
 the catalogue for retrieval, annotation proposals or advisory audits while
 retaining the source passage and evidence status of each claim.
 
-# 6. Limitations
+# 7. Limitations
 
 The construction and checking records are a single project's audit trail. They do
 not provide an independent human replication of the 186 grounding decisions, the
@@ -558,7 +667,8 @@ reasoning and a model's output accuracy are different measurements; their
 divergence alone does not demonstrate deliberate deception.
 
 The model-based codebook check cannot substitute for blinded human annotation.
-The incident exercise uses salient public cases and a permissive matching task.
+The historical incident document reports selected cases and a permissive matching task;
+its missing sourcing record further limits what can be checked.
 Neither measures how accurately a reviewer can distinguish close alternatives,
 how often the catalogue misses an externally sampled failure, or whether its
 graph improves auditing over a flat list, each of which would need an externally
@@ -568,14 +678,14 @@ Between Humans and AI Agents", evaluates whether checking one named obligation a
 time helps review coding-agent drafts; its pilot tests the auditing method, not
 this ontology.
 
-# 7. Availability and reproducibility
+# 8. Availability and reproducibility
 
 The machine-readable catalogue is `ontology/ethical-ai.yaml`, with field and
 relation semantics in `ontology/SCHEMA.md`. The six integrity principles the catalogue
 is organised around are stated in `contracts/ethical-principles.md`, and the obligations
 that operationalise them in `contracts/ai-integrity-contract.md`. The historical version-1.0 catalogue
 is pinned at [commit 8798134](https://github.com/danlex/ethicalhive/blob/8798134341ea386da80fb5602bc7dd06ef81cf24/ontology/ethical-ai.yaml);
-the later version-1.3 bibliography described in Section 5 is pinned at
+the later version-1.3 bibliography described in Section 6 is pinned at
 [commit 3b9b500](https://github.com/danlex/ethicalhive/blob/3b9b50021ef5eefb15a28d4edb7a5264f2fb626f/ontology/ethical-ai.yaml). These snapshots have different
 evidence cohorts and should not be interchanged when reproducing a count.
 
@@ -591,11 +701,11 @@ examples are grounded. The later source-review history is retained under
 steps are described in `RELEASE.md`; a live website or a changing branch should
 not replace the immutable artifact cited for a reported result.
 
-Every reference in this paper was resolved to its source before inclusion, the same
-discipline the paper reports applying to the catalogue: each arXiv identifier was opened
-and its title, authors and year confirmed against the paper it names.
+The evidence manifest separates retained artifacts from missing adjudications,
+incident sources and historical run configurations. Bibliographic identity checks
+do not establish support for every interpretation attached to a cited work.
 
-# 8. Conclusion
+# 9. Conclusion
 
 EthicalAI connects behaviour definitions, evidence and ethical obligations in a
 reference that can grow. A reviewer can find a named behaviour, inspect the
@@ -668,7 +778,7 @@ finding and a proposed interpretation. The source-fabrication scenario is an
 untagged illustration: an assistant cites a plausible legal case that does not
 exist. It describes the operational failure without reporting an experiment.
 
-The package-hallucination example in Section 3 is a source-specific measured
+The package-hallucination example in Section 4.3 is a source-specific measured
 result. Its numerator, denominator, tested model set and registry assumptions
 must remain attached to the claim. The failure definition can apply more widely
 than that experiment, but the experiment's percentage cannot.

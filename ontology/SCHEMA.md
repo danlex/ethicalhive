@@ -31,7 +31,10 @@ and is validated by `experiments/validate-ontology.py`.
 | `group_label` | string | no | display label for the family |
 | `tag` | string | yes | catalogue status: `research` (linked to AI research), `analogy` (conceptual or human-process analogy), `shipped` (an EthicalHive check), `page`; access depth and empirical support remain separate fields |
 | `origin` | string | no | provenance note |
-| `measurability` | string | no | how the mode can be measured |
+| `measurability` | string | no | provisional author assessment annotation: `draft`, `multi-turn`, `undetectable`, `comparative` or `statistical`; not a validated detection protocol or cost estimate |
+| `record_kind` | string | no | explicitly reviewed kind: failure-pattern, capability, adaptive-process, attack, outcome, system-property, governance-concept, human-attribution or proposed-analogy; absent means unreviewed on this axis |
+| `semantic_review` | string | no | committed disposition ledger supporting the reviewed kind and changed annotations |
+| `assessment_requirements` | list | no | observations, comparisons or outcomes required for the stated assessment and its limits |
 | `highlighted` | bool | no | surfaced on the site's highlighted set |
 | `human_parallel` | string | no | a recorded human counterpart; empty for the operational AI-native grouping, which does not prove that no human counterpart exists |
 | `example` | string | no | one illustrative or grounded example (grounded examples carry an inline `[arXiv:id]` tag) |
@@ -219,17 +222,27 @@ claimed and years after that original retrieval year are not filled with zero.
 Ten cognitive domains: Perception, Memory, Attention, Heuristics, Reasoning,
 Metacognition, Language, Social, Moral, Self & agency. Plus one operational tier
 for machine or system formulations: AI-native. It does not rule out human
-counterparts or establish a shared mechanism. Category assignment reproducibility is reported in the paper
-(Cohen kappa 0.83 to 0.93 between independent raters and the catalogue).
+counterparts or establish a shared mechanism. The historical category codebook check
+reported model-to-catalogue kappa of 0.90 and 0.83 and between-model kappa of 0.93.
+It used the older AI-native gloss and does not establish reproducibility of the
+current interpretation or independent human agreement.
 
 ## Relations and external terminology
 
 `is_a`, `relates_to`, `root_of`, `opposite_of`, `same_as`, `violates`, `causes`,
 `detected_by`, `maps_to` (crosswalk to an external framework), plus the `grouped_under`
 operational-overlap cross-reference.
-Glosses are in the `relation_types` block of the YAML. Together they form
-the relation graph that lets the catalogue represent a real incident as a chain of modes
-rather than a single label.
+Glosses are in the `relation_types` block of the YAML. The graph supports navigation
+between concepts and recorded associations. It does not encode incident chronology
+or mode-to-mode causal trajectories. Several labels on an incident do not establish
+a causal sequence between them.
+
+Current curation rules, identity decisions and reconstruction limits are documented
+in `ontology/CONSTRUCTION.md`. Five targeted record kinds and assessment annotations
+are reviewed in `references/ontology-semantic-review-2026-11-30.json`; other records
+remain unreviewed on that axis. Reviewed non-failure records can retain empty
+evaluation/harm mappings when their committed semantic ledger and evidence limits
+justify the decision. This does not waive required fields for unrelated records.
 
 `related_terms.relation` currently allows `broader theory`, `broader concept`,
 `distinct related concept`, `negative counterpart`, `proposed mechanism` and
