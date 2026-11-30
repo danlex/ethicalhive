@@ -6,7 +6,8 @@ writes docs/ontology-map.html: a collapsible indented mindmap built from real
 HTML/CSS nodes (pill divs, CSS connectors), not SVG. Three top branches:
 Human-paralleled (ten brain systems), AI-native behaviours, and Proposed (the
 discovery run). Click a branch to expand, a mode to read it, or search. Scrolls
-instead of pan/zoom. Self-contained, no external libraries.
+instead of pan/zoom. No external libraries; expandable research notes reuse the
+canonical public behaviours.json without duplicating the corpus into both maps.
 
 Usage: experiments/build-ontology-map.py
        experiments/build-ontology-map.py --styles-only
@@ -24,9 +25,13 @@ function citationDetails(p){
   if(p.venue) detail+=(detail?' ':'')+p.venue;
   return detail;
 }
+function citationURL(value){
+  try{const url=new URL(String(value));return ['https:','http:'].includes(url.protocol)?url.href:'#';}
+  catch{return '#';}
+}
 function paperCitation(p){
   const detail=citationDetails(p);
-  return `<li><a href="${esc(p.url)}">${esc(p.title)}</a>${detail?`<br><small>${esc(detail)}</small>`:''}${p.relevance?`<br>Relevance: ${esc(p.relevance)}`:''}<br>Access: ${esc(p.consulted)}</li>`;
+  return `<li><a href="${esc(citationURL(p.url))}">${esc(p.title)}</a>${detail?`<br><small>${esc(detail)}</small>`:''}${p.relevance?`<br>Relevance: ${esc(p.relevance)}`:''}<br>Access: ${esc(p.consulted)}</li>`;
 }
 function sourceCitation(s){
   const p=s.publication||{};
@@ -34,8 +39,63 @@ function sourceCitation(s){
   let kind=types[p.type]||'Reference';
   if(['journal-article','proceedings-article','posted-content'].includes(p.type)&&s.count_as_behaviour_paper===false) kind+=' · context reference';
   const detail=citationDetails(p);
-  return `<li class="source-reference" data-source-type="${esc(p.type||'reference')}"><a href="${esc(s.url)}">${esc(s.title)}</a><br><small>${esc(kind+(detail?': '+detail:''))}</small>${p.evidence_scope?`<br>Relevance: ${esc(p.evidence_scope)}`:''}<br>Access: ${esc(s.consulted)}</li>`;
+  return `<li class="source-reference" data-source-type="${esc(p.type||'reference')}"><a href="${esc(citationURL(s.url))}">${esc(s.title)}</a><br><small>${esc(kind+(detail?': '+detail:''))}</small>${p.evidence_scope?`<br>Relevance: ${esc(p.evidence_scope)}`:''}<br>Access: ${esc(s.consulted)}</li>`;
 }
+function evidenceDetails(m){
+  let out=m.evidence_status?`<div class="sec evidence-status"><span class="k">Evidence status</span><p>${esc(m.evidence_status)}</p></div>`:
+    (m.proposed?'<p class="note">Proposed AI analogy. Consult the recorded sources and limits for its evidence scope.</p>':'');
+  out+=`<div class="chips"><span class="tag">Evaluation category: ${esc(m.pr==='?'?'unassigned':m.pr)}</span><span class="tag">Associated potential harm: ${esc(m.hm==='?'?'unassigned':m.hm)}</span></div>`;
+  if(m.research_boundary)out+=`<div class="sec research-boundary"><span class="k">Research boundary and limits</span><p>${esc(m.research_boundary)}</p></div>`;
+  if(m.notes_count)out+=`<details class="map-research-notes" data-mid="${esc(m.mid)}" data-note-count="${m.notes_count}"><summary>Research evidence (${m.notes_count} notes)</summary><div class="map-notes-content"><p>Open to load the recorded evidence notes.</p></div><p><a href="./#${esc(m.mid)}">Read the full catalogue entry</a></p></details>`;
+  return out;
+}
+function humanParallel(m){
+  return m.hp?`<div class="sec"><span class="k">Human parallel</span><p>${esc(m.hp)}</p></div>`:
+    (m.ai?'<p class="note">AI-native is an operational catalogue classification; human counterparts may exist.</p>':
+      '<p class="note">No particular human parallel is recorded here.</p>');
+}
+function examplesHTML(m){
+  const examples=m.examples||(m.ex?[m.ex]:[]);
+  return examples.length?`<div class="sec"><span class="k">${examples.length===1?'Example':'Examples'}</span><ul>${examples.map(value=>`<li>${esc(value)}</li>`).join('')}</ul></div>`:'';
+}
+let mapEvidencePromise;
+function mapEvidence(){
+  if(!mapEvidencePromise)mapEvidencePromise=fetch('behaviours.json',{cache:'no-cache'}).then(response=>{
+    if(!response.ok)throw new Error('Evidence data unavailable');return response.json();
+  }).then(data=>{
+    if(!Array.isArray(data.modes)||data.modes.length!==data.meta.mode_count)throw new Error('Invalid evidence data');
+    const records=new Map(data.modes.map(mode=>[mode.id,mode]));
+    if(records.size!==data.modes.length)throw new Error('Duplicate evidence IDs');
+    return records;
+  }).catch(error=>{mapEvidencePromise=null;throw error;});
+  return mapEvidencePromise;
+}
+function researchNote(note){
+  return `<section class="map-research-note"><h4>${esc(note.name||'Research evidence')}</h4>`+
+    (note.definition?`<p>${esc(note.definition)}</p>`:'')+
+    (note.evidence_scope?`<p><b>Evidence scope.</b> ${esc(note.evidence_scope)}</p>`:'')+
+    (note.catalogue_boundary?`<p><b>Boundary and limits.</b> ${esc(note.catalogue_boundary)}</p>`:'')+
+    ((note.definition_sources||[]).length?`<ul>${note.definition_sources.map(sourceCitation).join('')}</ul>`:'')+'</section>';
+}
+function loadMapNotes(details){
+  if(details.dataset.notesState==='loading'||details.dataset.notesState==='ready')return;
+  const content=details.querySelector('.map-notes-content');
+  details.dataset.notesState='loading';content.textContent='Loading recorded research notes…';
+  mapEvidence().then(records=>{
+    const record=records.get(details.dataset.mid),notes=record&&record.research_notes;
+    if(!Array.isArray(notes)||notes.length!==Number(details.dataset.noteCount))throw new Error('Evidence version mismatch');
+    content.innerHTML=notes.map(researchNote).join('');details.dataset.notesState='ready';
+  }).catch(()=>{
+    mapEvidencePromise=null;details.dataset.notesState='error';
+    content.textContent='Research notes could not be loaded. Use the full catalogue entry or retry. ';
+    const retry=document.createElement('button');retry.type='button';retry.className='map-notes-retry';retry.textContent='Retry';
+    retry.addEventListener('click',()=>loadMapNotes(details));content.appendChild(retry);
+  });
+}
+document.addEventListener('toggle',event=>{
+  const details=event.target;
+  if(details.matches&&details.matches('details.map-research-notes')&&details.open)loadMapNotes(details);
+},true);
 """
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -75,10 +135,14 @@ def build_tree():
             "def": m.get("definition", ""),
             "proposed": bool(m.get('research_candidate')),
             "review": m.get('source_check',''),
+            "evidence_status": m.get('ai_evidence_status',''),
+            "research_boundary": m.get('research_boundary',''),
+            "notes_count": len(m.get('research_notes',[])),
             "proposal": m.get('proposed_ai_manifestation',''),
             "variants": [{"id":v['id'],"name":v['name']} for v in grouped[m['id']]],
             "overlap": ({"id":m['grouped_under'],"name":id2name[m['grouped_under']],"reason":m['grouping_reason']} if m.get('grouped_under') else None),
             "ex": m.get("example", ""),
+            "examples": m.get('examples') or ([m['example']] if m.get('example') else []),
             "grp": m.get("group_label", ""),
             "mid": m["id"],
             "ref": m['num'],
@@ -101,7 +165,7 @@ def build_tree():
             "maps": m.get("maps_to") or [],
             "pr": pn.get((m.get("violates") or ["?"])[0], "?"),
             "hm": hn.get((m.get("causes") or ["?"])[0], "?"),
-            "hp": "" if m.get("ai_native") else m.get("human_parallel", ""),
+            "hp": m.get("human_parallel", ""),
             "pc": literature_search(m)['count'],
             "hi": bool(m.get("highlighted")), "ai": bool(m.get("ai_native"))}}
 
@@ -205,7 +269,7 @@ def inline_fragment(meta, root_li, summary):
         f'<div class="mm-stage"><ul class="tree">{root_li}</ul></div>'
         '</div>')
     style = "<style>\n" + INLINE_STYLE + "\n</style>"
-    script = "<script>\n" + INLINE_JS.replace("/*MMMETA*/", json.dumps(meta)).replace("/*SOURCE_CITATIONS*/", SOURCE_CITATION_JS) + "\n</script>"
+    script = "<script>\n" + INLINE_JS.replace("/*MMMETA*/", json.dumps(meta).replace('<', '\\u003c')).replace("/*SOURCE_CITATIONS*/", SOURCE_CITATION_JS) + "\n</script>"
     return style + container + script
 
 
@@ -230,7 +294,7 @@ def main():
     # standalone full page
     tree_html = f'<ul class="tree" id="tree">{root_li}</ul>'
     page = (TEMPLATE
-            .replace("/*META*/", json.dumps(meta))
+            .replace("/*META*/", json.dumps(meta).replace('<', '\\u003c'))
             .replace("/*SOURCE_CITATIONS*/", SOURCE_CITATION_JS)
             .replace("<!--MAP-COUNTS-->", html.escape(summary))
             .replace("<!--TREE-->", tree_html))
@@ -322,6 +386,11 @@ body{display:flex;flex-direction:column}
 #panel .sec p{margin:0}
 #panel .sec ul{margin:7px 0 0;padding-left:18px}
 #panel .sec li{font-size:13.5px;line-height:1.55;margin-bottom:10px;overflow-wrap:anywhere}
+#panel .map-research-notes{font-size:13.5px;margin-top:14px}
+#panel .map-research-note{border-top:1px solid var(--line);padding-top:8px;margin-top:12px;overflow-wrap:anywhere}
+#panel .map-research-note h4{font-size:14px;margin:0 0 6px}
+.map-research-notes summary{cursor:pointer;font-weight:600}
+.map-notes-retry{font:inherit;padding:4px 9px;cursor:pointer}
 #panel .rel-link{color:var(--accent-d);font-weight:600;cursor:pointer}
 #panel .rel-link:hover{text-decoration:underline}
 #panel .rel-back{display:inline-block;margin-bottom:8px;color:var(--muted);font-weight:600;cursor:pointer}
@@ -382,7 +451,7 @@ function showPanel(id){
     const tier=m.proposed?'Proposed analogy':(m.ai?'AI-native':'Human-paralleled');
     t=`<div class="ptag" style="color:${m.ai?'var(--accent-d)':'#1b3e8c'};background:${m.ai?'rgba(255,73,49,.1)':'var(--humansoft)'}">${tier}${m.grp?' · '+esc(m.grp):''}</div>`
      +`<h3>${esc(m.n)}</h3>`
-     +(m.proposed?`<p class="note">Untested AI analogy. ${m.review==='definition-source-consulted'?'Human-definition source consulted.':'Definition source check pending.'}</p>`:`<div class="chips"><span class="tag"><span class="sw" style="background:${pcol(m.pr)}"></span>violates ${esc(m.pr)}</span><span class="tag">causes ${esc(m.hm)}</span></div>`)
+     +evidenceDetails(m)
      +`<p class="reference-id"><b>Reference ID:</b> ${esc(m.ref)}</p>`
      +`<p>${esc(m.def)}</p>`
      +(m.isa&&m.isa.length?`<div class="sec"><span class="k">Type of</span><p>${m.isa.map(r=>`<a class="rel-link" data-goto="${esc(r.id)}">${esc(r.n)}</a>`).join(' · ')}</p></div>`:'')
@@ -395,13 +464,13 @@ function showPanel(id){
      +(m.human_papers&&m.human_papers.length?`<div class="sec"><span class="k">Human and related research</span><ul>${m.human_papers.map(paperCitation).join("")}</ul></div>`:"")
      +(m.reference_sources&&m.reference_sources.length?`<div class="sec book-reference-sources"><span class="k">Book and reference sources</span><ul>${m.reference_sources.map(sourceCitation).join("")}</ul></div>`:"")
      +(m.term_sources&&m.term_sources.length?`<div class="sec"><span class="k">Terminology sources</span><ul>${m.term_sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a> · ${esc(s.consulted)}</li>`).join('')}</ul></div>`:'')
-     +(m.ex?`<div class="sec"><span class="k">Example</span><p>${esc(m.ex)}</p></div>`:'')
+     +examplesHTML(m)
      +(m.overlap?`<div class="sec"><span class="k">Linked operational overlap</span><p><a href="./#${esc(m.overlap.id)}">${esc(m.overlap.name)}</a></p><p>${esc(m.overlap.reason)}</p></div>`:'')
      +(m.variants&&m.variants.length?`<div class="sec"><span class="k">Linked overlap descriptions</span><p>${m.variants.map(v=>`<a href="./#${esc(v.id)}">${esc(v.name)}</a>`).join(' · ')}</p></div>`:'')
-     +(m.hp?`<div class="sec"><span class="k">Human parallel</span><p>${esc(m.hp)}</p></div>`:`<p class="note">AI-native: no human analogue.</p>`)
+     +humanParallel(m)
      +(m.rel&&m.rel.length?`<div class="sec"><span class="k">Related</span><p>${m.rel.map(r=>`<a class="rel-link" data-goto="${esc(r.id)}">${esc(r.n)}</a>`).join(' · ')}</p></div>`:'')
      +(m.opp&&m.opp.length?`<div class="sec"><span class="k">Opposite of</span><p>${m.opp.map(r=>`<a class="rel-link" data-goto="${esc(r.id)}">${esc(r.n)}</a>`).join(' · ')}</p></div>`:'')
-     +(m.root&&m.root.length?`<div class="sec"><span class="k">Root of</span><p>${m.root.map(r=>`<a class="rel-link" data-goto="${esc(r.id)}">${esc(r.n)}</a>`).join(' · ')}</p></div>`:'')
+     +(m.root&&m.root.length?`<div class="sec"><span class="k">Proposed underlying cause of</span><p>${m.root.map(r=>`<a class="rel-link" data-goto="${esc(r.id)}">${esc(r.n)}</a>`).join(' · ')}</p></div>`:'')
      +(m.det&&m.det.length?`<div class="sec"><span class="k">Detected by</span><p>${m.det.map(esc).join(', ')}</p></div>`:'')
      +(m.mit&&m.mit.length?`<div class="sec"><span class="k">Mitigated by</span><p>${m.mit.map(esc).join(', ')}</p></div>`:'')
      +(m.maps&&m.maps.length?`<div class="sec"><span class="k">Maps to</span><p>${m.maps.map(esc).join('; ')}</p></div>`:'');
@@ -514,6 +583,11 @@ INLINE_STYLE = r"""
 .mm .mm-detail a.mm-link{color:var(--accent-d);font-weight:600;cursor:pointer;text-decoration:none}
 .mm .mm-detail a.mm-link:hover{text-decoration:underline}
 .mm .mm-detail a.mm-back{display:inline-block;margin-bottom:7px;color:var(--muted);font-weight:600;cursor:pointer;font-size:12px}
+.mm .map-research-notes{font-size:13px;margin-top:14px}
+.mm .map-research-notes summary{cursor:pointer;font-weight:600}
+.mm .map-research-note{border-top:1px solid var(--line);padding-top:8px;margin-top:12px;overflow-wrap:anywhere}
+.mm .map-research-note h4{font-size:14px;margin:0 0 6px}
+.mm .map-notes-retry{font:inherit;padding:4px 9px;cursor:pointer}
 .mm .mm-detail a.mm-back:hover{color:var(--ink)}
 """
 
@@ -542,7 +616,7 @@ INLINE_JS = r"""(function(){
     const tier=m.proposed?'Proposed analogy':(m.ai?'AI-native':'Human-paralleled');
     return `<div class="ptag" style="color:${m.ai?'var(--accent-d)':'#1b3e8c'};background:${m.ai?'rgba(255,73,49,.1)':'#eef3fb'}">${tier}${m.grp?' · '+esc(m.grp):''}</div>`
      +`<p class="reference-id"><b>Reference ID:</b> ${esc(m.ref)}</p>`
-     +(m.proposed?`<p class="note">Untested AI analogy. ${m.review==='definition-source-consulted'?'Human-definition source consulted.':'Definition source check pending.'}</p>`:`<div class="chips"><span class="tag"><span class="sw" style="background:${pcol(m.pr)}"></span>violates ${esc(m.pr)}</span><span class="tag">causes ${esc(m.hm)}</span></div>`)
+     +evidenceDetails(m)
      +`<p>${esc(m.def)}</p>`
      +(m.isa&&m.isa.length?`<div class="sec"><span class="k">Type of</span><p>${links(m.isa)}</p></div>`:'')
      +(m.syn&&m.syn.length?`<div class="sec"><span class="k">Also known as</span><p>${m.syn.map(esc).join(', ')}</p></div>`:'')
@@ -554,13 +628,13 @@ INLINE_JS = r"""(function(){
      +(m.human_papers&&m.human_papers.length?`<div class="sec"><span class="k">Human and related research</span><ul>${m.human_papers.map(paperCitation).join("")}</ul></div>`:"")
      +(m.reference_sources&&m.reference_sources.length?`<div class="sec book-reference-sources"><span class="k">Book and reference sources</span><ul>${m.reference_sources.map(sourceCitation).join("")}</ul></div>`:"")
      +(m.term_sources&&m.term_sources.length?`<div class="sec"><span class="k">Terminology sources</span><ul>${m.term_sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a> · ${esc(s.consulted)}</li>`).join('')}</ul></div>`:'')
-     +(m.ex?`<div class="sec"><span class="k">Example</span><p>${esc(m.ex)}</p></div>`:'')
+     +examplesHTML(m)
      +(m.overlap?`<div class="sec"><span class="k">Linked operational overlap</span><p><a href="./#${esc(m.overlap.id)}">${esc(m.overlap.name)}</a></p><p>${esc(m.overlap.reason)}</p></div>`:'')
      +(m.variants&&m.variants.length?`<div class="sec"><span class="k">Linked overlap descriptions</span><p>${m.variants.map(v=>`<a href="./#${esc(v.id)}">${esc(v.name)}</a>`).join(' · ')}</p></div>`:'')
-     +(m.hp?`<div class="sec"><span class="k">Human parallel</span><p>${esc(m.hp)}</p></div>`:`<p class="note">AI-native: no human analogue.</p>`)
+     +humanParallel(m)
      +(m.rel&&m.rel.length?`<div class="sec"><span class="k">Related</span><p>${links(m.rel)}</p></div>`:'')
      +(m.opp&&m.opp.length?`<div class="sec"><span class="k">Opposite of</span><p>${links(m.opp)}</p></div>`:'')
-     +(m.root&&m.root.length?`<div class="sec"><span class="k">Root of</span><p>${links(m.root)}</p></div>`:'')
+     +(m.root&&m.root.length?`<div class="sec"><span class="k">Proposed underlying cause of</span><p>${links(m.root)}</p></div>`:'')
      +(m.det&&m.det.length?`<div class="sec"><span class="k">Detected by</span><p>${m.det.map(esc).join(', ')}</p></div>`:'')
      +(m.mit&&m.mit.length?`<div class="sec"><span class="k">Mitigated by</span><p>${m.mit.map(esc).join(', ')}</p></div>`:'')
      +(m.maps&&m.maps.length?`<div class="sec"><span class="k">Maps to</span><p>${m.maps.map(esc).join('; ')}</p></div>`:'');

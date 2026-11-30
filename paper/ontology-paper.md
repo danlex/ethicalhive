@@ -1,7 +1,7 @@
 ---
 title: "EthicalAI: An Evidence-Linked Ontology of AI Integrity Failures"
 author: "Alexandru Dan"
-date: "2026-11-29"
+date: "2026-11-30"
 catalogue_snapshots:
   study: "8798134341ea386da80fb5602bc7dd06ef81cf24"
   bibliography: "3b9b50021ef5eefb15a28d4edb7a5264f2fb626f"
@@ -35,19 +35,19 @@ establish that an action stayed within the agreed scope. A catalogue can make
 these distinctions available to a reviewer before they become a checklist, an
 experimental label or an audit obligation.
 
-EthicalAI collects these behaviours in one ontology, organised around a charter of
-six integrity principles for AI: each record names a way an AI can fail one of them.
-The contribution is the combination rather than the size: an integrity-failure
-vocabulary in which each claim carries a source passage checked at construction, the
-entries are linked by a typed relation graph, and each is placed under the principle it
-violates and the harm it causes. A record carries a stable identifier, an operational
-definition, a worked example, evidence pointers, and typed relations to the obligation it
-violates, the harm it causes and the behaviours it resembles, so each claim stays
-traceable to what it rests on. Part of the vocabulary is drawn from human cognitive concepts; that
-parallel is a way to formulate a candidate behavioural test, not evidence that an AI
-system has the corresponding human mental process. Other records name attacks,
-system properties or outcomes, and their inclusion does not make them interchangeable
-scientific constructs.
+EthicalAI collects these behaviours in one ontology, guided by a charter of six
+integrity principles for AI. Its records include integrity failures, proposed
+human-behaviour analogies and adaptive processes, as well as attacks, system
+properties and outcomes. A record has a stable identifier and definition, with
+fields for examples, sources, access notes, evidence status and typed
+relationships. Principle and harm links are recorded where assigned; an empty
+mapping does not establish that a behaviour breaches an ethical obligation or
+causes harm. A linked publication may define a human construct, report an AI
+finding or provide conceptual context. Its presence alone does not verify every
+claim attached to the record. Human cognitive parallels suggest candidate
+behavioural tests, rather than establishing that an AI system has the
+corresponding human mental process. The records therefore support examination
+of related claims without making their scientific constructs interchangeable.
 
 This paper describes the ontology, its eleven-category scheme and its relation
 semantics, then reviews the historical 207-record study for grounding, category
@@ -94,14 +94,13 @@ The resources differ less in size than in what each entry carries and how entrie
 | Malberg et al. | 30 biases, 30,000 tests | the authors' own experiments | none | cognitive-bias benchmark |
 | EthicalAI | Versioned, expanding catalogue | source links and stated evidence limits | a typed graph | evidence-linked ontology |
 
-The point is not that EthicalAI is larger or better measured, the risk repositories are far
-larger and the benchmarks measure what they cover directly, but that it pairs a per-claim
-source link with a typed relation graph, a combination the broader repositories and the
-measurement benchmarks do not provide.
+EthicalAI combines source records and typed relationships in a behaviour-level
+vocabulary. The comparison concerns how these resources represent their
+entries and support review; it does not establish superior measurement,
+scientific coverage or a combination absent from every other resource.
 
-Because each record here is a claim bound to a source passage, the catalogue
-shares a question with work on evidence-linked generation and citation checking,
-and reaches it by construction rather than by a generation benchmark. Retrieval
+An evidence-linked catalogue faces the same attribution question as generated
+text: does the cited source support the particular claim? Retrieval
 augmentation attaches sources to generated text [Lewis et al. 2020], and a line of
 evaluation work then asks a separate question: whether the attached source actually
 supports the statement it is attached to. The AIS framework formalises that question
@@ -113,10 +112,12 @@ quarters of citations actually support the sentence they are attached to [Liu et
 resolves to an unrelated work; models produce such references and only partly flag them
 on follow-up [Agrawal et al. 2023].
 
-EthicalAI applies that attribution discipline to an ontology rather than to generated
-text: each record binds its claim to a source passage, so whether the source supports
-the claim is settled per entry at construction time rather than measured over a model's
-output.
+EthicalAI records source links, access depth and the stated scope of support.
+Readers can use these notes to distinguish support for a definition, a human
+finding, an AI finding or a proposed interpretation. Definition-source checks
+and AI interpretations remain unresolved for some records. The catalogue makes
+those limits available for review rather than treating a citation as proof that
+a claim was verified at construction.
 
 By combining definitions, source records, and an advisory audit vocabulary in one
 reference, the ontology lets a reviewer reach an adjacent behaviour and the evidence
@@ -167,23 +168,21 @@ across the seven obligations:
 | Calibration | 2 | 43 |
 | Independence | 0 | 14 |
 
-The two families separate. Honesty, calibration and independence are almost
-entirely cognitive; independence has no AI-native member at all, which fits, since
-being swayed by flattery or an anchor is a failure of a human-like judgment
-process. Corrigibility runs the other way, with eight of its ten records AI-native:
-resisting correction, shutdown or oversight, as in scheming, shutdown avoidance and
-goal-guarding, has no cognitive analogue and arises only for a system under control.
-Non-maleficence leans AI-native through the attack surface, prompt injection,
-jailbreak, insecure code and training-data extraction. The harm axis echoes this:
-AI-native failures tend toward a security breach or a loss of oversight, cognitive
-ones toward a wrong answer.
+The historical assignments differ between the two groups. Honesty, calibration
+and independence are concentrated in records drawn from human cognitive
+concepts. All independence records in this cohort belong to that group.
+Corrigibility has eight of its ten records in the AI-native group, including
+scheming, shutdown avoidance and goal-guarding. Nonmaleficence entries there
+include prompt injection, jailbreak, insecure code and training-data extraction.
+These distributions describe the catalogue's assignments, not whether
+corresponding human behaviours exist.
 
-This is what separates the catalogue from a repackaged cognitive-bias list. The
-behaviours that mirror human cognition invite a behavioural test by analogy; the
-AI-native tier, the control-and-attack region, has no such analogue and is specific
-to a system that can be instructed, corrupted or made to resist its operator.
-Placing both under one principle axis is what lets a reviewer see that a jailbreak
-and a sycophantic answer breach different obligations for different reasons.
+The grouping provides two starting points for formulating a candidate test: a
+human cognitive concept or a failure described in terms of an AI system's
+inputs, outputs or control conditions. Either requires evidence for the
+particular claim being evaluated. Placing both under the same evaluation
+categories permits comparison without treating the groups as having separate,
+exclusively human or exclusively machine mechanisms.
 
 Each record carries a stable slug and reference number, a definition, examples,
 source pointers and relations. A number identifies a record rather than a

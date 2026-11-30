@@ -21,6 +21,7 @@ import copy
 import csv
 import html as html_lib
 import io
+from importlib import import_module
 import json
 import re
 import sys
@@ -141,7 +142,7 @@ def meta_block(mode):
     if mode.get("human_parallel"):
         rows.append(("Human parallel", esc(mode["human_parallel"])))
     elif mode.get("ai_native"):
-        rows.append(("Human parallel", "None (AI-native behaviour)"))
+        rows.append(("Human parallel", "AI-native catalogue classification; no particular human parallel is recorded here."))
     if mode.get("synonyms"):
         rows.append(("Also known as", esc(", ".join(mode["synonyms"]))))
     if mode.get('related_terms'):
@@ -154,10 +155,10 @@ def meta_block(mode):
         rows.append(("Terminology sources", sources))
     viol = [PRIN_NAME.get(p, p) for p in mode.get("violates", [])]
     if viol:
-        rows.append(("Violates", esc(", ".join(viol))))
+        rows.append(("Evaluation category", esc(", ".join(viol))))
     harm = [HARM_NAME.get(h, h) for h in mode.get("causes", [])]
     if harm:
-        rows.append(("Causes", esc(", ".join(harm))))
+        rows.append(("Associated potential harm", esc(", ".join(harm))))
     if mode.get("category"):
         rows.append(("Category", esc(mode["category"])))
     if mode.get("origin"):
@@ -183,7 +184,7 @@ def meta_block(mode):
     if mode.get("root_of"):
         links = ", ".join(f'<a href="#{r}">{esc(MODE_NAME.get(r, r))}</a>'
                           for r in mode["root_of"])
-        rows.append(("Root of", links))
+        rows.append(("Proposed underlying cause of", links))
     if mode.get("detected_by"):
         rows.append(("Detected by", esc(", ".join(MIT_NAME.get(d, d) for d in mode["detected_by"]))))
     if mode.get("mitigated_by"):
@@ -462,7 +463,9 @@ def main():
         html, count=1, flags=re.DOTALL)
 
     PAGE.write_text(timeline_assets(html), encoding="utf-8")
-    if not args.no_export: export_catalogue(onto)
+    if not args.no_export:
+        export_catalogue(onto)
+        import_module('build-publication-metadata').write_metadata()
 
     hl = sum(1 for m in modes if m.get("highlighted"))
     print(f"rendered {len(modes)} records in {len({m['category'] for m in modes})} ontology categories ({hl} highlighted); stable reference numbers preserved")

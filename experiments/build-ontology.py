@@ -4,9 +4,10 @@ data into a single ethical-AI ontology at ontology/ethical-ai.yaml.
 
 After this runs once, ontology/ethical-ai.yaml is the source of truth, maintained
 by hand (or an ontologist), and build-catalogue.py reads it. This script exists to
-seed that file from the current sources, and to re-seed if we ever need to.
+inspect the legacy reconstruction in a separate new file. It refuses to write
+the authoritative ontology or overwrite an existing output file.
 
-Sources consolidated (the current page is built from these):
+Historical inputs consolidated (the maintained page no longer reads these):
   references/research-2026-05-23-neuroscience-parallels.md  (100 brain modes)
   experiments/shipped-checks.tsv + shipped-check-papers.json (26 highlighted)
   experiments/catalogue-extra.tsv                            (4 agentic/eng modes)
@@ -18,6 +19,7 @@ relation_types, families, and modes (one record per rendered box, 130). The 13
 highlighted modes that restate a brain mode carry a same_as link.
 """
 
+import argparse
 import json
 import re
 from pathlib import Path
@@ -1635,6 +1637,14 @@ def apply_tiers(modes):
 
 
 def main():
+    parser=argparse.ArgumentParser(description='Historical one-time migration; never use for a routine catalogue build.')
+    parser.add_argument('--output',type=Path,required=True,help='A new, separate file for inspecting the legacy reconstruction')
+    args=parser.parse_args()
+    output=args.output.resolve()
+    if output==OUT.resolve():
+        parser.error('Refusing to overwrite the authoritative ontology. Edit it directly and use the catalogue/map builders.')
+    if output.exists():
+        parser.error('The output file already exists; choose a new inspection path.')
     examples = {int(a): b.strip() for a, b in load_lines(EXP / "catalogue-examples.tsv")}
     papers_by_num = {int(k): v for k, v in json.loads(
         (EXP / "catalogue-papers.json").read_text()).items()}
@@ -1750,10 +1760,10 @@ def main():
     onto = build_framework()
     onto["modes"] = modes
     onto["meta"]["mode_count"] = len(modes)
-    OUT.parent.mkdir(exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as fh:
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with open(output, "x", encoding="utf-8") as fh:
         yaml.dump(onto, fh, sort_keys=False, allow_unicode=True, width=100)
-    print(f"wrote {len(modes)} modes to {OUT}")
+    print(f"wrote {len(modes)} legacy modes to {output}; the authoritative ontology was not changed")
 
 
 def arxiv_block(pdata):

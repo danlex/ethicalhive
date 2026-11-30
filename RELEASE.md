@@ -1,55 +1,59 @@
-# Release and citation
+# Publication, release and citation
 
-This repository is intended to be a citable resource: a grounded catalogue of AI integrity
-failure modes plus the auditing method built on it. This file is the checklist for turning
-the current state into a versioned, DOI-bearing release, and it records the one decision
-that needs the author's explicit sign-off: the license.
+## Licence and artifact scope
 
-## The one decision that needs your sign-off: license
+The existing root `LICENSE` is MIT. Repository-owned code, catalogue annotations
+and documentation report that licence in the ontology metadata and `CITATION.cff`.
+Linked or quoted third-party publications retain their own terms. No source paper
+is relicensed by a catalogue citation.
 
-The repository is public but has no license file, which under default copyright means all
-rights reserved and no one may reuse the catalogue. A resource paper needs an explicit
-license for the catalogue to be usable and cited. The recommendation, matching the project's
-permissive, no-non-commercial stance:
+Earlier suggestions to split catalogue data under CC-BY-4.0 and code under
+Apache-2.0 were proposals, not adopted component licences. This consistency
+correction retains the root MIT licence unchanged and removes contradictory
+current metadata. Historical snapshots retain their original metadata and notes.
 
-- **Catalogue data** (`ontology/ethical-ai.yaml`, the rendered site, the references): **CC-BY-4.0.**
-  Attribution-required, redistribution allowed, no non-commercial restriction. Attribution is
-  what drives citation, which is the goal.
-- **Code** (`experiments/`, build and audit scripts, judges): **Apache-2.0.** Permissive, with
-  an explicit patent grant.
+The ontology and citation metadata use the catalogue version. Paper editions,
+such as v2.7 or v2.8, are a separate version series. Counts are inventory metadata,
+not a measure of completeness, distinct mechanisms or scientific validation.
 
-Nothing in the repo asserts this license as operative yet. `CITATION.cff` and the ontology
-`meta.license` carry it as a provisional recommendation only. On your sign-off, the single
-remaining step is to add the `LICENSE` file(s); until then do not publish or mint a DOI.
+## Safe publication workflow
 
-If you prefer different terms (CC0 for maximum reuse, or CC-BY-SA for copyleft), say so and
-the two files above get updated in one pass.
+1. Edit the authoritative `ontology/ethical-ai.yaml` and the requested manuscript.
+   Preserve stable IDs, access notes, unassigned mappings and dated study cohorts.
+2. Run `python3 experiments/validate-ontology.py`.
+3. Run `python3 experiments/build-catalogue.py --write` to rebuild the catalogue,
+   bibliography coverage and JSON/CSV exports.
+4. Run `python3 experiments/build-ontology-map.py` for both map views. Evidence
+   notes use the same public JSON as the catalogue.
+5. For a paper revision, run `python3 experiments/build-ontology-paper-counts.py
+   --write`, `python3 experiments/build-research-papers.py`, and
+   `python3 experiments/build-paper-page.py`. The count appendix uses its declared
+   immutable snapshot; adding records does not enlarge historical evaluations.
+6. Run `python3 experiments/build-publication-metadata.py --write` to align the
+   citation version/date/licence, homepage revision date and sitemap.
+7. Run the ontology, page, evidence, map and paper consistency checks. Inspect
+   the site at mobile, tablet and desktop widths. Review the complete diff.
+8. Commit a reviewed logical change. For paper revisions, add an archive entry
+   in `experiments/paper-versions.json` pointing to the manuscript commit, then
+   run `python3 experiments/build-paper-versions.py --version VERSION`.
+9. Push and merge through the authorized publication workflow. Verify the live
+   HTML, PDF, exports and assets against the merged files over HTTPS. A push
+   alone is not evidence that deployment completed.
 
-## Release checklist
+`experiments/build-ontology.py` is a historical one-time migration from legacy
+TSV/JSON inputs. It is not part of a routine build. It requires `--output` with
+a separate new file path and refuses the authoritative ontology or an existing
+output file. Do not substitute that reconstruction for maintained records.
 
-1. Confirm the license (above). Add `LICENSE` (Apache-2.0, root) and `LICENSE-data` or a
-   `docs/LICENSE` note (CC-BY-4.0 for the catalogue).
-2. Confirm `meta.version` and `CITATION.cff` version agree (currently 1.0) and the dates are
-   current.
-3. Run the full build and gate: `build-ontology` to `validate-ontology` to `build-catalogue --write`
-   to `build-ontology-map` to `validate-page`, all passing, zero em or en dashes.
-4. Tag the release: `git tag -a v1.0 -m "EthicalAI catalogue v1.0"` and push the tag.
-5. Mint the DOI. Connect the GitHub repo to Zenodo (zenodo.org, GitHub integration, toggle the
-   repo on), then publish the v1.0 GitHub release. Zenodo mints a DOI automatically and a
-   version-independent concept DOI. Add the DOI back into `CITATION.cff` (`doi:` field) and the
-   ontology `meta`.
-6. Post the paper to arXiv with the Zenodo DOI cited as the artifact, and the GitHub release
-   tag in the paper's reproducibility note.
+If an annual snapshot is newer than its matching row search, first run
+`python3 experiments/sync-literature-counts.py --write`. It reuses recorded,
+complete searches and preserves earlier counts; it does not invent annual data.
 
-Steps 4 to 6 are author actions (they publish outward and are hard to reverse); this file
-prepares everything up to them. Steps 1 to 3 are in-repo and reversible.
+## Archival releases
 
-## What a citing reader gets
-
-- A stable catalogue with stable `id` and `num` per mode (see `ontology/SCHEMA.md`, stability
-  contract).
-- A machine-readable file (`ontology/ethical-ai.yaml`) and a human-readable site.
-- A documented schema and an eight-type relation graph.
-- Provenance: every grounded mode tied to a primary paper, with the citation-drift and
-  verification-sweep records (`experiments/citation-audit.md`, `experiments/verification-report.md`)
-  stating how reliable that grounding is.
+Git tags, GitHub releases, DOI minting and external submissions are separate
+publication actions. When requested, cite an immutable artifact and state its
+version, date, evidence cohorts and licence. A changing website or branch is
+useful for browsing, but does not replace the snapshot supporting a reported
+research result. `CITATION.cff` describes the current resource; manuscripts pin
+their own historical source commits.

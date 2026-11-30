@@ -11,12 +11,12 @@ and is validated by `experiments/validate-ontology.py`.
 |---|---|---|
 | `meta` | object | name, version, updated date, author, repository, homepage, license, schema, cite |
 | `relation_types` | object | catalogue edge types and a one-line gloss of each |
-| `principles` | list | the integrity principles a mode can `violate` (id, name, statement) |
-| `harm_types` | list | the harms a mode can `cause` (id, name, statement) |
+| `principles` | list | operational evaluation categories available for author-assigned `violates` links (id, name, statement) |
+| `harm_types` | list | potential-harm vocabulary available for `causes` associations, without establishing causation (id, name, statement) |
 | `mitigations` | list | the mitigations a mode can be `detected_by` (id, name, statement) |
 | `governance` | object | the change-control rules for the catalogue itself |
-| `families` | list | notes on the grouping into ten cognitive systems plus engineering groups |
-| `modes` | list | the failure modes, one object each (see below) |
+| `families` | list | notes on the grouping into ten cognitive domains plus one operational AI-native category |
+| `modes` | list | catalogue records, including failure patterns, adaptive processes, system properties and governance concepts (see below) |
 
 ## A mode object
 
@@ -26,22 +26,24 @@ and is validated by `experiments/validate-ontology.py`.
 | `num` | int | yes | stable reference shown as Reference ID in expanded entry/map details and retained in exports; absent from collapsed rows |
 | `name` | string | yes | human-readable mode name |
 | `definition` | string | yes | one-sentence operational definition |
-| `category` | string | yes | one of the eleven categories (ten cognitive systems plus `AI-native`) |
+| `category` | string | yes | one of the eleven categories (ten cognitive domains plus the operational `AI-native` category) |
 | `family` | string | yes | finer grouping slug within a category |
 | `group_label` | string | no | display label for the family |
-| `tag` | string | yes | evidence status: `research` (grounded in a read paper), `analogy` (cognitive-science analogy), `shipped` (an active EthicalHive check), `page` |
+| `tag` | string | yes | catalogue status: `research` (linked to AI research), `analogy` (conceptual or human-process analogy), `shipped` (an EthicalHive check), `page`; access depth and empirical support remain separate fields |
 | `origin` | string | no | provenance note |
 | `measurability` | string | no | how the mode can be measured |
 | `highlighted` | bool | no | surfaced on the site's highlighted set |
-| `human_parallel` | string | no | the named human cognitive failure this parallels (empty for AI-native) |
+| `human_parallel` | string | no | a recorded human counterpart; empty for the operational AI-native grouping, which does not prove that no human counterpart exists |
 | `example` | string | no | one illustrative or grounded example (grounded examples carry an inline `[arXiv:id]` tag) |
 | `arxiv` | object | no | `{count, papers:[{id, year, title}]}` for the modes grounded in literature |
 | `selected_papers` | list | yes | zero to three selected research citations; target three, with explicit shortfalls |
 | `definition_sources` | list | no | cited papers, books, chapters or reference passages, with title, link, actual access depth and `publication` metadata when verified |
 | `research_notes` | list | no | source-specific findings and limits; each note retains its own `definition_sources` and review record |
+| `ai_evidence_status` | string | no | recorded scope of support for the AI interpretation; not inferred from the presence of a citation |
+| `research_boundary` | string | no | stated limits of the construct, AI analogy or supporting research |
 | `literature_search` | object | yes | independent measured query total with source, scope, query, filters, URL, date and status |
-| `violates` | list | no | principle ids this mode breaches |
-| `causes` | list | no | harm-type ids this mode produces |
+| `violates` | list | no | author-assigned evaluation-category ids; empty means unassigned, not a demonstrated violation |
+| `causes` | list | no | recorded potential-harm associations, not demonstrated causal effects |
 | `is_a` | list | no | broader family-mode ids; must form an acyclic hierarchy |
 | `synonyms` | list | no | genuine alternative names, not broader theories, subtypes or related concepts |
 | `concept_boundary` | string | no | reviewed distinction from overlapping or adjacent concepts |
@@ -92,6 +94,13 @@ and access depth. Untyped reference pages remain labelled as references; their
 publication genre or missing bibliography is not guessed. Papers retained only
 for context remain marked as context references rather than promoted to
 supporting-paper selections.
+
+The maps display the stored `ai_evidence_status` and `research_boundary`, rather
+than deriving an empirical verdict from a candidate flag. Source-specific
+`research_notes` are available in expandable evidence details loaded from the
+canonical public JSON, with their definitions, scope, boundaries and citations.
+If those details cannot be loaded, the map links to the catalogue and exposes a
+retry; it does not replace missing evidence with an inferred status.
 
 Public JSON and CSV add a derived `reference_sources` list containing the book,
 chapter, untyped-reference and explicitly non-counted contextual records from
@@ -207,9 +216,10 @@ claimed and years after that original retrieval year are not filled with zero.
 
 ## The eleven categories
 
-Ten cognitive systems: Perception, Memory, Attention, Heuristics, Reasoning,
-Metacognition, Language, Social, Moral, Self & agency. Plus one tier with no human
-analogue: AI-native. Category assignment reproducibility is reported in the paper
+Ten cognitive domains: Perception, Memory, Attention, Heuristics, Reasoning,
+Metacognition, Language, Social, Moral, Self & agency. Plus one operational tier
+for machine or system formulations: AI-native. It does not rule out human
+counterparts or establish a shared mechanism. Category assignment reproducibility is reported in the paper
 (Cohen kappa 0.83 to 0.93 between independent raters and the catalogue).
 
 ## Relations and external terminology

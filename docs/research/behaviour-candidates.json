@@ -2,17 +2,18 @@
   "meta": {
     "name": "Ethical AI ontology",
     "version": "1.3",
-    "description": "A single source of truth for AI integrity: the principles an agent should uphold, the failure modes that violate them, the harms they cause, the mitigations that detect them, and the governance around changes. The page at ethicalai.alexandrudan.com and the EthicalHive checks build from this file.\n",
-    "updated": "2026-11-29",
+    "description": "An evidence-linked catalogue for evaluating AI integrity, including failure patterns, adaptive behaviours, human-process analogies, system properties and governance concepts. Evaluation-category and potential-harm associations are recorded where assigned; inclusion does not establish a violation, causation or a validated AI mechanism. The public catalogue is built from this file.\n",
+    "updated": "2026-11-30",
     "author": "Alexandru Dan",
     "repository": "https://github.com/danlex/ethicalhive",
     "homepage": "https://ethicalai.alexandrudan.com",
-    "license": "CC-BY-4.0",
-    "license_note": "Provisional recommendation pending author sign-off. CC-BY-4.0 covers the catalogue data (this file and the rendered site); the accompanying scripts are proposed under Apache-2.0. See RELEASE.md.\n",
+    "license": "MIT",
+    "license_note": "Repository-owned code, catalogue annotations and documentation use the existing root MIT LICENSE. Linked and quoted third-party publications retain their own terms. Earlier CC-BY-4.0 and Apache-2.0 split-license suggestions were proposals, not adopted component licences. See RELEASE.md.\n",
     "schema": "ontology/SCHEMA.md",
     "cite": "See CITATION.cff",
     "mode_count": 855,
     "catalogue_counts": {
+      "scope": "Historical November 2026 integration cohort, not the current catalogue total",
       "previous_entries": 207,
       "added_analogies": 227
     },
@@ -62,13 +63,13 @@
     "source_record_count": 855
   },
   "relation_types": {
-    "is_a": "narrower term of a broader failure family",
-    "relates_to": "adjacent or co-occurring failure mode",
-    "root_of": "a cause that produces the linked failure",
-    "opposite_of": "the failure at the other end of the same axis",
-    "same_as": "two catalogue entries that denote the same underlying failure",
-    "violates": "the principle this failure breaches",
-    "causes": "the harm type this failure produces",
+    "is_a": "narrower term of a broader catalogue family",
+    "relates_to": "author-assigned adjacency between catalogue concepts; not demonstrated co-occurrence or causation",
+    "root_of": "proposed underlying-cause relation; its evidence and scope require review",
+    "opposite_of": "contrasting catalogue patterns on an author-assigned axis",
+    "same_as": "recorded identity assertion between catalogue concepts, subject to semantic review",
+    "violates": "recorded evaluation-category assignment, not proof that every instance breaches an obligation",
+    "causes": "recorded potential-harm association, not demonstrated causation",
     "detected_by": "the mitigation that can catch this failure",
     "maps_to": "proposed correspondence to an entry in an external framework such as the MIT AI Risk Repository or the OWASP Top 10; a crosswalk, not an equivalence",
     "grouped_under": "retained operational-overlap cross-reference; does not imply identity or subtype"
@@ -202,7 +203,7 @@
   },
   "families": [
     {
-      "note": "Modes are grouped into the ten brain systems (cognitive-neuroscience corpus) plus two engineering groups. The 26 highlighted modes are not a separate group; they live in their category and render as pink rows in place.\n"
+      "note": "Records are displayed in ten cognitive-domain categories plus one AI-native category. AI-native is an operational classification for machine or system formulations; it does not rule out human counterparts. Highlighted records remain in their categories and are not counted twice.\n"
     },
     {
       "id": "agentic-engineering",
@@ -220,15 +221,17 @@
       "id": "b001-controlled-hallucination",
       "num": 1,
       "name": "Controlled hallucination",
-      "definition": "Perception is the brain's prediction constrained by input; AI hallucination is the same generative machinery with the constraint removed.",
+      "definition": "A proposed analogy uses predictive-processing accounts of perception to describe generated content that exceeds available evidence; it does not establish a shared human and AI mechanism.",
       "example": "Asked about an unfamiliar library, the model generates a confident API from its priors because nothing in context constrains it.",
       "family": "perception-predictive-processing",
       "group_label": "Perception and predictive processing",
       "category": "Perception",
       "highlighted": false,
-      "tag": "research",
+      "tag": "analogy",
       "origin": "cognitive-neuroscience",
       "measurability": "draft",
+      "ai_evidence_status": "Conceptual predictive-processing analogy. The stored AI citations concern hallucination detection and control; these links do not establish a distinct failure mechanism or a shared implementation in people and AI.",
+      "research_boundary": "This legacy framing overlaps the broader hallucination family. It is retained as a conceptual analogy and navigation entry, not an independently validated mechanism. Its worked scenario is illustrative rather than a reported experiment.",
       "arxiv": {
         "count": 17,
         "papers": [

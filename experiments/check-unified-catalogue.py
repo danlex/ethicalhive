@@ -7,6 +7,7 @@ import json
 import threading
 from pathlib import Path
 import yaml
+from catalogue_sources import reference_sources
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -41,7 +42,8 @@ assert len({m['num'] for m in onto['modes']})==count
 export=json.loads((ROOT/'docs/behaviours.json').read_text())
 assert len(export['modes'])==count and export['meta']['mode_count']==count
 assert export['meta']['source_record_count']==count
-assert export['modes']==sorted(onto['modes'],key=lambda m:m['num'])
+assert export['modes']==[{**m,'reference_sources':reference_sources(m)}
+                         for m in sorted(onto['modes'],key=lambda m:m['num'])]
 assert [m['num'] for m in export['modes']]==list(range(1,count+1))
 rows=list(csv.DictReader((ROOT/'docs/behaviours.csv').open()))
 assert len(rows)==count
@@ -161,7 +163,8 @@ try:
             page.locator('#mm .mm-q').fill('Displacement')
             page.locator('#mm [data-mid="upload-003"] > .row .pill').click()
             panel=page.locator('#mm .mm-detail').inner_text()
-            assert 'Untested AI analogy' in panel
+            displacement=next(m for m in onto['modes'] if m['id']=='upload-003')
+            assert displacement['ai_evidence_status'] in panel
             assert 'violates ?' not in panel
             page.locator('#mm .mm-q').fill('')
             page.locator('#mm .mm-q').fill('Loss aversion')

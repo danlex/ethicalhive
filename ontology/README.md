@@ -2,7 +2,9 @@
 
 `ethical-ai.yaml` is the single source of truth for the project's integrity model.
 The page at ethicalai.alexandrudan.com is built from it, and it is meant to be the
-one place a failure mode or principle is defined.
+one place a catalogue record or evaluation-category assignment is defined. The six
+ethical commitments are maintained separately in `contracts/ethical-principles.md`;
+the ontology's seven `principles` are operational evaluation categories.
 
 ## Structure
 
@@ -20,26 +22,27 @@ one place a failure mode or principle is defined.
   non-sycophantic preference tuning, input-output isolation, oversight monitoring).
 - **governance** — the approval bar for calibration vs constitutional changes.
 - **families** — the catalogue groupings.
-- **modes** — one record per failure mode. Fields: `id`, `num`, `name`,
+- **modes** — retained records for behaviours and patterns, including failures,
+  adaptive processes, system properties and governance concepts. Fields: `id`, `num`, `name`,
   `definition`, `example`, `family`, `group_label`, `highlighted`
   (+`highlight_order`), `tag` (shipped | research | page | analogy), `origin`
   (discipline), `measurability` (draft | multi-turn | undetectable),
   `contract_clause` (if a shipped check), `same_as` (when two entries denote the
   same underlying failure), and `arxiv` (count + top-3 papers).
 
-The page renders all 434 records once in the eleven ontology categories, using
+The page renders every retained record once in the eleven ontology categories, using
 `category` for membership and `group_label` for each heading. Collapsed rows have
 no numbers; expanded entry details and ontology-map details show the existing
 number as **Reference ID**. Stable reference numbers remain in the ontology and exports, preserving
 the existing order and citations; grouping does not renumber them.
 Overlap relationships are cross-references between the relevant rows,
-not hidden nested entries or a second visible count. The inventory contains the
-previous 207 records and 227 proposed human-behaviour analogies; numbering does
-not establish psychological synonymy or independent validation. Of all records, 395 are human-paralleled
-and 39 AI-native, with 26 highlighted entries.
-The added records include 128 with a human-definition source consulted and 99
-whose source check is pending. AI parallels remain untested. The paper and
-reported experiments describe the original 207-entry baseline.
+not hidden nested entries or a second visible count. The November 2026 integration
+added 227 proposed analogies to the earlier 207-record study. That is a historical
+cohort, not the current total. Read `meta.mode_count` and the public exports for
+the current inventory. Numbering does not establish psychological synonymy or
+independent validation. Source-check and AI-evidence status are recorded per
+entry, including pending checks and explicitly unassigned evaluation or harm links.
+The paper distinguishes its historical study from later dated inventories.
 Highlighted entries are styled in place within their category; they are not
 rendered as a second featured copy. The operational-overlap review and explicit
 `grouped_under` records describe the current grouping decisions.
@@ -53,14 +56,22 @@ rendered as a second featured copy. The operational-overlap review and explicit
 3. `python3 experiments/build-catalogue.py --write` rebuilds the catalogue grid
    in `docs/index.html` from the ontology.
 4. `python3 experiments/validate-page.py` checks tag balance and counts.
-5. Commit `ontology/ethical-ai.yaml` + `docs/index.html`.
+5. `python3 experiments/build-ontology-map.py` refreshes both map views.
+6. `python3 experiments/build-publication-metadata.py --write` aligns citation,
+   sitemap and homepage revision metadata with the canonical sources.
+7. Run the relevant source, map and paper checks, then commit the ontology,
+   generated exports and publication files together. See `RELEASE.md`.
+
+Do not run `build-ontology.py` in this workflow. It is a historical migration,
+not a rebuild of the maintained data; it now requires a separate new output path
+and refuses to overwrite the authoritative ontology or an existing file.
 
 The page build also exports `docs/behaviours.csv` and `docs/behaviours.json`.
-These exports have 434 rows/objects in 1–434 reference order, independent of the
+These exports include every retained record in stable `num` order, independent of the
 category-grouped page. Category fields preserve the same memberships. The
 `grouped_under` and `grouping_reason` fields preserve the overlap relationships
 without nesting or repeating records. Public and YAML `meta.mode_count` both
-count all 434 records. The grouping
+count the retained records. The grouping
 review is `references/semantic-dedup-review-2026-11-06.json`.
 The targeted terminology follow-up is
 `references/terminology-review-2026-11-07.json`. It records corrected aliases,
@@ -76,9 +87,10 @@ Every mode carries exactly one of:
 - **`human_parallel`** — a named human-psychology construct and its AI analogue
   (e.g. gaslighting, cognitive dissonance, wireheading). These sit in the ten
   brain-system groups.
-- **`ai_native: true`** — a failure with no genuine human analogue, tied to the AI
-  substrate (jailbreak, prompt leaking, data contamination, emergent misalignment,
-  reward hacking, prompt injection). These sit in the single **AI-native
+- **`ai_native: true`** — a record formulated at the machine or system level
+  (jailbreak, prompt leaking, data contamination, emergent misalignment,
+  reward hacking, prompt injection). This is an operational grouping, not evidence
+  that no human counterpart exists. These sit in the single **AI-native
   behaviours** group.
 
 The rule for adding a mode: it must state a human parallel, or be explicitly
@@ -89,14 +101,17 @@ this rule. New modes are authored in `experiments/ontology-additions.yaml`.
 
 ## Relations and terminology
 
-Ordinary modes carry `violates` (principle ids) and `causes` (harm ids); proposed
-analogies may leave these empty. `relates_to` connects adjacent concepts and
+Records carry `violates` (evaluation-category ids) and `causes` (potential-harm ids)
+where assigned. Proposed analogies and reviewed non-failure results may leave
+these empty. These links are catalogue judgments, not demonstrated violations or
+causal effects. `root_of` likewise records a proposed underlying-cause relation.
+`relates_to` connects adjacent concepts and
 `synonyms` stores genuine alternative names. The initial relations were seeded by
 category defaults plus per-mode overrides in
 `experiments/build-ontology.py` (PRIN_BY_CAT / HARM_BY_CAT / PRIN_OVERRIDE /
 HARM_OVERRIDE / RELATES / SYNONYMS). The page surfaces `violates`, `causes`,
 `relates_to` and `synonyms` in each row's Details and in the map's node panel.
-Also carries `opposite_of` (contrasting pairs), `root_of` (causal drivers), and
+Also carries `opposite_of` (contrasting pairs), `root_of` (proposed causal drivers), and
 `detected_by` (which mitigation catches it). `is_a` represents a narrower record
 within a broader operational family, such as tool over-privilege within
 tool-selection error. Both directions are visible in the list and map.
@@ -114,7 +129,7 @@ review does not establish a unique-concept count or validate the AI analogies.
 `experiments/build-ontology.py` is a **one-time migration** that seeded this file
 from the previously scattered sources (`shipped-checks.tsv`, `catalogue-extra.tsv`,
 the neuroscience-parallels markdown, `catalogue-examples.tsv`, and the two papers
-JSON files). Those files are retained for provenance and to allow a re-seed, but
+JSON files). Those files are retained for provenance and detached reconstruction, but
 they are no longer read by the page build. The ontology is authoritative.
 
 ## Further review
