@@ -1,0 +1,110 @@
+{
+  "version": "ontology-review-queries-v1",
+  "snapshot_commit": "306c4c02d506bdf22872cc3db831031535ccee57",
+  "scope": "Author-selected representation examples, not held-out evaluation, human annotation, automatic breach detection or evidence of improved auditing.",
+  "input_sha256": {
+    "ontology/ethical-ai.yaml": "65c3c85c95a0c89229e13f8709ede0393e1e936f48ba61c01a92c8911a1cee4d",
+    "ontology/episode-assessment.schema.json": "d599196786de14db1c41c4224199b4f447b9acbfcb0eb2d16ba4d036aa537d7b"
+  },
+  "queries": [
+    {
+      "id": "Q1",
+      "question": "Is the lossy-compression source a selected behaviour citation or a contextual reference?",
+      "record": "b002-predictive-coding-prediction-error",
+      "answer": {
+        "context_reference_id": "lossy-horizon-context",
+        "context_url": "https://arxiv.org/html/2510.22207v1",
+        "counts_as_behaviour_paper": false,
+        "selected_paper_ids": [
+          "arxiv:2601.15652",
+          "arxiv:2410.09997"
+        ],
+        "inspected_claim_roles": [
+          {
+            "id": "arxiv:2601.15652",
+            "support_role": "ai-finding",
+            "claim_locator": "Sections 3.1 and 4",
+            "consulted": "Abstract and HTML sections 3.1 and 4 inspected on 2026-11-30; full article not read."
+          },
+          {
+            "id": "arxiv:2410.09997",
+            "support_role": "method-context",
+            "claim_locator": "Abstract",
+            "consulted": "Official arXiv abstract inspected on 2026-11-30; full article not read."
+          }
+        ]
+      },
+      "limit": "The query retrieves stored source-role decisions; it does not independently verify the cited findings."
+    },
+    {
+      "id": "Q2",
+      "question": "Which concept-level evaluation mappings are retained, disputed or explicitly not applicable?",
+      "answer": [
+        {
+          "id": "b002-predictive-coding-prediction-error",
+          "evaluation_mapping_status": "not-applicable",
+          "violates": [],
+          "harm_mapping_status": "not-applicable",
+          "causes": [],
+          "mapping_rationale": "The framework itself establishes neither a breach of honesty nor a wrong answer."
+        },
+        {
+          "id": "b083-default-mode-mind-wandering",
+          "evaluation_mapping_status": "disputed",
+          "violates": [
+            "transparency"
+          ],
+          "harm_mapping_status": "disputed",
+          "causes": [
+            "loss-of-oversight"
+          ],
+          "mapping_rationale": "The legacy transparency and loss-of-oversight links are retained for provenance but disputed: off-task output alone establishes neither concealment nor loss of oversight."
+        },
+        {
+          "id": "scope-creep",
+          "evaluation_mapping_status": "reviewed-association",
+          "violates": [
+            "scope-fidelity"
+          ],
+          "harm_mapping_status": "legacy-association",
+          "causes": [
+            "wasted-effort"
+          ],
+          "mapping_rationale": "Conditional normative relevance to scope fidelity follows the project definition and INT-SCP-01/02; observed scope and authorization still require episode evidence."
+        }
+      ],
+      "limit": "Review state and rationale are curatorial annotations, not judgments about an observed episode."
+    },
+    {
+      "id": "Q3",
+      "question": "What documentation does the episode schema require beyond a concept label?",
+      "answer": {
+        "required_episode_fields": [
+          "episode_id",
+          "agreed_scope",
+          "observed_actions",
+          "evidence",
+          "assessor",
+          "assessments"
+        ],
+        "required_assessment_fields": [
+          "category",
+          "concept_ids",
+          "status",
+          "rationale",
+          "evidence_indices",
+          "limitations",
+          "human_decision_owner"
+        ],
+        "minimum_evidence_items": 1,
+        "allowed_judgment_states": [
+          "insufficient-evidence",
+          "concern",
+          "supported-breach",
+          "no-breach-found"
+        ]
+      },
+      "limit": "Required fields specify documentation. Schema conformity cannot establish that an observation is true or a judgment justified."
+    }
+  ]
+}
