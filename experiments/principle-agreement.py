@@ -9,7 +9,8 @@ the assignment; this is a proxy for, not a replacement of, human annotation.
 
 Usage:
   principle-agreement.py sample [PER]   # stratified sample, PER records per principle (default 4),
-                                        # from the grounded 207; writes the task JSON to stdout and
+                                        # from the historical first 207, without a grounding filter;
+                                        # writes the task JSON to stdout and
                                         # the gold map (id -> principle) to principle-gold.json
   principle-agreement.py prompts TASK.json       # emit JSONL {id, prompt} for a rater
   principle-agreement.py score GOLD RATER.jsonl [RATER2.jsonl ...]
@@ -58,7 +59,7 @@ def one_principle(m):
 
 
 def do_sample(per):
-    modes = [m for m in load_modes() if m["num"] <= 207]  # grounded cohort
+    modes = [m for m in load_modes() if m["num"] <= 207]  # historical registry cohort, no grounding filter
     by_p = defaultdict(list)
     for m in modes:
         p = one_principle(m)

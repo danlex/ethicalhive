@@ -113,3 +113,14 @@ the reviewed capability and attribution records, empty assignments, assessment
 requirements and the removed examples, in addition to loading/retry/version checks.
 Final publication checks and live deployment verification follow the reviewed
 content and archive commits; local checks alone do not establish deployment.
+
+The final local publication check passed: both manuscripts' tables and source
+hashes reconcile; 54 local page/asset targets and fragments resolve; repeated
+PDF/LaTeX/HTML builds are byte-identical; and paper pages, PDF downloads and
+no-JavaScript reading work at 390, 768 and 1440 pixels without horizontal page
+overflow. The ontology PDF is 17 pages, contains the final reviewed source hash,
+and its construction-protocol page was visually inspected. Map tests also passed
+exact current definitions, reviewed kinds, empty mappings, assessment requirements,
+evidence notes, request failures/retries and stale-data rejection at those widths.
+The sampling script's comments and incident-document title were clarified without
+changing any experiment, stored label or score.

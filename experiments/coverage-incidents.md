@@ -1,4 +1,4 @@
-# Coverage test: real incidents mapped to the catalogue
+# Historical incident-to-catalogue mapping
 
 Historical author mapping of twelve incident labels from 2023 to 2025. The original
 report described them as held out and source-verified, but its source-and-quotation

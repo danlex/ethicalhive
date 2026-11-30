@@ -24,7 +24,8 @@ semantic identity, and neither process established a distinct-mechanism count.
 Subsequent source reviews and the sequential PDF queue enriched existing entries
 and added records. `references/pdf-reviews/README.md` specifies reading scope,
 checksums, duplicate-file decisions, access limits and the distinction between
-human findings and proposed AI applications. A source review can add no new entry.
+human findings and proposed AI applications. A review may enrich existing entries
+without adding a new one.
 These records document parts of construction; they do not recover an exhaustive
 conceptual search universe, independent human screening or all rejected candidates.
 
