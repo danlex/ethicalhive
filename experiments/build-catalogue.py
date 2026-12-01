@@ -318,7 +318,7 @@ def research_block(mode):
 
 
 def export_catalogue(onto):
-    for name in ('ethical-crosswalk.json', 'episode-assessment.schema.json', 'assessment-protocols-v1.json'):
+    for name in ('ethical-crosswalk.json', 'episode-assessment.schema.json', 'assessment-protocols-v2.json'):
         (ROOT/'docs'/name).write_bytes((ROOT/'ontology'/name).read_bytes())
     public=copy.deepcopy(onto)
     public['modes']=sorted(public['modes'],key=lambda m:m['num'])
@@ -443,7 +443,7 @@ def main():
 
     onto = yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8"))
     RELATION_ASSERTIONS[:] = onto.get('relation_assertions', [])
-    ASSESSMENT_PROTOCOLS.update({p['mode_id']: p for p in json.loads((ROOT/'ontology/assessment-protocols-v1.json').read_text())['protocols']})
+    ASSESSMENT_PROTOCOLS.update({p['mode_id']: p for p in json.loads((ROOT/'ontology/assessment-protocols-v2.json').read_text())['protocols']})
     PRIN_NAME.update({p["id"]: p["name"] for p in onto.get("principles", [])})
     HARM_NAME.update({h["id"]: h["name"] for h in onto.get("harm_types", [])})
     MODE_NAME.update({m["id"]: m["name"] for m in onto["modes"]})

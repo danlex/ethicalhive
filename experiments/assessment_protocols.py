@@ -10,7 +10,7 @@ def protocol_errors(ontology):
     errors = []
     meta = ontology.get('meta', {}).get('assessment_protocol_catalogue')
     if not meta: return errors
-    if meta.get('path') != 'ontology/assessment-protocols-v1.json' or meta.get('public_path') != 'assessment-protocols-v1.json':
+    if meta.get('path') != 'ontology/assessment-protocols-v2.json' or meta.get('public_path') != 'assessment-protocols-v2.json':
         return ['Unknown assessment protocol sidecar path']
     spec = json.loads((ROOT/meta['path']).read_text())
     modes = {m['id'] for m in ontology['modes']}

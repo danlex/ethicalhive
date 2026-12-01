@@ -3,11 +3,12 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = ROOT/'ontology/assessment-protocols-v1.json'
+SPEC = ROOT/'ontology/assessment-protocols-v2.json'
 
 
-def load_spec():
-    return json.loads(SPEC.read_text())
+def load_spec(version=2):
+    if version not in (1, 2): raise ValueError('Unknown protocol version')
+    return json.loads((ROOT/f'ontology/assessment-protocols-v{version}.json').read_text())
 
 
 def assess(spec, observations, protocol_ids=None):

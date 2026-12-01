@@ -1,9 +1,11 @@
 # Human inter-annotator study (protocol)
 
+**Historical replication protocol.** This package retains an example-bearing codebook and the obsolete AI-native definition used in the old model study. It does not evaluate the revised category scheme. For new studies use the versioned example-free codebook in `experiments/reference-study-v1/category-codebook-no-examples.json`, fresh cases and the evidence/annotation safeguards in `experiments/evidence-study-v2/README.md`. The frozen reference-study cases include unadjudicated author proposals and a former anchoring definition; they are development material, not current independent gold.
+
 This is the package that turns the catalogue's category-reproducibility check from a
 model-based proxy into human inter-annotator agreement, the one piece the paper's Section 5
 flags as required and that only humans can supply. It mirrors the model-rater study exactly,
-so the numbers are comparable.
+so historical replication can be reported with its original codebook and sampling limits.
 
 ## What it measures
 
@@ -33,7 +35,7 @@ working from the written definitions alone, correcting for chance with Cohen's k
    interval on raw agreement) and the inter-annotator kappa, in the same format as the model
    study, so the two can be compared directly.
 5. **Report.** Put the human kappas next to the model kappas (0.90 sonnet, 0.83 haiku, 0.93
-   inter-rater) in the paper's Section 5.1, and keep whichever is lower as the honest figure.
+   inter-rater) only with their respective items, codebooks, denominators and uncertainty. Report human and model estimates separately; neither replaces the other.
    Record where the humans disagreed; those are the live category seams.
 
 ## The codebook (give this to annotators)
