@@ -3,6 +3,7 @@
   "version": "v2.13",
   "catalogue_version": "1.7",
   "baseline_commit": "200c46676521738b53898e34b20d0f17492b4a83",
+  "paper_content_commit": "27d67aaaf77f0cb0f3eaa3054cceb03cda56ef7e",
   "paper_sha256": "3b04b9841fbb1abe0971772f2421022bfeee371bebc5a53ca116d13f5f77ac6a",
   "ontology_sha256": "eef1c16972f705e79408119772adbaa2a02519349e98ebd97fe8443ccc90dc96",
   "review_implemented": "references/reviews/ontology-v2.12-specialist-2026-12-01.json",
@@ -58,7 +59,7 @@
     {"command": "python3 experiments/check-reference-study.py --browser", "result": "PASS: historical frozen study, four schedules, local provenance, no-upload/no-JS and mobile."},
     {"command": "python3 experiments/check-ethical-framework.py --browser", "result": "PASS: unchanged exact ethical commitments, current metadata/PDFhash, six/seven cards and three widths."}
   ],
-  "publication_validation": "Archive and final publication checks pending at content commit; recorded separately after the archive is built.",
+  "publication_validation": "PASS: python3 experiments/check-research-papers.py --browser --rebuild. Source/PDF/HTML/archive parity, byte-identical repeated builds, all73 internal targets, no-JS/mobile/tablet/desktop reading and PDF downloads. Visual inspection found the worked-example table readable across its page continuation.",
   "preserved": ["855 records, stable IDs/reference numbers and categories", "Selected citations and timeline totals", "Historical statistics and Appendix B/C snapshots", "All original reference-study-v1/evidence-study-v1/protocol-v1 files", "Companion manuscript/PDF and older archive bodies"],
   "human_work_pending": ["Independent semantic and condition-coding review", "Fresh raw episode evidence and held-out cases", "Human annotation/adjudication", "Prespecified comparative auditing study and justified sample size"],
   "live_model_status": "No live model calls or results. OpenAI/OpenRouter/Anthropic provider credentials were not configured in the process environment."
