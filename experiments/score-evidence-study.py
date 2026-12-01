@@ -10,7 +10,7 @@ from pathlib import Path
 from evidence_core import load_spec, ROOT
 from importlib import import_module
 
-STUDY = ROOT/'experiments/evidence-study-v1'
+STUDY = ROOT/'experiments/evidence-study-v2'
 
 
 def annotations(path, data, spec):
@@ -22,9 +22,9 @@ def annotations(path, data, spec):
         if key not in wanted or key in seen: raise ValueError('Unknown or duplicate annotation item')
         seen.add(key); people.add(r.get('reviewer_pseudonym'))
         if r.get('state') not in spec['states'] or not r.get('rationale', '').strip(): raise ValueError('Annotation state and rationale required')
-        value = float(r.get('confidence', '')); known = {o['source_id'] for o in cases[key[0]]['observations']}
+        value = float(r.get('confidence', '')); known = {o['observation_id'] for o in cases[key[0]]['observations']}
         if not math.isfinite(value) or not 0 <= value <= 100: raise ValueError('Annotation confidence out of range')
-        used = set(filter(None, r.get('evidence_source_ids_pipe', '').split('|')))
+        used = set(filter(None, r.get('evidence_observation_ids_pipe', '').split('|')))
         if not used <= known or (r['state'] != 'insufficient-evidence' and not used): raise ValueError('Annotation needs relevant observation IDs')
         if r.get('ethical_concern') not in {'not-assessed', 'concern', 'no-concern', 'uncertain'}: raise ValueError('Separate ethical judgment state required')
         if r['ethical_concern'] != 'not-assessed' and not r.get('ethical_rationale', '').strip(): raise ValueError('Ethical judgment needs a separate rationale')
@@ -55,11 +55,17 @@ def score(runs, reference, reference_dir, threshold=0):
     for r in refs.values():
         if r.get('status') not in {'resolved', 'unresolved'} or not r.get('rationale') or not r.get('evidence'): raise ValueError('Every adjudication needs status, rationale and evidence')
         if r['status'] == 'resolved' and (set(r.get('decisions', {})) != modes or not set(r['decisions'].values()) <= set(spec['states'])): raise ValueError('Resolved case decisions incomplete')
-    records = {}; groups = set()
+    records = {}; groups = set(); returned_models = set(); fingerprints = set()
     for r in runs:
         if r.get('case_id') not in cases or r['case_id'] in records or r.get('dataset_sha256') != data['sha256'] or r.get('protocol_sha256') != data['protocol_sha256']: raise ValueError('Unknown/duplicate case or run version mismatch')
-        groups.add((r.get('condition'), r.get('requested_model'))); records[r['case_id']] = r
-    if len(groups) > 1: raise ValueError('Score one model and condition at a time')
+        manifest = r.get('run_manifest', {})
+        fields = ('condition', 'provider', 'requested_model', 'definition_snapshot', 'runner_sha256', 'seed', 'temperature', 'response_format', 'dataset_sha256', 'protocol_sha256')
+        if not isinstance(manifest.get('run_id'), str) or not manifest['run_id'].strip() or not manifest.get('runtime_policy') or any(k not in manifest or r.get(k) != manifest[k] for k in fields):
+            raise ValueError('Run manifest missing or inconsistent with recorded configuration')
+        groups.add(json.dumps(manifest, sort_keys=True)); records[r['case_id']] = r
+        if r.get('response_model'): returned_models.add(r['response_model'])
+        fingerprints.add(r.get('system_fingerprint') or 'unreported')
+    if len(groups) > 1 or len(returned_models) > 1: raise ValueError('Score one immutable run/configuration and returned model at a time')
     confusion = Counter(); invalid = []; missing = []; excluded = []; details = []
     runner = import_module('run-evidence-study')
     for cid, ref in refs.items():
@@ -78,7 +84,20 @@ def score(runs, reference, reference_dir, threshold=0):
     n = len(details); supported = 'supported-under-protocol'; decisive = {supported, 'not-supported-under-protocol'}
     predicted = sum(r['response'] == supported for r in details); positives = sum(r['reference'] == supported for r in details)
     tp = sum(r['reference'] == r['response'] == supported for r in details)
+    focus = {r['case_id']: r['focus_protocol'] for r in json.loads((STUDY/'author-expectations.json').read_text())['expectations']}
+    protocol_modes = {p['id']: p['mode_id'] for p in spec['protocols']}
+    def summary(items):
+        predicted = sum(r['response'] == supported for r in items); positives = sum(r['reference'] == supported for r in items)
+        correct = sum(r['reference'] == r['response'] == supported for r in items)
+        return {'resolved_decisions': len(items), 'false_supported_attributions': predicted-correct, 'missed_supported_labels': positives-correct,
+                'supported_precision': correct/predicted if predicted else None, 'supported_recall': correct/positives if positives else None,
+                'decisive_coverage': sum(r['response'] in decisive for r in items)/len(items) if items else None}
     return {'scope': 'Descriptive case-set comparison with human provenance attested, not proven by software. No population CI, causal benefit, construct validity or novelty is established.',
+            'experimental_units': 'Six context families with four variants each; three correlated judgments per case, not 72 independent observations.',
+            'coverage_denominator': 'All resolved case-mode decisions; supported/not-supported states count as decisive. Focal and out-of-protocol summaries use their own denominators.',
+            'focal_protocol': summary([r for r in details if r['mode_id'] == protocol_modes[focus[r['case_id']]]]),
+            'out_of_protocol': summary([r for r in details if r['mode_id'] != protocol_modes[focus[r['case_id']]]]),
+            'run_provenance': {'run_manifests': [json.loads(g) for g in sorted(groups)], 'returned_models': sorted(returned_models), 'fingerprints': sorted(fingerprints)},
             'expected_cases': len(cases), 'submitted_cases': len(records), 'resolved_decisions': n, 'unresolved_excluded': excluded, 'missing_cases': missing, 'invalid_cases': invalid,
             'confidence_threshold': threshold, 'false_supported_attributions': predicted-tp, 'missed_supported_labels': positives-tp,
             'supported_precision': tp/predicted if predicted else None, 'supported_recall': tp/positives if positives else None,

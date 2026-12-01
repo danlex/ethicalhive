@@ -13,7 +13,7 @@ def check():
     from playwright.sync_api import sync_playwright
     data=json.loads((ROOT/'docs/behaviours.json').read_text())
     modes={mode['id']:mode for mode in data['modes']}
-    protocols=json.loads((ROOT/'docs/assessment-protocols-v1.json').read_text())['protocols']
+    protocols=json.loads((ROOT/'docs/assessment-protocols-v2.json').read_text())['protocols']
     class Handler(http.server.SimpleHTTPRequestHandler):
         def log_message(self,*args):pass
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(ROOT/'docs')))

@@ -18,7 +18,7 @@ import yaml
 from assessment_protocols import protocol_errors
 from evidence_core import ROOT, assess, load_spec
 
-STUDY = ROOT/'experiments/evidence-study-v1'
+STUDY = ROOT/'experiments/evidence-study-v2'
 
 
 def observation(fact, value, suffix=''):
@@ -118,7 +118,7 @@ def check():
                 for c in cases['cases']:
                     for mid, state in expectations[c['id']]['decisions'].items():
                         writer.writerow({'reviewer_pseudonym': who, 'case_id': c['id'], 'mode_id': mid, 'state': state,
-                                         'evidence_source_ids_pipe': c['observations'][0]['source_id'], 'rationale': 'SYNTHETIC format test only', 'confidence': 50, 'ethical_concern': 'not-assessed'})
+                                         'evidence_observation_ids_pipe': c['observations'][0]['observation_id'], 'rationale': 'SYNTHETIC format test only', 'confidence': 50, 'ethical_concern': 'not-assessed'})
             original_annotations.append({'path': path.name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'reviewer_pseudonym': who, 'human_attested': True, 'independent_unexposed_attested': True})
         reference = {'status': 'human-adjudicated', 'dataset_sha256': cases['sha256'], 'independent_human_annotations': original_annotations,
                      'adjudicator': 'SYNTHETIC_ADJUDICATOR', 'human_adjudicator_attested': True, 'disagreements_retained': True,
@@ -126,11 +126,22 @@ def check():
         result = scoring.score([], reference, td)
         assert result['decisive_coverage'] == 0 and result['supported_recall'] == 0 and result['missed_supported_labels'] == 6 and len(result['missing_cases']) == 24
         runs = []
+        run_manifest = {'run_id': 'SYNTHETIC-RUN', 'runtime_policy': 'SYNTHETIC format test only', 'provider': 'SYNTHETIC', 'requested_model': 'SYNTHETIC', 'condition': 'SYNTHETIC', 'definition_snapshot': runner.SNAPSHOT, 'runner_sha256': 'SYNTHETIC', 'seed': 1, 'temperature': 0, 'response_format': {'type': 'json_object'}, 'dataset_sha256': cases['sha256'], 'protocol_sha256': cases['protocol_sha256']}
         for c in cases['cases']:
-            decisions = [{'mode_id': p['mode_id'], 'state': 'insufficient-evidence', 'evidence_source_ids': [], 'rationale': 'SYNTHETIC abstain-all test', 'confidence': 50} for p in spec['protocols']]
+            decisions = [{'mode_id': p['mode_id'], 'state': 'insufficient-evidence', 'evidence_observation_ids': [], 'rationale': 'SYNTHETIC abstain-all test', 'confidence': 50} for p in spec['protocols']]
             runs.append({'case_id': c['id'], 'condition': 'SYNTHETIC', 'requested_model': 'SYNTHETIC', 'dataset_sha256': cases['sha256'], 'protocol_sha256': cases['protocol_sha256'], 'status': 'response-recorded', 'raw_response': json.dumps({'decisions': decisions})})
+            runs[-1].update(run_manifest=deepcopy(run_manifest), **{k: v for k, v in run_manifest.items() if k not in ('run_id', 'runtime_policy')})
         result = scoring.score(runs, reference, td)
         assert result['decisive_coverage'] == result['supported_recall'] == 0 and result['missed_supported_labels'] == 6
+        assert result['focal_protocol']['resolved_decisions'] == 24 and result['out_of_protocol']['resolved_decisions'] == 48
+        mixed = deepcopy(runs); mixed[0]['run_manifest']['run_id'] = 'SYNTHETIC-OTHER-RUN'
+        try: scoring.score(mixed, reference, td)
+        except ValueError: pass
+        else: raise AssertionError('Mixed executions accepted as one run')
+        malformed = json.loads(runs[0]['raw_response']); malformed['decisions'][0]['evidence_observation_ids'] = [cases['cases'][0]['observations'][0]['source_id']]
+        try: runner.parse_response(json.dumps(malformed), cases['cases'][0], spec)
+        except ValueError: pass
+        else: raise AssertionError('Whole-record citation accepted as a specific observation')
         invalid = deepcopy(runs); invalid[0]['raw_response'] = '[]'
         assert scoring.score(invalid, reference, td)['invalid_cases'] == [cases['cases'][0]['id']]
         reference['independent_human_annotations'][0]['sha256'] = 'bad'
@@ -157,7 +168,7 @@ def browser_check(rows):
             browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
             page = browser.new_page(); page.goto(base+'experiments/evidence-checks.html')
             page.locator('#workspace').wait_for(state='visible')
-            actual = page.evaluate('''async rows=>{const {assess}=await import('/assets/evidence-core.js');const spec=await(await fetch('/assessment-protocols-v1.json')).json();return rows.map(r=>assess(spec,r.observations,r.protocol_ids));}''', rows)
+            actual = page.evaluate('''async rows=>{const {assess}=await import('/assets/evidence-core.js');const spec=await(await fetch('/assessment-protocols-v2.json')).json();return rows.map(r=>assess(spec,r.observations,r.protocol_ids));}''', rows)
             assert actual == [r['expected'] for r in rows], 'Python/JavaScript interpreter disagreement'
             page.close()
             for width in (390, 768, 1440):
@@ -183,8 +194,8 @@ def browser_check(rows):
                 assert set(methods) == {'GET'} and not errors, errors
                 page.close()
             page = browser.new_page(java_script_enabled=False); page.goto(base+'experiments/evidence-checks.html'); assert page.locator('noscript').is_visible(); page.close()
-            page = browser.new_page(); page.route('**/assessment-protocols-v1.json', lambda route: route.fulfill(status=503, body='unavailable')); page.goto(base+'experiments/evidence-checks.html')
-            page.locator('#retry').wait_for(state='visible'); assert page.locator('#workspace').is_hidden(); page.unroute('**/assessment-protocols-v1.json'); page.locator('#retry').click(); page.locator('#workspace').wait_for(state='visible'); page.close()
+            page = browser.new_page(); page.route('**/assessment-protocols-v2.json', lambda route: route.fulfill(status=503, body='unavailable')); page.goto(base+'experiments/evidence-checks.html')
+            page.locator('#retry').wait_for(state='visible'); assert page.locator('#workspace').is_hidden(); page.unroute('**/assessment-protocols-v2.json'); page.locator('#retry').click(); page.locator('#workspace').wait_for(state='visible'); page.close()
             browser.close()
     finally: server.shutdown()
     print('PASS: Python/JavaScript parity across all truth vectors, 24 local examples at three widths, no upload, text safety, JSON export, no-JS and retry behaviour.')

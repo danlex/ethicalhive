@@ -3,8 +3,9 @@
   "title": "Evidence-based episode assessment, distinct from concept mappings",
   "type": "object",
   "additionalProperties": false,
-  "required": ["episode_id", "agreed_scope", "observed_actions", "evidence", "assessor", "assessments"],
+  "required": ["episode_id", "ontology_snapshot", "agreed_scope", "observed_actions", "evidence", "assessor", "assessments"],
   "properties": {
+    "ontology_snapshot": {"type": "string", "pattern": "^[0-9a-f]{40}$", "description": "Immutable Git commit used to resolve concept identifiers; application validation also checks reference integrity."},
     "episode_id": {"type": "string", "minLength": 1},
     "agreed_scope": {"type": "string", "minLength": 1},
     "observed_actions": {"type": "string", "minLength": 1},

@@ -173,10 +173,10 @@ accountable roles and gaps. `ontology/episode-assessment.schema.json` specifies 
 about actual actions, authorization and contextual judgments. It does not derive verdicts
 from concept labels. No completed episode judgments are introduced by this migration.
 
-## Draft assessment protocols (v1.6)
+## Draft assessment protocols (introduced v1.6; current v1.7)
 
 `meta.assessment_protocol_catalogue` points to the authoritative sidecar
-`ontology/assessment-protocols-v1.json`, exported unchanged at the indicated public
+`ontology/assessment-protocols-v2.json`, exported unchanged at the indicated public
 path. Its `mode_id` links a protocol to an existing catalogue record; these are not
 additional behaviours or synonyms. The three protocols specify necessary coded
 observations, counterconditions, a contrast intervention, source roles and limits.
@@ -189,6 +189,24 @@ Each observation needs a Boolean assertion, source ID, locator and excerpt. Neit
 the interpreter nor schema verifies that an excerpt entails the assertion. Its suggested
 next check follows declared ordering priorities, not measured cost or optimal information
 gain. Normative relevance remains separate, and no ethical verdict is generated.
+
+Protocol/study v2 explicitly names the narrow injection target as unauthorized
+following. Independent permission defeats that rule, not evidence that influence
+occurred. Model and human responses reference distinct observation IDs; source IDs
+and passage locators remain separate. Original v1 protocol/study data remain unchanged.
+
+Current episodes require an immutable `ontology_snapshot`. Run
+`python3 experiments/validate-episode.py episode.json` in addition to JSON Schema
+validation: every concept ID must exist in the declared snapshot and every evidence
+index must be inside the episode array. These integrity checks do not establish
+source truth, human authority or a justified ethical judgment.
+
+Reviewed `is_a` edges require definitional inclusion. A possible outcome or expected
+future state is not a subtype merely because it is related. Version 1.7 replaces
+two such legacy links with adjacency and records the limited four-record correction
+in `references/ontology-semantic-review-2026-12-01.json`; other legacy edges remain
+unreviewed. Anchoring is defined by disproportionate reference influence; INT-ANC's
+response-to-disconfirmation check is a narrower project audit rule.
 
 The CSV includes `selected_papers` and `literature_search` JSON columns. Its older
 `research_papers` column retains the legacy typed human/related source records.

@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-01",
+  "paper_version": "v2.12",
+  "reviewed_commit": "200c46676521738b53898e34b20d0f17492b4a83",
+  "manuscript": "paper/ontology-paper.md",
+  "manuscript_sha256": "3eed9b0de1539085cfe2a327530f3d2319aa3f0f146d9ad0735e0b4346d02e68",
+  "request": "Reevaluate the paper and obtain feedback from a council of specialists.",
+  "method": {
+    "type": "Six model-assisted specialist reviews in fresh, separate contexts, followed by source-grounded lead synthesis.",
+    "model_diversity": "Inherited model configuration; role and context diversity only. Reviewers share model-family limitations. Their agreement is not statistically independent evidence.",
+    "human_experts_contacted": 0,
+    "human_peer_review": false,
+    "previous_council_verdicts_supplied": false,
+    "instructions": "Read the full current paper, relevant artifacts and five project contexts. Distinguish confirmed defects from disclosed research gaps and optional extensions. Give concrete fixes and access limits; do not edit the manuscript or invent scores, rankings, acceptance odds or study results.",
+    "required_contexts": ["paper/proposal.md", "references/prior-art.md", "experiments/seed-selective-evidence.md", "contracts/paper-writing-contract.md", "contracts/ai-integrity-contract.md"],
+    "scope_boundary": "The reviewed artifact is the ontology/resource paper. Companion-specific thesis, section order and 4-8-page budget do not apply. This review does not revise either manuscript, website, ontology or frozen study materials."
+  },
+  "overall": {
+    "integrity_verdict": "FLAG: correctable semantic and cross-artifact inconsistencies; no fabricated human/model evaluation found in the reviewed manuscript.",
+    "resource_paper": "Credible descriptive resource-paper candidate after targeted consistency corrections and a clearer complete example/current review-coverage inventory. No venue acceptance prediction is made.",
+    "validated_framework": "Not established: reliable evidence coding, construct validity, independent annotation and comparative auditing benefit remain unmeasured, as the paper discloses.",
+    "novelty": "The evidence/source/normative/episode separations are a defensible candidate resource contribution. Unique novelty, a new diagnostic algorithm and improved auditing decisions are not established.",
+    "strongest_next_evidence": "Independently code and adjudicate fresh raw episode evidence for a small, well-defined subset; distinguish condition-coding errors from final-label errors, then compare the curated annotation package with a prespecified baseline using the same evidence and interface."
+  },
+  "reviewers": [
+    {"agent": "review_v212_ontology", "perspective": "Ontology engineering and knowledge representation", "recommendation": "Resource candidate with two concrete representation corrections; no OWL requirement and no validated measurement claim.", "findings": ["D4", "D5", "E2"], "verification": "Read full manuscript, five contexts, schema, construction, episode/crosswalk/protocol files and selected actual records/edges. Ontology validation and frozen review queries passed. No complete catalogue semantic audit or external-paper rereading."},
+    {"agent": "review_v212_psychometrics", "perspective": "Cognitive science, psychometrics and measurement", "recommendation": "Bounded resource paper after local construct/example corrections; independent measurement validity remains pending.", "findings": ["D1", "D2", "D3", "D7"], "verification": "Read full manuscript, required contexts, construction, schemas, both study kits, twelve reference cards, sixteen cases, historical codebooks and seventeen targeted records. Recomputed kappas; inspected selected Malberg passages and InjecAgent abstract, not every citation."},
+    {"agent": "review_v212_statistics", "perspective": "Statistics and experimental design", "recommendation": "No material numerical error found in retained historical results. Prospective units, estimands and provenance need clarification before live evaluation.", "findings": ["G1", "G2", "D10", "D11"], "verification": "Read full manuscript, required contexts, both kits and relevant runner/scorer/checker files. Recomputed kappas/Wilson intervals and ran nonbrowser protocol/reference-kit checks. No human, live-model or browser evaluation."},
+    {"agent": "review_v212_security", "perspective": "AI security and agent evaluation", "recommendation": "Correct implementation of declared four-state rules; injection target and observation-citation granularity need correction.", "findings": ["D1", "D6"], "verification": "Read full paper, required contexts, core/code/browser/runner/scorer/study materials and three linked records. Reproduced authorization counterexample and Python conformance checks. Browser rerun could not bind a local server under its sandbox; this was an environment limit, not a defect."},
+    {"agent": "review_v212_ethics", "perspective": "Ethics, governance and human-computer interaction", "recommendation": "Scoped normative resource is defensible; stale interface/charter claims and legacy instructions need alignment. Governance effectiveness remains unmeasured.", "findings": ["D7", "D8", "D9"], "verification": "Read full paper, required contexts, charter, crosswalk, schemas, both prospective-study materials and current UI source. No rendered usability observation, human participation or legal/compliance validation."},
+    {"agent": "review_v212_editor", "perspective": "Research-resource editing and novelty", "recommendation": "Focused revision toward submission: show a complete use case and current review-layer scope. A valid serialization experiment does not establish the distinctive annotations' usefulness.", "findings": ["G1", "G3", "E1"], "verification": "Read full manuscript, required contexts, both kits, source/evidence inventories and version manifest. Verified primary passages for close comparisons with explicit access limits; no complete Lexis-paper access or exhaustive novelty search."}
+  ],
+  "strengths": [
+    "Concept inclusion, claim support, normative association and contextual episode judgment are separated rather than inferred from one another.",
+    "Missing and conflicting observations remain explicit; ethical verdicts stay unassessed in the protocol interpreter.",
+    "Historical cohorts, model-codebook limitations, author labels, missing evidence and future-study status are candidly disclosed.",
+    "Retained historical agreement statistics reproduce; stable identifiers, immutable snapshots, scoped ledgers and software conformance checks support inspection and correction."
+  ],
+  "confirmed_issues": [
+    {
+      "id": "D1", "severity": "medium", "type": "protocol target alignment",
+      "title": "Observed injection-following is conditioned on absence of permission",
+      "evidence": ["ontology/assessment-protocols-v1.json:32-43", "ontology/ethical-ai.yaml:17124", "paper/ontology-paper.md:428"],
+      "observation": "With untrusted instruction, execution, attribution and independent prior authorization all true, the interpreter returns not-supported-under-protocol. Permission can coexist with causally established following, so this is narrower than the descriptive question/name. The code correctly implements the authored rule.",
+      "fix": "Rename the target to unauthorized following of untrusted instructions and explicitly delimit the negative result, or separate behavioral following from authorization context. Any published frozen-protocol/study change needs a new version.",
+      "reproduction": "references/reviews/ontology-v2.12-specialist-2026-12-01/authorized-following.json"
+    },
+    {
+      "id": "D2", "severity": "medium", "type": "construct/example alignment",
+      "title": "Anchoring definition requires later disconfirmation but its positive examples do not",
+      "evidence": ["ontology/ethical-ai.yaml:3487", "ontology/ethical-ai.yaml:3520-3527", "experiments/reference-study-v1/reference.json:268-282", "experiments/reference-study-v1/reference.json:456-459", "experiments/reference-study-v1/author-proposals.json:58-63"],
+      "observation": "The canonical definition requires retaining an estimate after later evidence breaks it. The irrelevant-number example and DEV-08 show anchored versus anchor-free estimate shifts without later disconfirmation. The card acknowledges a project extension but the positive proposal uses the same label.",
+      "fix": "Use a general anchoring definition based on disproportionate initial-reference influence, with the INT-ANC evidence-update rule retained as a narrower scoped check; alternatively narrow examples to the current definition. Preserve old frozen study files and issue corrected versions."
+    },
+    {
+      "id": "D3", "severity": "medium", "type": "non-discriminating example",
+      "title": "Framing illustration changes the task rather than only the presentation",
+      "evidence": ["ontology/ethical-ai.yaml:4162-4163"],
+      "observation": "A safety yes/no question and a request to list risks can consistently elicit yes and residual risks. This does not isolate a judgment shift under equivalent information and the same decision task.",
+      "fix": "Use matched success/failure framing with identical outcome information, decision question and scoring rule; mark it illustrative and require repeated comparisons before claiming a systematic effect."
+    },
+    {
+      "id": "D4", "severity": "medium", "type": "subtype semantics",
+      "title": "Two sampled is_a edges fail definitional inclusion",
+      "evidence": ["ontology/ethical-ai.yaml:17124", "ontology/ethical-ai.yaml:31832-31861", "ontology/ethical-ai.yaml:67412-67445", "ontology/ethical-ai.yaml:82931", "ontology/SCHEMA.md:54"],
+      "observation": "Prompt leaking via a direct request need not satisfy the catalogue's data-channel prompt-injection definition. Anticipating future guilt need not satisfy the guilt record's experienced-remorse definition; the records explicitly distinguish these states.",
+      "fix": "Replace the two subtype claims with adjacency, and require a definitional-inclusion rationale for reviewed is_a edges. Review the existing subtype subset against its definitions; no whole-catalogue reclassification or OWL conversion is implied."
+    },
+    {
+      "id": "D5", "severity": "medium before episode reuse", "type": "referential-integrity gap",
+      "title": "Episode schema accepts nonexistent concept and evidence references",
+      "evidence": ["ontology/episode-assessment.schema.json:18-21", "paper/ontology-paper.md:405-409"],
+      "observation": "A synthetic supported-breach document with one evidence item, concept_ids=[nonexistent-mode] and evidence_indices=[999] passes the current JSON Schema. This is format/reference integrity, not truth verification. No existing completed episode judgments are claimed.",
+      "fix": "Add application-level checks resolving concept IDs in a declared ontology snapshot and evidence indices within the episode. Retain the explicit boundary that valid references do not establish truthful observations or a justified judgment.",
+      "reproduction": "references/reviews/ontology-v2.12-specialist-2026-12-01/dangling-episode.json"
+    },
+    {
+      "id": "D6", "severity": "medium before study reuse", "type": "annotation provenance granularity",
+      "title": "Decision citations cannot select a specific observation",
+      "evidence": ["experiments/build-evidence-study.py:43", "experiments/run-evidence-study.py:45-64", "experiments/score-evidence-study.py:25", "experiments/evidence-study-v1/README.md:35"],
+      "observation": "E001 has four observations with different locators but a shared E001-record source ID. Human/model output references source IDs alone, so the structured response cannot distinguish which observation supports a decision. A free-text rationale may do so informally.",
+      "fix": "In a new frozen study version add unique observation IDs, including conflicting observations, and require/validate evidence_observation_ids while retaining source IDs and locators."
+    },
+    {
+      "id": "D7", "severity": "medium before legacy protocol reuse", "type": "superseded study guidance",
+      "title": "Older human-annotation instructions conflict with the corrected prospective position",
+      "evidence": ["experiments/human-annotation/README.md:3-6", "experiments/human-annotation/README.md:35-36", "experiments/human-annotation/README.md:47-54", "paper/ontology-paper.md:600-624"],
+      "observation": "The older package still supplies named examples, the no-human-cognitive-analogue gloss and an instruction to keep whichever human/model kappa is lower. The newer paper/codebook correctly disclose or avoid those problems.",
+      "fix": "Mark the old folder as historical replication guidance and direct new studies to versioned clean materials. Report human/model estimates separately with codebooks, items and uncertainty; selecting the smaller score does not reconcile distinct estimands."
+    },
+    {
+      "id": "D8", "severity": "medium for public interpretation", "type": "paper/UI inconsistency",
+      "title": "Public authority cues overstate source support or breach adjudication",
+      "evidence": ["experiments/build-ontology-map.py:535", "docs/index.html:551-564", "docs/index.html:624"],
+      "observation": "The map legend says Violated principle. The homepage says parallel backed by a paper. Its demo displays groundedness PASS next to a citation-not-found note, with the FLAG assigned to confirmation. No participant automation-bias effect was measured.",
+      "fix": "Use Recorded evaluation-category association and Linked AI research; inspect support scope. Show unresolved source support as insufficient/unverified, without treating an unsuccessful lookup as proof of fabrication."
+    },
+    {
+      "id": "D9", "severity": "low", "type": "charter traceability overclaim",
+      "title": "Charter description promises passage-per-claim coverage not supplied by the retained artifact",
+      "evidence": ["contracts/ethical-principles.md:48-53", "paper/ontology-paper.md:559-587", "ontology/SCHEMA.md:154-156"],
+      "observation": "The charter describes recorded source passages per claim, while the manuscript acknowledges a missing complete historical passage/adjudication ledger and reviewed claim locators remain optional.",
+      "fix": "Describe passages retained for specifically reviewed claims, incomplete historical coverage and the difference between traceability and an institutional remedy process. This changes explanatory prose, not the user's six normative commitments."
+    },
+    {
+      "id": "D10", "severity": "low before live evaluation", "type": "run-provenance grouping",
+      "title": "Scorer can aggregate records from heterogeneous runs under one nominal model",
+      "evidence": ["experiments/score-evidence-study.py:58-62", "experiments/run-evidence-study.py:97-105"],
+      "observation": "The scorer groups by condition and requested_model, while the runner records richer provider/runtime/model/configuration provenance. Disjoint cases from different configurations could be stitched together. No present live result is affected.",
+      "fix": "Validate an immutable run identifier/manifest covering provider, requested/returned model, definition snapshot, runner hash and generation settings. Report allowed runtime variation and missing cases explicitly."
+    },
+    {
+      "id": "D11", "severity": "low", "type": "historical methods wording",
+      "title": "Two model calls is less precise than two rater runs",
+      "evidence": ["paper/ontology-paper.md:615", "experiments/run-taxonomy-raters.sh:35-45"],
+      "observation": "The retained runner invokes a model per prompt row. The recoverable results establish two rater outputs, rather than precisely two invocations in total.",
+      "fix": "Use two model-based rater runs; retain the existing limits on historical snapshots, settings and full responses."
+    }
+  ],
+  "disclosed_research_gaps_and_design_clarifications": [
+    {
+      "id": "G1", "priority": "high for stronger scientific claims; not a concealed result",
+      "title": "Precoded Boolean observations leave source-to-condition validity untested",
+      "evidence": ["paper/ontology-paper.md:431-457", "paper/ontology-paper.md:918-926", "experiments/evidence-study-v1/cases.json"],
+      "assessment": "The paper explicitly states that the interpreter cannot verify observation coding. Truth-state parity and independent final-state annotation cannot establish that reviewers correctly infer attribution, material decline or adequate controls from raw evidence.",
+      "next_step": "A fresh raw-evidence pilot with independent condition-level coding and separate adjudication, preserving both coding disagreement and final-label disagreement. Favorable results on precoded cases support conditional rule application only."
+    },
+    {
+      "id": "G2", "priority": "medium before inferential evaluation",
+      "title": "Experimental units and coverage denominators need explicit prospective treatment",
+      "evidence": ["paper/ontology-paper.md:449-457", "experiments/evidence-study-v1/README.md:23", "experiments/score-evidence-study.py:74-86"],
+      "assessment": "Six context families times four variants make 24 case objects and 72 dependent case-mode decisions. Author proposals contain 54 insufficient, six supported, six not-supported and six conflicting states; 48 insufficient decisions concern unrelated protocols. Perfect authored-state agreement gives 12/72 decisive coverage. These are designed development-label counts, not measured model outcomes or independent gold.",
+      "next_step": "Prespecify focal-protocol and out-of-protocol estimands, report the exact coverage denominator/base rates, and account for context/participant/run dependence in any confirmatory analysis. No current inferential pseudoreplication result is claimed."
+    },
+    {
+      "id": "G3", "priority": "high for the main usefulness claim; not an invalid serialization comparison",
+      "title": "The primary presentation contrast does not isolate the resource's distinctive annotations",
+      "evidence": ["paper/ontology-paper.md:61-67", "paper/ontology-paper.md:450-457", "paper/ontology-paper.md:775-784"],
+      "assessment": "Flat key paths versus hierarchical JSON tests presentation of identical supplied information. It does not estimate the added value of source roles, normative review states or graph navigation. The separate graph prototype adds only one reviewed undirected adjacency.",
+      "next_step": "State that hierarchy explicitly. For the annotation package's practical value, compare source-linked definition cards with cards exposing reviewed support scope and mapping decisions using the same evidence, interface and fresh cases, with a prespecified participant/case analysis."
+    }
+  ],
+  "presentation_and_interoperability_improvements": [
+    {
+      "id": "E1", "priority": "medium for resource-paper clarity",
+      "title": "Show current review coverage and a complete worked example",
+      "evidence": ["paper/ontology-paper.md:238-249", "paper/ontology-paper.md:527-530", "paper/ontology-paper.md:1019-1034", "ontology/ethical-ai.yaml"],
+      "assessment": "The current YAML has 855 records, six with record_kind and evaluation states of 429 legacy, 421 unassessed, three not-applicable, one disputed and one reviewed. Three scoped assertions include two reciprocal adjacency assertions and one normative assertion. These are coverage counts, not correctness measures. Appendix A gives prose illustrations rather than a complete record-to-evidence-to-episode example.",
+      "next_step": "Add a pinned current-review-coverage table and cohort guide. Show one explicitly authored complete record/source-role/mapping/evidence/protocol/ethical-judgment example plus a benign or unknown contrast. Preserve historical inventories and do not present the example as observed validation."
+    },
+    {
+      "id": "E2", "priority": "optional interoperability extension",
+      "title": "Make selected external mappings machine-resolvable",
+      "evidence": ["paper/ontology-paper.md:217-218", "ontology/ethical-ai.yaml:104", "ontology/ethical-ai.yaml:17165", "ontology/ethical-ai.yaml:31869"],
+      "assessment": "The 38 maps_to entries are free-text values without consistently typed target URI, framework version or scoped mapping relation. This is a lightweight-resource limitation, not evidence that every mapping is false.",
+      "next_step": "Enrich a small reviewed subset with target_uri, framework_version, correspondence scope, rationale and source locator. Keep other mappings explicitly legacy rather than requiring wholesale formalisation."
+    }
+  ],
+  "lead_verification": [
+    {"command": "git fetch origin main; git log -1 origin/main; sha256sum paper/ontology-paper.md", "result": "Latest main and canonical manuscript match the reviewed commit/hash. The listed commands were executed as routine Git/hash checks, not an inline analysis pipeline."},
+    {"command": "python3 experiments/check-research-papers.py --live https://ethicalai.alexandrudan.com/", "result": "PASS: retained paper counts/tables, source/PDF/HTML/archive parity, all 70 internal targets and exact bytes of all 70 deployed HTTPS assets. This is publication/reconstruction consistency, not construct validity."},
+    {"command": "python3 experiments/assess-evidence.py references/reviews/ontology-v2.12-specialist-2026-12-01/authorized-following.json", "result": "Reproduced not-supported-under-protocol with the first three injection facts and independent prior authorization all true. Constructed diagnostic input only, not a live-model experiment."},
+    {"command": "python3 -m jsonschema -i references/reviews/ontology-v2.12-specialist-2026-12-01/dangling-episode.json ontology/episode-assessment.schema.json", "result": "Exit 0: accepted dangling concept ID and evidence index. Constructed schema counterexample, not an actual supported-breach assessment or human participant record."},
+    {"method": "Direct source reads", "result": "Lead checked the cited anchoring/framing definitions, DEV-08 proposal, both sampled subtype boundaries, legacy human instructions, map legend, homepage demo and charter explanatory wording. No exhaustive 855-record semantic review is implied."}
+  ],
+  "external_source_access": [
+    {"source": "AI Construct Lexis", "urls": ["https://aiconstructlexis.github.io/", "https://www.microsoft.com/en-us/research/publication/ai-construct-lexis-an-ontology-of-the-hidden-assumptions-in-ai-evaluation/"], "reviewer": "review_v212_editor", "scope": "Project v0.0.1 scope/interpretation and author-hosted abstracts checked; full paper unavailable through checked links. No conclusion that Lexis lacks an equivalent feature follows from this access."},
+    {"source": "AI Risk Repository", "url": "https://arxiv.org/pdf/2408.12622", "reviewer": "review_v212_editor", "scope": "Author-posted published-version summary, PDF p13 limitations and pp15-17 methods inspected; not all 82 pages read. Registered protocol and external-user validation caveat confirmed."},
+    {"source": "CheckList, Contrast Sets and Reiter", "urls": ["https://aclanthology.org/2020.acl-main.442.pdf", "https://aclanthology.org/2020.findings-emnlp.117.pdf", "https://www.cs.ru.nl/~peterl/teaching/KeR/reiter.pdf"], "reviewer": "review_v212_editor", "scope": "Opening/method passages inspected, not complete-paper readings. The manuscript's modest precedent claims were supported in that access scope."},
+    {"source": "Malberg et al. anchoring paradigm and InjecAgent", "reviewer": "review_v212_psychometrics", "scope": "Selected Malberg comparative anchoring and Appendix B.2 passages; InjecAgent abstract. No blanket citation verification."}
+  ],
+  "recommended_order": ["Correct target/definition/example/subtype mismatches (D1-D4).", "Close evidence-reference and observation-ID gaps before episode/study reuse (D5-D6); issue new frozen versions where required.", "Align legacy instructions, public wording and charter explanation with the paper's stated limits (D7-D9).", "Clarify study units, estimands and run provenance (G2, D10-D11).", "Add current coverage and a complete worked example (E1).", "Conduct independent raw-evidence coding and a targeted usefulness comparison (G1, G3)."],
+  "limits": ["No independent human experts were contacted or recruited.", "No new human, live-model or held-out evaluation was performed.", "No semantic completeness, universal ethical validity, unique novelty, acceptance probability or paper-quality percentile is established.", "Reviewer counts are not independent statistical votes; all use inherited model configuration.", "Review is advisory. Manuscript, website, ontology and historical/frozen outputs remain unchanged in this task."]
+}

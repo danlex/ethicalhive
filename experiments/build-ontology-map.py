@@ -121,7 +121,7 @@ def build_tree():
     import yaml
     from catalogue_semantics import MEASURABILITY_LABELS
     o = yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8"))
-    assessment_protocols = {p['mode_id']: {'id': p['id'], 'name': p['name']} for p in json.loads((ROOT/'ontology/assessment-protocols-v1.json').read_text())['protocols']}
+    assessment_protocols = {p['mode_id']: {'id': p['id'], 'name': p['name']} for p in json.loads((ROOT/'ontology/assessment-protocols-v2.json').read_text())['protocols']}
     pn = {p["id"]: p["name"] for p in o["principles"]}
     hn = {h["id"]: h["name"] for h in o["harm_types"]}
     mn = {m["id"]: m["name"] for m in o.get("mitigations", [])}
@@ -532,7 +532,7 @@ q.addEventListener('input',()=>{
 });
 // legend
 document.getElementById('legend').innerHTML=
-  '<b>Violated principle</b>'+Object.entries(PRIN).map(([k,v])=>
+  '<b>Recorded evaluation-category association</b>'+Object.entries(PRIN).map(([k,v])=>
     `<div class="row"><span class="dt" style="background:${v}"></span>${k.replace('-',' ')}</div>`).join('')
   +'<hr><b>Tier (pill border)</b>'
   +'<div class="row"><span class="dt" style="background:#bcc8dc"></span>human-paralleled</div>'

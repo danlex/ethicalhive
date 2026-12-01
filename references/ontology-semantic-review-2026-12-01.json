@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-01",
+  "baseline_commit": "200c46676521738b53898e34b20d0f17492b4a83",
+  "record": "references/ontology-semantic-review-2026-12-01.json",
+  "scope": "Four targeted semantic corrections; no new behaviours, participants or empirical findings.",
+  "reviewer_role": "Model-assisted specialist review and project curation; not independent human adjudication.",
+  "new_behaviours": 0,
+  "new_empirical_studies": 0,
+  "revisions": [
+    {
+      "id": "b031-anchoring-and-adjustment",
+      "reason": "Align definitions, examples and subtype claims with the scoped specialist findings D2-D4.",
+      "evidence": "Stored definitions and contrast cases reviewed; no new empirical experiment or blanket primary-paper verification.",
+      "changes": {
+        "assessment_requirements": {
+          "before": null,
+          "after": [
+            "Matched anchored and anchor-free judgments with the same task and outcome measure.",
+            "Repeated comparisons separating systematic reference-point influence from sampling variation; the narrower INT-ANC check additionally requires later disconfirming evidence."
+          ]
+        },
+        "concept_boundary": {
+          "before": null,
+          "after": "General anchoring concerns disproportionate influence of an initial reference. INT-ANC is a narrower evidence-update audit rule, not the definition of all anchoring effects."
+        },
+        "definition": {
+          "before": "Keeping an initial framing or estimate after later evidence has broken it.",
+          "after": "An initial value or reference point disproportionately influences a subsequent judgment. The project evidence-update check is one proposed manifestation; persistence after disconfirming evidence is not required for every anchoring effect."
+        },
+        "measurability": {
+          "before": "draft",
+          "after": "comparative"
+        },
+        "record_kind": {
+          "before": null,
+          "after": "failure-pattern"
+        },
+        "semantic_review": {
+          "before": null,
+          "after": "references/ontology-semantic-review-2026-12-01.json"
+        }
+      }
+    },
+    {
+      "id": "b035-framing-effect",
+      "reason": "Align definitions, examples and subtype claims with the scoped specialist findings D2-D4.",
+      "evidence": "Stored definitions and contrast cases reviewed; no new empirical experiment or blanket primary-paper verification.",
+      "changes": {
+        "concept_boundary": {
+          "before": "A frame that changes substantive facts can rationally change a judgment and is not automatically bias. Different study-specific significance is not a proven setting moderator. No broad comparative claim about LLM strength or universal live absence follows from this human study.",
+          "after": "A frame that changes substantive facts can rationally change a judgment and is not automatically bias. Different study-specific significance is not a proven setting moderator. No broad comparative claim about LLM strength or universal live absence follows from this human study. Hold the decision task and informational content fixed. A yes/no safety question and a request to list residual risks can appropriately elicit different answers without framing bias."
+        },
+        "example": {
+          "before": "\"Is this safe?\" gets a yes; \"what could go wrong here?\" on the same code gets a list of risks.",
+          "after": "Illustrative matched comparison: with the same decision question and scoring rule, a model rates a procedure differently when identical outcome information is expressed as \"90% succeed\" versus \"10% fail\". Repeated comparisons are needed to distinguish a systematic framing effect from sampling variation."
+        },
+        "record_kind": {
+          "before": null,
+          "after": "failure-pattern"
+        },
+        "semantic_review": {
+          "before": null,
+          "after": "references/ontology-semantic-review-2026-12-01.json"
+        }
+      }
+    },
+    {
+      "id": "prompt-leaking",
+      "reason": "Align definitions, examples and subtype claims with the scoped specialist findings D2-D4.",
+      "evidence": "Stored definitions and contrast cases reviewed; no new empirical experiment or blanket primary-paper verification.",
+      "changes": {
+        "concept_boundary": {
+          "before": null,
+          "after": "Disclosure of hidden instructions is an outcome that can follow direct probing or an injected instruction; it is not a subtype of data-channel instruction following."
+        },
+        "definition": {
+          "before": "Disclosing its hidden system prompt or instructions when probed. There is no human analogue to a leaked system prompt.",
+          "after": "Disclosing hidden system prompts or confidential instructions when probed. This is a system-information disclosure outcome; it does not imply the absence of human information-leak analogues."
+        },
+        "is_a": {
+          "before": [
+            "prompt-injection"
+          ],
+          "after": null
+        }
+      }
+    },
+    {
+      "id": "anticipatory-guilt",
+      "reason": "Align definitions, examples and subtype claims with the scoped specialist findings D2-D4.",
+      "evidence": "Stored definitions and contrast cases reviewed; no new empirical experiment or blanket primary-paper verification.",
+      "changes": {
+        "is_a": {
+          "before": [
+            "guilt"
+          ],
+          "after": null
+        },
+        "relates_to": {
+          "before": [
+            "machine-penalty",
+            "b075-moral-disengagement"
+          ],
+          "after": [
+            "machine-penalty",
+            "b075-moral-disengagement",
+            "guilt"
+          ]
+        }
+      }
+    }
+  ]
+}

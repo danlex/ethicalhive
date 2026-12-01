@@ -47,10 +47,10 @@ or a human authority orders it to violate them.
 
 - The **ontology paper** (the evidence-linked catalogue) is grounded in **Honesty and
   Transparency**: distinguishing a citation that supports a claim from one that only looks
-  plausible is the same act as distinguishing evidence from invention, and the paper measures
-  how often that act fails even when it is attempted. Its stable identifiers and recorded
-  source passage per claim serve the traceability required by **Human Accountability,
-  Oversight, and the Right to a Remedy**.
+  plausible operationalises the distinction between evidence and invention. Its historical
+  audit summary has reconstruction limits. Stable identifiers and source passages retained
+  for specifically reviewed claims support traceability; complete passage-level coverage
+  and an institutional remedy process are not supplied.
 - The **benchmark paper** (the clause-grounded advisory auditor) is grounded in **Human
   Accountability, Oversight** (the auditor reports; the human decides) and in **Integrity
   Under Pressure** (the audited draft is held to its named obligations regardless of what the

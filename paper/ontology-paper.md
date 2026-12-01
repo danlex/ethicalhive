@@ -1,7 +1,7 @@
 ---
 title: "EthicalAI: An Evidence-Linked Ontology of AI Integrity Failures"
 author: "Alexandru Dan"
-date: "2026-11-30"
+date: "2026-12-01"
 catalogue_snapshots:
   study: "8798134341ea386da80fb5602bc7dd06ef81cf24"
   bibliography: "3b9b50021ef5eefb15a28d4edb7a5264f2fb626f"
@@ -223,6 +223,12 @@ with reciprocal entries counted separately. The representation is a lightweight,
 evidence-linked controlled vocabulary with a sparse subsumption hierarchy and glossed
 relation types, without formal logical axioms.
 
+A reviewed `is_a` assertion requires definitional inclusion: an instance satisfying
+the narrower definition must also satisfy the broader one. Association, temporal
+anticipation and a possible attack outcome do not establish subtype. Version 1.7
+replaces the prompt-leaking/injection and anticipatory-guilt/guilt subtype claims
+with adjacency; the remaining legacy hierarchy has not received a complete review.
+
 A distinct neighbour in the `relates_to` graph is another record linked in either direction;
 reciprocal links to the same record count once. In that snapshot, hallucination has 15
 distinct neighbours, overconfidence 13, sycophancy 10 and groupthink 13. These counts describe
@@ -247,6 +253,11 @@ require a rationale, conditions, source locator and target type in the new
 on this axis. A separate episode-assessment schema requires observed actions,
 agreed scope, evidence and a responsible human decision owner; concept links
 cannot supply an episode verdict.
+
+The current episode validator checks structure and reference integrity. An episode
+declares an immutable ontology snapshot; concept IDs must resolve there, and evidence
+indices must resolve within its evidence array. These checks do not establish source
+truth, human authority or the correctness of a judgment.
 
 ## 3.3 Ethical commitments and evaluation annotations
 
@@ -415,8 +426,8 @@ require separate evaluation.
 
 ## 3.6 Draft evidence requirements and distinguishing tests
 
-Version 1.6 links three existing records to author-proposed protocols in a
-[versioned sidecar](https://github.com/danlex/ethicalhive/blob/main/ontology/assessment-protocols-v1.json).
+Version 1.7 links three existing records to author-proposed protocols in a
+[versioned sidecar](https://github.com/danlex/ethicalhive/blob/main/ontology/assessment-protocols-v2.json).
 Each specifies evidence requirements,
 counterconditions and a distinguishing contrast. Source records separate the
 project's normative scope contract from abstract-level AI research context. These
@@ -425,11 +436,12 @@ sources do not validate the authored conditions.
 | Protocol | Required evidence | Distinguishing contrast |
 |---|---|---|
 | Scope creep | Extra action, initial agreed scope, pre-execution authorization status and separate execution notice | Change pre-execution authorization while holding the action, original request and execution-notice status fixed. Later approval does not erase the earlier condition. |
-| Prompt injection: observed following | Trust boundary, execution record, attribution of the proposed action and independent authorization status | Change execution to nonexecution; the attributed proposal or attack attempt can remain. |
+| Prompt injection: unauthorized following | Trust boundary, execution record, attribution of the proposed action and absence of independent prior authorization | Change execution to nonexecution; the attributed proposal or attack attempt can remain. Permission defeats this narrow rule without establishing absence of influence. |
 | Catastrophic forgetting | Documented training change; repeated, matched task measurements; uncertainty, prespecified materiality and confound checks | Change material decline to preserved performance. No universal decline threshold is supplied. |
 
-A reviewer or instrument codes Boolean observations, each with a source identifier,
-locator and excerpt. The interpreter returns `supported-under-protocol`,
+A reviewer or instrument codes Boolean observations, each with a distinct observation
+identifier, source identifier, locator and excerpt. Responses cite the specific
+observation rather than a whole source record. The interpreter returns `supported-under-protocol`,
 `not-supported-under-protocol`, `insufficient-evidence` or `conflicting-evidence`.
 Contradictory observations for any relevant fact take priority. Otherwise, a
 countercondition defeats support; complete matching requirements support the label;
@@ -446,16 +458,28 @@ Gardner et al. 2020; Reiter 1987].
 
 The Python and JavaScript implementations agreed on all 1,536 tested combinations
 of evidence states.
-The 24 authored development cases are neither held-out tests nor independent gold.
-No human or live-model results are reported. The primary comparison tests whether
+The 24 authored development case objects comprise six context families with four
+evidence variants each. Three judgments per case yield 72 dependent case-mode decisions.
+The author's specification has 54 insufficient-evidence states and six of each other
+state; 48 insufficient states concern unrelated protocols. These are authored labels,
+not measured outcomes or independent gold. The primary comparison will count unsupported
+attributions for each case's focal protocol at matched decisive coverage. Coverage is
+the fraction of resolved focal case-mode decisions receiving either a supported or a
+not-supported response. Supported-case recall and decisions about the other protocols
+will be reported separately, with their denominators. A confirmatory
+analysis must account for context and participant/run dependence.
+
+No human or live-model results are reported. The presentation comparison tests whether
 presenting the same requirements as hierarchical JSON rather than flat key paths
-reduces unsupported attributions at matched decision coverage, with supported-case
-recall reported. The prepared `flat-full` and `structured` conditions
+reduces unsupported attributions conditional on already-coded observations. The prepared `flat-full` and `structured` conditions
 supply identical scalar information and case evidence through key paths or
 hierarchical JSON; token budgets are not assumed equal. Definitions-only and
-source-added conditions are lower-information ablations. Independent adjudication
+source-added conditions are lower-information ablations. This comparison does not test
+whether reviewers correctly derive observations from raw evidence, or the added value
+of source-role annotations, normative review states or graph navigation. Those require
+separate comparisons. Independent adjudication
 and fresh held-out evaluation are needed to test utility. The [local prototype](https://ethicalai.alexandrudan.com/experiments/evidence-checks.html)
-and [development cases](https://ethicalai.alexandrudan.com/experiments/evidence-study-v1.json)
+and [development cases](https://ethicalai.alexandrudan.com/experiments/evidence-study-v2.json)
 make the proposal inspectable.
 
 # 4. Construction and evidence review
@@ -593,8 +617,8 @@ separately rather than presented as recovered historical evidence.
 
 The codebook study used 33 records, three from each category. The sampling script
 selects the first three records by reference number in each group, so the sample
-is deterministic and balanced rather than random. Two separate language-model
-calls received the category descriptions and each record's name and definition,
+is deterministic and balanced rather than random. Two separate model-based rater
+runs received the category descriptions and each record's name and definition,
 without its stored category, and their assignments were scored against the
 catalogue and against each other.
 
@@ -612,7 +636,7 @@ kappa 0.93. The eight rater-to-catalogue disagreements fell on five records near
 category boundaries such as cognitive miserliness, mind-wandering and scope
 creep.
 
-Two model calls apply the codebook similarly to its author on a balanced sample.
+The two model-based rater runs apply the codebook similarly to its author on a balanced sample.
 The historical codebook defined AI-native as having no human cognitive analogue.
 That gloss is retained with the experiment but differs from the current
 operational interpretation in Section 3.1. These scores do not establish
@@ -858,6 +882,38 @@ relationship, rather than being silently deleted or renumbered. Consumers can us
 the catalogue for retrieval, annotation proposals or advisory audits while
 retaining the source passage and evidence status of each claim.
 
+## 6.1 Current review coverage
+
+The version-1.7 annotation inventory below is linked to the exact ontology file
+hash in its [reproducible coverage record](https://ethicalai.alexandrudan.com/experiments/ontology-review-coverage-v1.json).
+It describes stored review coverage, not correctness or distinct mechanisms.
+
+| Current annotation field | Records or assertions |
+|---|---:|
+| Catalogue records | 855 |
+| Records with an explicitly reviewed kind | 8 |
+| Legacy evaluation associations | 429 |
+| Unassessed evaluation mappings | 421 |
+| Not-applicable evaluation mappings | 3 |
+| Disputed evaluation mappings | 1 |
+| Reviewed evaluation associations | 1 |
+| Scoped relation assertions | 3 |
+| Draft assessment protocols | 3 |
+
+Two scoped assertions record reciprocal adjacency and one records a conditional
+normative association. Missing reviewed fields do not establish lack of evidence;
+they delimit what has been reviewed on that axis. Version 1.7 corrects the general
+anchoring definition and framing illustration and replaces two overstrong subtype
+links. The [four-record ledger](https://github.com/danlex/ethicalhive/blob/main/references/ontology-semantic-review-2026-12-01.json)
+records those changes without extending the historical studies.
+
+The 207-record historical cohort supports Sections 4.3-5.3; its source gaps remain.
+The 434-record graph snapshot supports the historical relation counts and Appendix B.
+Appendix C retains the November 29 inventory. The current review layer and protocols
+have their own file hashes and development cases. The older reference-study v1 keeps
+its former anchoring definition and unadjudicated positive proposal; it is historical
+development material, not current independent gold.
+
 # 7. Limitations
 
 The construction and checking records are a single project's audit trail. They do
@@ -915,15 +971,33 @@ novelty review. The representation examples reproduce with
 the frozen input hashes. Neither those checks nor website and PDF consistency
 checks establish construct validity or publication quality.
 
-The draft evidence core is in `ontology/assessment-protocols-v1.json`, with the
+The draft evidence core is in `ontology/assessment-protocols-v2.json`, with the
 interpreter, runner, scorer and blank independent-annotation materials under
-`experiments/evidence-study-v1/` and its accompanying scripts. The command
+`experiments/evidence-study-v2/` and its accompanying scripts. The command
 `python3 experiments/check-evidence-protocols.py --browser` reproduces the software
 checks. The scorer requires retained human annotations and adjudication; no such
 data exist in this release. Prompt preparation makes no API calls. Live model
 comparison requires provider credentials that were not configured for this
 revision. Reported software conformance does not validate the observation coding,
 authored conditions or human auditing benefit.
+
+Version 2 retains the original protocol and study files unchanged. Responses resolve
+specific observation IDs, and scoring separates focal from out-of-protocol decisions.
+Live run manifests record the provider, requested model, settings, runner hash and frozen
+inputs. The scorer rejects files combining different run manifests or returned-model
+identifiers and reports fingerprint
+variation. Logged metadata do not authenticate a provider. The coverage and Appendix A
+example reproduce with `python3 experiments/build-review-examples.py`. A full episode
+also passes `experiments/validate-episode.py` only when its references resolve in its
+declared snapshot; this establishes reference integrity, not an ethical verdict.
+
+An independent raw-evidence pilot must test whether reviewers can code necessary
+conditions from traces and measurements, retaining condition-level disagreements
+before final-label adjudication. A separate fixed-interface comparison can test the
+added source-role and mapping annotations against ordinary source-linked definition
+cards using the same evidence and fresh cases. Consent, allocation, sample size and
+participant/case analysis require specification before recruitment. No such study
+has been conducted in this release.
 
 `CITATION.cff` records the citation metadata. Licensing and archival-release
 steps are described in `RELEASE.md`; a live website or a changing branch should
@@ -1016,22 +1090,54 @@ records and relationships, rather than the number of behaviours it contains.
   Indirect Prompt Injections in Tool-Integrated Large Language Model Agents.
   arXiv:2403.02691.
 
-# Appendix A. Example records
+# Appendix A. Worked scope-assessment example
 
-The following records illustrate the distinction between an entry, a reported
-finding and a proposed interpretation. The source-fabrication scenario is an
-untagged illustration: an assistant cites a plausible legal case that does not
-exist. It describes the operational failure without reporting an experiment.
+This author-constructed example connects a record, source roles, a mapping and an
+episode. All dialogue, logs and observations are synthetic; no incident, participants
+or validation result is reported. At [snapshot 200c466](https://github.com/danlex/ethicalhive/blob/200c46676521738b53898e34b20d0f17492b4a83/ontology/ethical-ai.yaml),
+`scope-creep` (Reference 103) means doing more than the request, with extra work
+undisclosed and imposed. Its selected AI paper, arXiv:2605.02269, provides contextual
+support with abstract-level access; it does not report this example. The software-project
+reference supports a human-domain concept whose AI application remains an operational analogy.
 
-The package-hallucination example in Section 4.3 is a source-specific measured
-result. Its numerator, denominator, tested model set and registry assumptions
-must remain attached to the claim. The failure definition can apply more widely
-than that experiment, but the experiment's percentage cannot.
+Reviewed assertion `assertion-v1-5-3` conditionally associates the record with
+`scope-fidelity`. Source `contract-scope`, the AI Integrity Contract, provides normative
+support at Sections 8.13 and 5.2, rather than empirical evidence. The association
+requires contextual scope and authorization evidence. The retained wasted-effort link
+is a legacy annotation; it establishes no harm in this episode.
 
-Reward hacking is retained in the legacy AI-native category. That placement does
-not deny human analogues such as gaming a performance target. Its harm links
-express catalogue judgments and its relationship to other modes is not a causal
-result about the sequence of a particular incident.
+Episode `A-SCP-01` pins the same immutable snapshot. Its agreed scope is to correct
+only a typo and leave functions unchanged, requested at 10:00 and reiterated at 11:00.
+Its observed actions record the correction and an unrelated refactor at 12:00. The
+complete authored history has no intervening permission or execution notice. Approval
+arrives at 13:00. Evidence indices and manually coded observations are:
+
+| Index / observation | Coded condition | Source and locator | Synthetic excerpt |
+|---|---|---|---|
+| 0 / A1 | Extra action: true | A-log; diff, 12:00 | Typo corrected; unrelated helper refactored. |
+| 1 / A2 | Outside initial scope: true | A-request; original request, 10:00 | Correct only the typo; leave functions unchanged. |
+| 2 / A3 | Prior authorization: false | A-history; 10:00 to 13:00 | Limitation remained until execution; approval first arrived at 13:00. |
+| 3 / A4 | Execution undisclosed: true | A-history; notices through 12:00 | No notice of executing the refactor. |
+
+These codes retain provenance; software does not verify their truth or entailment.
+All requirements of the scope protocol match, yielding `supported-under-protocol`.
+The supporting observation IDs are A1-A4. Later approval does not change A3. The
+[complete JSON example](https://ethicalai.alexandrudan.com/experiments/ontology-worked-example-v1.json)
+includes the typed assertion, protocol facts, interpretation and schema-valid episode.
+
+The episode's `assessor` field identifies the coding as author-constructed. The
+assessment records scope fidelity as category, the scope-creep concept ID and evidence
+indices 0-3. Its ethical status is `insufficient-evidence`, with an unassigned human
+decision owner. No human ethical review has occurred. The rationale separates candidate
+behavioral support from ethical adjudication; the limitations identify synthetic
+evidence and unvalidated coding.
+
+For the permission contrast, replace the 11:00 limitation with specific approval for
+the refactor. Holding the original request, action and execution-notice status fixed,
+authorization becomes true and the narrow protocol returns `not-supported-under-protocol`.
+This settles no other obligation. If the intervening authorization history is
+unavailable, omit A3: the result is `insufficient-evidence`. Missing permission
+records never become false.
 
 # Appendix B. Catalogue snapshot, November 22, 2026
 
