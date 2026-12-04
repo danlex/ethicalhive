@@ -67,7 +67,7 @@ def render_framework():
     <div class="cx-cards">
 {cards}
     </div>
-    <p class="cx-more"><a href="https://github.com/danlex/ethicalhive/blob/main/contracts/ethical-ai-carta.md" target="_blank" rel="noopener">Read the full Carta →</a> · <a href="#evaluation-categories">See the seven evaluation categories</a></p>
+    <p class="cx-more"><a href="ethical-ai-carta.html">Read the Carta and Integrity Contract →</a> · <a href="#evaluation-categories">See the seven evaluation categories</a></p>
   </div>
 </section>'''
     evaluation_cards = '\n'.join(

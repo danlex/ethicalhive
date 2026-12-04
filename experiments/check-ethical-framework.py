@@ -15,7 +15,7 @@ from urllib.request import Request, urlopen
 import yaml
 from ethical_framework import CARTA_CROSSWALK, ROOT, carta, evaluation_counts, framework
 
-PUBLIC = ['index.html', 'ethical-carta-crosswalk.json', 'paper/ontology-paper.html', 'paper.pdf', 'behaviours.json',
+PUBLIC = ['index.html', 'ethical-ai-carta.html', 'ethical-carta-crosswalk.json', 'paper/ontology-paper.html', 'paper.pdf', 'behaviours.json',
           'research/100-behaviours.json', 'research/behaviour-candidates.json']
 
 
@@ -111,6 +111,19 @@ def check_browser():
                 assert crosswalk.locator('tbody').is_visible()
                 assert crosswalk.locator('tbody th').all_text_contents() == [p['name'] for p in articles]
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.get_by_role('link', name='Read the Carta and Integrity Contract').click()
+                assert page.get_by_role('heading', name='Ethical AI Carta and Integrity Contract', exact=True).is_visible()
+                assert page.locator('article[aria-labelledby="ethical-ai-carta"] h3[id^="article-"]').count() == len(articles)
+                contract = page.locator('article[aria-labelledby="ai-integrity-contract"]')
+                assert contract.locator('h4').count() == 14
+                assert contract.locator('table tbody tr').count() == 4
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                contents = page.get_by_role('navigation', name='On this page')
+                for link in contents.locator('a[href^="#"]').all():
+                    target = link.get_attribute('href')
+                    link.click()
+                    assert page.url.endswith(target)
+                    assert page.locator(f'[id="{target[1:]}"]').is_visible()
                 page.goto(f'http://127.0.0.1:{server.server_port}/paper/ontology-paper.html', wait_until='domcontentloaded')
                 assert page.locator('h1').count() == 1
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -119,7 +132,7 @@ def check_browser():
             browser.close()
     finally:
         server.shutdown()
-    print('PASS: Carta articles, crosswalk and evaluation cards render without JS or overflow at 390/768/1440px.')
+    print('PASS: homepage and Carta and Contract page render without JS or overflow at 390/768/1440px.')
 
 
 def check_live(base):

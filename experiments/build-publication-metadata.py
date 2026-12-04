@@ -58,7 +58,8 @@ def generated_files():
              ('paper/ontology-paper.html', str(resource['date'])),
              ('paper/benchmark-paper.html', str(methods['date'])), ('papers.html', version_date),
              ('experiments/reference-lab.html', '2026-12-01'),
-             ('experiments/evidence-checks.html', '2026-12-01')]
+             ('experiments/evidence-checks.html', '2026-12-01'),
+             ('ethical-ai-carta.html', '2026-12-04')]
     base = meta['homepage'].rstrip('/')+'/'
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
