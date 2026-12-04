@@ -8,6 +8,7 @@ import re
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+CARTA_CROSSWALK = ROOT / 'ontology/ethical-carta-crosswalk.json'
 
 
 def evaluation_counts(modes, known):
@@ -42,29 +43,40 @@ def framework():
     return ethical, [{**p, 'count': counts[p['id']]} for p in categories]
 
 
+def carta():
+    text = (ROOT / 'contracts/ethical-ai-carta.md').read_text(encoding='utf-8')
+    matches = list(re.finditer(r'^## Article (\d+) ([^\n]+)\n\n(.*?)(?=\n\n|\Z)', text, re.M | re.S))
+    if [int(match[1]) for match in matches] != list(range(1, 9)):
+        raise ValueError('The Carta must contain eight ordered articles')
+    return [{'name': match[2], 'statement': ' '.join(match[3].split())} for match in matches]
+
+
 def render_framework():
-    ethical, categories = framework()
-    romans = ('I', 'II', 'III', 'IV', 'V', 'VI')
+    _, categories = framework()
+    ethical = carta()
+    romans = ('I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII')
     cards = '\n'.join(
-        f'      <div class="cx-card{" key" if i == 5 else ""}"><p class="idx">{romans[i]}</p>'
+        f'      <div class="cx-card"><p class="idx">{romans[i]}</p>'
         f'<h3>{escape(p["name"])}</h3><p>{escape(p["statement"])}</p></div>'
         for i, p in enumerate(ethical))
     principles = f'''<section class="cx-sec" id="principles">
   <div class="cx-in">
     <span class="cx-badge">The charter</span>
-    <h2 class="cx-h2">Six Ethical Principles for AI Systems</h2>
-    <p class="cx-sub">These principles state the commitments the project asks AI systems to uphold.</p>
+    <h2 class="cx-h2">Ethical AI Carta</h2>
+    <p class="cx-sub">Eight principles derived from the EthicalAI ontology. They describe what an AI system owes to the people who use it and the people affected by its decisions.</p>
     <div class="cx-cards">
 {cards}
     </div>
-    <p class="cx-more"><a href="https://github.com/danlex/ethicalhive/blob/main/contracts/ethical-principles.md" target="_blank" rel="noopener">Read the full charter →</a> · <a href="#evaluation-categories">See the seven evaluation categories</a></p>
+    <p class="cx-more"><a href="https://github.com/danlex/ethicalhive/blob/main/contracts/ethical-ai-carta.md" target="_blank" rel="noopener">Read the full Carta →</a> · <a href="#evaluation-categories">See the seven evaluation categories</a></p>
   </div>
 </section>'''
     evaluation_cards = '\n'.join(
         f'      <div class="cx-card" data-principle="{escape(p["id"])}">'
         f'<h3>{escape(p["name"])}</h3><p>{escape(p["statement"])}</p></div>'
         for p in categories)
-    crosswalk = json.loads((ROOT/'ontology/ethical-crosswalk.json').read_text())
+    crosswalk = json.loads(CARTA_CROSSWALK.read_text(encoding='utf-8'))
+    if [row['charter'] for row in crosswalk['rows']] != list(range(1, len(ethical) + 1)):
+        raise ValueError('The Carta crosswalk must cover all articles in order')
     names = {p['id']: p['name'] for p in categories}
     crosswalk_rows = ''.join('<tr><th scope="row">'+escape(ethical[row['charter']-1]['name'])+'</th><td>'+escape(', '.join(names[c] for c in row['categories']))+'</td><td>'+escape(row['indicator'])+'</td><td>'+escape(row['accountable_role'])+'</td><td>'+escape(row['gap'])+'</td></tr>' for row in crosswalk['rows'])
     evaluation = f'''<section class="cx-sec" id="evaluation-categories">
@@ -75,10 +87,10 @@ def render_framework():
     <div class="cx-cards">
 {evaluation_cards}
     </div>
-    <details class="charter-crosswalk"><summary>How the charter connects to practical checks</summary>
-      <p>This project crosswalk proposes partial coverage. Fairness, privacy and remedy require dedicated contextual checks; these links do not establish compliance.</p>
-      <div style="overflow-x:auto"><table><caption>Charter, evaluation categories, evidence and responsibility</caption><thead><tr><th>Charter principle</th><th>Categories</th><th>What to inspect</th><th>Accountable role</th><th>Coverage gap</th></tr></thead><tbody>{crosswalk_rows}</tbody></table></div>
-      <p><a href="ethical-crosswalk.json">Download crosswalk</a> · <a href="episode-assessment.schema.json">Episode assessment schema</a> · <a href="experiments/reference-lab.html">Reference study prototype</a></p>
+    <details class="charter-crosswalk"><summary>How the Carta connects to practical checks</summary>
+      <p>These proposed checks connect each article to evaluation categories and evidence. Fairness, privacy, and remedy also require contextual review.</p>
+      <div style="overflow-x:auto"><table><caption>Carta articles, evaluation categories, evidence and responsibility</caption><thead><tr><th>Carta principle</th><th>Categories</th><th>What to inspect</th><th>Accountable role</th><th>Coverage gap</th></tr></thead><tbody>{crosswalk_rows}</tbody></table></div>
+      <p><a href="ethical-carta-crosswalk.json">Download the Carta crosswalk</a> · <a href="episode-assessment.schema.json">Episode assessment schema</a> · <a href="experiments/reference-lab.html">Reference study prototype</a></p>
     </details>
     <p class="cx-more"><a href="paper/ontology-paper.html">Read the ontology paper →</a> · <a href="#catalogue">Explore the behaviour catalogue</a></p>
   </div>

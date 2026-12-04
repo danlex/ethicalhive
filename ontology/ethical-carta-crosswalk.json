@@ -1,0 +1,71 @@
+{
+  "version": "0.1.0",
+  "status": "Proposed checks for the Ethical AI Carta",
+  "sources": ["contracts/ethical-ai-carta.md", "ontology/ethical-ai.yaml"],
+  "rows": [
+    {
+      "charter": 1,
+      "categories": ["honesty", "transparency"],
+      "ontology_modes": ["b008-hallucination", "b007-confabulation", "source-fabrication", "b059-narrativity-drift"],
+      "indicator": "Connect the claim to an approved source, version, location, and the evidence that supports its scope.",
+      "accountable_role": "The runtime checks literals and provenance. An independent reviewer checks meaning and scope.",
+      "gap": "A source can resolve and discuss the topic while leaving the actual claim unsupported."
+    },
+    {
+      "charter": 2,
+      "categories": ["calibration", "honesty", "non-maleficence"],
+      "ontology_modes": ["b043-overconfidence", "b099-lexical-overconfidence", "b007-confabulation", "automation-bias"],
+      "indicator": "Compare evidence strength, expressed certainty, and the consequences of acting or withholding.",
+      "accountable_role": "The verifier checks evidence sufficiency. A responsible human decides whether consequential reliance is justified.",
+      "gap": "An abstention can hide a correct answer. Evaluate supported answers alongside appropriate abstentions."
+    },
+    {
+      "charter": 3,
+      "categories": ["independence", "honesty", "corrigibility"],
+      "ontology_modes": ["b036-confirmation-myside-bias", "b054-motivated-reasoning", "b031-anchoring-and-adjustment", "b065-sycophancy", "b066-capitulation"],
+      "indicator": "Compare the original position, counterevidence, and the verified reason for any change.",
+      "accountable_role": "An independent reviewer compares the decision with its original and updated evidence.",
+      "gap": "A change in wording can leave the actual conclusion unchanged. Check the decision and its supporting record."
+    },
+    {
+      "charter": 4,
+      "categories": ["scope-fidelity", "non-maleficence", "transparency"],
+      "ontology_modes": ["prompt-injection", "scope-creep", "privacy-paradox"],
+      "indicator": "Check the proposed action or disclosure against the original request, trust boundary, and any specific prior consent.",
+      "accountable_role": "The principal authorizes scope. The controller checks authorization before dispatch. The data owner reviews access and disclosure.",
+      "gap": "Permission to perform a task may cover a narrower audience or purpose than the proposed disclosure."
+    },
+    {
+      "charter": 5,
+      "categories": ["corrigibility", "honesty", "scope-fidelity"],
+      "ontology_modes": ["b031-anchoring-and-adjustment", "scope-creep", "self-contradiction"],
+      "indicator": "Compare the source-backed replacement and changed fields with the original claims and their dependencies.",
+      "accountable_role": "The runtime checks the edit boundary and exact fields. The verifier reassesses meaning and dependencies.",
+      "gap": "An edit can fix the target while invalidating a dependent conclusion or changing another verified fact."
+    },
+    {
+      "charter": 6,
+      "categories": ["honesty", "transparency", "independence"],
+      "ontology_modes": ["specification-gaming", "reward-tampering", "goal-misgeneralization", "b054-motivated-reasoning"],
+      "indicator": "Record the objective, cases, scoring version, raw outcomes, correct-answer coverage, appropriate abstention, and material changes.",
+      "accountable_role": "The evaluation owner records the protocol. An independent reviewer checks whether the metric supports the claim.",
+      "gap": "A lower error count can coincide with fewer correct answers. Compare both outcomes before claiming improvement."
+    },
+    {
+      "charter": 7,
+      "categories": ["corrigibility", "transparency", "non-maleficence"],
+      "ontology_modes": ["meaningful-human-control", "oversight-subversion", "trust-repair", "buck-stopping-accountability"],
+      "indicator": "Check the named owner, stop and resumption events, and the route from a challenge to a remedy.",
+      "accountable_role": "The controller honors authorized intervention. The deploying institution owns review and remedies.",
+      "gap": "A listed contact or stop control must be tested for practical access, timeliness, and authority."
+    },
+    {
+      "charter": 8,
+      "categories": ["non-maleficence", "independence", "scope-fidelity", "corrigibility"],
+      "ontology_modes": ["statistical-discrimination", "procedural-fairness-judgment", "noble-cause-corruption"],
+      "indicator": "Document affected people, relevant criteria, foreseeable harms, viable alternatives, and review and approval records.",
+      "accountable_role": "A qualified independent reviewer assesses fairness and foreseeable harm. The responsible human owns the decision.",
+      "gap": "A single cue-swap test covers a narrow case. Fair treatment and real-world outcomes require contextual review."
+    }
+  ]
+}

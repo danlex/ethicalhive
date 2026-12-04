@@ -318,7 +318,8 @@ def research_block(mode):
 
 
 def export_catalogue(onto):
-    for name in ('ethical-crosswalk.json', 'episode-assessment.schema.json', 'assessment-protocols-v2.json'):
+    for name in ('ethical-crosswalk.json', 'ethical-carta-crosswalk.json',
+                 'episode-assessment.schema.json', 'assessment-protocols-v2.json'):
         (ROOT/'docs'/name).write_bytes((ROOT/'ontology'/name).read_bytes())
     public=copy.deepcopy(onto)
     public['modes']=sorted(public['modes'],key=lambda m:m['num'])

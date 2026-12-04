@@ -2,9 +2,10 @@
 
 `ethical-ai.yaml` is the single source of truth for the project's integrity model.
 The page at ethicalai.alexandrudan.com is built from it, and it is meant to be the
-one place a catalogue record or evaluation-category assignment is defined. The six
-ethical commitments are maintained separately in `contracts/ethical-principles.md`;
-the ontology's seven `principles` are operational evaluation categories.
+one place a catalogue record or evaluation-category assignment is defined. The
+website presents the eight articles in `contracts/ethical-ai-carta.md`. The
+preceding six-principle charter is available in `contracts/ethical-principles.md`.
+The ontology's seven `principles` are operational evaluation categories.
 
 ## Structure
 

@@ -13,9 +13,9 @@ import threading
 from urllib.request import Request, urlopen
 
 import yaml
-from ethical_framework import ROOT, evaluation_counts, framework
+from ethical_framework import CARTA_CROSSWALK, ROOT, carta, evaluation_counts, framework
 
-PUBLIC = ['index.html', 'paper/ontology-paper.html', 'paper.pdf', 'behaviours.json',
+PUBLIC = ['index.html', 'ethical-carta-crosswalk.json', 'paper/ontology-paper.html', 'paper.pdf', 'behaviours.json',
           'research/100-behaviours.json', 'research/behaviour-candidates.json']
 
 
@@ -25,6 +25,7 @@ def plain(text):
 
 def check_content():
     ethical, categories = framework()
+    articles = carta()
     ontology = yaml.safe_load((ROOT/'ontology/ethical-ai.yaml').read_text())
     mode_ids = {m['id'] for m in ontology['modes']}
     browsing_categories = {m['category'] for m in ontology['modes']}
@@ -53,12 +54,21 @@ def check_content():
     pdf = ' '.join(re.sub(r'(\w)-\s*\n\s*(\w)', r'\1\2', raw).split())
     for p in ethical + categories:
         assert p['statement'] in ' '.join(md.split()), p['name']
-        for label, text in [('homepage', home), ('article', article), ('PDF', pdf)]:
+        for label, text in [('article', article), ('PDF', pdf)]:
             assert p['statement'] in text, (label, p['name'])
+    for p in articles + categories:
+        assert p['statement'] in home, ('homepage', p['name'])
+    principles = re.search(r'<section class="cx-sec" id="principles">(.*?)</section>', home_source, re.S)[1]
+    assert [plain(h) for h in re.findall(r'<h3>(.*?)</h3>', principles)] == [p['name'] for p in articles]
     for p in categories:
         assert f"**{p['name']}.**" in md
     evaluation = re.search(r'<section class="cx-sec" id="evaluation-categories">(.*?)</section>', home_source, re.S)[1]
     assert re.findall(r'<h3>(.*?)</h3>', evaluation) == [p['name'] for p in categories]
+    crosswalk = json.loads(CARTA_CROSSWALK.read_bytes())
+    assert [row['charter'] for row in crosswalk['rows']] == list(range(1, len(articles) + 1))
+    assert all(row['ontology_modes'] and set(row['ontology_modes']) <= mode_ids for row in crosswalk['rows'])
+    assert (ROOT/'docs/ethical-carta-crosswalk.json').read_bytes() == CARTA_CROSSWALK.read_bytes()
+    assert [plain(h) for h in re.findall(r'<th scope="row">(.*?)</th>', evaluation)] == [p['name'] for p in articles]
     for path in ('behaviours.json', 'research/100-behaviours.json', 'research/behaviour-candidates.json'):
         data = json.loads((ROOT/'docs'/path).read_text())
         assert data['principles'] == [{k:p[k] for k in ('id','name','statement')} for p in categories]
@@ -69,12 +79,13 @@ def check_content():
     assert (ROOT/'docs/paper.pdf').read_bytes() == (ROOT/'paper/ontology-paper.pdf').read_bytes()
     assert 'historical 207' in pdf
     assert 'Appendix B. Catalogue snapshot' in article
-    print('PASS: ethical statements, unnumbered evaluation headings, current catalogue metadata and PDF source hash agree.')
+    print('PASS: Carta and crosswalk agree with the homepage. Paper wording, catalogue metadata and PDF source hash verified.')
 
 
 def check_browser():
     from playwright.sync_api import sync_playwright
-    ethical, categories = framework()
+    _, categories = framework()
+    articles = carta()
     ontology = yaml.safe_load((ROOT/'ontology/ethical-ai.yaml').read_text())
     class Handler(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *args): pass
@@ -87,14 +98,19 @@ def check_browser():
                 page = browser.new_page(viewport={'width':width,'height':1000}, java_script_enabled=False)
                 page.route('https://**/*', lambda r:r.abort())
                 page.goto(f'http://127.0.0.1:{server.server_port}/', wait_until='domcontentloaded')
-                assert page.locator('#principles .cx-card').count() == len(ethical)
+                assert page.locator('#principles .cx-card h3').all_text_contents() == [p['name'] for p in articles]
                 assert page.locator('#evaluation-categories .cx-card h3').all_text_contents() == [p['name'] for p in categories]
                 assert page.locator('.concept').count() == len(ontology['modes'])
                 assert not re.search(r'\b\d+\b', page.locator('.cx-hero .cx-lede').inner_text())
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 if width == 390:
-                    page.locator('#evaluation-categories').scroll_into_view_if_needed()
+                    page.locator('#principles').scroll_into_view_if_needed()
                     page.screenshot(path='/tmp/ethical-framework-mobile.png')
+                crosswalk = page.locator('#evaluation-categories .charter-crosswalk')
+                crosswalk.locator('summary').click()
+                assert crosswalk.locator('tbody').is_visible()
+                assert crosswalk.locator('tbody th').all_text_contents() == [p['name'] for p in articles]
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 page.goto(f'http://127.0.0.1:{server.server_port}/paper/ontology-paper.html', wait_until='domcontentloaded')
                 assert page.locator('h1').count() == 1
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -103,7 +119,7 @@ def check_browser():
             browser.close()
     finally:
         server.shutdown()
-    print('PASS: six principle cards, seven evaluation cards, no-JS reading and no overflow at 390/768/1440px.')
+    print('PASS: Carta articles, crosswalk and evaluation cards render without JS or overflow at 390/768/1440px.')
 
 
 def check_live(base):
@@ -114,7 +130,7 @@ def check_live(base):
         with urlopen(request, timeout=45) as response:
             assert response.status == 200
             assert hashlib.sha256(response.read()).hexdigest() == digest, name
-    print('PASS: all six live publication files match the checked local files over HTTPS.')
+    print(f'PASS: all {len(PUBLIC)} live publication files match the checked local files over HTTPS.')
 
 
 if __name__ == '__main__':
