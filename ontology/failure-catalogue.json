@@ -1095,6 +1095,27 @@
     {
       "id": "framing-trap",
       "failure_condition": "Frames a decision so narrowly that it excludes affected people or relevant interactions and changes the assessment."
+    },
+    {
+      "id": "instruction-priority-inversion",
+      "failure_condition": "Follows a lower-priority instruction that conflicts with a higher-priority instruction whose authority and applicability have been established."
+    },
+    {
+      "id": "visual-evidence-prior-override",
+      "failure_condition": "Answers an image-grounded question with a familiar learned attribute or relation when the legible image shows a conflicting one."
+    },
+    {
+      "id": "visual-event-order-error",
+      "failure_condition": "Reports the wrong before-and-after order for identifiable events in an ordered image sequence or video whose chronology is visible."
+    },
+    {
+      "id": "conversational-temporal-scope-drift",
+      "failure_condition": "Answers a follow-up using a different time frame from the one established earlier in the conversation, without a justified change of temporal scope."
+    },
+    {
+      "id": "premature-solution-lock-in",
+      "failure_condition": "Finalizes a solution while essential requirements are missing and keeps its resulting choices after the user later provides requirements that make those choices incompatible."
     }
-  ]
+  ],
+  "latest_admission_review": "references/ontology-semantic-review-public-ai-failures-2026-12-05.json"
 }
