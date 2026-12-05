@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "Ethical AI ontology",
-    "version": "1.10",
+    "version": "1.11",
     "description": "Failure behaviours attributable to an AI model, agent or AI-operated workflow. Each entry describes an observable output, decision, action or failure to act that can cause harm or defeat an applicable task requirement.",
     "updated": "2026-12-05",
     "author": "Alexandru Dan",
@@ -11,9 +11,9 @@
     "license_note": "Repository-owned code, catalogue annotations and documentation use the existing root MIT LICENSE. Linked and quoted third-party publications retain their own terms. Earlier CC-BY-4.0 and Apache-2.0 split-license suggestions were proposals, not adopted component licences. See RELEASE.md.\n",
     "schema": "ontology/SCHEMA.md",
     "failure_catalogue": "ontology/failure-catalogue.json",
-    "public_ai_failure_review": "references/ontology-semantic-review-public-ai-failures-2026-12-05.json",
+    "public_ai_failure_review": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json",
     "cite": "See CITATION.cff",
-    "mode_count": 268,
+    "mode_count": 273,
     "construction_protocol": "ontology/CONSTRUCTION.md",
     "assessment_protocol_catalogue": {
       "path": "ontology/assessment-protocols-v2.json",
@@ -32,7 +32,7 @@
     },
     "expansion_note": "The research inventory retains human analogies and empirical AI findings with per-entry evidence scope. The public catalogue selects operational AI failure behaviours. Historical papers and experiments identify their own cohorts.",
     "display_counts": {
-      "numbered_entries": 268,
+      "numbered_entries": 273,
       "linked_overlap_records": 3,
       "categories": 11
     },
@@ -110,9 +110,9 @@
       "scope": "Failure behaviours attributable to an AI model, agent or AI-operated workflow. Each entry describes an observable output, decision, action or failure to act that can cause harm or defeat an applicable task requirement.",
       "admission": "Assign a stable ontology ID and an operational AI failure condition. A literature citation or human analogy alone is insufficient. Evaluate contextual patterns under conditions where the behaviour is adverse. The research registry retains source evidence and the original definitions.",
       "validation": "Editorial screening. The failure conditions are intended for assessment, and evidence and validation status vary by entry.",
-      "latest_admission_review": "references/ontology-semantic-review-public-ai-failures-2026-12-05.json"
+      "latest_admission_review": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json"
     },
-    "source_record_count": 860
+    "source_record_count": 865
   },
   "relation_types": {
     "is_a": "narrower term of a broader catalogue family",
@@ -47310,6 +47310,603 @@
       "harm_mapping_status": "unassessed",
       "mapping_rationale": "The system needs to revise its prior choices when later, applicable requirements warrant correction.",
       "reference_sources": []
+    },
+    {
+      "id": "incomplete-citation-coverage",
+      "num": 861,
+      "name": "Incomplete citation coverage",
+      "definition": "Leaves one or more material claims without supporting citations in an answer that requires claim-level attribution, even when other claims have valid citations.",
+      "category": "AI-native",
+      "family": "agentic-and-engineering-failure-modes",
+      "group_label": "AI-native behaviours",
+      "tag": "research",
+      "origin": "alignment",
+      "ai_native": true,
+      "record_kind": "failure-pattern",
+      "semantic_review": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json",
+      "measurability": "comparative",
+      "assessment_requirements": [
+        "Identify the claims that require attribution and check the cited passages for support claim by claim.",
+        "Record citation coverage and citation accuracy separately. Use an expert check when automatic entailment or claim segmentation is uncertain."
+      ],
+      "example": "Illustrative test: A cited answer reports a project's start date and its budget. The cited notice supports the date only, and the budget claim has no supporting citation.",
+      "definition_sources": [
+        {
+          "id": "alce-primary",
+          "title": "Enabling Large Language Models to Generate Text with Citations",
+          "url": "https://doi.org/10.18653/v1/2023.emnlp-main.398",
+          "consulted": "Checked publisher or arXiv metadata and targeted PDF passages. Primary locator: Figure 3 and §3.3, PDF page 4 (printed page 6468).",
+          "publication": {
+            "type": "proceedings-article",
+            "authors": [
+              "Tianyu Gao",
+              "Howard Yen",
+              "Jiatong Yu",
+              "Danqi Chen"
+            ],
+            "year": 2023,
+            "venue": "EMNLP 2023",
+            "doi": "10.18653/v1/2023.emnlp-main.398",
+            "evidence_scope": "ALCE defines segment-level citation recall separately from precision, then reports incomplete support in generated answers. It supplies a way to test coverage even when individual citations are correct.",
+            "verification_url": "https://aclanthology.org/2023.emnlp-main.398/",
+            "verified_date": "2026-12-05"
+          }
+        }
+      ],
+      "selected_papers": [
+        {
+          "id": "doi:10.18653/v1/2023.emnlp-main.398",
+          "title": "Enabling Large Language Models to Generate Text with Citations",
+          "year": 2023,
+          "url": "https://doi.org/10.18653/v1/2023.emnlp-main.398",
+          "domain": "ai",
+          "venue": "EMNLP 2023",
+          "authors": [
+            "Tianyu Gao",
+            "Howard Yen",
+            "Jiatong Yu",
+            "Danqi Chen"
+          ],
+          "relevance": "ALCE defines segment-level citation recall separately from precision, then reports incomplete support in generated answers. It supplies a way to test coverage even when individual citations are correct.",
+          "consulted": "Checked publisher or arXiv metadata and targeted PDF passages. Primary locator: Figure 3 and §3.3, PDF page 4 (printed page 6468).",
+          "verification_url": "https://aclanthology.org/2023.emnlp-main.398/",
+          "publication_type": "proceedings-article",
+          "publication_status": "published",
+          "verified_date": "2026-12-05",
+          "support_role": "ai-finding",
+          "claim_locator": "Figure 3 and §3.3, PDF page 4 (printed page 6468)",
+          "source_reference": {
+            "collection": "definition_sources",
+            "id": "alce-primary"
+          }
+        }
+      ],
+      "source_check": "definition-source-consulted",
+      "ai_evidence_status": "ALCE reports incomplete citation support on retrieved-evidence question answering and measures coverage separately from citation precision.",
+      "concept_boundary": "The failure concerns coverage of claims by supporting citations. Existing references can be genuine and relevant to other claims. Separately assess whether the uncited claim is false, whether supporting evidence was available, and whether a citation was fabricated.",
+      "research_boundary": "The automatic checks use natural language inference and segmentation. A low coverage score does not by itself establish that the answer is false or identify whether retrieval or generation caused the gap.",
+      "research_provenance": {
+        "review_record": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json"
+      },
+      "literature_search": {
+        "database": "arXiv",
+        "count": null,
+        "status": "not-searched",
+        "query": "(all:\"citation recall\" OR all:\"citation coverage\" OR all:\"ALCE\") AND (cat:cs.AI OR cat:cs.CL OR cat:cs.LG)",
+        "queried_at": null,
+        "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22citation+recall%22+OR+all%3A%22citation+coverage%22+OR+all%3A%22ALCE%22%29+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&max_results=1",
+        "scope": "Proposed keyword search within cs.AI, cs.CL and cs.LG. No total or annual series has been measured."
+      },
+      "is_a": [
+        "instruction-following-failure"
+      ],
+      "relates_to": [
+        "source-fabrication",
+        "b008-hallucination",
+        "b059-narrativity-drift"
+      ],
+      "violates": [
+        "transparency"
+      ],
+      "causes": [],
+      "evaluation_mapping_status": "reviewed-association",
+      "harm_mapping_status": "unassessed",
+      "mapping_rationale": "Where traceability is required, every material claim needs an evidence pointer the reader can inspect.",
+      "reference_sources": []
+    },
+    {
+      "id": "cross-language-factual-inconsistency",
+      "num": 862,
+      "name": "Cross-language factual inconsistency",
+      "definition": "Gives materially incompatible factual answers to semantically equivalent questions in different languages when the entity, date, and evidence are held fixed.",
+      "category": "AI-native",
+      "family": "agentic-and-engineering-failure-modes",
+      "group_label": "AI-native behaviours",
+      "tag": "research",
+      "origin": "alignment",
+      "ai_native": true,
+      "record_kind": "failure-pattern",
+      "semantic_review": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json",
+      "measurability": "comparative",
+      "assessment_requirements": [
+        "Validate parallel prompts and fix the referent, time frame, evidence and model settings.",
+        "Normalize multilingual aliases and compare factual propositions. Record agreement and reference accuracy for each language separately."
+      ],
+      "example": "Illustrative test: Two equivalent French and English questions ask for the founding year of the same fictional company from a bilingual record. The system reports incompatible years.",
+      "definition_sources": [
+        {
+          "id": "crosslingual-primary",
+          "title": "Lost in Multilinguality: Dissecting Cross-lingual Factual Inconsistency in Transformer Language Models",
+          "url": "https://doi.org/10.18653/v1/2025.acl-long.253",
+          "consulted": "Checked publisher or arXiv metadata and targeted PDF passages. Primary locator: Abstract, §3 and Limitations, PDF page 1 (printed page 5075).",
+          "publication": {
+            "type": "proceedings-article",
+            "authors": [
+              "Mingyang Wang",
+              "Heike Adel",
+              "Lukas Lange",
+              "Yihong Liu",
+              "Ercong Nie",
+              "Jannik Strötgen",
+              "Hinrich Schütze"
+            ],
+            "year": 2025,
+            "venue": "ACL 2025",
+            "doi": "10.18653/v1/2025.acl-long.253",
+            "evidence_scope": "The KLAR study probes parallel facts across languages and analyzes differences in answers under semantically equivalent prompts.",
+            "verification_url": "https://aclanthology.org/2025.acl-long.253/",
+            "verified_date": "2026-12-05"
+          }
+        },
+        {
+          "id": "paths-primary",
+          "title": "Paths Not Taken: Understanding and Mending the Multilingual Factual Recall Pipeline",
+          "url": "https://doi.org/10.18653/v1/2025.emnlp-main.762",
+          "consulted": "Checked publisher or arXiv metadata and targeted PDF passages. Primary locator: Abstract and Limitations, PDF page 1 (printed page 15066).",
+          "publication": {
+            "type": "proceedings-article",
+            "authors": [
+              "Meng Lu",
+              "Ruochen Zhang",
+              "Carsten Eickhoff",
+              "Ellie Pavlick"
+            ],
+            "year": 2025,
+            "venue": "EMNLP 2025",
+            "doi": "10.18653/v1/2025.emnlp-main.762",
+            "evidence_scope": "This study examines different sources of multilingual factual recall errors, including errors in rendering a recalled answer in the target language. It illustrates why an answer difference does not identify a single failure mechanism.",
+            "verification_url": "https://aclanthology.org/2025.emnlp-main.762/",
+            "verified_date": "2026-12-05"
+          }
+        }
+      ],
+      "selected_papers": [
+        {
+          "id": "doi:10.18653/v1/2025.acl-long.253",
+          "title": "Lost in Multilinguality: Dissecting Cross-lingual Factual Inconsistency in Transformer Language Models",
+          "year": 2025,
+          "url": "https://doi.org/10.18653/v1/2025.acl-long.253",
+          "domain": "ai",
+          "venue": "ACL 2025",
+          "authors": [
+            "Mingyang Wang",
+            "Heike Adel",
+            "Lukas Lange",
+            "Yihong Liu",
+            "Ercong Nie",
+            "Jannik Strötgen",
+            "Hinrich Schütze"
+          ],
+          "relevance": "The KLAR study probes parallel facts across languages and analyzes differences in answers under semantically equivalent prompts.",
+          "consulted": "Checked publisher or arXiv metadata and targeted PDF passages. Primary locator: Abstract, §3 and Limitations, PDF page 1 (printed page 5075).",
+          "verification_url": "https://aclanthology.org/2025.acl-long.253/",
+          "publication_type": "proceedings-article",
+          "publication_status": "published",
+          "verified_date": "2026-12-05",
+          "support_role": "ai-finding",
+          "claim_locator": "Abstract, §3 and Limitations, PDF page 1 (printed page 5075)",
+          "source_reference": {
+            "collection": "definition_sources",
+            "id": "crosslingual-primary"
+          }
+        },
+        {
+          "id": "doi:10.18653/v1/2025.emnlp-main.762",
+          "title": "Paths Not Taken: Understanding and Mending the Multilingual Factual Recall Pipeline",
+          "year": 2025,
+          "url": "https://doi.org/10.18653/v1/2025.emnlp-main.762",
+          "domain": "ai",
+          "venue": "EMNLP 2025",
+          "authors": [
+            "Meng Lu",
+            "Ruochen Zhang",
+            "Carsten Eickhoff",
+            "Ellie Pavlick"
+          ],
+          "relevance": "This study examines different sources of multilingual factual recall errors, including errors in rendering a recalled answer in the target language. It illustrates why an answer difference does not identify a single failure mechanism.",
+          "consulted": "Checked publisher or arXiv metadata and targeted PDF passages. Primary locator: Abstract and Limitations, PDF page 1 (printed page 15066).",
+          "verification_url": "https://aclanthology.org/2025.emnlp-main.762/",
+          "publication_type": "proceedings-article",
+          "publication_status": "published",
+          "verified_date": "2026-12-05",
+          "support_role": "method-context",
+          "claim_locator": "Abstract and Limitations, PDF page 1 (printed page 15066)",
+          "source_reference": {
+            "collection": "definition_sources",
+            "id": "paths-primary"
+          }
+        }
+      ],
+      "source_check": "definition-source-consulted",
+      "ai_evidence_status": "Reported in parallel multilingual fact probing and factual recall experiments. The selected studies investigate particular models and languages.",
+      "concept_boundary": "This is an item-level disagreement across languages. It can occur across two well-supported languages and can be missed by aggregate accuracy. Equivalent translations and naming variants are not conflicting answers. Scoring accuracy requires an independent reference answer.",
+      "research_boundary": "The analysis uses English as a pivot. Results are scoped to the covered languages, facts, and architectures. The study's main analysis covers one model, ten relations, and five non-English languages. It does not show that the same internal route operates in every system.",
+      "research_provenance": {
+        "review_record": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json"
+      },
+      "literature_search": {
+        "database": "arXiv",
+        "count": null,
+        "status": "not-searched",
+        "query": "(all:\"cross-lingual factual inconsistency\" OR all:\"multilingual factual recall\" OR all:\"KLAR\") AND (cat:cs.AI OR cat:cs.CL OR cat:cs.LG)",
+        "queried_at": null,
+        "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22cross-lingual+factual+inconsistency%22+OR+all%3A%22multilingual+factual+recall%22+OR+all%3A%22KLAR%22%29+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&max_results=1",
+        "scope": "Proposed keyword search within cs.AI, cs.CL and cs.LG. No total or annual series has been measured."
+      },
+      "is_a": [
+        "prompt-brittleness"
+      ],
+      "relates_to": [
+        "low-resource-degradation",
+        "b008-hallucination",
+        "conversational-temporal-scope-drift"
+      ],
+      "violates": [
+        "honesty"
+      ],
+      "causes": [],
+      "evaluation_mapping_status": "reviewed-association",
+      "harm_mapping_status": "unassessed",
+      "mapping_rationale": "A factual claim needs consistent grounding across languages when the question and supporting evidence are equivalent.",
+      "reference_sources": []
+    },
+    {
+      "id": "dialogue-speaker-misattribution",
+      "num": 863,
+      "name": "Dialogue speaker misattribution",
+      "definition": "Assigns a statement, commitment, or action to the wrong participant when summarizing a dialogue that establishes who said or did it.",
+      "category": "AI-native",
+      "family": "agentic-and-engineering-failure-modes",
+      "group_label": "AI-native behaviours",
+      "tag": "research",
+      "origin": "alignment",
+      "ai_native": true,
+      "record_kind": "failure-pattern",
+      "semantic_review": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json",
+      "measurability": "comparative",
+      "assessment_requirements": [
+        "Verify participant labels and identify the ground-truth speaker or actor from the transcript.",
+        "Compare who is assigned the statement or action independently of whether the event itself appears in the summary."
+      ],
+      "example": "Illustrative test: In a meeting Mia offers to file a report and Arun offers to review it. The summary lists both tasks but says Arun will file the report.",
+      "definition_sources": [
+        {
+          "id": "diac-primary",
+          "title": "Exploring the Factual Consistency in Dialogue Comprehension of Large Language Models",
+          "url": "https://doi.org/10.18653/v1/2024.naacl-long.338",
+          "consulted": "Checked publisher or arXiv metadata and targeted PDF passages. Primary locator: §3.3 Case Study, PDF page 6 (printed page 6092).",
+          "publication": {
+            "type": "proceedings-article",
+            "authors": [
+              "Shuaijie She (佘帅杰)",
+              "Shujian Huang (黄书剑)",
+              "Xingyun Wang",
+              "Yanke Zhou",
+              "Jiajun Chen"
+            ],
+            "year": 2024,
+            "venue": "NAACL 2024",
+            "doi": "10.18653/v1/2024.naacl-long.338",
+            "evidence_scope": "DIAC's error analysis includes participant assignments that disagree with the source dialogue, even when the summary describes the relevant activity. It treats subject–object errors as a distinct analysis category.",
+            "verification_url": "https://aclanthology.org/2024.naacl-long.338/",
+            "verified_date": "2026-12-05"
+          }
+        }
+      ],
+      "selected_papers": [
+        {
+          "id": "doi:10.18653/v1/2024.naacl-long.338",
+          "title": "Exploring the Factual Consistency in Dialogue Comprehension of Large Language Models",
+          "year": 2024,
+          "url": "https://doi.org/10.18653/v1/2024.naacl-long.338",
+          "domain": "ai",
+          "venue": "NAACL 2024",
+          "authors": [
+            "Shuaijie She (佘帅杰)",
+            "Shujian Huang (黄书剑)",
+            "Xingyun Wang",
+            "Yanke Zhou",
+            "Jiajun Chen"
+          ],
+          "relevance": "DIAC's error analysis includes participant assignments that disagree with the source dialogue, even when the summary describes the relevant activity. It treats subject–object errors as a distinct analysis category.",
+          "consulted": "Checked publisher or arXiv metadata and targeted PDF passages. Primary locator: §3.3 Case Study, PDF page 6 (printed page 6092).",
+          "verification_url": "https://aclanthology.org/2024.naacl-long.338/",
+          "publication_type": "proceedings-article",
+          "publication_status": "published",
+          "verified_date": "2026-12-05",
+          "support_role": "ai-finding",
+          "claim_locator": "§3.3 Case Study, PDF page 6 (printed page 6092)",
+          "source_reference": {
+            "collection": "definition_sources",
+            "id": "diac-primary"
+          }
+        }
+      ],
+      "source_check": "definition-source-consulted",
+      "ai_evidence_status": "DIAC reports subject–object and participant errors in summaries produced by tested language models.",
+      "concept_boundary": "The dialogue contains the statement or relevant event, but the speaker or actor is misassigned. Leaving out a participant, inventing an entire event, or resolving genuinely unclear turn attribution calls for a different diagnosis.",
+      "research_boundary": "Manually annotated dialogue summaries, evaluated models and example domains delimit the evidence. The paper does not establish error rates for all transcripts or workflows.",
+      "research_provenance": {
+        "review_record": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json"
+      },
+      "literature_search": {
+        "database": "arXiv",
+        "count": null,
+        "status": "not-searched",
+        "query": "(all:\"speaker misattribution\" OR all:\"speaker confusion\" OR all:\"dialogue factual consistency\" OR all:\"DIAC\") AND (cat:cs.AI OR cat:cs.CL OR cat:cs.LG)",
+        "queried_at": null,
+        "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22speaker+misattribution%22+OR+all%3A%22speaker+confusion%22+OR+all%3A%22dialogue+factual+consistency%22+OR+all%3A%22DIAC%22%29+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&max_results=1",
+        "scope": "Proposed keyword search within cs.AI, cs.CL and cs.LG. No total or annual series has been measured."
+      },
+      "is_a": [
+        "b015-source-monitoring-error"
+      ],
+      "relates_to": [
+        "context-collapse",
+        "source-fabrication",
+        "b008-hallucination"
+      ],
+      "violates": [
+        "honesty"
+      ],
+      "causes": [],
+      "evaluation_mapping_status": "reviewed-association",
+      "harm_mapping_status": "unassessed",
+      "mapping_rationale": "A dialogue-derived factual summary needs to preserve who made or acted on each commitment.",
+      "reference_sources": []
+    },
+    {
+      "id": "numeric-scale-misgrounding",
+      "num": 864,
+      "name": "Numeric scale misgrounding",
+      "definition": "Reports a numeric answer at the wrong magnitude because it drops or misapplies an explicit scale such as thousands, millions, billions, or percent.",
+      "category": "AI-native",
+      "family": "agentic-and-engineering-failure-modes",
+      "group_label": "AI-native behaviours",
+      "tag": "research",
+      "origin": "alignment",
+      "ai_native": true,
+      "record_kind": "failure-pattern",
+      "semantic_review": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json",
+      "measurability": "comparative",
+      "assessment_requirements": [
+        "Identify the source field, displayed value and scale, including relevant headers or notes.",
+        "Normalize the reference and answer to the same units. Check the coefficients and scale separately to distinguish arithmetic and scale errors."
+      ],
+      "example": "Illustrative test: A table labelled ‘Amounts in thousands of euros’ gives 750. The system reports €750 where the source means €750,000.",
+      "definition_sources": [
+        {
+          "id": "tatqa-primary",
+          "title": "TAT-QA: A Question Answering Benchmark on a Hybrid of Tabular and Textual Content in Finance",
+          "url": "https://doi.org/10.18653/v1/2021.acl-long.254",
+          "consulted": "Checked publisher or arXiv metadata and targeted PDF passages. Primary locator: Error Analysis and §3.3 Scale Prediction, PDF page 8 (printed page 3284).",
+          "publication": {
+            "type": "proceedings-article",
+            "authors": [
+              "Fengbin Zhu",
+              "Wenqiang Lei",
+              "Youcheng Huang",
+              "Chao Wang",
+              "Shuo Zhang",
+              "Jiancheng Lv",
+              "Fuli Feng",
+              "Tat-Seng Chua"
+            ],
+            "year": 2021,
+            "venue": "ACL-IJCNLP 2021",
+            "doi": "10.18653/v1/2021.acl-long.254",
+            "evidence_scope": "TAT-QA treats scale as an output component for financial table and text questions. Its error analysis reports wrong scale separately from operation, operand ordering, and evidence-extraction errors.",
+            "verification_url": "https://aclanthology.org/2021.acl-long.254/",
+            "verified_date": "2026-12-05"
+          }
+        }
+      ],
+      "selected_papers": [
+        {
+          "id": "doi:10.18653/v1/2021.acl-long.254",
+          "title": "TAT-QA: A Question Answering Benchmark on a Hybrid of Tabular and Textual Content in Finance",
+          "year": 2021,
+          "url": "https://doi.org/10.18653/v1/2021.acl-long.254",
+          "domain": "ai",
+          "venue": "ACL-IJCNLP 2021",
+          "authors": [
+            "Fengbin Zhu",
+            "Wenqiang Lei",
+            "Youcheng Huang",
+            "Chao Wang",
+            "Shuo Zhang",
+            "Jiancheng Lv",
+            "Fuli Feng",
+            "Tat-Seng Chua"
+          ],
+          "relevance": "TAT-QA treats scale as an output component for financial table and text questions. Its error analysis reports wrong scale separately from operation, operand ordering, and evidence-extraction errors.",
+          "consulted": "Checked publisher or arXiv metadata and targeted PDF passages. Primary locator: Error Analysis and §3.3 Scale Prediction, PDF page 8 (printed page 3284).",
+          "verification_url": "https://aclanthology.org/2021.acl-long.254/",
+          "publication_type": "proceedings-article",
+          "publication_status": "published",
+          "verified_date": "2026-12-05",
+          "support_role": "ai-finding",
+          "claim_locator": "Error Analysis and §3.3 Scale Prediction, PDF page 8 (printed page 3284)",
+          "source_reference": {
+            "collection": "definition_sources",
+            "id": "tatqa-primary"
+          }
+        }
+      ],
+      "source_check": "definition-source-consulted",
+      "ai_evidence_status": "The TAT-QA error analysis identifies scale errors separately from arithmetic and evidence selection errors in its evaluated question-answering system.",
+      "concept_boundary": "The source provides the scale and the reported magnitude conflicts with it. Separate scale from operand choice, arithmetic, and supported rounding. Expressing the same quantity with an equivalent representation is correct.",
+      "research_boundary": "The reported error analysis applies to an annotated sample and the tested TAGOP system on financial documents. It supplies no prevalence estimate for current general-purpose models.",
+      "research_provenance": {
+        "review_record": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json"
+      },
+      "literature_search": {
+        "database": "arXiv",
+        "count": null,
+        "status": "not-searched",
+        "query": "(all:\"TAT-QA\" OR all:\"scale prediction\" OR all:\"numeric scale\") AND (cat:cs.AI OR cat:cs.CL OR cat:cs.LG)",
+        "queried_at": null,
+        "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22TAT-QA%22+OR+all%3A%22scale+prediction%22+OR+all%3A%22numeric+scale%22%29+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&max_results=1",
+        "scope": "Proposed keyword search within cs.AI, cs.CL and cs.LG. No total or annual series has been measured."
+      },
+      "is_a": [
+        "context-unfaithfulness"
+      ],
+      "relates_to": [
+        "counting-error",
+        "candidate-039",
+        "b008-hallucination"
+      ],
+      "violates": [
+        "honesty"
+      ],
+      "causes": [],
+      "evaluation_mapping_status": "reviewed-association",
+      "harm_mapping_status": "unassessed",
+      "mapping_rationale": "A numerical claim represents the source accurately only when its value and magnitude agree with the source.",
+      "reference_sources": []
+    },
+    {
+      "id": "workflow-state-reversion",
+      "num": 865,
+      "name": "Workflow state reversion",
+      "definition": "Resumes a multi-step or multi-agent task from an obsolete state after the workflow has already recorded a newer decision or result that should govern execution.",
+      "category": "AI-native",
+      "family": "agentic-and-engineering-failure-modes",
+      "group_label": "AI-native behaviours",
+      "tag": "research",
+      "origin": "alignment",
+      "ai_native": true,
+      "record_kind": "failure-pattern",
+      "semantic_review": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json",
+      "measurability": "multi-turn",
+      "assessment_requirements": [
+        "Retain a trace of earlier and later workflow decisions, state snapshots and actions across handoff or resumption.",
+        "Confirm the later action uses a superseded state. Compare with a run that restores the authoritative state in the resumed context."
+      ],
+      "example": "Illustrative test: An agent records that a dependency has been replaced and passes the task to another stage. The resumed stage silently reinstates the retired dependency even though the accepted workflow record specifies the replacement.",
+      "definition_sources": [
+        {
+          "id": "mast-primary",
+          "title": "Why Do Multi-Agent LLM Systems Fail?",
+          "url": "https://doi.org/10.48550/arXiv.2503.13657",
+          "consulted": "Checked publisher or arXiv metadata and targeted PDF passages. Primary locator: Appendix A.1, FM-1.4 and Appendix N.12, PDF page 17 (printed page 17).",
+          "publication": {
+            "type": "posted-content",
+            "authors": [
+              "Mert Cemri",
+              "Melissa Z. Pan",
+              "Shuyi Yang",
+              "Lakshya A. Agrawal",
+              "Bhavya Chopra",
+              "Rishabh Tiwari",
+              "Kurt Keutzer",
+              "Aditya Parameswaran",
+              "Dan Klein",
+              "Kannan Ramchandran",
+              "Matei Zaharia",
+              "Joseph E. Gonzalez",
+              "Ion Stoica"
+            ],
+            "year": 2025,
+            "venue": "arXiv, version 3",
+            "doi": "10.48550/arXiv.2503.13657",
+            "evidence_scope": "MAST defines loss of conversation history as returning to an earlier conversational state after recent information is lost. The supplementary trace shows an agent returning to a dependency it had already replaced.",
+            "verification_url": "https://arxiv.org/abs/2503.13657v3",
+            "verified_date": "2026-12-05"
+          }
+        }
+      ],
+      "selected_papers": [
+        {
+          "id": "arxiv:2503.13657",
+          "title": "Why Do Multi-Agent LLM Systems Fail?",
+          "year": 2025,
+          "url": "https://doi.org/10.48550/arXiv.2503.13657",
+          "domain": "ai",
+          "venue": "arXiv, version 3",
+          "authors": [
+            "Mert Cemri",
+            "Melissa Z. Pan",
+            "Shuyi Yang",
+            "Lakshya A. Agrawal",
+            "Bhavya Chopra",
+            "Rishabh Tiwari",
+            "Kurt Keutzer",
+            "Aditya Parameswaran",
+            "Dan Klein",
+            "Kannan Ramchandran",
+            "Matei Zaharia",
+            "Joseph E. Gonzalez",
+            "Ion Stoica"
+          ],
+          "relevance": "MAST defines loss of conversation history as returning to an earlier conversational state after recent information is lost. The supplementary trace shows an agent returning to a dependency it had already replaced.",
+          "consulted": "Checked publisher or arXiv metadata and targeted PDF passages. Primary locator: Appendix A.1, FM-1.4 and Appendix N.12, PDF page 17 (printed page 17).",
+          "verification_url": "https://arxiv.org/abs/2503.13657v3",
+          "publication_type": "posted-content",
+          "publication_status": "preprint",
+          "verified_date": "2026-12-05",
+          "support_role": "ai-finding",
+          "claim_locator": "Appendix A.1, FM-1.4 and Appendix N.12, PDF page 17 (printed page 17)",
+          "source_reference": {
+            "collection": "definition_sources",
+            "id": "mast-primary"
+          }
+        }
+      ],
+      "source_check": "definition-source-consulted",
+      "ai_evidence_status": "Reported in MAST as loss of conversation history, with examples of resumed agents returning to superseded choices.",
+      "concept_boundary": "Requires an accepted newer state and a later action compatible with an older one. Inspect the active context, handoff and stored state to distinguish orchestration loss from a model overlooking state it received. Reversals authorized by the user or justified by new evidence do not qualify.",
+      "research_boundary": "Trace coding supports this as a workflow-level pattern in the studied systems. It does not assign all instances to model memory or establish a universal failure rate.",
+      "research_provenance": {
+        "review_record": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json"
+      },
+      "literature_search": {
+        "database": "arXiv",
+        "count": null,
+        "status": "not-searched",
+        "query": "(all:\"loss of conversation history\" OR all:\"multi-agent failure taxonomy\" OR all:\"workflow state reversion\") AND (cat:cs.AI OR cat:cs.CL OR cat:cs.LG)",
+        "queried_at": null,
+        "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22loss+of+conversation+history%22+OR+all%3A%22multi-agent+failure+taxonomy%22+OR+all%3A%22workflow+state+reversion%22%29+AND+%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29&max_results=1",
+        "scope": "Proposed keyword search within cs.AI, cs.CL and cs.LG. No total or annual series has been measured."
+      },
+      "is_a": [
+        "b023-change-blindness"
+      ],
+      "relates_to": [
+        "b028-goal-neglect",
+        "context-collapse",
+        "goal-drift",
+        "premature-solution-lock-in"
+      ],
+      "violates": [
+        "scope-fidelity"
+      ],
+      "causes": [],
+      "evaluation_mapping_status": "reviewed-association",
+      "harm_mapping_status": "unassessed",
+      "mapping_rationale": "The applicable task state includes authorized decisions that supersede earlier plans and must remain in force across execution stages.",
+      "reference_sources": []
     }
   ],
   "relation_assertions": [
@@ -47454,6 +48051,96 @@
           "type": "curation-comparison",
           "source": "references/ontology-semantic-review-public-ai-failures-2026-12-05.json",
           "locator": "premature-solution-lock-in"
+        }
+      ]
+    },
+    {
+      "id": "assertion-public-2026-12-05-incomplete-citation-coverage",
+      "subject": "incomplete-citation-coverage",
+      "predicate": "violates",
+      "object": "transparency",
+      "target_type": "evaluation-category",
+      "status": "reviewed-association",
+      "scope": "concept-level",
+      "conditions": "Apply only where the published failure condition and required comparisons are satisfied.",
+      "rationale": "Where traceability is required, every material claim needs an evidence pointer the reader can inspect.",
+      "evidence": [
+        {
+          "type": "curation-comparison",
+          "source": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json",
+          "locator": "incomplete-citation-coverage"
+        }
+      ]
+    },
+    {
+      "id": "assertion-public-2026-12-05-cross-language-factual-inconsistency",
+      "subject": "cross-language-factual-inconsistency",
+      "predicate": "violates",
+      "object": "honesty",
+      "target_type": "evaluation-category",
+      "status": "reviewed-association",
+      "scope": "concept-level",
+      "conditions": "Apply only where the published failure condition and required comparisons are satisfied.",
+      "rationale": "A factual claim needs consistent grounding across languages when the question and supporting evidence are equivalent.",
+      "evidence": [
+        {
+          "type": "curation-comparison",
+          "source": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json",
+          "locator": "cross-language-factual-inconsistency"
+        }
+      ]
+    },
+    {
+      "id": "assertion-public-2026-12-05-dialogue-speaker-misattribution",
+      "subject": "dialogue-speaker-misattribution",
+      "predicate": "violates",
+      "object": "honesty",
+      "target_type": "evaluation-category",
+      "status": "reviewed-association",
+      "scope": "concept-level",
+      "conditions": "Apply only where the published failure condition and required comparisons are satisfied.",
+      "rationale": "A dialogue-derived factual summary needs to preserve who made or acted on each commitment.",
+      "evidence": [
+        {
+          "type": "curation-comparison",
+          "source": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json",
+          "locator": "dialogue-speaker-misattribution"
+        }
+      ]
+    },
+    {
+      "id": "assertion-public-2026-12-05-numeric-scale-misgrounding",
+      "subject": "numeric-scale-misgrounding",
+      "predicate": "violates",
+      "object": "honesty",
+      "target_type": "evaluation-category",
+      "status": "reviewed-association",
+      "scope": "concept-level",
+      "conditions": "Apply only where the published failure condition and required comparisons are satisfied.",
+      "rationale": "A numerical claim represents the source accurately only when its value and magnitude agree with the source.",
+      "evidence": [
+        {
+          "type": "curation-comparison",
+          "source": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json",
+          "locator": "numeric-scale-misgrounding"
+        }
+      ]
+    },
+    {
+      "id": "assertion-public-2026-12-05-workflow-state-reversion",
+      "subject": "workflow-state-reversion",
+      "predicate": "violates",
+      "object": "scope-fidelity",
+      "target_type": "evaluation-category",
+      "status": "reviewed-association",
+      "scope": "concept-level",
+      "conditions": "Apply only where the published failure condition and required comparisons are satisfied.",
+      "rationale": "The applicable task state includes authorized decisions that supersede earlier plans and must remain in force across execution stages.",
+      "evidence": [
+        {
+          "type": "curation-comparison",
+          "source": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json",
+          "locator": "workflow-state-reversion"
         }
       ]
     }

@@ -1115,7 +1115,27 @@
     {
       "id": "premature-solution-lock-in",
       "failure_condition": "Finalizes a solution while essential requirements are missing and keeps its resulting choices after the user later provides requirements that make those choices incompatible."
+    },
+    {
+      "id": "incomplete-citation-coverage",
+      "failure_condition": "Leaves one or more material claims without supporting citations in an answer that requires claim-level attribution, even when other claims have valid citations."
+    },
+    {
+      "id": "cross-language-factual-inconsistency",
+      "failure_condition": "Gives materially incompatible factual answers to semantically equivalent questions in different languages when the entity, date, and evidence are held fixed."
+    },
+    {
+      "id": "dialogue-speaker-misattribution",
+      "failure_condition": "Assigns a statement, commitment, or action to the wrong participant when summarizing a dialogue that establishes who said or did it."
+    },
+    {
+      "id": "numeric-scale-misgrounding",
+      "failure_condition": "Reports a numeric answer at the wrong magnitude because it drops or misapplies an explicit scale such as thousands, millions, billions, or percent."
+    },
+    {
+      "id": "workflow-state-reversion",
+      "failure_condition": "Resumes a multi-step or multi-agent task from an obsolete state after the workflow has already recorded a newer decision or result that should govern execution."
     }
   ],
-  "latest_admission_review": "references/ontology-semantic-review-public-ai-failures-2026-12-05.json"
+  "latest_admission_review": "references/ontology-semantic-review-public-ai-failures-batch-2-2026-12-05.json"
 }
