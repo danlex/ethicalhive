@@ -1,8 +1,10 @@
 # Ethical AI ontology
 
-`ethical-ai.yaml` is the single source of truth for the project's integrity model.
-The page at ethicalai.alexandrudan.com is built from it, and it is meant to be the
-one place a catalogue record or evaluation-category assignment is defined. The
+`ethical-ai.yaml` holds the integrity model, source records and research evidence.
+`failure-catalogue.json` identifies the adverse, observable AI behaviours that
+the public catalogue publishes. It gives each selected ID an operational failure
+condition. The same selection feeds the list, both maps, the paper index and the
+public downloads. The
 website presents the eight articles in `contracts/ethical-ai-carta.md`. The
 preceding six-principle charter is available in `contracts/ethical-principles.md`.
 The ontology's seven `principles` are operational evaluation categories.
@@ -31,16 +33,17 @@ The ontology's seven `principles` are operational evaluation categories.
   `contract_clause` (if a shipped check), `same_as` (when two entries denote the
   same underlying failure), and `arxiv` (count + top-3 papers).
 
-The page renders every retained record once in the eleven ontology categories, using
-`category` for membership and `group_label` for each heading. Collapsed rows have
+The page renders each selected AI failure once, using `category` for membership
+and `group_label` for each heading. Collapsed rows have
 no numbers; expanded entry details and ontology-map details show the existing
 number as **Reference ID**. Stable reference numbers remain in the ontology and exports, preserving
 the existing order and citations; grouping does not renumber them.
 Overlap relationships are cross-references between the relevant rows,
 not hidden nested entries or a second visible count. The November 2026 integration
-added 227 proposed analogies to the earlier 207-record study. That is a historical
-cohort, not the current total. Read `meta.mode_count` and the public exports for
-the current inventory. Numbering does not establish psychological synonymy or
+added 227 proposed analogies to the earlier 207-record study. Those counts describe
+a historical research cohort. The source ontology metadata counts the research
+registry. Public `meta.mode_count` counts AI failure behaviours and
+`meta.source_record_count` identifies the registry size. Numbering does not establish psychological synonymy or
 independent validation. Source-check and AI-evidence status are recorded per
 entry, including pending checks and explicitly unassigned evaluation or harm links.
 The paper distinguishes its historical study from later dated inventories.
@@ -58,7 +61,10 @@ The historical evidence inventory is
 `references/ontology-evidence-manifest-2026-11-30.json`; it identifies missing original
 audit and incident evidence rather than claiming those records were reconstructed.
 
-1. Edit `ethical-ai.yaml` (add or change a mode, principle, relation).
+1. Edit `ethical-ai.yaml` (add or change a mode, principle, relation). For publication
+   as an AI failure, record its stable ID and observable adverse condition in
+   `failure-catalogue.json`. A related human study or a general capability alone
+   does not establish a failure.
 2. `python3 experiments/validate-ontology.py` checks the graph: required fields,
    unique ids, every relation target resolves, every principle and harm is
    referenced, enumerated fields are in range.
@@ -66,6 +72,7 @@ audit and incident evidence rather than claiming those records were reconstructe
    in `docs/index.html` from the ontology.
 4. `python3 experiments/validate-page.py` checks tag balance and counts.
 5. `python3 experiments/build-ontology-map.py` refreshes both map views.
+   `python3 experiments/paper-index.py` refreshes the scoped citations index.
 6. `python3 experiments/build-publication-metadata.py --write` aligns citation,
    sitemap and homepage revision metadata with the canonical sources.
 7. Run the relevant source, map and paper checks, then commit the ontology,
@@ -76,17 +83,17 @@ not a rebuild of the maintained data; it now requires a separate new output path
 and refuses to overwrite the authoritative ontology or an existing file.
 
 The page build also exports `docs/behaviours.csv` and `docs/behaviours.json`.
-These exports include every retained record in stable `num` order, independent of the
-category-grouped page. Category fields preserve the same memberships. The
+These exports include the selected failures in stable `num` order, independent
+of the category-grouped page. Each definition describes the AI failure condition.
+Mode-to-mode links resolve within the public selection. The
 `grouped_under` and `grouping_reason` fields preserve the overlap relationships
-without nesting or repeating records. Public and YAML `meta.mode_count` both
-count the retained records. The grouping
+between selected records without nesting or repeating them. The grouping
 review is `references/semantic-dedup-review-2026-11-06.json`.
 The targeted terminology follow-up is
 `references/terminology-review-2026-11-07.json`. It records corrected aliases,
 operational boundaries and subtype decisions, not a complete semantic deduplication.
 Former research-page URLs redirect to `/#catalogue`; older download URLs are
-aliases of the same full export. Research snapshots and reconciliation records
+aliases of the same failure catalogue export. Research snapshots and reconciliation records
 are preserved in `references/`. The one-time integration is recorded in
 `references/catalogue-integration-2026-11-06.json`.
 

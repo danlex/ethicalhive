@@ -31,6 +31,15 @@ conceptual search universe, independent human screening or all rejected candidat
 
 ## Admission and evidence
 
+The public failure catalogue uses `failure-catalogue.json`. To admit a record,
+identify an AI model, agent or AI-operated workflow as the actor. Describe the
+observable output, action, decision or omission and the conditions under which
+it causes harm or defeats an applicable requirement. Keep human responses,
+general capabilities and background theories in the research registry. A
+human-derived pattern qualifies when it has a specific AI failure condition.
+Record empirical evidence, proposed applications and source limits as distinct
+annotations.
+
 1. Identify the candidate's subject, triggering conditions, observable response and
    level of explanation. State why it helps examine AI behaviour, use or consequences.
 2. Assign a reviewed `record_kind`. A capability is not its failure; an attack is

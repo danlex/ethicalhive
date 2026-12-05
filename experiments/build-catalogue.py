@@ -29,8 +29,9 @@ from pathlib import Path
 
 import yaml
 from catalogue_sources import PAPER_TYPES, research_papers, reference_sources, source_coverage, selected_papers, literature_search
-from literature_timeline_ui import timeline_placeholder, timeline_assets
+from literature_timeline_ui import export_failure_timelines, timeline_placeholder, timeline_assets
 from catalogue_semantics import MEASURABILITY_LABELS
+from catalogue_scope import failure_view
 
 ROOT = Path(__file__).resolve().parent.parent
 ONTOLOGY = ROOT / "ontology" / "ethical-ai.yaml"
@@ -318,6 +319,7 @@ def research_block(mode):
 
 
 def export_catalogue(onto):
+    export_failure_timelines(ROOT/'docs', onto['modes'])
     for name in ('ethical-crosswalk.json', 'ethical-carta-crosswalk.json',
                  'episode-assessment.schema.json', 'assessment-protocols-v2.json'):
         (ROOT/'docs'/name).write_bytes((ROOT/'ontology'/name).read_bytes())
@@ -325,7 +327,6 @@ def export_catalogue(onto):
     public['modes']=sorted(public['modes'],key=lambda m:m['num'])
     for mode in public['modes']:
         mode['reference_sources']=reference_sources(mode)
-    public['meta']['source_record_count']=len(onto['modes'])
     public['meta']['mode_count']=len(public['modes'])
     (ROOT/'docs/behaviours.json').write_text(json.dumps(public,ensure_ascii=False,indent=2)+'\n')
     buffer=io.StringIO(newline='')
@@ -421,7 +422,7 @@ def render(modes):
     categories={}
     for mode in modes:
         categories.setdefault(mode['category'],[]).append(mode)
-    stats = (f'<div class="cat-stats"><b>{n}</b> catalogue records · {len(categories)} categories · {ai} AI-native · {grounded} with AI paper links'
+    stats = (f'<div class="cat-stats"><b>{n}</b> AI failure behaviours · {len(categories)} categories · {ai} AI-native · {grounded} with AI paper links'
              f' · {human_papers} with human/related paper links · {shipped} highlighted · {detected} with detection links</div>')
     out = [f'    {stats}', '    <div class="cat-grid">']
     for category, records in categories.items():
@@ -442,7 +443,7 @@ def main():
     ap.add_argument("--no-export", action="store_true", help="Update the HTML without rebuilding unrelated bibliography exports")
     args = ap.parse_args()
 
-    onto = yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8"))
+    onto = failure_view(yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8")))
     RELATION_ASSERTIONS[:] = onto.get('relation_assertions', [])
     ASSESSMENT_PROTOCOLS.update({p['mode_id']: p for p in json.loads((ROOT/'ontology/assessment-protocols-v2.json').read_text())['protocols']})
     PRIN_NAME.update({p["id"]: p["name"] for p in onto.get("principles", [])})

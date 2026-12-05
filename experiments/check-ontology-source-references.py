@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import yaml
+from catalogue_scope import failure_view
 from catalogue_sources import reference_sources, selected_papers, source_coverage
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -16,7 +17,7 @@ def load_module(name,path):
     spec.loader.exec_module(module)
     return module
 
-ontology=yaml.safe_load((ROOT/'ontology/ethical-ai.yaml').read_text())
+ontology=failure_view(yaml.safe_load((ROOT/'ontology/ethical-ai.yaml').read_text()))
 map_builder=load_module('ontology_map','experiments/build-ontology-map.py')
 catalogue=load_module('catalogue','experiments/build-catalogue.py')
 leaves={}

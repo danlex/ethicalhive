@@ -44,7 +44,7 @@ def generated_files():
     modified = max(str(meta['updated']), str(resource['date']))
     article = next(item for item in structured['@graph'] if item.get('@type') == 'TechArticle')
     article['dateModified'] = modified
-    description='Evidence-linked AI behaviours, source access and limits, proposed analogies and relationships for evaluating AI integrity.'
+    description='A catalogue of observable AI failure behaviours, with operational definitions, source evidence and limits.'
     for item in structured['@graph']:
         if item.get('@type') in ('WebSite','TechArticle'):
             item['description']=description

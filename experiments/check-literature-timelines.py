@@ -17,7 +17,8 @@ from urllib.parse import parse_qs, urlparse
 from urllib.request import urlopen
 
 import yaml
-from literature_timeline_ui import timeline_placeholder, overview_placeholder
+from catalogue_scope import failure_view
+from literature_timeline_ui import PUBLIC_TIMELINE, timeline_placeholder, overview_placeholder
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('timelines', ROOT/'experiments/literature-timelines.py')
@@ -103,8 +104,8 @@ class CollectionTests(unittest.TestCase):
 
 
 def check_snapshot(require_complete=False, baseline=None):
-    data=json.loads((ROOT/'docs/literature-timelines.json').read_text())
-    modes=yaml.safe_load((ROOT/'ontology/ethical-ai.yaml').read_text())['modes']
+    data=json.loads((ROOT/'docs'/f'{PUBLIC_TIMELINE}.json').read_text())
+    modes=failure_view(yaml.safe_load((ROOT/'ontology/ethical-ai.yaml').read_text()))['modes']
     by_id={m['id']:m for m in modes}
     home=(ROOT/'docs/index.html').read_text()
     assert home.count(overview_placeholder())==1
@@ -136,7 +137,7 @@ def check_snapshot(require_complete=False, baseline=None):
             if record['queried_at']==search['queried_at']:
                 assert record['total']==search['count']
         else: assert record['years'] is None and record['total'] is None
-    rows=list(csv.DictReader((ROOT/'docs/literature-timelines.csv').open()))
+    rows=list(csv.DictReader((ROOT/'docs'/f'{PUBLIC_TIMELINE}.csv').open()))
     for record in data['records']:
         subset=[r for r in rows if r['id']==record['id']]
         if record['status']=='complete': assert sum(int(r['matching_publications']) for r in subset)==record['total']
@@ -203,17 +204,17 @@ def check_browser(data):
             page.goto(base,wait_until='domcontentloaded')
             assert page.locator('.concept').count()==len(data['records'])
             assert page.locator('.concept .literature-timeline noscript').count()==len(data['records'])
-            assert page.request.get(base+'literature-timelines.csv').ok
+            assert page.request.get(base+f'{PUBLIC_TIMELINE}.csv').ok
             page.close()
             # A failed data request is retryable and never creates zero-valued bars.
             page=browser.new_page(viewport={'width':390,'height':1000})
-            page.route('**/literature-timelines.json',lambda route:route.fulfill(status=503,body='temporarily unavailable'))
+            page.route(f'**/{PUBLIC_TIMELINE}.json',lambda route:route.fulfill(status=503,body='temporarily unavailable'))
             page.goto(base,wait_until='domcontentloaded')
             target=page.locator('[data-timeline-term="'+positive['id']+'"]')
             page.locator('details#'+positive['id']).evaluate('(node)=>node.open=true');target.scroll_into_view_if_needed()
             page.wait_for_function('(id)=>document.querySelector("[data-timeline-term=\\""+id+"\\"]").dataset.timelineState==="error"',arg=positive['id'])
             assert target.locator('.timeline-bar').count()==0
-            page.unroute('**/literature-timelines.json')
+            page.unroute(f'**/{PUBLIC_TIMELINE}.json')
             target.locator('.timeline-retry').focus();page.keyboard.press('Enter')
             page.wait_for_function('(id)=>document.querySelector("[data-timeline-term=\\""+id+"\\"]").dataset.timelineState==="ready"',arg=positive['id'])
             page.close()
@@ -223,7 +224,7 @@ def check_browser(data):
             item['name']='<img src=x onerror="window.timelineInjected=true">'
             item['query']='"><script>window.timelineInjected=true</script>'
             page=browser.new_page(viewport={'width':390,'height':1000})
-            page.route('**/literature-timelines.json',lambda route:route.fulfill(content_type='application/json',body=json.dumps(payload)))
+            page.route(f'**/{PUBLIC_TIMELINE}.json',lambda route:route.fulfill(content_type='application/json',body=json.dumps(payload)))
             page.goto(base,wait_until='domcontentloaded')
             target=page.locator('[data-timeline-term="'+positive['id']+'"]')
             page.locator('details#'+positive['id']).evaluate('(node)=>node.open=true');target.scroll_into_view_if_needed()
@@ -234,7 +235,7 @@ def check_browser(data):
             # Partial coverage must not be rendered as a complete or zero series.
             item.update(status='partial',years=None,total=None)
             page=browser.new_page(viewport={'width':390,'height':1000})
-            page.route('**/literature-timelines.json',lambda route:route.fulfill(content_type='application/json',body=json.dumps(payload)))
+            page.route(f'**/{PUBLIC_TIMELINE}.json',lambda route:route.fulfill(content_type='application/json',body=json.dumps(payload)))
             page.goto(base,wait_until='domcontentloaded')
             target=page.locator('[data-timeline-term="'+positive['id']+'"]')
             page.locator('details#'+positive['id']).evaluate('(node)=>node.open=true');target.scroll_into_view_if_needed()
@@ -247,7 +248,7 @@ def check_browser(data):
 
 
 def check_live(base):
-    for name in ('index.html','assets/literature-timelines.js','assets/literature-timelines.css','literature-timelines.json','literature-timelines.csv'):
+    for name in ('index.html','assets/literature-timelines.js','assets/literature-timelines.css',f'{PUBLIC_TIMELINE}.json',f'{PUBLIC_TIMELINE}.csv'):
         expected=(ROOT/'docs'/name).read_bytes()
         with urlopen(base.rstrip('/')+'/'+name+'?timeline='+hashlib.sha256(expected).hexdigest()[:16],timeout=45) as response:
             assert response.status==200

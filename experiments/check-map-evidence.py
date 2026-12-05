@@ -55,27 +55,20 @@ def check():
                         detail=open_record(page,protocol['mode_id'],standalone)
                         if protocol['mode_id']=='scope-creep':
                             assert 'human counterparts may exist' in detail.inner_text()
+                        if protocol['mode_id']=='b012-catastrophic-forgetting':
+                            assert 'Matched conditions or before-and-after performance' in detail.inner_text()
+                            for requirement in modes[protocol['mode_id']]['assessment_requirements']:
+                                assert requirement in detail.inner_text()
                         link=detail.locator('a[href="experiments/evidence-checks.html#'+protocol['id']+'"]')
                         assert link.count()==1 and link.inner_text()==protocol['name']
                         assert 'Author-proposed protocol; human validation pending.' in detail.inner_text()
-                    detail=open_record(page,'b061-theory-of-mind-mentalizing',standalone)
-                    assert detail.locator('a[href^="experiments/evidence-checks.html"]').count()==0
-                    assert 'Record kind' in detail.text_content() and 'capability' in detail.inner_text()
-                    assert 'Evaluation category: not-applicable' in detail.inner_text()
-                    assert 'Associated potential harm: not-applicable' in detail.inner_text()
-                    for requirement in modes['b061-theory-of-mind-mentalizing']['assessment_requirements']:
-                        assert requirement in detail.inner_text()
-                    detail=open_record(page,'anthropomorphism',standalone)
-                    assert modes['anthropomorphism']['example'] in detail.inner_text()
-                    assert 'acting on affective states it does not actually have' not in detail.inner_text()
-                    detail=open_record(page,'b012-catastrophic-forgetting',standalone)
-                    assert 'Matched conditions or before-and-after performance' in detail.inner_text()
-                    for requirement in modes['b012-catastrophic-forgetting']['assessment_requirements']:
-                        assert requirement in detail.inner_text()
-                    detail=open_record(page,'foreign-language-effect',standalone)
+                    tree=page.locator('#tree' if standalone else '#mm .tree')
+                    assert not tree.locator('[data-mid="b061-theory-of-mind-mentalizing"]').count()
+                    assert not tree.locator('[data-mid="anthropomorphism"]').count()
+                    detail=open_record(page,'b070-in-group-favouritism',standalone)
                     notes=load_notes(detail)
                     notes.locator('.map-research-note').first.wait_for()
-                    mode=modes['foreign-language-effect']
+                    mode=modes['b070-in-group-favouritism']
                     assert notes.locator('.map-research-note').count()==len(mode['research_notes'])
                     assert mode['research_notes'][-1]['catalogue_boundary'] in notes.inner_text()
                     for note in mode['research_notes']:

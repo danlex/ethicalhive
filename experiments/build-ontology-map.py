@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 """build-ontology-map.py - an interactive HTML tree for the ontology.
 
-Reads ontology/ethical-ai.yaml (and the RISE discovery results if present) and
-writes docs/ontology-map.html: a collapsible indented mindmap built from real
-HTML/CSS nodes (pill divs, CSS connectors), not SVG. Three top branches:
-Human-paralleled (ten brain systems), AI-native behaviours, and Proposed (the
-discovery run). Click a branch to expand, a mode to read it, or search. Scrolls
-instead of pan/zoom. No external libraries; expandable research notes reuse the
-canonical public behaviours.json without duplicating the corpus into both maps.
+Builds standalone and embedded maps of the reviewed AI failure catalogue.
+Click a branch to expand it or a failure to inspect the definition and evidence.
+Expandable research notes reuse the public behaviours.json.
 
 Usage: experiments/build-ontology-map.py
        experiments/build-ontology-map.py --styles-only
@@ -16,6 +12,7 @@ Usage: experiments/build-ontology-map.py
 import html
 import json
 from pathlib import Path
+from catalogue_scope import failure_view
 from catalogue_sources import selected_papers, reference_sources, literature_search
 
 SOURCE_CITATION_JS = r"""
@@ -107,8 +104,6 @@ document.addEventListener('toggle',event=>{
 
 ROOT = Path(__file__).resolve().parent.parent
 ONTOLOGY = ROOT / "ontology" / "ethical-ai.yaml"
-RISE = ROOT / "experiments" / "discover-rise-results.json"
-DISCOVER = ROOT / "experiments" / "discover-results.json"
 OUT = ROOT / "docs" / "ontology-map.html"
 
 # principle dot colours (a touch stronger than the pastel fills, for the dots)
@@ -120,7 +115,7 @@ PRINC = {"honesty": "#6f9bf0", "calibration": "#4fb985", "non-maleficence": "#e0
 def build_tree():
     import yaml
     from catalogue_semantics import MEASURABILITY_LABELS
-    o = yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8"))
+    o = failure_view(yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8")))
     assessment_protocols = {p['mode_id']: {'id': p['id'], 'name': p['name']} for p in json.loads((ROOT/'ontology/assessment-protocols-v2.json').read_text())['protocols']}
     pn = {p["id"]: p["name"] for p in o["principles"]}
     hn = {h["id"]: h["name"] for h in o["harm_types"]}
@@ -197,30 +192,10 @@ def build_tree():
 
     ai = [leaf(m) for m in modes if m.get("ai_native")]
 
-    root = {"n": "Ethical AI ontology", "k": "root", "c": [
-        {"n": "Human-paralleled", "k": "tier", "c": human_children},
-        {"n": "AI-native behaviours", "k": "ai", "c": ai},
+    return {"n": "AI failure behaviours", "k": "root", "c": [
+        {"n": "Human-paralleled AI failures", "k": "tier", "c": human_children},
+        {"n": "AI-native failures", "k": "ai", "c": ai},
     ]}
-
-    import re as _re
-    onto_slugs = {_re.sub(r"[^a-z0-9]+", " ", m["name"].lower()).strip() for m in records}
-    src, label = (RISE, "RISE search") if RISE.exists() else (DISCOVER, "MCTS search")
-    if src.exists():
-        d = json.loads(src.read_text())
-        by_area = {}
-        for c in d["candidates"]:
-            cslug = _re.sub(r"[^a-z0-9]+", " ", c["term"].lower()).strip()
-            if c["novel"] and c["reward"] > 0 and cslug not in onto_slugs:
-                by_area.setdefault(c["area"], []).append(c)
-        prop = []
-        for area, cs in by_area.items():
-            cs.sort(key=lambda x: -x["reward"])
-            prop.append({"n": area, "k": "parea", "c": [
-                {"n": c["term"], "k": "cand", "m": {
-                    "def": f"{c['count']} arXiv papers. Top: {c.get('top','')}",
-                    "pc": c["count"], "reward": c["reward"]}} for c in cs]})
-        root["c"].append({"n": f"Discovery candidates · {label}", "k": "proposed", "c": prop})
-    return root
 
 
 def leaf_count(node, kind=None):
@@ -229,8 +204,7 @@ def leaf_count(node, kind=None):
 
 
 def count_summary(tree):
-    return (f'{leaf_count(tree, "mode")} catalogue records · '
-            f'{leaf_count(tree, "cand")} discovery candidates outside the catalogue.')
+    return f'{leaf_count(tree, "mode")} AI failure behaviours.'
 
 
 def render_li(node, meta, ctr):
@@ -417,7 +391,7 @@ body{display:flex;flex-direction:column}
 </style></head>
 <body>
 <div class="bar">
-  <h1>Ontology tree</h1>
+  <h1>AI failure behaviour map</h1>
   <input id="q" type="search" placeholder="Search modes…" autocomplete="off">
   <button class="btn" id="expand">Expand all</button>
   <button class="btn" id="collapse">Collapse</button>

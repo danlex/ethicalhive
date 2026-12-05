@@ -56,7 +56,7 @@ def check(baseline=None,live=None):
                 check_counts(page.locator('#mm .tree'))
                 page.locator('.mm-expand').click()
                 pills=page.locator('#mm .pill:visible')
-                assert pills.count()>400
+                assert pills.count()>len(modes)
                 page.locator('#mm li.ai>.row').scroll_into_view_if_needed()
                 if width==390:page.screenshot(path='/tmp/ethicalai-map-labels-mobile.png')
                 failures=pills.evaluate_all(CONTRAST)
@@ -65,8 +65,8 @@ def check(baseline=None,live=None):
                 assert not badges,badges[:8]
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 assert page.locator('#mm .mm-stage').evaluate('(n)=>n.scrollWidth<=n.clientWidth+1')
-                page.locator('.mm-q').fill('Alignment hallucination')
-                node=page.locator('#mm [data-mid="alignment-hallucination"]')
+                page.locator('.mm-q').fill('Prompt leaking')
+                node=page.locator('#mm [data-mid="prompt-leaking"]')
                 node.locator(':scope>.row>.pill').click()
                 assert node.locator('.mm-detail').count()==1
                 failures=page.locator('#mm .mm-detail p,#mm .mm-detail a,#mm .mm-detail .ptag,#mm .mm-q,#mm .mm-bar button').evaluate_all(CONTRAST)
@@ -80,7 +80,7 @@ def check(baseline=None,live=None):
             page=browser.new_page()
             page.goto(base.rstrip('/')+'/ontology-map.html',wait_until='domcontentloaded')
             check_counts(page.locator('#tree'))
-            assert f'{len(modes)} catalogue records' in page.locator('.map-counts').inner_text()
+            assert f'{len(modes)} AI failure behaviours' in page.locator('.map-counts').inner_text()
             page.close()
             browser.close()
     finally:server.shutdown()

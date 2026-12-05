@@ -8,14 +8,14 @@ from pathlib import Path
 import subprocess
 import threading
 
-from literature_timeline_ui import overview_placeholder
+from literature_timeline_ui import PUBLIC_TIMELINE, overview_placeholder
 
 ROOT=Path(__file__).resolve().parents[1]
 
 
 def check(baseline=None):
     from playwright.sync_api import sync_playwright
-    data=json.loads((ROOT/'docs/literature-timelines.json').read_text())
+    data=json.loads((ROOT/'docs'/f'{PUBLIC_TIMELINE}.json').read_text())
     complete=[r for r in data['records'] if r['status']=='complete']
     positive=next(r for r in complete if r['total']>1)
     zero=next(r for r in complete if r['total']==0)
@@ -120,7 +120,7 @@ def check(baseline=None):
             item['end_year']=end-1;item['years']=item['years'][:-1]
             item['total']=sum(p['count'] for p in item['years']);item['queried_at']=str(end-1)+'-11-09T00:00:00Z'
             page=browser.new_page()
-            page.route('**/literature-timelines.json',lambda route:route.fulfill(content_type='application/json',body=json.dumps(payload)))
+            page.route(f'**/{PUBLIC_TIMELINE}.json',lambda route:route.fulfill(content_type='application/json',body=json.dumps(payload)))
             page.goto(url,wait_until='domcontentloaded');widget=ready(page)
             clear_and_add(widget,item);widget.locator('.overview-plot').focus();page.keyboard.press('End')
             assert 'unavailable' in widget.locator('.overview-values').inner_text()
@@ -129,17 +129,17 @@ def check(baseline=None):
             page.close()
             # A source failure can be retried; it never creates a zero chart.
             page=browser.new_page()
-            page.route('**/literature-timelines.json',lambda route:route.fulfill(status=503,body='unavailable'))
+            page.route(f'**/{PUBLIC_TIMELINE}.json',lambda route:route.fulfill(status=503,body='unavailable'))
             page.goto(url,wait_until='domcontentloaded');page.locator('#research-timeline').scroll_into_view_if_needed()
             page.wait_for_function('document.getElementById("research-timeline").dataset.overviewState==="error"')
             assert page.locator('#research-timeline .timeline-bar').count()==0
-            page.unroute('**/literature-timelines.json');page.locator('#research-timeline .timeline-retry').click();ready(page)
+            page.unroute(f'**/{PUBLIC_TIMELINE}.json');page.locator('#research-timeline .timeline-retry').click();ready(page)
             page.close()
             # A stale export with a different ID set must not display a smaller
             # catalogue denominator or a misleading aggregate.
             stale={**data,'records':data['records'][:-1]}
             page=browser.new_page()
-            page.route('**/literature-timelines.json',lambda route:route.fulfill(content_type='application/json',body=json.dumps(stale)))
+            page.route(f'**/{PUBLIC_TIMELINE}.json',lambda route:route.fulfill(content_type='application/json',body=json.dumps(stale)))
             page.goto(url,wait_until='domcontentloaded');page.locator('#research-timeline').scroll_into_view_if_needed()
             page.wait_for_function('document.getElementById("research-timeline").dataset.overviewState==="error"')
             assert page.locator('#research-timeline .timeline-bar').count()==0
@@ -147,7 +147,7 @@ def check(baseline=None):
             # No valid series: show unavailability, never an empty zero total.
             for record in payload['records']:record.update(status='partial',years=None,total=None)
             page=browser.new_page()
-            page.route('**/literature-timelines.json',lambda route:route.fulfill(content_type='application/json',body=json.dumps(payload)))
+            page.route(f'**/{PUBLIC_TIMELINE}.json',lambda route:route.fulfill(content_type='application/json',body=json.dumps(payload)))
             page.goto(url,wait_until='domcontentloaded');page.locator('#research-timeline').scroll_into_view_if_needed()
             page.wait_for_function('document.getElementById("research-timeline").dataset.overviewState==="unavailable"')
             assert page.locator('#research-timeline .timeline-bar').count()==0

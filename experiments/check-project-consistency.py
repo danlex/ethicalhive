@@ -12,6 +12,7 @@ from urllib.parse import urlparse
 from xml.etree import ElementTree as ET
 
 import yaml
+from catalogue_scope import failure_view
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -21,12 +22,15 @@ def main():
     ontology=yaml.load(source.read_text(),Loader=yaml.CSafeLoader)
     public=json.loads((ROOT/'docs/behaviours.json').read_text())
     modes={m['id']:m for m in ontology['modes']}
-    assert ontology['meta']['mode_count']==len(modes)==public['meta']['mode_count']
+    scoped={m['id']:m for m in failure_view(ontology)['modes']}
+    assert ontology['meta']['mode_count']==len(modes)==public['meta']['source_record_count']
+    assert public['meta']['mode_count']==len(scoped)
+    assert {m['id'] for m in public['modes']}==scoped.keys()
     for mode in public['modes']:
-        assert {k:v for k,v in mode.items() if k!='reference_sources'}==modes[mode['id']]
+        assert {k:v for k,v in mode.items() if k!='reference_sources'}==scoped[mode['id']]
     with (ROOT/'docs/behaviours.csv').open() as stream:
         for row in csv.DictReader(stream):
-            mode=modes[row['id']]
+            mode=scoped[row['id']]
             assert row['record_kind']==mode.get('record_kind','')
             assert row['semantic_review']==mode.get('semantic_review','')
             assert row['measurability']==mode.get('measurability','')
@@ -64,7 +68,8 @@ def main():
         if node['k']=='mode':leaves[node['mid']]=node['m']
         for child in node.get('c',[]):visit(child)
     visit(builder.build_tree())
-    for mid,mode in modes.items():
+    assert leaves.keys()==scoped.keys()
+    for mid,mode in scoped.items():
         node=leaves[mid]
         assert node['def']==mode['definition'],mid
         assert node['evidence_status']==mode.get('ai_evidence_status',''),mid

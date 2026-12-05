@@ -11,6 +11,7 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from catalogue_scope import failure_view
 from catalogue_sources import selected_papers
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,7 +26,7 @@ def main():
     # Expected counts are derived from the ontology, not hard-coded, so adding a
     # mode does not require editing this file.
     import yaml
-    onto = yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8"))
+    onto = failure_view(yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8")))
     primary=onto['modes']
     n_modes = len(primary)
     n_shipped = sum(1 for m in primary if m.get("highlighted"))

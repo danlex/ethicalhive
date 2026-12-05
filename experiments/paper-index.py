@@ -16,6 +16,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import yaml
+from catalogue_scope import failure_view
 from catalogue_sources import selected_papers
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,7 +29,7 @@ def esc(s):
 
 
 def main():
-    o = yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8"))
+    o = failure_view(yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8")))
     modes = o["modes"]
     papers = {}            # id -> {title, year, modes:set}
     gaps = []

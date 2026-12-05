@@ -21,7 +21,7 @@
 
   function dataset() {
     if (!dataPromise) {
-      dataPromise = fetch('literature-timelines.json').then(function (response) {
+      dataPromise = fetch('failure-literature-timelines.json').then(function (response) {
         if (!response.ok) throw new Error('Timeline data unavailable');
         return response.json();
       }).then(function (data) {

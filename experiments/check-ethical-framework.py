@@ -13,6 +13,7 @@ import threading
 from urllib.request import Request, urlopen
 
 import yaml
+from catalogue_scope import failure_view
 from ethical_framework import CARTA_CROSSWALK, ROOT, carta, evaluation_counts, framework
 
 PUBLIC = ['index.html', 'ethical-ai-carta.html', 'ethical-carta-crosswalk.json', 'paper/ontology-paper.html', 'paper.pdf', 'behaviours.json',
@@ -28,7 +29,9 @@ def check_content():
     articles = carta()
     ontology = yaml.safe_load((ROOT/'ontology/ethical-ai.yaml').read_text())
     mode_ids = {m['id'] for m in ontology['modes']}
-    browsing_categories = {m['category'] for m in ontology['modes']}
+    catalogue = failure_view(ontology)
+    public_ids = {m['id'] for m in catalogue['modes']}
+    browsing_categories = {m['category'] for m in catalogue['modes']}
     unassigned=sum(not mode.get('violates') for mode in ontology['modes'])
     assert sum(p['count'] for p in categories) + unassigned == len(mode_ids)
     counts, missing=evaluation_counts([{'id':'assigned','violates':['honesty']},
@@ -72,7 +75,7 @@ def check_content():
     for path in ('behaviours.json', 'research/100-behaviours.json', 'research/behaviour-candidates.json'):
         data = json.loads((ROOT/'docs'/path).read_text())
         assert data['principles'] == [{k:p[k] for k in ('id','name','statement')} for p in categories]
-        assert {m['id'] for m in data['modes']} == mode_ids
+        assert {m['id'] for m in data['modes']} == public_ids
         assert {m['category'] for m in data['modes']} == browsing_categories
     info = subprocess.check_output(['pdfinfo', str(ROOT/'docs/paper.pdf')], text=True)
     assert hashlib.sha256(md.encode()).hexdigest() in info
@@ -86,7 +89,7 @@ def check_browser():
     from playwright.sync_api import sync_playwright
     _, categories = framework()
     articles = carta()
-    ontology = yaml.safe_load((ROOT/'ontology/ethical-ai.yaml').read_text())
+    catalogue = failure_view(yaml.safe_load((ROOT/'ontology/ethical-ai.yaml').read_text()))
     class Handler(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *args): pass
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, directory=str(ROOT/'docs')))
@@ -100,7 +103,7 @@ def check_browser():
                 page.goto(f'http://127.0.0.1:{server.server_port}/', wait_until='domcontentloaded')
                 assert page.locator('#principles .cx-card h3').all_text_contents() == [p['name'] for p in articles]
                 assert page.locator('#evaluation-categories .cx-card h3').all_text_contents() == [p['name'] for p in categories]
-                assert page.locator('.concept').count() == len(ontology['modes'])
+                assert page.locator('.concept').count() == len(catalogue['modes'])
                 assert not re.search(r'\b\d+\b', page.locator('.cx-hero .cx-lede').inner_text())
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 if width == 390:
