@@ -13,6 +13,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from catalogue_scope import failure_view
 from catalogue_sources import selected_papers
+from supporting_concepts import supporting_view
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "docs" / "index.html"
@@ -26,8 +27,11 @@ def main():
     # Expected counts are derived from the ontology, not hard-coded, so adding a
     # mode does not require editing this file.
     import yaml
-    onto = failure_view(yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8")))
+    registry = yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8"))
+    onto = failure_view(registry)
+    supporting = supporting_view(registry)['modes']
     primary=onto['modes']
+    all_records=primary+supporting
     n_modes = len(primary)
     n_shipped = sum(1 for m in primary if m.get("highlighted"))
     n_groups = len({m['category'] for m in primary})
@@ -52,17 +56,19 @@ def main():
     papers = html.count('class="papers"')
     human = html.count('class="human-sources human-papers"')
     sections = html.count('class="research-papers"')
-    expected_ai=sum(any(p['domain']=='ai' for p in selected_papers(m)) for m in primary)
-    expected_human=sum(any(p['domain']=='human-related' for p in selected_papers(m)) for m in primary)
+    expected_ai=sum(any(p['domain']=='ai' for p in selected_papers(m)) for m in all_records)
+    expected_human=sum(any(p['domain']=='human-related' for p in selected_papers(m)) for m in all_records)
+    expected_sections=len(all_records)
+    supporting_boxes=len(re.findall(r'class="context-record ',html))
     groups = html.count('class="cat-group"')
     print(
         f"concept boxes: {concepts} (expect {n_modes}); highlighted: {shipped} "
         f"(expect {n_shipped}); groups: {groups} (expect {n_groups}); "
-        f"research sections: {sections} (expect {n_modes}); "
+        f"supporting boxes: {supporting_boxes} (expect {len(supporting)}); research sections: {sections} (expect {expected_sections}); "
         f"AI lists: {papers} (expect {expected_ai}); human/related lists: {human} (expect {expected_human})"
     )
     if concepts != n_modes or shipped != n_shipped or groups != n_groups \
-            or sections!=n_modes or papers!=expected_ai or human!=expected_human:
+            or supporting_boxes!=len(supporting) or sections!=expected_sections or papers!=expected_ai or human!=expected_human:
         ok = False
         print(f"  MISMATCH: expected {n_modes} boxes ({n_shipped} highlighted) "
               f"in {n_groups} groups")

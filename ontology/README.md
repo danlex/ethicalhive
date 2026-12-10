@@ -3,8 +3,9 @@
 `ethical-ai.yaml` holds the integrity model, source records and research evidence.
 `failure-catalogue.json` identifies the adverse, observable AI behaviours that
 the public catalogue publishes. It gives each selected ID an operational failure
-condition. The same selection feeds the list, both maps, the paper index and the
-public downloads. The
+condition. The same selection feeds the AI-failure table, both maps, the paper
+index and the failure downloads. The companion table below covers the remaining
+source records. The
 website presents the eight articles in `contracts/ethical-ai-carta.md`. The
 preceding six-principle charter is available in `contracts/ethical-principles.md`.
 The ontology's seven `principles` are operational evaluation categories.
@@ -96,6 +97,25 @@ Former research-page URLs redirect to `/#catalogue`; older download URLs are
 aliases of the same failure catalogue export. Research snapshots and reconciliation records
 are preserved in `references/`. The one-time integration is recorded in
 `references/catalogue-integration-2026-11-06.json`.
+
+## Related concepts and research
+
+The second table on the same website (`/#supporting-concepts`) contains every
+retained record outside the operational AI-failure selection. These include
+human-derived concepts and proposed AI analogies, capabilities, explanatory
+theories, human perceptions, and concepts whose kind has not been reviewed.
+Placement in this table does not establish harmlessness or an AI failure.
+
+Both tables retain the existing research domains. The companion table shows
+recorded kinds and classification basis in the details, with a separate role
+filter. Candidate/analogy flags provide a broad collection grouping only;
+specific scientific kinds remain unreviewed unless explicitly recorded.
+Stable IDs, reference numbers, original definitions, sources and relations are
+preserved. `experiments/supporting_concepts.py` derives this disjoint complement;
+it does not mutate `ethical-ai.yaml` or the failure selection. Its separate
+`supporting-concepts.json` and CSV downloads preserve all original per-record
+fields. The two tables together cover the complete registry; the existing
+failure exports and map keep their operational scope.
 
 ## Two tiers: human-paralleled vs AI-native
 
