@@ -29,9 +29,10 @@ from pathlib import Path
 
 import yaml
 from catalogue_sources import PAPER_TYPES, research_papers, reference_sources, source_coverage, selected_papers, literature_search
-from literature_timeline_ui import export_failure_timelines, timeline_placeholder, timeline_assets
+from literature_timeline_ui import PUBLIC_TIMELINE, export_failure_timelines, timeline_placeholder, timeline_assets
 from catalogue_semantics import MEASURABILITY_LABELS
 from catalogue_scope import failure_view
+from supporting_concepts import supporting_view, ROLE_LABELS
 
 ROOT = Path(__file__).resolve().parent.parent
 ONTOLOGY = ROOT / "ontology" / "ethical-ai.yaml"
@@ -70,7 +71,7 @@ def render_source_citation(source):
     return out + '<br><small>Access: '+esc(source['consulted'])+'</small>'
 
 
-def render_papers(mode):
+def render_papers(mode, timeline_dataset=PUBLIC_TIMELINE):
     search=literature_search(mode)
     count=search['count']
     if count is None:
@@ -87,7 +88,7 @@ def render_papers(mode):
                    ' query matches (cs.AI/CL/LG; search date not recorded). This is a separate historical total.</p>')
     if search.get('query'):out.append('<p class="literature-query"><b>Query:</b> '+esc(search['query'])+'</p>')
     if search.get('scope'):out.append('<p class="literature-scope">'+esc(search['scope'])+'</p>')
-    out.append(timeline_placeholder(mode))
+    out.append(timeline_placeholder(mode, timeline_dataset))
     papers=selected_papers(mode)
     out.append('<p class="selected-paper-count">Selected citations: '+str(len(papers))+' of 3.</p>')
     for domain,heading,css in [('ai','AI research','papers'),('human-related','Human and related research','human-sources human-papers')]:
@@ -131,6 +132,12 @@ ASSESSMENT_PROTOCOLS = {}
 def meta_block(mode):
     """Surface the ontology metadata in the expanded body."""
     rows = [("Reference ID", esc(mode['num']))]
+    if mode.get('collection_role'):
+        role = mode['collection_role']
+        rows.append(('Research collection', esc(role['label'])))
+        rows.append(('Classification basis', esc(role['basis'])))
+        if not role['kind_reviewed']:
+            rows.append(('Record kind', 'Unreviewed; this collection grouping does not assign a scientific type.'))
     protocol = ASSESSMENT_PROTOCOLS.get(mode['id'])
     if protocol:
         rows.append(('Draft distinguishing test', '<a class="assessment-protocol-link" href="experiments/evidence-checks.html#'+esc(protocol['id'])+'">'+esc(protocol['name'])+'</a><br>'+esc(protocol['boundary'])+'<br>Author-proposed protocol; human validation pending.'))
@@ -212,11 +219,12 @@ def meta_block(mode):
     return f'<h4>Details</h4><dl class="meta">{items}</dl>'
 
 
-def box(mode):
+def box(mode, supporting=False):
     """Render one failure mode as an expandable spreadsheet row."""
     hl = mode.get("highlighted")
     num = mode.get("num")
     cls = "concept shipped" if hl else f'concept {mode.get("tag", "")}'.strip()
+    if supporting: cls = 'context-record '+mode.get('tag', 'research')
     datafam = "page" if hl else mode.get("tag", "")
     tag = mode.get("tag", "")
     key = esc(mode["name"].lower())
@@ -250,7 +258,7 @@ def box(mode):
         ex_html += '<h4>Proposed evaluation</h4><p>'+esc(mode['proposed_ai_manifestation'])+'</p>'
     return (
         f'      <details id="{mode["id"]}" class="{cls}" data-fam="{datafam}" '
-        f'data-num="{num}" data-overlap="{esc(related or "")}" data-tag="{tag}" data-papers="{has_papers}" data-paper-total="{cnt if cnt is not None else ""}" data-selected-papers="{len(selected)}" data-candidate="{1 if candidate else 0}" data-has-analogy="{1 if has_analogy else 0}" data-source-status="{review}" data-key="{key}">'
+        f'data-num="{num}" data-role="{esc(mode.get("collection_role", {}).get("id", ""))}" data-overlap="{esc(related or "")}" data-tag="{tag}" data-papers="{has_papers}" data-paper-total="{cnt if cnt is not None else ""}" data-selected-papers="{len(selected)}" data-candidate="{1 if candidate else 0}" data-has-analogy="{1 if has_analogy else 0}" data-source-status="{review}" data-key="{key}">'
         f'<summary>'
         f'<div class="head"><h2>{esc(mode["name"])}</h2>'
         f'<p class="one">{esc(mode["definition"])}</p>'
@@ -259,7 +267,7 @@ def box(mode):
         f'<span class="chev">▸</span></summary>'
         f'<div class="body"><h4>Definition</h4><p class="def">{esc(mode["definition"])}</p>'
         f'{ex_html}'
-        f'<h4>Research papers</h4>{render_papers(mode)}'
+        f'<h4>Research papers</h4>{render_papers(mode, "literature-timelines" if supporting else PUBLIC_TIMELINE)}'
         f'{research_block(mode)}{experiment_block(mode)}{meta_block(mode)}'
         f'{overlap_block(mode)}</div></details>'
     )
@@ -367,6 +375,51 @@ def export_catalogue(onto):
     (ROOT/'docs/source-coverage.csv').write_text(buffer.getvalue())
 
 
+def export_supporting(onto):
+    """Export all supporting fields and sources without changing failure downloads."""
+    public = copy.deepcopy(onto)
+    public['modes'] = sorted(public['modes'], key=lambda m: m['num'])
+    for mode in public['modes']: mode['reference_sources'] = reference_sources(mode)
+    (ROOT/'docs/supporting-concepts.json').write_text(json.dumps(public, ensure_ascii=False, indent=2)+'\n')
+    # JSON values retain all nested provenance and relations in the CSV too.
+    fields = ['id', 'num', 'name', 'definition', 'category', 'record_kind', 'collection_role']
+    fields += sorted({k for m in public['modes'] for k in m} - set(fields))
+    buffer = io.StringIO(newline=''); writer = csv.DictWriter(buffer, fieldnames=fields, lineterminator='\n'); writer.writeheader()
+    for mode in public['modes']:
+        writer.writerow({k: json.dumps(mode[k], ensure_ascii=False) if isinstance(mode.get(k), (dict, list)) else mode.get(k, '') for k in fields})
+    (ROOT/'docs/supporting-concepts.csv').write_text(buffer.getvalue())
+
+
+def configure_records(view, registry):
+    RELATION_ASSERTIONS[:] = view.get('relation_assertions', [])
+    MODE_NAME.clear(); MODE_NAME.update({m['id']: m['name'] for m in registry['modes']})
+    MODE_NAME.update({m['id']: m['name'] for m in view['modes']})
+    SUBTYPES.clear(); GROUPED.clear()
+    for mode in sorted(view['modes'], key=lambda m: m['num']):
+        for parent in mode.get('is_a', []): SUBTYPES.setdefault(parent, []).append(mode)
+        if mode.get('grouped_under'): GROUPED.setdefault(mode['grouped_under'], []).append(mode)
+
+
+def supporting_section(onto):
+    modes = sorted(onto['modes'], key=lambda m: m['num']); groups = {}
+    for mode in modes: groups.setdefault(mode['category'], []).append(mode)
+    roles = onto['meta']['collection_role_counts']
+    options = '<option value="all">All research roles</option>'+''.join('<option value="'+esc(role)+'">'+esc(ROLE_LABELS[role])+' ('+str(count)+')</option>' for role, count in roles.items())
+    out = ['<!-- SUPPORTING-CONCEPTS:START -->', '<section class="framework catalogue" id="supporting-concepts" aria-labelledby="supporting-title">',
+        '<h2 id="supporting-title">Related concepts and research</h2>',
+        '<p>Human-derived concepts, proposed AI analogies, capabilities, theories and other research context retained outside the current AI-failure selection. Placement here does not establish that a concept is harmless, an AI mechanism, or a failure.</p>',
+        '<p>Organized by the existing research domains. Details show recorded kinds, evidence status, sources and boundaries. Candidate/analogy flags provide a collection grouping; unreviewed record kinds remain unreviewed.</p>',
+        '<p><a href="#catalogue">AI failure behaviours</a> · <a href="supporting-concepts.csv">Download related concepts · CSV</a> · <a href="supporting-concepts.json">JSON with full source records</a></p>',
+        '<div class="context-controls"><label>Search related concepts <input id="context-search" type="search" placeholder="Name, definition or source"></label><label>Research role <select id="context-role">'+options+'</select></label><button id="context-expand" type="button">Expand all</button><span id="context-count" role="status" aria-live="polite">'+str(len(modes))+' related records</span></div>',
+        '<p class="source-scope">Counts show recorded literature-search matches, not evidence that an analogy has been demonstrated in AI. Existing ethical and harm links are contextual annotations, not judgments about a person or episode. Reference IDs remain in the details.</p>',
+        '<div class="context-stats"><b>'+str(len(modes))+'</b> related records · '+str(len(groups))+' research domains · retained in the same source registry</div>', '<div class="context-grid">']
+    for category, records in groups.items():
+        out.append('<h3 class="context-group" id="context-grp-'+slug(category)+'">'+esc(records[0]['group_label'])+'</h3>')
+        out.extend(box(mode, supporting=True) for mode in records)
+    out += ['</div>', '</section>', '<!-- SUPPORTING-CONCEPTS:END -->']
+    return '\n'.join(out)
+
+
 def experiment_block(mode):
     exp = mode.get("experiment")
     if not exp:
@@ -443,22 +496,19 @@ def main():
     ap.add_argument("--no-export", action="store_true", help="Update the HTML without rebuilding unrelated bibliography exports")
     args = ap.parse_args()
 
-    onto = failure_view(yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8")))
-    RELATION_ASSERTIONS[:] = onto.get('relation_assertions', [])
+    registry = yaml.safe_load(ONTOLOGY.read_text(encoding="utf-8"))
+    onto = failure_view(registry)
+    supporting = supporting_view(registry)
     ASSESSMENT_PROTOCOLS.update({p['mode_id']: p for p in json.loads((ROOT/'ontology/assessment-protocols-v2.json').read_text())['protocols']})
     PRIN_NAME.update({p["id"]: p["name"] for p in onto.get("principles", [])})
     HARM_NAME.update({h["id"]: h["name"] for h in onto.get("harm_types", [])})
-    MODE_NAME.update({m["id"]: m["name"] for m in onto["modes"]})
-    SUBTYPES.clear()
-    for m in sorted(onto['modes'],key=lambda m:m['num']):
-        for parent in m.get('is_a',[]):
-            SUBTYPES.setdefault(parent,[]).append(m)
-    GROUPED.clear()
-    for m in onto['modes']:
-        if m.get('grouped_under'):GROUPED.setdefault(m['grouped_under'],[]).append(m)
+    configure_records(onto, registry)
     MIT_NAME.update({m["id"]: m["name"] for m in onto.get("mitigations", [])})
     modes = onto["modes"]
     grid = render(modes)
+    configure_records(supporting, registry)
+    MODE_NAME.update({m['id']: m['name'] for m in onto['modes']})
+    context_html = supporting_section(supporting)
 
     if not args.write:
         print(grid)
@@ -474,6 +524,24 @@ def main():
         print("ERROR: could not locate cat-grid to replace", file=sys.stderr)
         sys.exit(1)
     html = pattern.sub(grid + "\n    ", html, count=1)
+    marker = re.compile(r'<!-- SUPPORTING-CONCEPTS:START -->.*?<!-- SUPPORTING-CONCEPTS:END -->', re.S)
+    if marker.search(html): html = marker.sub(lambda _: context_html, html, count=1)
+    else:
+        anchor = '  <section class="framework" id="experiments">'
+        if anchor not in html: raise ValueError('Cannot find the second table insertion point')
+        html = html.replace(anchor, context_html+'\n\n'+anchor, 1)
+    # Share the row styling while keeping each table's controls and counts scoped.
+    html = re.sub(r'(<style\b[^>]*>)(.*?)(</style>)', lambda m: m[1]+re.sub(r'(?<!:is\()\.concept(?![\w-])', ':is(.concept,.context-record)', m[2])+m[3], html, flags=re.S)
+    css = '<link rel="stylesheet" href="assets/supporting-concepts.css">'
+    script = '<script defer src="assets/supporting-concepts.js"></script>'
+    if css not in html: html = html.replace('</head>', css+'\n</head>', 1)
+    if script not in html: html = html.replace('</body>', script+'\n</body>', 1)
+    if '<a href="#supporting-concepts">Related research</a>' not in html:
+        html = html.replace('<a href="#catalogue">Catalogue</a>', '<a href="#catalogue">Catalogue</a>\n      <a href="#supporting-concepts">Related research</a>', 1)
+    link = '<p class="source-scope" id="supporting-catalogue-link">Looking for a human concept, capability or theory? <a href="#supporting-concepts">Browse related concepts and research in the second table</a>. All source records are retained.</p>'
+    if 'id="supporting-catalogue-link"' not in html:
+        html = html.replace('<span id="psychology-research"></span><h2>AI failure behaviours</h2>', '<span id="psychology-research"></span><h2>AI failure behaviours</h2>\n    '+link, 1)
+    html = html.replace("e.key === '/' && document.activeElement !== search", "e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable")
 
     # fill the Model probes section from the modes that carry an experiment
     sec = experiments_section(modes)
@@ -485,10 +553,11 @@ def main():
     PAGE.write_text(timeline_assets(html), encoding="utf-8")
     if not args.no_export:
         export_catalogue(onto)
+        export_supporting(supporting)
         import_module('build-publication-metadata').write_metadata()
 
     hl = sum(1 for m in modes if m.get("highlighted"))
-    print(f"rendered {len(modes)} records in {len({m['category'] for m in modes})} ontology categories ({hl} highlighted); stable reference numbers preserved")
+    print(f"rendered {len(modes)} AI failures and {len(supporting['modes'])} related records in two disjoint tables; all {len(registry['modes'])} source IDs preserved")
 
 
 if __name__ == "__main__":

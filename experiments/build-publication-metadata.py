@@ -12,6 +12,7 @@ import re
 from xml.sax.saxutils import escape
 
 import yaml
+from supporting_concepts import VIEW_PUBLISHED_ON
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -41,10 +42,10 @@ def generated_files():
     if not match:
         raise ValueError('Homepage structured metadata not found')
     structured = json.loads(match[2])
-    modified = max(str(meta['updated']), str(resource['date']))
+    modified = max(str(meta['updated']), str(resource['date']), VIEW_PUBLISHED_ON)
     article = next(item for item in structured['@graph'] if item.get('@type') == 'TechArticle')
     article['dateModified'] = modified
-    description='A catalogue of observable AI failure behaviours, with operational definitions, source evidence and limits.'
+    description='AI failure behaviours and related research concepts in separate catalogues, with source evidence and limits.'
     for item in structured['@graph']:
         if item.get('@type') in ('WebSite','TechArticle'):
             item['description']=description

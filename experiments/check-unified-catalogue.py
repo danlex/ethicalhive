@@ -193,7 +193,8 @@ try:
         assert page.locator('.concept').count()==count
         assert page.locator('.concept > summary .num').count()==0
         assert page.locator('.cat-group').count()==len(category_order)
-        assert page.locator('#caregiving').count()==0
+        assert page.locator('#catalogue #caregiving').count()==0
+        assert page.locator('#supporting-concepts #caregiving').count()==1
         page.locator('#upload-052 > summary').click()
         assert page.locator('#upload-052 .meta > dd').first.inner_text()=='350'
         assert page.locator('#upload-052 .research-papers').is_visible()

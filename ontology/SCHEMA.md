@@ -58,19 +58,35 @@ and is validated by `experiments/validate-ontology.py`.
 | `terminology_sources` | list | no | sources supporting distinctions: `{title, url, consulted}` with actual access depth |
 | plus graph edges | list | no | `relates_to`, `root_of`, `opposite_of`, `same_as`, `detected_by`, `mitigated_by` per `relation_types` |
 
-## Proposed human-behaviour analogies in the same list
+## AI failures and related concepts in separate tables
 
 The November 2026 baseline retained 434 records: 207 previous entries plus 227
 integrated research analogies. These are not independently validated AI mechanisms.
-The current view displays every retained record in eleven ontology categories, without
-visible row numbers. Internal `num` order is preserved within each category.
+The website displays the operational selection from `failure-catalogue.json` in
+the AI-failure table and every other retained record in a second table, Related
+concepts and research (`/#supporting-concepts`). Both use the existing ontology
+categories, without visible row numbers. Internal `num` order is preserved within each category.
 Reference numbers remain stable and exports retain global `num` order. Nine
 overlap links remain explicit. A linked record carries `grouped_under`, `grouping_reason`
 and `grouping_relation`; its stable ID, number, definition and sources remain.
 This is an operational-overlap cross-reference, not an automatic `same_as` or
 `is_a` assertion. Explicit subtype links may independently be assigned after review. Groups
 must target a primary record directly; chains, cycles and missing targets fail
-validation. Public JSON, CSV and YAML all retain the flat numbered registry.
+validation. Canonical YAML retains the full flat numbered registry. The existing
+`behaviours.json` and CSV downloads contain the AI-failure selection;
+`supporting-concepts.json` and CSV contain its disjoint complement. Together the
+two tables and exports cover every source record, preserving IDs and reference numbers.
+
+The companion view is built by `experiments/supporting_concepts.py` without
+changing source records or selecting additional AI failures. It adds a derived
+`collection_role` with `id`, `label`, `basis` and `kind_reviewed`. Explicit
+`record_kind` values retain their reviewed kinds. Otherwise existing
+candidate/analogy flags provide a broad collection grouping, not a scientific
+classification; records without those flags remain unreviewed. Being outside
+the operational selection proves neither harmlessness nor a failure. Details
+retain original definitions, sources, evidence limits and cross-table links.
+The companion exports preserve all original per-record fields, including nested
+source provenance, and add the derived collection role and reference-source list.
 New records carry `research_candidate: true`, `tag: analogy`, `source_check`,
 `ai_evidence_status`, `proposed_ai_manifestation`, `research_boundary`, and
 `definition_sources` with explicit access depth. Uploaded source claims remain in

@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var dataPromise;
+  var dataPromises = new Map();
   var serial = 0;
   var number = new Intl.NumberFormat('en');
   var SVG = 'http://www.w3.org/2000/svg';
@@ -19,22 +19,25 @@
     return node;
   }
 
-  function dataset() {
-    if (!dataPromise) {
-      dataPromise = fetch('failure-literature-timelines.json').then(function (response) {
+  function dataset(url) {
+    url = url || 'failure-literature-timelines.json';
+    if (url !== 'failure-literature-timelines.json' && url !== 'literature-timelines.json') return Promise.reject(new Error('Unknown timeline dataset'));
+    if (!dataPromises.has(url)) {
+      var promise = fetch(url).then(function (response) {
         if (!response.ok) throw new Error('Timeline data unavailable');
         return response.json();
       }).then(function (data) {
         if (data.schema_version !== 1 || !Array.isArray(data.records)) throw new Error('Invalid timeline format');
         data.byId = new Map(data.records.map(function (record) { return [record.id, record]; }));
-        var catalogue = document.querySelectorAll('details.concept');
+        var catalogue = document.querySelectorAll(url === 'literature-timelines.json' ? 'details.concept,details.context-record' : 'details.concept');
         if (data.byId.size !== data.records.length || data.byId.size !== catalogue.length ||
             Array.from(catalogue).some(function (entry) { return !data.byId.has(entry.id); }))
           throw new Error('Timeline and catalogue versions do not match');
         return data;
-      }).catch(function (error) { dataPromise = null; throw error; });
+      }).catch(function (error) { dataPromises.delete(url); throw error; });
+      dataPromises.set(url, promise);
     }
-    return dataPromise;
+    return dataPromises.get(url);
   }
 
   function sourceURL(record, year) {
@@ -215,7 +218,7 @@
     widget.dataset.timelineState = 'loading';
     var mount = widget.querySelector('.timeline-mount');
     mount.replaceChildren(element('p', '', 'Loading yearly search data…'));
-    dataset().then(function (data) { render(widget, data.byId.get(widget.dataset.timelineTerm), data); }).catch(function () {
+    dataset(widget.dataset.timelineDataset).then(function (data) { render(widget, data.byId.get(widget.dataset.timelineTerm), data); }).catch(function () {
       widget.dataset.timelineState = 'error';
       mount.replaceChildren(element('p', '', 'Yearly data could not be loaded. No counts have been inferred.'));
       var retry = element('button', 'timeline-retry', 'Retry'); retry.type = 'button';
@@ -428,7 +431,7 @@
 
   var observer = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (entry.isIntersecting && entry.target.closest('details.concept').open) { observer.unobserve(entry.target); load(entry.target); }
+      if (entry.isIntersecting && entry.target.closest('details.concept,details.context-record').open) { observer.unobserve(entry.target); load(entry.target); }
     });
   }, {rootMargin:'200px'}) : null;
 
@@ -438,6 +441,6 @@
     if (!widget || widget.dataset.timelineState) return;
     if (observer) observer.observe(widget); else load(widget);
   }
-  document.addEventListener('toggle', function (event) { if (event.target.matches('details.concept')) opened(event.target); }, true);
-  document.querySelectorAll('details.concept[open]').forEach(opened);
+  document.addEventListener('toggle', function (event) { if (event.target.matches('details.concept,details.context-record')) opened(event.target); }, true);
+  document.querySelectorAll('details.concept[open],details.context-record[open]').forEach(opened);
 })();

@@ -25,14 +25,14 @@ def export_failure_timelines(docs, modes):
         writer.writerows({**row, 'name': names[row['id']]} for row in rows if row['id'] in names)
 
 
-def timeline_placeholder(mode):
+def timeline_placeholder(mode, dataset=PUBLIC_TIMELINE):
     return (
-        '<section class="literature-timeline" data-timeline-term="'+escape(mode['id'], quote=True)+'">'
+        '<section class="literature-timeline" data-timeline-term="'+escape(mode['id'], quote=True)+'" data-timeline-dataset="'+escape(dataset+'.json', quote=True)+'">'
         '<h4>Research timeline</h4>'
         '<p class="timeline-description">Matching arXiv publications by year of first submission · cs.AI, cs.CL and cs.LG.</p>'
         '<div class="timeline-mount"></div>'
-        f'<p class="timeline-downloads"><a href="{PUBLIC_TIMELINE}.csv" download>Download yearly data · CSV</a>'
-        f' · <a href="{PUBLIC_TIMELINE}.json" download>JSON and source queries</a></p>'
+        f'<p class="timeline-downloads"><a href="{dataset}.csv" download>Download yearly data · CSV</a>'
+        f' · <a href="{dataset}.json" download>JSON and source queries</a></p>'
         '<noscript><p>Enable JavaScript to explore the chart, or download the yearly data above. The catalogue and its sources remain readable.</p></noscript>'
         '</section>'
     )
