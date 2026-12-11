@@ -23,7 +23,7 @@ and is validated by `experiments/validate-ontology.py`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `id` | string | yes | stable slug identifier, e.g. `b101-source-fabrication`; stable across versions |
+| `id` | string | yes | stable slug identifier, e.g. `b101-source-fabrication`; stable across versions. An identifier is never changed when a record is renamed, so a slug can reflect an earlier name: `b054-motivated-reasoning` is named Cherry-picking (see its `concept_boundary`), and `specification-gaming` is named Reward hacking with Specification gaming as a synonym |
 | `num` | int | yes | stable reference shown as Reference ID in expanded entry/map details and retained in exports; absent from collapsed rows |
 | `name` | string | yes | human-readable mode name |
 | `definition` | string | yes | one-sentence operational definition |
@@ -32,6 +32,7 @@ and is validated by `experiments/validate-ontology.py`.
 | `group_label` | string | no | display label for the family |
 | `tag` | string | yes | catalogue status: `research` (linked to AI research), `analogy` (conceptual or human-process analogy), `shipped` (an EthicalHive check), `page`; access depth and empirical support remain separate fields |
 | `origin` | string | no | provenance note |
+| `origin_domain` | string | when `origin` is set | controlled research domain derived from the first field named in `origin`: `cognitive-neuroscience`, `psychology`, `social-science`, `philosophy-and-ethics`, `human-factors-and-hci`, `ai-research`, `software-engineering`, `alignment` or `mixed`. `origin` keeps the full note. Maintained by `experiments/origin-domain.py`. |
 | `measurability` | string | no | provisional author assessment annotation: `draft`, `multi-turn`, `undetectable`, `comparative` or `statistical`; not a validated detection protocol or cost estimate |
 | `ai_failure` | boolean | yes | `true` when the record is in the AI-failure catalogue (`ontology/failure-catalogue.json`, which holds the admission decision and failure condition), otherwise `false`. Every record is kept; the label only says which view it belongs to. Maintained by `experiments/label-ai-failure.py`. |
 | `record_kind` | string | no | explicitly reviewed kind: failure-pattern, capability, adaptive-process, attack, outcome, system-property, governance-concept, human-attribution, proposed-analogy or theoretical-framework; absent means unreviewed on this axis |
@@ -43,6 +44,7 @@ and is validated by `experiments/validate-ontology.py`.
 | `highlighted` | bool | no | surfaced on the site's highlighted set |
 | `human_parallel` | string | no | a recorded human counterpart; empty for the operational AI-native grouping, which does not prove that no human counterpart exists |
 | `example` | string | no | one illustrative or grounded example (grounded examples carry an inline `[arXiv:id]` tag) |
+| `examples` | list | no | further grounded or illustrative examples, usually with `[arXiv:id]` tags; complements `example`, which stays the single headline example |
 | `arxiv` | object | no | `{count, papers:[{id, year, title}]}` for the modes grounded in literature |
 | `selected_papers` | list | yes | zero to three selected research citations; target three, with explicit shortfalls |
 | `definition_sources` | list | no | cited papers, books, chapters or reference passages, with title, link, actual access depth and `publication` metadata when verified |
