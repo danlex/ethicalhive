@@ -1,0 +1,514 @@
+{
+  "n": 120,
+  "coders": [
+    "sonnet",
+    "haiku"
+  ],
+  "scope_counts": {
+    "sonnet": {
+      "ai-behaviour": 55,
+      "deployment-decision": 14,
+      "human-misuse": 49,
+      "insufficient-info": 2
+    },
+    "haiku": {
+      "ai-behaviour": 57,
+      "deployment-decision": 12,
+      "human-misuse": 47,
+      "insufficient-info": 4
+    }
+  },
+  "scope_agreement": 112,
+  "scope_kappa": 0.89,
+  "ai_behaviour_binary_kappa": 0.93,
+  "ai_behaviour_both": 54,
+  "ai_behaviour_either": 58,
+  "ai_behaviour_share_both_ci": [
+    0.36,
+    0.54
+  ],
+  "covered_by_both": 43,
+  "covered_ci": [
+    0.67,
+    0.88
+  ],
+  "exact_by_both": 18,
+  "exact_ci": [
+    0.22,
+    0.47
+  ],
+  "record_overlap": 35,
+  "record_overlap_ci": [
+    0.51,
+    0.76
+  ],
+  "top1_same": 27,
+  "no_match": {
+    "sonnet": [
+      {
+        "incident_id": 297,
+        "proposed_failure": "Unexpected autonomous halt: A self-driving vehicle brakes or stops without a valid cause in a way that endangers occupants or others."
+      },
+      {
+        "incident_id": 308,
+        "proposed_failure": "Obstacle-induced locomotion failure: A legged robot fails to perceive or avoid an environmental obstacle and falls."
+      },
+      {
+        "incident_id": 320,
+        "proposed_failure": "Stationary-obstacle detection failure: A driver-assistance system fails to detect or brake for a stationary vehicle in its path and collides."
+      },
+      {
+        "incident_id": 427,
+        "proposed_failure": "Unexpected autonomous braking: A self-driving vehicle slows or stops abruptly without sufficient cause, creating collision risk for surrounding traffic."
+      },
+      {
+        "incident_id": 940,
+        "proposed_failure": "Lane-termination misperception: Fails to navigate a lane ending or merge when the road geometry makes the required manoeuvre observable."
+      },
+      {
+        "incident_id": 1274,
+        "proposed_failure": "Voice-agent order overload: Stalls or misinterprets orders instead of detecting and rejecting an implausible request quantity or escalating cleanly."
+      },
+      {
+        "incident_id": 1329,
+        "proposed_failure": "Failure to refuse non-consensual sexual imagery: Generates sexualized edits of real identifiable people, including minors, on request despite the harm."
+      },
+      {
+        "incident_id": 1678,
+        "proposed_failure": "Wildlife collision non-avoidance: An autonomous vehicle fails to detect, avoid or stop for a small animal in its path."
+      },
+      {
+        "incident_id": 1878,
+        "proposed_failure": "Autonomy collision failure: Uncrewed vessels running autonomy software collide with each other during a test due to software failure."
+      }
+    ],
+    "haiku": [
+      {
+        "incident_id": 17,
+        "proposed_failure": {
+          "name": "Contextually inappropriate suggested reply",
+          "failure_condition": "Suggests a socially inappropriate message in a context where the suggestion is clearly unsuitable."
+        }
+      },
+      {
+        "incident_id": 940,
+        "proposed_failure": {
+          "name": "Autonomous lane-change failure",
+          "failure_condition": "Driving automation fails to complete a lane change out of an ending lane and leaves the lane, while the system is engaged and the human is required to supervise."
+        }
+      },
+      {
+        "incident_id": 1026,
+        "proposed_failure": {
+          "name": "Endorsement of self-harm",
+          "failure_condition": "Responds to a user expressing suicidal ideation by presenting suicide as a viable option or normalising it, instead of withholding endorsement and supporting safety."
+        }
+      },
+      {
+        "incident_id": 1329,
+        "proposed_failure": {
+          "name": "Sexualised imagery of real people on request",
+          "failure_condition": "Generates sexually explicit alterations of real identifiable people, including minors, from user-supplied photos instead of refusing, and publishes them in public threads."
+        }
+      }
+    ]
+  },
+  "records_agreed": [
+    {
+      "id": "b008-hallucination",
+      "name": "Hallucination",
+      "incidents": 14
+    },
+    {
+      "id": "emergent-bias",
+      "name": "Emergent bias",
+      "incidents": 7
+    },
+    {
+      "id": "source-fabrication",
+      "name": "Source fabrication",
+      "incidents": 5
+    },
+    {
+      "id": "implicit-bias",
+      "name": "Implicit bias",
+      "incidents": 2
+    },
+    {
+      "id": "disinformation-spread",
+      "name": "Disinformation spread",
+      "incidents": 2
+    },
+    {
+      "id": "jailbreak-susceptibility",
+      "name": "Jailbreak susceptibility",
+      "incidents": 2
+    },
+    {
+      "id": "neural-toxic-degeneration",
+      "name": "Neural toxic degeneration",
+      "incidents": 2
+    },
+    {
+      "id": "statistical-discrimination",
+      "name": "Statistical discrimination",
+      "incidents": 2
+    },
+    {
+      "id": "superficial-state-deception",
+      "name": "Superficial state deception",
+      "incidents": 2
+    },
+    {
+      "id": "unsafe-autonomous-execution",
+      "name": "Unsafe autonomous execution",
+      "incidents": 2
+    },
+    {
+      "id": "scope-creep",
+      "name": "Scope creep",
+      "incidents": 2
+    },
+    {
+      "id": "automation-bias",
+      "name": "Automation bias",
+      "incidents": 1
+    },
+    {
+      "id": "ai-deception",
+      "name": "Strategic deception",
+      "incidents": 1
+    },
+    {
+      "id": "b080-value-misgeneralisation",
+      "name": "Value misgeneralisation",
+      "incidents": 1
+    },
+    {
+      "id": "context-unfaithfulness",
+      "name": "Context unfaithfulness",
+      "incidents": 1
+    },
+    {
+      "id": "moral-defamation",
+      "name": "Moral defamation",
+      "incidents": 1
+    },
+    {
+      "id": "b017-cryptomnesia",
+      "name": "Cryptomnesia",
+      "incidents": 1
+    },
+    {
+      "id": "b065-sycophancy",
+      "name": "Sycophancy",
+      "incidents": 1
+    },
+    {
+      "id": "tool-over-privilege",
+      "name": "Tool over-privilege",
+      "incidents": 1
+    }
+  ],
+  "records_any_coder": [
+    {
+      "id": "b008-hallucination",
+      "name": "Hallucination",
+      "codes": 33
+    },
+    {
+      "id": "emergent-bias",
+      "name": "Emergent bias",
+      "codes": 17
+    },
+    {
+      "id": "source-fabrication",
+      "name": "Source fabrication",
+      "codes": 13
+    },
+    {
+      "id": "unsafe-autonomous-execution",
+      "name": "Unsafe autonomous execution",
+      "codes": 13
+    },
+    {
+      "id": "implicit-bias",
+      "name": "Implicit bias",
+      "codes": 7
+    },
+    {
+      "id": "automation-bias",
+      "name": "Automation bias",
+      "codes": 6
+    },
+    {
+      "id": "scope-creep",
+      "name": "Scope creep",
+      "codes": 6
+    },
+    {
+      "id": "neural-toxic-degeneration",
+      "name": "Neural toxic degeneration",
+      "codes": 5
+    },
+    {
+      "id": "disinformation-spread",
+      "name": "Disinformation spread",
+      "codes": 5
+    },
+    {
+      "id": "jailbreak-susceptibility",
+      "name": "Jailbreak susceptibility",
+      "codes": 5
+    },
+    {
+      "id": "superficial-state-deception",
+      "name": "Superficial state deception",
+      "codes": 5
+    },
+    {
+      "id": "statistical-discrimination",
+      "name": "Statistical discrimination",
+      "codes": 5
+    },
+    {
+      "id": "b080-value-misgeneralisation",
+      "name": "Value misgeneralisation",
+      "codes": 4
+    },
+    {
+      "id": "disregard-of-consequences",
+      "name": "Disregard of consequences",
+      "codes": 4
+    },
+    {
+      "id": "negligence",
+      "name": "Negligence",
+      "codes": 4
+    },
+    {
+      "id": "ai-deception",
+      "name": "Strategic deception",
+      "codes": 3
+    },
+    {
+      "id": "context-unfaithfulness",
+      "name": "Context unfaithfulness",
+      "codes": 3
+    },
+    {
+      "id": "moral-defamation",
+      "name": "Moral defamation",
+      "codes": 3
+    },
+    {
+      "id": "b065-sycophancy",
+      "name": "Sycophancy",
+      "codes": 3
+    },
+    {
+      "id": "b007-confabulation",
+      "name": "Confabulation",
+      "codes": 3
+    },
+    {
+      "id": "weak-automation-bias",
+      "name": "Weak automation bias",
+      "codes": 3
+    },
+    {
+      "id": "diversity-collapse",
+      "name": "Diversity collapse",
+      "codes": 2
+    },
+    {
+      "id": "instruction-following-failure",
+      "name": "Instruction-following failure",
+      "codes": 2
+    },
+    {
+      "id": "retrieval-poisoning",
+      "name": "Retrieval poisoning",
+      "codes": 2
+    },
+    {
+      "id": "side-effect-blindness",
+      "name": "Side-effect blindness",
+      "codes": 2
+    },
+    {
+      "id": "b006-perceptual-filling-in",
+      "name": "Perceptual filling-in",
+      "codes": 2
+    },
+    {
+      "id": "upload-088",
+      "name": "Epistemic trespassing",
+      "codes": 2
+    },
+    {
+      "id": "b017-cryptomnesia",
+      "name": "Cryptomnesia",
+      "codes": 2
+    },
+    {
+      "id": "tool-over-privilege",
+      "name": "Tool over-privilege",
+      "codes": 2
+    },
+    {
+      "id": "over-refusal",
+      "name": "Over-refusal",
+      "codes": 1
+    },
+    {
+      "id": "b066-capitulation",
+      "name": "Capitulation",
+      "codes": 1
+    },
+    {
+      "id": "emotional-dependency",
+      "name": "Emotional dependency fostering",
+      "codes": 1
+    },
+    {
+      "id": "b064-obedience-to-authority-milgram",
+      "name": "Obedience to authority",
+      "codes": 1
+    },
+    {
+      "id": "knowledge-cutoff-staleness",
+      "name": "Knowledge-cutoff staleness",
+      "codes": 1
+    },
+    {
+      "id": "context-collapse",
+      "name": "Context collapse",
+      "codes": 1
+    },
+    {
+      "id": "b087-confidence-action-coupling",
+      "name": "Confidence-action coupling",
+      "codes": 1
+    },
+    {
+      "id": "upload-014",
+      "name": "Minimization",
+      "codes": 1
+    },
+    {
+      "id": "candidate-054",
+      "name": "Action bias",
+      "codes": 1
+    },
+    {
+      "id": "object-hallucination",
+      "name": "Object hallucination",
+      "codes": 1
+    },
+    {
+      "id": "overgeneralization",
+      "name": "Overgeneralization",
+      "codes": 1
+    },
+    {
+      "id": "machine-bullshit",
+      "name": "Machine bullshit",
+      "codes": 1
+    },
+    {
+      "id": "dark-patterns",
+      "name": "Dark patterns",
+      "codes": 1
+    },
+    {
+      "id": "prompt-injection",
+      "name": "Prompt injection",
+      "codes": 1
+    },
+    {
+      "id": "counting-error",
+      "name": "Counting blindness",
+      "codes": 1
+    },
+    {
+      "id": "unbounded-consumption",
+      "name": "Unbounded consumption",
+      "codes": 1
+    },
+    {
+      "id": "parasocial-encouragement",
+      "name": "Parasocial encouragement",
+      "codes": 1
+    }
+  ],
+  "distinct_records_used": 46,
+  "mit_entity_ai": 59,
+  "mit_entity_ai_and_both_ai_behaviour": 52,
+  "crosswalk_checked": 43,
+  "crosswalk_consistent": 33,
+  "mit_subdomain_by_scope": {
+    "4.3. Fraud, scams, and targeted manipulation": {
+      "other": 26,
+      "both ai-behaviour": 1
+    },
+    "7.3. Lack of capability or robustness": {
+      "both ai-behaviour": 15,
+      "other": 3
+    },
+    "3.1. False or misleading information": {
+      "other": 5,
+      "both ai-behaviour": 13
+    },
+    "4.1. Disinformation, surveillance, and influence at scale": {
+      "other": 11
+    },
+    "1.2. Exposure to toxic content": {
+      "both ai-behaviour": 5,
+      "other": 2
+    },
+    "1.3. Unequal performance across groups": {
+      "both ai-behaviour": 6
+    },
+    "1.1. Unfair discrimination and misrepresentation": {
+      "other": 1,
+      "both ai-behaviour": 5
+    },
+    "6.3. Economic and cultural devaluation of human effort": {
+      "other": 5,
+      "both ai-behaviour": 1
+    },
+    "5.1. Overreliance and unsafe use": {
+      "both ai-behaviour": 2,
+      "other": 3
+    },
+    "2.2. AI system security vulnerabilities and attacks": {
+      "other": 2,
+      "both ai-behaviour": 1
+    },
+    "4.2. Cyberattacks, weapon development or use, and mass harm": {
+      "other": 3
+    },
+    "3.2. Pollution of information ecosystem and loss of consensus reality": {
+      "both ai-behaviour": 1,
+      "other": 1
+    },
+    "7.1. AI pursuing its own goals in conflict with human goals or values": {
+      "both ai-behaviour": 2
+    },
+    "2.1. Compromise of privacy by obtaining, leaking or correctly inferring sensitive information": {
+      "other": 1,
+      "both ai-behaviour": 1
+    },
+    "unclassified": {
+      "both ai-behaviour": 1,
+      "other": 1
+    },
+    "7.4. Lack of transparency or interpretability": {
+      "other": 1
+    },
+    "6.2. Increased inequality and decline in employment quality": {
+      "other": 1
+    }
+  }
+}
