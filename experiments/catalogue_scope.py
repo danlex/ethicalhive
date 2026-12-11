@@ -23,6 +23,11 @@ def failure_view(ontology):
     if selection['schema_version'] != 1:
         raise ValueError('Unsupported AI failure catalogue schema')
 
+    mislabelled = [mid for mid, mode in records.items()
+                   if 'ai_failure' in mode and mode['ai_failure'] is not (mid in included)]
+    if mislabelled:
+        raise ValueError(f'ai_failure label disagrees with the failure catalogue: {mislabelled[:5]}')
+
     modes = []
     for decision in decisions:
         source = records[decision['id']]
