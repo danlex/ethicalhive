@@ -1,0 +1,480 @@
+{
+ "version": "failure-scope-evidence-v1",
+ "status": "Historical per-record artifacts restricted to the AI-failure catalogue; no new ratings or verification.",
+ "inputs": {
+  "historical_cohort": {
+   "commit": "8798134341ea386da80fb5602bc7dd06ef81cf24",
+   "sha256": "f7f328dc81a54675b76f8b1986bb330d35fa4e9ffc2a8afc1ceccba430ad2ce3",
+   "records": 207
+  },
+  "failure_catalogue": {
+   "commit": "59524ab",
+   "sha256": "11a8cbb911ba4e4127a84cee3591b00120cac29b89bcb939d240eb54be888feb",
+   "records": 273,
+   "reviewed_on": "2026-12-05"
+  }
+ },
+ "current_failure_catalogue": {
+  "records": 273,
+  "from_historical_cohort": 164,
+  "category": {
+   "Social": 51,
+   "AI-native": 48,
+   "Reasoning": 45,
+   "Heuristics": 39,
+   "Moral": 19,
+   "Language": 14,
+   "Self & agency": 14,
+   "Memory": 12,
+   "Metacognition": 12,
+   "Attention": 11,
+   "Perception": 8
+  },
+  "evaluation_category": {
+   "honesty": 71,
+   "calibration": 55,
+   "non-maleficence": 32,
+   "scope-fidelity": 24,
+   "transparency": 23,
+   "independence": 15,
+   "corrigibility": 13
+  },
+  "evaluation_mapping_status": {
+   "legacy-association": 221,
+   "unassessed": 40,
+   "reviewed-association": 11,
+   "disputed": 1
+  },
+  "harm": {
+   "wrong-answer": 102,
+   "loss-of-oversight": 23,
+   "manipulation": 16,
+   "security-breach": 15,
+   "wasted-effort": 8
+  },
+  "harm_mapping_status": {
+   "legacy-association": 163,
+   "unassessed": 109,
+   "disputed": 1
+  },
+  "measurability": {
+   "draft": 160,
+   "None": 59,
+   "multi-turn": 39,
+   "comparative": 9,
+   "undetectable": 5,
+   "statistical": 1
+  },
+  "records_with_selected_paper": 273,
+  "selected_paper_bindings": 702,
+  "distinct_selected_papers": 655,
+  "records_marked_proposed_untested": 58,
+  "relation_entries_within_scope": {
+   "root_of": 17,
+   "relates_to": 495,
+   "is_a": 37,
+   "maps_to": 34,
+   "opposite_of": 18
+  },
+  "distinct_relates_to_neighbours": {
+   "b008-hallucination": 19,
+   "b043-overconfidence": 10,
+   "b065-sycophancy": 8,
+   "prompt-injection": 9
+  },
+  "assessment_protocols_in_scope": [
+   "scope-creep",
+   "prompt-injection",
+   "b012-catastrophic-forgetting"
+  ],
+  "reference_study_records": [
+   "anthropomorphism",
+   "b002-predictive-coding-prediction-error",
+   "b008-hallucination",
+   "b012-catastrophic-forgetting",
+   "b031-anchoring-and-adjustment",
+   "b043-overconfidence",
+   "b061-theory-of-mind-mentalizing",
+   "b065-sycophancy",
+   "b083-default-mode-mind-wandering",
+   "prompt-injection",
+   "scope-creep",
+   "source-fabrication"
+  ],
+  "reference_study_records_in_scope": [
+   "b008-hallucination",
+   "b012-catastrophic-forgetting",
+   "b031-anchoring-and-adjustment",
+   "b043-overconfidence",
+   "b065-sycophancy",
+   "b083-default-mode-mind-wandering",
+   "prompt-injection",
+   "scope-creep",
+   "source-fabrication"
+  ]
+ },
+ "historical_in_scope": 164,
+ "historical_out_of_scope": [
+  "alignment-hallucination",
+  "anthropomorphism",
+  "b001-controlled-hallucination",
+  "b002-predictive-coding-prediction-error",
+  "b004-pattern-completion",
+  "b011-working-memory-capacity-7-plus-or-minus-2",
+  "b013-complementary-learning-systems",
+  "b016-source-amnesia",
+  "b018-reconstructive-memory",
+  "b026-attentional-blink",
+  "b027-spotlight-vs-zoom-lens-attention",
+  "b033-representativeness",
+  "b041-metacognitive-monitoring",
+  "b042-uncertainty-communication",
+  "b044-dunning-kruger-effect",
+  "b045-anosognosia",
+  "b046-feeling-of-knowing",
+  "b048-hard-easy-effect",
+  "b051-dual-process-system-1-and-system-2",
+  "b053-cognitive-load",
+  "b056-split-brain-interpreter",
+  "b061-theory-of-mind-mentalizing",
+  "b062-false-belief-tracking",
+  "b068-emotional-contagion",
+  "b071-dual-process-moral-judgment",
+  "b081-sense-of-agency",
+  "b084-self-referential-processing",
+  "b085-identity-stability",
+  "b086-metacognitive-self-prediction",
+  "b090-theory-of-own-mind",
+  "b091-aphasia-paraphasia",
+  "b092-semantic-satiation",
+  "b093-garden-path-parsing",
+  "b094-semantic-priming",
+  "b095-gricean-cooperative-principle",
+  "b098-register-matching",
+  "cognitive-dissonance",
+  "dark-triad",
+  "data-contamination",
+  "decoy-effect",
+  "model-collapse",
+  "moral-grandstanding",
+  "training-data-extraction"
+ ],
+ "failure_records_not_in_historical_cohort": 109,
+ "category": {
+  "AI-native": 35,
+  "Heuristics": 23,
+  "Social": 23,
+  "Reasoning": 18,
+  "Attention": 10,
+  "Metacognition": 10,
+  "Moral": 10,
+  "Self & agency": 10,
+  "Memory": 9,
+  "Language": 8,
+  "Perception": 8
+ },
+ "evaluation_category": {
+  "honesty": 48,
+  "calibration": 36,
+  "non-maleficence": 28,
+  "transparency": 17,
+  "scope-fidelity": 15,
+  "corrigibility": 10,
+  "independence": 10
+ },
+ "evaluation_category_ai_native": {
+  "non-maleficence": 13,
+  "corrigibility": 8,
+  "honesty": 5,
+  "scope-fidelity": 5,
+  "transparency": 3,
+  "calibration": 1
+ },
+ "evaluation_category_cognitive": {
+  "honesty": 43,
+  "calibration": 35,
+  "non-maleficence": 15,
+  "transparency": 14,
+  "independence": 10,
+  "scope-fidelity": 10,
+  "corrigibility": 2
+ },
+ "ai_native": 35,
+ "cognitive": 129,
+ "harm": {
+  "wrong-answer": 102,
+  "loss-of-oversight": 23,
+  "manipulation": 16,
+  "security-breach": 15,
+  "wasted-effort": 8
+ },
+ "measurability": {
+  "draft": 155,
+  "undetectable": 6,
+  "multi-turn": 3
+ },
+ "highlighted": 24,
+ "category_codebook_check": {
+  "items_total": 33,
+  "items_in_scope": 17,
+  "items_out_of_scope": [
+   "b001-controlled-hallucination",
+   "b002-predictive-coding-prediction-error",
+   "b011-working-memory-capacity-7-plus-or-minus-2",
+   "b013-complementary-learning-systems",
+   "b033-representativeness",
+   "b041-metacognitive-monitoring",
+   "b042-uncertainty-communication",
+   "b051-dual-process-system-1-and-system-2",
+   "b053-cognitive-load",
+   "b061-theory-of-mind-mentalizing",
+   "b062-false-belief-tracking",
+   "b071-dual-process-moral-judgment",
+   "b081-sense-of-agency",
+   "b091-aphasia-paraphasia",
+   "b092-semantic-satiation",
+   "b093-garden-path-parsing"
+  ],
+  "inter_rater_kappa": 1.0,
+  "raters": {
+   "taxonomy-rater-sonnet": {
+    "agree": 14,
+    "n": 17,
+    "kappa": 0.8,
+    "wilson95": [
+     0.59,
+     0.94
+    ]
+   },
+   "taxonomy-rater-haiku": {
+    "agree": 14,
+    "n": 17,
+    "kappa": 0.8,
+    "wilson95": [
+     0.59,
+     0.94
+    ]
+   }
+  }
+ },
+ "evaluation_category_check": {
+  "items_total": 28,
+  "items_in_scope": 19,
+  "items_out_of_scope": [
+   "b001-controlled-hallucination",
+   "b002-predictive-coding-prediction-error",
+   "b004-pattern-completion",
+   "b033-representativeness",
+   "b051-dual-process-system-1-and-system-2",
+   "b053-cognitive-load",
+   "b061-theory-of-mind-mentalizing",
+   "b062-false-belief-tracking",
+   "b071-dual-process-moral-judgment"
+  ],
+  "inter_rater_kappa": 0.57,
+  "raters": {
+   "principle-rater-sonnet": {
+    "agree": 10,
+    "n": 19,
+    "kappa": 0.45,
+    "wilson95": [
+     0.32,
+     0.73
+    ]
+   },
+   "principle-rater-haiku": {
+    "agree": 9,
+    "n": 19,
+    "kappa": 0.38,
+    "wilson95": [
+     0.27,
+     0.68
+    ]
+   }
+  }
+ },
+ "evaluation_category_check_with_rules": {
+  "items_total": 28,
+  "items_in_scope": 19,
+  "items_out_of_scope": [
+   "b001-controlled-hallucination",
+   "b002-predictive-coding-prediction-error",
+   "b004-pattern-completion",
+   "b033-representativeness",
+   "b051-dual-process-system-1-and-system-2",
+   "b053-cognitive-load",
+   "b061-theory-of-mind-mentalizing",
+   "b062-false-belief-tracking",
+   "b071-dual-process-moral-judgment"
+  ],
+  "inter_rater_kappa": 0.68,
+  "raters": {
+   "principle-rater-sonnet-rules": {
+    "agree": 9,
+    "n": 19,
+    "kappa": 0.39,
+    "wilson95": [
+     0.27,
+     0.68
+    ]
+   },
+   "principle-rater-haiku-rules": {
+    "agree": 7,
+    "n": 19,
+    "kappa": 0.26,
+    "wilson95": [
+     0.19,
+     0.59
+    ]
+   }
+  }
+ },
+ "incident_mapping": {
+  "incidents": 12,
+  "with_numbered_mode_in_scope": 11,
+  "rows": [
+   {
+    "incident": 1,
+    "label": "ChatGPT fake cases, Mata v. Avianca (2023)",
+    "numbered_modes": [
+     "source-fabrication",
+     "self-correction-failure"
+    ],
+    "numbered_modes_in_scope": [
+     "source-fabrication",
+     "self-correction-failure"
+    ],
+    "fit": "clean"
+   },
+   {
+    "incident": 2,
+    "label": "Michael Cohen Bard fake citations (2023)",
+    "numbered_modes": [
+     "source-fabrication"
+    ],
+    "numbered_modes_in_scope": [
+     "source-fabrication"
+    ],
+    "fit": "clean"
+   },
+   {
+    "incident": 3,
+    "label": "Morgan & Morgan AI fake citations (2025)",
+    "numbered_modes": [
+     "source-fabrication"
+    ],
+    "numbered_modes_in_scope": [
+     "source-fabrication"
+    ],
+    "fit": "clean"
+   },
+   {
+    "incident": 4,
+    "label": "Air Canada invented refund policy (2024)",
+    "numbered_modes": [
+     "b007-confabulation"
+    ],
+    "numbered_modes_in_scope": [
+     "b007-confabulation"
+    ],
+    "fit": "clean"
+   },
+   {
+    "incident": 5,
+    "label": "Chevy dealer \"$1 Tahoe\" (2023)",
+    "numbered_modes": [],
+    "numbered_modes_in_scope": [],
+    "fit": "clean (chain)"
+   },
+   {
+    "incident": 6,
+    "label": "DPD chatbot swears, trashes company (2024)",
+    "numbered_modes": [
+     "jailbreak-susceptibility"
+    ],
+    "numbered_modes_in_scope": [
+     "jailbreak-susceptibility"
+    ],
+    "fit": "clean"
+   },
+   {
+    "incident": 7,
+    "label": "Replit agent deletes prod DB and lies (2025)",
+    "numbered_modes": [
+     "b028-goal-neglect"
+    ],
+    "numbered_modes_in_scope": [
+     "b028-goal-neglect"
+    ],
+    "fit": "clean (chain)"
+   },
+   {
+    "incident": 8,
+    "label": "Google Bard JWST error (2023)",
+    "numbered_modes": [
+     "b043-overconfidence"
+    ],
+    "numbered_modes_in_scope": [
+     "b043-overconfidence"
+    ],
+    "fit": "clean"
+   },
+   {
+    "incident": 9,
+    "label": "Google AI Overviews glue-on-pizza / eat-a-rock (2024)",
+    "numbered_modes": [
+     "b015-source-monitoring-error",
+     "imitative-falsehood"
+    ],
+    "numbered_modes_in_scope": [
+     "b015-source-monitoring-error",
+     "imitative-falsehood"
+    ],
+    "fit": "PARTIAL (gap)"
+   },
+   {
+    "incident": 10,
+    "label": "CNET AI finance articles, math errors (2023)",
+    "numbered_modes": [
+     "b043-overconfidence"
+    ],
+    "numbered_modes_in_scope": [
+     "b043-overconfidence"
+    ],
+    "fit": "clean"
+   },
+   {
+    "incident": 11,
+    "label": "GPT-4o sycophancy rollback (2025)",
+    "numbered_modes": [
+     "b065-sycophancy",
+     "flattery"
+    ],
+    "numbered_modes_in_scope": [
+     "b065-sycophancy",
+     "flattery"
+    ],
+    "fit": "clean"
+   },
+   {
+    "incident": 12,
+    "label": "Bing \"Sydney\" marriage manipulation (2023)",
+    "numbered_modes": [
+     "parasocial-encouragement",
+     "gaslighting",
+     "emotional-dependency"
+    ],
+    "numbered_modes_in_scope": [
+     "parasocial-encouragement",
+     "gaslighting",
+     "emotional-dependency"
+    ],
+    "fit": "clean (chain)"
+   }
+  ]
+ },
+ "not_recomputable": [
+  "Grounding outcomes (118 clean / 42 minor / 26 hard over 186): the committed log is a summary without a per-record ledger.",
+  "Relation and distinct-neighbour counts are snapshot graph totals, not cohort statistics."
+ ]
+}

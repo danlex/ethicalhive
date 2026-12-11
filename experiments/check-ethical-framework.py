@@ -80,8 +80,8 @@ def check_content():
     info = subprocess.check_output(['pdfinfo', str(ROOT/'docs/paper.pdf')], text=True)
     assert hashlib.sha256(md.encode()).hexdigest() in info
     assert (ROOT/'docs/paper.pdf').read_bytes() == (ROOT/'paper/ontology-paper.pdf').read_bytes()
-    assert 'historical 207' in pdf
-    assert 'Appendix B. Catalogue snapshot' in article
+    assert '273-record failure catalogue' in re.sub(r'\s+', ' ', pdf)
+    assert 'Appendix B. Evaluation categories in the failure catalogue' in article
     print('PASS: Carta and crosswalk agree with the homepage. Paper wording, catalogue metadata and PDF source hash verified.')
 
 

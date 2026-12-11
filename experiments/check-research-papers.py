@@ -125,7 +125,7 @@ def check_sources():
         assert not any(c in path.read_text() for c in ('—','–'))
         assert '[UNVERIFIED]' not in path.read_text()
     assert '8798134341ea386da80fb5602bc7dd06ef81cf24' in rbody
-    assert '3b9b50021ef5eefb15a28d4edb7a5264f2fb626f' in rbody
+    assert '59524abe1105d782de45565ff703852d2de614e3' in rbody
     assert (ROOT/'paper/latex/main.tex').read_bytes()==(ROOT/'paper/arxiv/main.tex').read_bytes()
     for path,meta in [(source,data),(ROOT/'paper/ontology-paper.md',resource)]:
         target='methods-paper.pdf' if path==source else 'paper.pdf'

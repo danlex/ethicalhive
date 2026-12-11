@@ -11,7 +11,7 @@ import yaml
 from catalogue_sources import selected_papers
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'paper/ontology-paper.md'
+SOURCE = ROOT / 'paper/archive/ontology-paper-v2.13.md'  # v2 counts are checked against the archived v2.13 text
 RELATIONS = ('relates_to', 'maps_to', 'is_a', 'root_of', 'opposite_of', 'grouped_under')
 HUBS = ('Hallucination', 'Overconfidence', 'Sycophancy', 'Groupthink')
 
