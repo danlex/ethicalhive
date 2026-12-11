@@ -52,7 +52,7 @@ def main():
     pair("<a ", "</a>")
 
     concepts = len(re.findall(r'class="concept ', html))
-    shipped = html.count('class="concept shipped"')
+    shipped = len(re.findall(r'class="concept shipped(?: [\w-]+)*"', html))
     papers = html.count('class="papers"')
     human = html.count('class="human-sources human-papers"')
     sections = html.count('class="research-papers"')

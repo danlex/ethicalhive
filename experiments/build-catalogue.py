@@ -225,6 +225,8 @@ def box(mode, supporting=False):
     num = mode.get("num")
     cls = "concept shipped" if hl else f'concept {mode.get("tag", "")}'.strip()
     if supporting: cls = 'context-record '+mode.get('tag', 'research')
+    failure = bool(mode.get('ai_failure'))
+    cls += ' ai-failure' if failure else ' not-ai-failure'
     datafam = "page" if hl else mode.get("tag", "")
     tag = mode.get("tag", "")
     key = esc(mode["name"].lower())
@@ -258,7 +260,7 @@ def box(mode, supporting=False):
         ex_html += '<h4>Proposed evaluation</h4><p>'+esc(mode['proposed_ai_manifestation'])+'</p>'
     return (
         f'      <details id="{mode["id"]}" class="{cls}" data-fam="{datafam}" '
-        f'data-num="{num}" data-role="{esc(mode.get("collection_role", {}).get("id", ""))}" data-overlap="{esc(related or "")}" data-tag="{tag}" data-papers="{has_papers}" data-paper-total="{cnt if cnt is not None else ""}" data-selected-papers="{len(selected)}" data-candidate="{1 if candidate else 0}" data-has-analogy="{1 if has_analogy else 0}" data-source-status="{review}" data-key="{key}">'
+        f'data-num="{num}" data-ai-failure="{'true' if failure else 'false'}" data-role="{esc(mode.get("collection_role", {}).get("id", ""))}" data-overlap="{esc(related or "")}" data-tag="{tag}" data-papers="{has_papers}" data-paper-total="{cnt if cnt is not None else ""}" data-selected-papers="{len(selected)}" data-candidate="{1 if candidate else 0}" data-has-analogy="{1 if has_analogy else 0}" data-source-status="{review}" data-key="{key}">'
         f'<summary>'
         f'<div class="head"><h2>{esc(mode["name"])}</h2>'
         f'<p class="one">{esc(mode["definition"])}</p>'
@@ -338,7 +340,7 @@ def export_catalogue(onto):
     public['meta']['mode_count']=len(public['modes'])
     (ROOT/'docs/behaviours.json').write_text(json.dumps(public,ensure_ascii=False,indent=2)+'\n')
     buffer=io.StringIO(newline='')
-    fields=['id','num','name','definition','category','tag','record_kind','semantic_review','measurability','assessment_requirements','evaluation_mapping_status','harm_mapping_status','mapping_rationale','research_candidate','source_check','ai_evidence_status','proposed_ai_manifestation','definition_sources','source_access','research_papers','reference_sources','literature_search','selected_papers','grouped_under','grouping_reason','synonyms','is_a','relates_to','concept_boundary','related_terms','terminology_sources']
+    fields=['id','num','name','definition','category','ai_failure','tag','record_kind','semantic_review','measurability','assessment_requirements','evaluation_mapping_status','harm_mapping_status','mapping_rationale','research_candidate','source_check','ai_evidence_status','proposed_ai_manifestation','definition_sources','source_access','research_papers','reference_sources','literature_search','selected_papers','grouped_under','grouping_reason','synonyms','is_a','relates_to','concept_boundary','related_terms','terminology_sources']
     writer=csv.DictWriter(buffer,fieldnames=fields,lineterminator='\n');writer.writeheader()
     for mode in sorted(onto['modes'],key=lambda m:m['num']):
         row={k:mode.get(k,'') for k in fields}
@@ -541,6 +543,12 @@ def main():
     link = '<p class="source-scope" id="supporting-catalogue-link">Looking for a human concept, capability or theory? <a href="#supporting-concepts">Browse related concepts and research in the second table</a>. All source records are retained.</p>'
     if 'id="supporting-catalogue-link"' not in html:
         html = html.replace('<span id="psychology-research"></span><h2>AI failure behaviours</h2>', '<span id="psychology-research"></span><h2>AI failure behaviours</h2>\n    '+link, 1)
+    legend = ('<p class="failure-legend" id="failure-colour-legend"><span class="swatch swatch-failure" aria-hidden="true"></span>'
+              'Light red rows are AI failure behaviours (<code>ai_failure: true</code>). '
+              '<span class="swatch swatch-other" aria-hidden="true"></span>'
+              'Light green rows in the second table are related concepts that are not AI failures (<code>ai_failure: false</code>).</p>')
+    html = re.sub(r'\n    <p class="failure-legend" id="failure-colour-legend">.*?</p>', '', html, count=1)
+    html = html.replace(link, link+'\n    '+legend, 1)
     html = html.replace("e.key === '/' && document.activeElement !== search", "e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable")
 
     # fill the Model probes section from the modes that carry an experiment

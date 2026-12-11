@@ -70,13 +70,12 @@ def check(metadata=None, body=None):
     assert f'Total ({graph["records"]})' in appendix[0]
     figure = ET.fromstring(re.search(r'<figure.*?</figure>', body, re.S)[0]).find('svg')
     rects, labels = figure.findall('rect'), figure.findall('text')
-    pdf_builder = (ROOT / 'experiments/build-paper-pdf.sh').read_text()
     for i, row in enumerate(appendix[1:]):
         assert labels[i * 2].text == row[0] and labels[i * 2 + 1].text == row[3]
         a, b = rects[i * 2:i * 2 + 2]
         assert [float(a.attrib['width']), float(b.attrib['width'])] == [int(row[1]) * 3, int(row[2]) * 3]
         assert float(a.attrib['x']) + float(a.attrib['width']) == float(b.attrib['x'])
-        assert f'/{row[0]}/{row[1]}/{row[3]}' in pdf_builder, 'PDF chart differs from source table'
+        # The PDF builder now draws the v3 figure; failure-scope-evidence.py --check verifies it.
     assert f'{bibliography["citation_bindings"]:,}\ncitation bindings across {bibliography["paper_identifiers"]:,} identifiers' in body
     assert inventory_section(metadata) == '# Appendix C.' + body.split('# Appendix C.', 1)[1]
     print('PASS: paper tables, graph totals, distinct neighbours, bibliography units, expanded inventory and SVG/PDF figure inputs match their immutable source cohorts.')

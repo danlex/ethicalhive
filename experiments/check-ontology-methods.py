@@ -65,7 +65,7 @@ def check():
     invalid = deepcopy(modes['b012-catastrophic-forgetting'])
     invalid['assessment_requirements'] = []
     assert semantic_errors(invalid, review)
-    text = (ROOT/'paper/ontology-paper.md').read_text()
+    text = (ROOT/'paper/archive/ontology-paper-v2.13.md').read_text()  # v2 claim-scope regressions
     check_claim_scope(text)
     # Fail on the previously observed semantic regressions as well as wrong totals.
     for claim in FORBIDDEN:

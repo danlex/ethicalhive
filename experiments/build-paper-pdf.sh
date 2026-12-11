@@ -31,14 +31,12 @@ src, dst = sys.argv[1], sys.argv[2]
 t = open(src, encoding="utf-8").read()
 # drop the single raw <figure>...</figure> HTML line and replace with a LaTeX figure include
 fig = (r"\begin{figure}[h]\centering\includegraphics[width=.8\linewidth]{figure1.pdf}"
-       r"\caption{Evaluation-category assignments in the November 22, 2026 snapshot. "
-       r"Dark shows historical records; light shows proposed analogies. These dated totals "
-       r"describe catalogue annotations, not distinct mechanisms or the limits of the framework.}"
+       r"\caption{Evaluation-category assignments in the 273-record failure catalogue. "
+       r"Dark shows records from the historical cohort; light shows later additions. "
+       r"Section 5.2 shows the single-category assignment is the least stable part of the scheme.}"
        r"\label{fig:principles}\end{figure}")
 repl = "```{=latex}\n" + fig + "\n```"
 t = re.sub(r"<figure.*?</figure>", lambda _m: repl, t, flags=re.S, count=1)
-# Keep the expanded inventory and its counting-unit notes on one page.
-t = t.replace('\n# Appendix C.', '\n```{=latex}\n\\clearpage\n```\n\n# Appendix C.', 1)
 t = t.replace('---\n', '---\nsubject: "Source SHA256: ' + hashlib.sha256(open(src, 'rb').read()).hexdigest() + '"\n', 1)
 open(dst, "w", encoding="utf-8").write(t)
 print("prepared latex-safe markdown")
@@ -51,10 +49,10 @@ cat > "$TMP/figure1.tex" <<'TEX'
 \usepackage{tikz}
 \definecolor{dom}{HTML}{C0392B}\definecolor{prop}{HTML}{E3A7A0}
 \begin{document}
-\begin{tikzpicture}[yscale=.6,xscale=.07]
-  \foreach \y/\name/\g/\t in {7/Honesty/67/112, 6/Calibration/45/100,
-      5/Nonmaleficence/31/52, 4/Transparency/25/51, 3/Scope Fidelity/15/50,
-      2/Independence/14/43, 1/Corrigibility/10/26}{
+\begin{tikzpicture}[yscale=.6,xscale=.11]
+  \foreach \y/\name/\g/\t in {7/Honesty/48/71, 6/Calibration/36/55,
+      5/Nonmaleficence/28/32, 4/Scope Fidelity/15/24, 3/Transparency/17/23,
+      2/Independence/10/15, 1/Corrigibility/10/13}{
     \node[anchor=east] at (0,\y) {\footnotesize \name};
     \fill[dom] (0.3,\y-.32) rectangle (0.3+\g,\y+.32);
     \fill[prop] (0.3+\g,\y-.32) rectangle (0.3+\t,\y+.32);

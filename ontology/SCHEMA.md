@@ -33,6 +33,7 @@ and is validated by `experiments/validate-ontology.py`.
 | `tag` | string | yes | catalogue status: `research` (linked to AI research), `analogy` (conceptual or human-process analogy), `shipped` (an EthicalHive check), `page`; access depth and empirical support remain separate fields |
 | `origin` | string | no | provenance note |
 | `measurability` | string | no | provisional author assessment annotation: `draft`, `multi-turn`, `undetectable`, `comparative` or `statistical`; not a validated detection protocol or cost estimate |
+| `ai_failure` | boolean | yes | `true` when the record is in the AI-failure catalogue (`ontology/failure-catalogue.json`, which holds the admission decision and failure condition), otherwise `false`. Every record is kept; the label only says which view it belongs to. Maintained by `experiments/label-ai-failure.py`. |
 | `record_kind` | string | no | explicitly reviewed kind: failure-pattern, capability, adaptive-process, attack, outcome, system-property, governance-concept, human-attribution, proposed-analogy or theoretical-framework; absent means unreviewed on this axis |
 | `evaluation_mapping_status` | string | yes (v1.5 onward) | legacy-association, reviewed-association, unassessed, not-applicable or disputed for `violates` |
 | `harm_mapping_status` | string | yes (v1.5 onward) | same states for `causes` |
