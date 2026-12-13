@@ -1,0 +1,8 @@
+# script	commit	reason
+# Checks of a past release. run-all-checks.sh runs each one in a temporary worktree at the
+# last commit where it held (found by git bisect on 2026-12-13), so they keep proving that
+# release reproduces without failing on records added since.
+experiments/check-literature-selection.py	c36db6aa516530f6e9d95fefa3cc60b969509115	Asserts the 434-record literature selection of 2026-11-09; first broke at 08b49a8 (2026-11-11 prose audit)
+experiments/check-paper-coverage.py	c36db6aa516530f6e9d95fefa3cc60b969509115	Asserts the 434-record source-coverage tables of 2026-11-09; first broke at 08b49a8
+experiments/check-source-corrections.py	c5f9377e3bb7e69c5d9349ed90486d0a0ead4150	Asserts the 434-record registry of the 2026-11-07 source corrections; registry grew past 434 at 3deafeb (2026-11-26)
+experiments/check-specialist-corrections.py	dee924c7703acf1e29ff32dd5e1ef9a051d9c3cd	Asserts the v1.7 review-coverage artifact and the 855-record registry; first broke at 0a32078 (2026-12-05)
