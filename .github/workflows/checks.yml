@@ -26,6 +26,8 @@ jobs:
           cache-dependency-path: experiments/requirements-checks.txt
       - name: Install Python packages
         run: pip install -r experiments/requirements-checks.txt
+      - name: Install PDF tools used by the paper checks
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Install Chromium where the browser checks expect it
         run: |
           python -m playwright install --with-deps chromium

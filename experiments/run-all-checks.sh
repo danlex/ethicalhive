@@ -17,7 +17,8 @@ while IFS=$'\t' read -r script commit _; do
   PIN[$script]=$commit
 done < experiments/archived-checks.tsv
 pass=0; fail=0; skip=0; failed=()
-run() { timeout 900 python3 "$1" >/dev/null 2>&1; }
+log=$(mktemp)
+run() { timeout 900 python3 "$1" >"$log" 2>&1; }
 for f in experiments/validate-ontology.py experiments/validate-page.py experiments/check-*.py; do
   [ -f "$f" ] || continue
   if [ -n "${SKIP[$f]:-}" ]; then echo "SKIP $f (${SKIP[$f]})"; skip=$((skip+1)); continue; fi
@@ -34,10 +35,11 @@ for f in experiments/validate-ontology.py experiments/validate-page.py experimen
   else
     run "$f" || ok=0
   fi
-  if [ $ok = 1 ]; then echo "PASS $label"; pass=$((pass+1)); else echo "FAIL $label"; fail=$((fail+1)); failed+=("$label"); fi
+  if [ $ok = 1 ]; then echo "PASS $label"; pass=$((pass+1)); else echo "FAIL $label"; tail -n 15 "$log" | sed 's/^/    | /'; fail=$((fail+1)); failed+=("$label"); fi
 done
 # Builders and checks may rewrite this archived record; it must never change.
 git checkout -q -- references/reviews/ontology-v2.10-implementation.json 2>/dev/null || true
+rm -f "$log"
 echo "passed $pass, failed $fail, skipped $skip"
 for f in "${failed[@]}"; do echo "  failed: $f"; done
 [ $fail = 0 ]
