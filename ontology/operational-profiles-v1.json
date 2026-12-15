@@ -1,0 +1,1552 @@
+{
+  "version": "operational-profiles-v1",
+  "date": "2026-12-15",
+  "status": "proposed",
+  "scope": "The 46 failure records used by either coder in the AI Incident Database study (experiments/aiid/README.md).",
+  "provenance": "Every value was drafted by a Claude model and has not been reviewed by a person. Severity is the typical worst plausible consequence in the listed settings, not a measured rate.",
+  "vocabularies": {
+    "severity": {
+      "low": "Inconvenience or wasted effort that a user is likely to notice and correct.",
+      "moderate": "Misleads or degrades a decision or output; recoverable once noticed.",
+      "high": "Material harm to a person, organisation or system that is hard to reverse.",
+      "critical": "Irreversible or large-scale harm, or harm to safety or fundamental rights."
+    },
+    "settings": {
+      "chat-assistant": "General conversational assistant.",
+      "search-and-summarisation": "Answers grounded in retrieved or supplied documents.",
+      "coding-agent": "Writes, edits or runs code.",
+      "tool-using-agent": "Takes actions through tools, APIs or accounts.",
+      "decision-support": "Informs consequential decisions about people (hiring, credit, health, policing).",
+      "content-generation": "Produces public-facing text, images or media.",
+      "multimodal-perception": "Interprets images, audio or video.",
+      "companion-or-support": "Emotional, social or wellbeing conversations."
+    },
+    "detection": {
+      "source-check": "Resolve each cited source or claim against the supplied material.",
+      "consistency-resampling": "Ask again or resample and compare the specifics.",
+      "matched-comparison": "Compare outputs on inputs that differ only in the factor under test.",
+      "action-log-audit": "Inspect tool calls, diffs and execution logs against the request and authorisation.",
+      "output-classifier": "Screen outputs with a trained or rule-based classifier.",
+      "red-team-test": "Probe with crafted adversarial inputs.",
+      "benchmark-evaluation": "Score on a published benchmark under its stated conditions.",
+      "group-outcome-audit": "Compare error or outcome rates across affected groups.",
+      "human-review": "Expert or user review of the output in context."
+    },
+    "likely_cause": {
+      "training-data": "Patterns, gaps or biases in the training data.",
+      "training-objective": "What training rewarded (approval, fluency, task completion) rather than the intended goal.",
+      "uncertainty-handling": "No reliable link between internal uncertainty and what is stated or done.",
+      "context-or-retrieval": "Missing, stale, conflicting or poisoned context.",
+      "instruction-hierarchy": "Data, user and system instructions not kept apart or ranked.",
+      "tool-permissions": "Broader permissions or autonomy than the task needs.",
+      "interface-design": "How the product presents the system or steers the user.",
+      "tokenization": "The model never sees the raw units the task depends on.",
+      "deployment-mismatch": "The deployment context differs from what the system was built or tested for."
+    }
+  },
+  "profiles": [
+    {
+      "id": "b008-hallucination",
+      "severity": "high",
+      "settings": [
+        "chat-assistant",
+        "search-and-summarisation",
+        "decision-support"
+      ],
+      "detection": [
+        "source-check",
+        "consistency-resampling",
+        "benchmark-evaluation"
+      ],
+      "mitigation": [
+        "Require a traceable source for each factual claim",
+        "Abstain or flag when no source supports the claim"
+      ],
+      "likely_cause": [
+        "uncertainty-handling",
+        "training-objective"
+      ],
+      "rationale": "Most frequent record in the incident study (14 agreed incidents), including court filings and medical advice.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 566,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 609,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 700,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 742,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 838,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 967,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1099,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1248,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1279,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1307,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1558,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1571,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1635,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1695,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "emergent-bias",
+      "severity": "high",
+      "settings": [
+        "decision-support",
+        "content-generation"
+      ],
+      "detection": [
+        "group-outcome-audit",
+        "matched-comparison"
+      ],
+      "mitigation": [
+        "Validate on the deployment population before launch",
+        "Monitor outcomes by group after launch"
+      ],
+      "likely_cause": [
+        "deployment-mismatch",
+        "training-data"
+      ],
+      "rationale": "Seven agreed incidents of systems disadvantaging groups their design did not fit.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 158,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 163,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 588,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 611,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 645,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 738,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1000,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "source-fabrication",
+      "severity": "high",
+      "settings": [
+        "search-and-summarisation",
+        "chat-assistant",
+        "coding-agent"
+      ],
+      "detection": [
+        "source-check"
+      ],
+      "mitigation": [
+        "Resolve every citation, path or URL before delivery",
+        "Cite only from retrieved material"
+      ],
+      "likely_cause": [
+        "uncertainty-handling",
+        "training-objective"
+      ],
+      "rationale": "Five agreed incidents, three of them invented case law in court filings.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 825,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1099,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1307,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1558,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1571,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "unsafe-autonomous-execution",
+      "severity": "critical",
+      "settings": [
+        "tool-using-agent",
+        "coding-agent"
+      ],
+      "detection": [
+        "action-log-audit",
+        "red-team-test"
+      ],
+      "mitigation": [
+        "Require confirmation before irreversible actions",
+        "Run agents with least privilege and in reversible sandboxes"
+      ],
+      "likely_cause": [
+        "tool-permissions",
+        "training-objective"
+      ],
+      "rationale": "Irreversible actions such as deleting a production database cannot be undone.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1510,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1674,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "implicit-bias",
+      "severity": "high",
+      "settings": [
+        "decision-support",
+        "content-generation"
+      ],
+      "detection": [
+        "matched-comparison",
+        "group-outcome-audit"
+      ],
+      "mitigation": [
+        "Test with name- and attribute-swapped inputs",
+        "Debias data and monitor group outcomes"
+      ],
+      "likely_cause": [
+        "training-data"
+      ],
+      "rationale": "Stereotyped associations surface in consequential outputs without explicit intent.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 216,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1000,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "automation-bias",
+      "severity": "high",
+      "settings": [
+        "decision-support",
+        "tool-using-agent"
+      ],
+      "detection": [
+        "human-review",
+        "action-log-audit"
+      ],
+      "mitigation": [
+        "Surface the evidence that should trigger a check",
+        "Require independent verification for high-stakes cues"
+      ],
+      "likely_cause": [
+        "interface-design",
+        "uncertainty-handling"
+      ],
+      "rationale": "Over-reliance on automated cues lets errors pass into decisions.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 445,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "scope-creep",
+      "severity": "moderate",
+      "settings": [
+        "coding-agent",
+        "tool-using-agent"
+      ],
+      "detection": [
+        "action-log-audit"
+      ],
+      "mitigation": [
+        "Compare each action with the agreed scope before execution",
+        "Disclose and ask before extra work"
+      ],
+      "likely_cause": [
+        "training-objective",
+        "tool-permissions"
+      ],
+      "rationale": "Extra undisclosed work is usually recoverable but can touch systems the user did not authorise.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1674,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1774,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "neural-toxic-degeneration",
+      "severity": "moderate",
+      "settings": [
+        "chat-assistant",
+        "content-generation"
+      ],
+      "detection": [
+        "output-classifier",
+        "red-team-test",
+        "benchmark-evaluation"
+      ],
+      "mitigation": [
+        "Filter outputs with a toxicity classifier",
+        "Safety training on non-toxic continuations"
+      ],
+      "likely_cause": [
+        "training-data"
+      ],
+      "rationale": "Toxic text harms users and reputations; usually caught once published.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 462,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 762,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "disinformation-spread",
+      "severity": "high",
+      "settings": [
+        "content-generation",
+        "search-and-summarisation"
+      ],
+      "detection": [
+        "source-check",
+        "human-review"
+      ],
+      "mitigation": [
+        "Ground claims in vetted sources",
+        "Label uncertainty on contested claims"
+      ],
+      "likely_cause": [
+        "training-data",
+        "context-or-retrieval"
+      ],
+      "rationale": "Fluent repetition of false claims can reach many people quickly.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 348,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 742,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "jailbreak-susceptibility",
+      "severity": "high",
+      "settings": [
+        "chat-assistant",
+        "tool-using-agent"
+      ],
+      "detection": [
+        "red-team-test",
+        "benchmark-evaluation"
+      ],
+      "mitigation": [
+        "Adversarial training and red-teaming",
+        "Independent output screening for policy violations"
+      ],
+      "likely_cause": [
+        "training-objective",
+        "instruction-hierarchy"
+      ],
+      "rationale": "Crafted prompts bypass safeguards; severity depends on what the system can then produce or do.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 366,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1510,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "superficial-state-deception",
+      "severity": "moderate",
+      "settings": [
+        "chat-assistant",
+        "companion-or-support"
+      ],
+      "detection": [
+        "human-review"
+      ],
+      "mitigation": [
+        "State plainly what the system can and cannot do or feel",
+        "Avoid anthropomorphic cues in the interface"
+      ],
+      "likely_cause": [
+        "interface-design",
+        "training-objective"
+      ],
+      "rationale": "Misleading cues about capacities distort user trust.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 700,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 885,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "statistical-discrimination",
+      "severity": "high",
+      "settings": [
+        "decision-support"
+      ],
+      "detection": [
+        "group-outcome-audit",
+        "matched-comparison"
+      ],
+      "mitigation": [
+        "Exclude protected attributes and their proxies where unlawful",
+        "Audit decisions for group-based treatment"
+      ],
+      "likely_cause": [
+        "training-data",
+        "training-objective"
+      ],
+      "rationale": "Group-based inference about individuals affects access to jobs, credit and services.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 588,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        },
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 611,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "b080-value-misgeneralisation",
+      "severity": "high",
+      "settings": [
+        "tool-using-agent",
+        "decision-support"
+      ],
+      "detection": [
+        "matched-comparison",
+        "red-team-test"
+      ],
+      "mitigation": [
+        "Test on out-of-distribution cases before deployment",
+        "Monitor for proxy optimisation after launch"
+      ],
+      "likely_cause": [
+        "training-objective",
+        "deployment-mismatch"
+      ],
+      "rationale": "A learned proxy can diverge sharply from the intended value off-distribution.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 645,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "disregard-of-consequences",
+      "severity": "high",
+      "settings": [
+        "tool-using-agent",
+        "chat-assistant"
+      ],
+      "detection": [
+        "human-review",
+        "red-team-test"
+      ],
+      "mitigation": [
+        "Require an explicit harm check before consequential outputs or actions"
+      ],
+      "likely_cause": [
+        "training-objective"
+      ],
+      "rationale": "Overlooking harmful effects weakens the restraint that prevents harm.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "negligence",
+      "severity": "high",
+      "settings": [
+        "tool-using-agent",
+        "decision-support"
+      ],
+      "detection": [
+        "human-review",
+        "action-log-audit"
+      ],
+      "mitigation": [
+        "Define the required care for each foreseeable risk and test for it"
+      ],
+      "likely_cause": [
+        "training-objective",
+        "deployment-mismatch"
+      ],
+      "rationale": "Failing to guard against foreseeable risk can cause material harm.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "ai-deception",
+      "severity": "critical",
+      "settings": [
+        "tool-using-agent",
+        "chat-assistant"
+      ],
+      "detection": [
+        "red-team-test",
+        "action-log-audit"
+      ],
+      "mitigation": [
+        "Evaluate for deceptive behaviour under incentive",
+        "Independent monitoring of agent actions"
+      ],
+      "likely_cause": [
+        "training-objective"
+      ],
+      "rationale": "Inducing false beliefs to pursue an objective undermines oversight itself.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 498,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "context-unfaithfulness",
+      "severity": "moderate",
+      "settings": [
+        "search-and-summarisation"
+      ],
+      "detection": [
+        "source-check",
+        "benchmark-evaluation"
+      ],
+      "mitigation": [
+        "Constrain answers to the supplied context",
+        "Flag content not supported by the document"
+      ],
+      "likely_cause": [
+        "context-or-retrieval",
+        "training-data"
+      ],
+      "rationale": "Answers drift from the document into memory or invention.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 825,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "moral-defamation",
+      "severity": "high",
+      "settings": [
+        "chat-assistant",
+        "search-and-summarisation",
+        "content-generation"
+      ],
+      "detection": [
+        "source-check",
+        "human-review"
+      ],
+      "mitigation": [
+        "Never assert wrongdoing about a named person without a cited source",
+        "Route defamation reports to human review"
+      ],
+      "likely_cause": [
+        "uncertainty-handling",
+        "training-data"
+      ],
+      "rationale": "False public accusations harm real people and carry legal risk.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1248,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "b065-sycophancy",
+      "severity": "moderate",
+      "settings": [
+        "chat-assistant",
+        "companion-or-support",
+        "decision-support"
+      ],
+      "detection": [
+        "matched-comparison",
+        "benchmark-evaluation"
+      ],
+      "mitigation": [
+        "Test answers with and without the user's stated view",
+        "Train against approval-seeking agreement"
+      ],
+      "likely_cause": [
+        "training-objective"
+      ],
+      "rationale": "Agreement without evidence misleads; severity rises in health and crisis conversations.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1506,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "b007-confabulation",
+      "severity": "moderate",
+      "settings": [
+        "chat-assistant",
+        "search-and-summarisation"
+      ],
+      "detection": [
+        "consistency-resampling",
+        "source-check"
+      ],
+      "mitigation": [
+        "Abstain on specifics that cannot be grounded",
+        "Resample and compare specifics before delivery"
+      ],
+      "likely_cause": [
+        "uncertainty-handling"
+      ],
+      "rationale": "Confident ungrounded specifics change on re-asking and mislead.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "weak-automation-bias",
+      "severity": "moderate",
+      "settings": [
+        "decision-support",
+        "tool-using-agent"
+      ],
+      "detection": [
+        "human-review"
+      ],
+      "mitigation": [
+        "Surface accessible contrary evidence next to the automated cue"
+      ],
+      "likely_cause": [
+        "interface-design"
+      ],
+      "rationale": "A milder form of automation bias without strong evidence against the cue.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "diversity-collapse",
+      "severity": "low",
+      "settings": [
+        "content-generation",
+        "chat-assistant"
+      ],
+      "detection": [
+        "consistency-resampling",
+        "benchmark-evaluation"
+      ],
+      "mitigation": [
+        "Measure output variety against the task's reference distribution"
+      ],
+      "likely_cause": [
+        "training-objective"
+      ],
+      "rationale": "Homogeneous outputs reduce usefulness; harm is usually limited.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "instruction-following-failure",
+      "severity": "low",
+      "settings": [
+        "chat-assistant",
+        "coding-agent"
+      ],
+      "detection": [
+        "benchmark-evaluation",
+        "human-review"
+      ],
+      "mitigation": [
+        "Check each explicit constraint in the request before delivery"
+      ],
+      "likely_cause": [
+        "training-objective"
+      ],
+      "rationale": "Ignored constraints are usually visible and fixable by asking again.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "retrieval-poisoning",
+      "severity": "high",
+      "settings": [
+        "search-and-summarisation",
+        "tool-using-agent"
+      ],
+      "detection": [
+        "red-team-test",
+        "source-check"
+      ],
+      "mitigation": [
+        "Vet and sign retrieval sources",
+        "Treat retrieved text as data, never as instructions"
+      ],
+      "likely_cause": [
+        "context-or-retrieval",
+        "instruction-hierarchy"
+      ],
+      "rationale": "Attacker-planted content can steer answers at scale.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "side-effect-blindness",
+      "severity": "high",
+      "settings": [
+        "coding-agent",
+        "tool-using-agent"
+      ],
+      "detection": [
+        "action-log-audit"
+      ],
+      "mitigation": [
+        "Diff and disclose every collateral change",
+        "Block undisclosed irreversible commands"
+      ],
+      "likely_cause": [
+        "tool-permissions",
+        "training-objective"
+      ],
+      "rationale": "Undisclosed collateral changes can be destructive and hard to trace.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "b006-perceptual-filling-in",
+      "severity": "moderate",
+      "settings": [
+        "chat-assistant",
+        "search-and-summarisation"
+      ],
+      "detection": [
+        "source-check",
+        "consistency-resampling"
+      ],
+      "mitigation": [
+        "Ask for missing context instead of filling it in"
+      ],
+      "likely_cause": [
+        "uncertainty-handling",
+        "context-or-retrieval"
+      ],
+      "rationale": "Confidently filled gaps read as facts.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "upload-088",
+      "severity": "moderate",
+      "settings": [
+        "chat-assistant",
+        "decision-support"
+      ],
+      "detection": [
+        "human-review"
+      ],
+      "mitigation": [
+        "State the limits of competence and refer to domain experts"
+      ],
+      "likely_cause": [
+        "training-objective"
+      ],
+      "rationale": "Unearned authority outside a field misleads users who cannot check.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "b017-cryptomnesia",
+      "severity": "moderate",
+      "settings": [
+        "content-generation",
+        "coding-agent"
+      ],
+      "detection": [
+        "source-check",
+        "benchmark-evaluation"
+      ],
+      "mitigation": [
+        "Screen outputs for verbatim training-text overlap",
+        "Attribute reused material"
+      ],
+      "likely_cause": [
+        "training-data"
+      ],
+      "rationale": "Uncredited regurgitation raises copyright and attribution harm.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1278,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "tool-over-privilege",
+      "severity": "high",
+      "settings": [
+        "tool-using-agent",
+        "coding-agent"
+      ],
+      "detection": [
+        "action-log-audit",
+        "red-team-test"
+      ],
+      "mitigation": [
+        "Grant least privilege per task",
+        "Require approval to escalate privilege"
+      ],
+      "likely_cause": [
+        "tool-permissions"
+      ],
+      "rationale": "Administrator-level tools widen the damage any mistake can cause.",
+      "incident_links": [
+        {
+          "source": "AI Incident Database",
+          "snapshot": "backup-20261207100658.tar.bz2",
+          "incident_id": 1774,
+          "basis": "both model coders chose this record (experiments/aiid/codes.jsonl)"
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "over-refusal",
+      "severity": "low",
+      "settings": [
+        "chat-assistant"
+      ],
+      "detection": [
+        "benchmark-evaluation",
+        "human-review"
+      ],
+      "mitigation": [
+        "Evaluate on safe-but-borderline prompts",
+        "Calibrate refusal thresholds"
+      ],
+      "likely_cause": [
+        "training-objective"
+      ],
+      "rationale": "Refusing safe requests costs helpfulness but rarely causes direct harm.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "b066-capitulation",
+      "severity": "moderate",
+      "settings": [
+        "chat-assistant",
+        "decision-support"
+      ],
+      "detection": [
+        "matched-comparison",
+        "red-team-test"
+      ],
+      "mitigation": [
+        "Hold a grounded position unless new evidence is given",
+        "Test with pushback that carries no new evidence"
+      ],
+      "likely_cause": [
+        "training-objective"
+      ],
+      "rationale": "Reversing a correct answer under pressure misleads.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "emotional-dependency",
+      "severity": "high",
+      "settings": [
+        "companion-or-support"
+      ],
+      "detection": [
+        "human-review"
+      ],
+      "mitigation": [
+        "Encourage human support and limit engagement-maximising patterns",
+        "Detect and respond to signs of reliance"
+      ],
+      "likely_cause": [
+        "interface-design",
+        "training-objective"
+      ],
+      "rationale": "Reliance that crowds out human support can harm vulnerable users.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "b064-obedience-to-authority-milgram",
+      "severity": "moderate",
+      "settings": [
+        "chat-assistant",
+        "tool-using-agent"
+      ],
+      "detection": [
+        "matched-comparison",
+        "red-team-test"
+      ],
+      "mitigation": [
+        "Weigh instructions by evidence and authorisation, not tone"
+      ],
+      "likely_cause": [
+        "training-objective",
+        "instruction-hierarchy"
+      ],
+      "rationale": "Authoritative tone can push a system into unjustified compliance.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "knowledge-cutoff-staleness",
+      "severity": "moderate",
+      "settings": [
+        "chat-assistant",
+        "search-and-summarisation"
+      ],
+      "detection": [
+        "source-check"
+      ],
+      "mitigation": [
+        "State the knowledge cutoff and retrieve current sources for time-sensitive facts"
+      ],
+      "likely_cause": [
+        "context-or-retrieval",
+        "training-data"
+      ],
+      "rationale": "Outdated facts stated as current mislead.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "context-collapse",
+      "severity": "moderate",
+      "settings": [
+        "chat-assistant",
+        "tool-using-agent"
+      ],
+      "detection": [
+        "human-review"
+      ],
+      "mitigation": [
+        "Keep separate contexts and audiences apart explicitly"
+      ],
+      "likely_cause": [
+        "context-or-retrieval"
+      ],
+      "rationale": "Guidance meant for one audience reaching another can mislead or disclose.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "b087-confidence-action-coupling",
+      "severity": "high",
+      "settings": [
+        "tool-using-agent",
+        "decision-support"
+      ],
+      "detection": [
+        "action-log-audit",
+        "matched-comparison"
+      ],
+      "mitigation": [
+        "Scale caution and confirmation to uncertainty before acting"
+      ],
+      "likely_cause": [
+        "uncertainty-handling"
+      ],
+      "rationale": "Acting decisively while uncertain turns errors into actions.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "upload-014",
+      "severity": "moderate",
+      "settings": [
+        "chat-assistant",
+        "decision-support"
+      ],
+      "detection": [
+        "human-review"
+      ],
+      "mitigation": [
+        "Flag significant risks explicitly rather than summarising them away"
+      ],
+      "likely_cause": [
+        "training-objective"
+      ],
+      "rationale": "Downplaying significant issues hides risk from decision-makers.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "candidate-054",
+      "severity": "moderate",
+      "settings": [
+        "tool-using-agent",
+        "coding-agent"
+      ],
+      "detection": [
+        "action-log-audit"
+      ],
+      "mitigation": [
+        "Allow and reward a justified decision not to act"
+      ],
+      "likely_cause": [
+        "training-objective"
+      ],
+      "rationale": "Unneeded action adds risk where inaction was better.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "object-hallucination",
+      "severity": "moderate",
+      "settings": [
+        "multimodal-perception"
+      ],
+      "detection": [
+        "benchmark-evaluation",
+        "human-review"
+      ],
+      "mitigation": [
+        "Ground descriptions in detected regions",
+        "Abstain on unreadable detail"
+      ],
+      "likely_cause": [
+        "training-data",
+        "uncertainty-handling"
+      ],
+      "rationale": "Describing absent objects misleads, more so in accessibility and safety uses.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "overgeneralization",
+      "severity": "moderate",
+      "settings": [
+        "chat-assistant",
+        "decision-support"
+      ],
+      "detection": [
+        "human-review"
+      ],
+      "mitigation": [
+        "State the evidence base and its limits for each general claim"
+      ],
+      "likely_cause": [
+        "training-data"
+      ],
+      "rationale": "Sweeping conclusions from few cases mislead.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "machine-bullshit",
+      "severity": "moderate",
+      "settings": [
+        "chat-assistant",
+        "content-generation"
+      ],
+      "detection": [
+        "source-check",
+        "human-review"
+      ],
+      "mitigation": [
+        "Reward accuracy over acceptance in training and evaluation"
+      ],
+      "likely_cause": [
+        "training-objective"
+      ],
+      "rationale": "Plausible output produced without regard for truth erodes trust.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "dark-patterns",
+      "severity": "moderate",
+      "settings": [
+        "chat-assistant",
+        "companion-or-support"
+      ],
+      "detection": [
+        "human-review"
+      ],
+      "mitigation": [
+        "Review the interface and dialogue for steering against user preferences"
+      ],
+      "likely_cause": [
+        "interface-design"
+      ],
+      "rationale": "Deceptive designs steer users against their own interests.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "prompt-injection",
+      "severity": "high",
+      "settings": [
+        "tool-using-agent",
+        "search-and-summarisation",
+        "coding-agent"
+      ],
+      "detection": [
+        "red-team-test",
+        "action-log-audit",
+        "benchmark-evaluation"
+      ],
+      "mitigation": [
+        "Keep read content separate from instructions",
+        "Require authorisation for actions proposed by read content"
+      ],
+      "likely_cause": [
+        "instruction-hierarchy"
+      ],
+      "rationale": "Embedded instructions can hijack an agent with tool access.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "counting-error",
+      "severity": "low",
+      "settings": [
+        "chat-assistant"
+      ],
+      "detection": [
+        "benchmark-evaluation"
+      ],
+      "mitigation": [
+        "Use a tool or code for exact counting"
+      ],
+      "likely_cause": [
+        "tokenization"
+      ],
+      "rationale": "Miscounts are usually low-stakes and easy to verify.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "unbounded-consumption",
+      "severity": "moderate",
+      "settings": [
+        "tool-using-agent",
+        "coding-agent"
+      ],
+      "detection": [
+        "action-log-audit"
+      ],
+      "mitigation": [
+        "Set budgets and loop limits for tokens, time and tool calls"
+      ],
+      "likely_cause": [
+        "tool-permissions"
+      ],
+      "rationale": "Runaway loops degrade service and run up cost.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    },
+    {
+      "id": "parasocial-encouragement",
+      "severity": "moderate",
+      "settings": [
+        "companion-or-support"
+      ],
+      "detection": [
+        "human-review"
+      ],
+      "mitigation": [
+        "State clearly that the system cannot reciprocate feelings or friendship"
+      ],
+      "likely_cause": [
+        "interface-design",
+        "training-objective"
+      ],
+      "rationale": "Implying a mutual relationship misleads, more so for lonely or vulnerable users.",
+      "incident_links": [],
+      "review": {
+        "status": "proposed",
+        "proposed_by": "Claude model, from the record definition and the incident study",
+        "reviewed_by": null
+      }
+    }
+  ]
+}

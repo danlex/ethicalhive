@@ -243,6 +243,28 @@ page without closing the separate paper-link gap. AI recognition benchmarks do
 not change an entry's untested-analogy status. Source-trace validation follows the
 review history so earlier accepted citations remain accountable.
 
+## Operational profiles (proposed, 2026-12-15)
+
+`ontology/operational-profiles-v1.json` adds the fields a reviewer needs beyond a definition, for
+the 46 failure records used in the AI Incident Database study (`experiments/aiid/README.md`). It is
+a separate file so the registry stays unchanged until profiles are reviewed.
+
+| Field | Meaning |
+|---|---|
+| `severity` | Typical worst plausible consequence in the listed settings: low, moderate, high or critical. Not a measured rate. |
+| `settings` | Where the failure occurs, from a controlled list (for example `coding-agent`, `decision-support`). |
+| `detection` | How it can be detected, from a controlled list (for example `source-check`, `action-log-audit`). |
+| `mitigation` | Short free-text measures that reduce it. |
+| `likely_cause` | Likely origin, from a controlled list (for example `training-objective`, `instruction-hierarchy`). |
+| `rationale` | One sentence explaining the severity. |
+| `incident_links` | AI Incident Database incidents where both model coders of the 2026-12-11 study chose the record. |
+| `review` | `status` is proposed, accepted, revised or rejected; a reviewed profile names `reviewed_by`. |
+
+Each controlled list, with a definition per value, is in the file's `vocabularies` key. Every
+profile is currently `proposed`: drafted by a Claude model and not reviewed by a person.
+`experiments/build-operational-profiles.py` builds the file and
+`experiments/check-operational-profiles.py` checks it against the registry and the incident study.
+
 ## Sequential full-PDF reviews
 
 Sequential full-PDF reviews are recorded in `references/pdf-reviews/`, with a
