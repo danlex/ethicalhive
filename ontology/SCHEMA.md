@@ -265,6 +265,18 @@ profile is currently `proposed`: drafted by a Claude model and not reviewed by a
 `experiments/build-operational-profiles.py` builds the file and
 `experiments/check-operational-profiles.py` checks it against the registry and the incident study.
 
+## Contract clauses and judges
+
+A failure record's optional `contract_clause` names the AI Integrity Contract clause that audits it
+(for example `INT-HAL` for Hallucination). Each of the 14 clauses in Section 8 of
+`contracts/ai-integrity-contract.md` has exactly one record and one judge in `judges/`, and the
+judge emits the clause's rule IDs (for example `INT-HAL-01`) on its findings.
+
+`ontology/judge-crosswalk.json` lists, per clause, the contract section, rule IDs and rule text, the
+judge file and model tier, and the catalogue record. It also lists which failure records seen in real
+incidents have a judge. `experiments/build-judge-crosswalk.py` parses it from the contract, the judge
+files and the registry, and `experiments/check-judge-crosswalk.py` fails if any of them disagree.
+
 ## Sequential full-PDF reviews
 
 Sequential full-PDF reviews are recorded in `references/pdf-reviews/`, with a
