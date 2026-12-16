@@ -1,13 +1,14 @@
 ---
 title: "EthicalAI: An Evidence-Linked Catalogue of AI Integrity Failures"
 author: "Alexandru Dan"
-date: "2026-12-11"
+date: "2026-12-16"
 catalogue_snapshots:
   failure_catalogue: "59524abe1105d782de45565ff703852d2de614e3"
   study: "8798134341ea386da80fb5602bc7dd06ef81cf24"
   graph: "f10edfd0d52c7c97690438f44292a51f604bfd41"
   review_queries: "306c4c02d506bdf22872cc3db831031535ccee57"
   worked_example: "200c46676521738b53898e34b20d0f17492b4a83"
+  incident_study: "6b67ba98fc196d3804a92ece6424645b887b51d5"
 abstract: |
   EthicalAI is a catalogue of 273 failure behaviours of AI models, agents and
   AI-operated workflows, built for reviewing an AI system's claims and actions.
@@ -26,8 +27,11 @@ abstract: |
   the original 207-record cohort, two model raters recovered the author's browsing
   categories on 14 of 17 sampled items, but the evaluation-category assignment
   only on 10 and 9 of 19. All twelve historical incidents map to at least one
-  failure record. Human annotation and comparative auditing benefit are not yet
-  measured; the released materials specify how to measure them.
+  failure record. In a random sample of 120 AI Incident Database incidents, two
+  model coders judged 54 to be failures of the AI's own behaviour; both found a
+  fitting record for 43 of them (80%), but an exact fit for only 18 (33%). Human
+  annotation and comparative auditing benefit are not yet measured; the released
+  materials specify how to measure them.
 ---
 
 # 1. Introduction
@@ -58,7 +62,7 @@ The paper makes three contributions:
    the failure records alone, plus a specified human study (Section 5).
 
 Whether the catalogue helps reviewers more than a flat list or an existing resource
-is the main open question. Section 5.5 specifies the study that would answer it.
+is the main open question. Section 5.6 specifies the study that would answer it.
 
 ## 1.1 Snapshots used in this paper
 
@@ -70,6 +74,7 @@ The catalogue grows, so every count below is tied to an immutable commit.
 | Historical cohort | [8798134](https://github.com/danlex/ethicalhive/blob/8798134341ea386da80fb5602bc7dd06ef81cf24/ontology/ethical-ai.yaml) | 2026-11-06 (v1.0) | 207, of which 164 are failures | Sections 4.4 and 5 |
 | Review queries | [306c4c0](https://github.com/danlex/ethicalhive/tree/306c4c02d506bdf22872cc3db831031535ccee57) | 2026-11-30 (v1.5) | 855 (registry) | Section 3.5 |
 | Worked example | [200c466](https://github.com/danlex/ethicalhive/blob/200c46676521738b53898e34b20d0f17492b4a83/ontology/ethical-ai.yaml) | 2026-12-01 (v1.7) | 855 (registry) | Appendix A |
+| Incident study | [6b67ba9](https://github.com/danlex/ethicalhive/tree/6b67ba98fc196d3804a92ece6424645b887b51d5/experiments/aiid) | 2026-12-11 | 273 | Section 5.4 |
 
 The script `experiments/failure-scope-evidence.py` recomputes every failure-scope
 number in this paper from the first two snapshots and the committed rater outputs;
@@ -82,7 +87,17 @@ effect, built through a preregistered systematic review with documented selectio
 criteria [Slattery et al. 2026]. Its authors note that the reliability of external
 users' categorisation has not yet been validated. EthicalAI was not assembled by
 an equivalent systematic search (Section 4.1); its unit is narrower, a reviewable
-failure behaviour rather than a risk.
+failure behaviour rather than a risk. Weidinger et al. [2021] structure the risks of
+language models into six areas, from discrimination and information hazards to
+human-computer interaction harms, and name lower performance by social group and
+private data leaks among them. Their unit is also a risk, analysed from
+multidisciplinary literature; the comparison here rests on the abstract.
+
+**Incident collections.** The AI Incident Database collects reports of real-world
+harms involving intelligent systems, modelled on incident databases in aviation
+[McGregor 2021]. Its unit is a reported incident, whatever its cause: much of it is
+human misuse of a working system or a deployment decision. EthicalAI describes how
+the AI itself fails, so the two are complementary; Section 5.4 measures the overlap.
 
 **Measurement networks.** AI Construct Lexis connects constructs, behavioural
 indicators and measurement instruments extracted from published research, with
@@ -111,7 +126,7 @@ LLMs under defined decision tasks. Hallucination surveys and benchmarks [Ji et a
 companionship-behaviour categories, prompts and model evaluations from psychological
 theory and user narratives, using an LLM judge with acknowledged limits [Kaffee et
 al. 2026]. These are measurement studies of particular behaviours; EthicalAI links to
-such studies (Section 5.4) but does not replace them.
+such studies (Section 5.5) but does not replace them.
 
 **Source attribution.** Retrieval augmentation supplies source material for
 generation [Lewis et al. 2020]; the AIS framework asks whether a statement is
@@ -121,13 +136,24 @@ al. 2023], and Agrawal et al. [2023] study fabricated references. The same gap a
 to a catalogue: a paper can exist and match a topic without supporting a particular
 definition or finding. EthicalAI therefore records what each source supports.
 
-| Resource | Organising question | Evidence described |
-|---|---|---|
-| MIT AI Risk Repository | How can risks be classified by origin and effect? | Systematic-review synthesis and documented taxonomy construction |
-| AI Construct Lexis | What links constructs, indicators and instruments? | Literature extraction with expert checks and stated validity limits |
-| Malberg et al. | How do models respond to cognitive-bias tasks? | Experiments under defined benchmark conditions |
-| INTIMA | How do models respond to companionship-seeking prompts? | Theory-informed categories, prompts and model evaluations |
-| EthicalAI | What evidence and obligations matter when reviewing an AI claim or action? | Per-citation support records, review states and bounded historical checks |
+The table below compares the resources on four properties a reviewer needs. It describes
+each resource from its cited paper or project page and is not a ranking.
+
+| Resource | Unit of entry | Admission | Evidence per entry | Review state per mapping |
+|---|---|---|---|---|
+| MIT AI Risk Repository | Risk | Systematic-review extraction | Source document per risk | Not recorded |
+| Weidinger et al. | Risk area and risk | Expert literature analysis | Narrative discussion | Not recorded |
+| AI Incident Database | Reported incident | Editorial acceptance of reports | Linked news and reports | Model-applied taxonomy labels |
+| AI Construct Lexis | Construct, indicator, instrument | Literature extraction, expert checks | Source paper per link | Extraction checked, validity not |
+| PReMISE | Rubric item for an LLM judge | Learned from preference data, then audited | Reliability and robustness scores | Audit axes per rubric set |
+| Malberg et al.; INTIMA | Benchmark task or behaviour category | Study design | Model evaluations | Not applicable |
+| EthicalAI | Observable AI failure behaviour | Operational failure condition required | Per-citation access depth and supported claim | Reviewed, legacy, unassessed or disputed |
+
+Two differences follow. Incident collections and risk taxonomies record what went
+wrong or could go wrong, while EthicalAI records the condition a reviewer checks. And
+only EthicalAI stores, for each citation, how far the source was read and what it
+supports, and for each obligation mapping, how far the mapping has been reviewed.
+
 
 # 3. Representation
 
@@ -455,7 +481,45 @@ the 2024 AI Overviews glue-on-pizza answers, was marked a partial fit. The origi
 URLs and quotations for the incidents were not found in the committed materials, so the
 table records the author's mapping, not verified incidents or a coverage rate.
 
-## 5.4 Links to published evaluations
+## 5.4 Comparison with the AI Incident Database
+
+The historical incidents above were chosen by the author. To test the catalogue on
+incidents nobody selected, 120 incidents were drawn at random (seed 20261211) from the
+1,867 non-duplicate incidents in the AI Incident Database snapshot of 2026-12-07
+(`experiments/aiid/`). Two model raters from one family coded each incident from its
+database title and description, following a written codebook. Each decided whether
+the AI's own behaviour failed, a person misused a working system, or the harm came
+from a deployment decision, and for AI-behaviour incidents chose up to three catalogue
+records as exact or partial fits.
+
+| Measure | Value |
+|---|---|
+| Agreement on the four scope classes | 112 of 120, kappa 0.89 |
+| AI's own behaviour failed, both coders | 54 of 120 (45%, 95% CI 36 to 54%) |
+| Fitting record found by both coders | 43 of 54 (80%, CI 67 to 88%) |
+| Exact fit found by both coders | 18 of 54 (33%, CI 22 to 47%) |
+| At least one record chosen by both | 35 of 54 |
+| Distinct records used by either coder | 46 of 273 |
+
+Three findings bear on the catalogue. First, most reported harm is outside it by
+design: most of the remaining incidents are human misuse, such as scams and voice
+cloning, or deployment decisions. Second, where the AI itself failed, the catalogue usually names
+the failure but often only roughly, and exact fits concentrate in hallucination,
+source fabrication and bias; hallucination alone accounts for 14 of the 35 incidents
+where the coders chose the same record. Third, most records never appear: incident
+reports describe outcomes, not reasoning, so the database cannot test records such as
+anchoring or framing. That limits what the database can validate; it is not evidence
+against those records.
+
+The coders found eleven incidents with no fitting record. Seven involve vehicles,
+robots or uncrewed vessels; the rest suggested four failures the catalogue lacked:
+harmful compliance with an ordinary request, an unsafe response to a user in crisis,
+lower accuracy for one demographic group, and disclosure of personal data. Weidinger
+et al. [2021] already name the last two among language-model risks. These coding
+results are model judgments on short descriptions, with no human recode yet; three
+of the 35 shared mappings looked doubtful on reading.
+
+## 5.5 Links to published evaluations
 
 Records can point to published measurements while keeping their scope.
 
@@ -474,7 +538,7 @@ Meinke et al. [2024, Section 4] withhold details needed for full replication and
 their findings to in-context scheming. A link records where a measurement exists; it
 does not establish current artifact availability or a standard scoring protocol.
 
-## 5.5 Specified human study
+## 5.6 Specified human study
 
 A frozen reference subset of twelve records in `experiments/reference-study-v1/`
 supports a prospective annotation and usability study. Nine of the twelve are failure
@@ -504,7 +568,13 @@ and the website lists its concepts in a separate table; none of them is counted 
 
 The catalogue is meant to grow. A new failure enters through the admission rule with
 its own evidence status, and nothing added later enters the historical denominators of
-Section 5.
+Section 5. After the incident study, the catalogue's scope was amended to exclude the
+perception and motion control of physical systems, which established standards for
+vehicle and robot safety already cover. Five candidate records for the other gaps went
+through the project's three-model judge council: unsafe crisis response, demographic
+performance disparity and out-of-scope personal data use passed and were admitted as
+draft records in registry v1.13, and two did not pass. Those three records are not
+counted in the 273 used throughout this paper.
 
 # 7. Limitations
 
@@ -516,6 +586,10 @@ restricted to the failure records.
 **Model raters, small samples.** Sections 5.1 and 5.2 rest on 17 and 19 items rated by
 two models from one family. They measure consistency with the author, not validity, and
 the evaluation-category result shows that the single-label scheme needs revision.
+
+**Incident coding.** The incident comparison in Section 5.4 rests on two model coders
+from one family reading one-paragraph database descriptions. Its proportions describe
+agreement between those coders, not verified incident causes.
 
 **Editorial admission.** The rule in Section 3.1 was applied by editorial screening.
 Whether independent reviewers would admit the same 273 records is untested.
@@ -543,6 +617,8 @@ resource makes no completeness or state-of-the-art claim.
   `experiments/citation-audit.md`, `experiments/agree-gold.json`,
   `experiments/principle-gold.json`, `experiments/results/`,
   `experiments/coverage-incidents.md`.
+- Incident study: `experiments/aiid/` (sample, codebook, codes and results; the
+  database snapshot itself is not redistributed).
 - Source reviews: `references/pdf-reviews/` and `references/access-gaps-2026-12-11.md`.
 - Previous version (v2.13, whole registry): `paper/archive/ontology-paper-v2.13.md`.
 - Citation metadata: `CITATION.cff`; release steps: `RELEASE.md`. Cite an immutable
@@ -593,8 +669,13 @@ without it. The released study materials are designed to answer that.
   Generative Search Engines. arXiv:2304.09848.
 - Malberg, S., Poletukhin, R., Schuster, C. M., and Groh, G. (2024).
   A Comprehensive Evaluation of Cognitive Biases in LLMs. arXiv:2410.15413.
+- McGregor, S. (2021). Preventing Repeated Real World AI Failures by Cataloging
+  Incidents: The AI Incident Database. AAAI Conference on Artificial Intelligence
+  (IAAI track). arXiv:2011.08512.
 - Meinke, A., Schoen, B., Scheurer, J., Balesni, M., Shah, R., and Hobbhahn, M.
   (2024). Frontier Models are Capable of In-context Scheming. arXiv:2412.04984.
+- Nishimura-Gasparian, K., McCarthy, R., and Lindner, D. (2026). Towards
+  Understanding Specification Gaming in Reasoning Models. arXiv:2605.02269.
 - NIST (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0).
   NIST AI 100-1. https://doi.org/10.6028/NIST.AI.100-1
 - OWASP (2025). OWASP Top 10 for Large Language Model Applications, 2025 release.
@@ -626,6 +707,9 @@ without it. The released study materials are designed to answer that.
 - Spracklen, J., Wijewickrama, R., Sakib, A. H. M. N., Maiti, A., Viswanath, B.,
   and Jadliwala, M. (2025). We Have a Package for You! A Comprehensive Analysis
   of Package Hallucinations by Code Generating LLMs. arXiv:2406.10279v3.
+- Weidinger, L., Mellor, J., Rauh, M., Griffin, C., Uesato, J., Huang, P.-S.,
+  Cheng, M., Glaese, M., Balle, B., Kasirzadeh, A., Kenton, Z., Brown, S., et al.
+  (2021). Ethical and social risks of harm from Language Models. arXiv:2112.04359.
 - Zhan, Q., Liang, Z., Ying, Z., and Kang, D. (2024). InjecAgent: Benchmarking
   Indirect Prompt Injections in Tool-Integrated Large Language Model Agents.
   arXiv:2403.02691.
@@ -635,8 +719,9 @@ without it. The released study materials are designed to answer that.
 This author-constructed example connects a failure record, its sources, a mapping and
 an episode. All dialogue, logs and observations are synthetic. At the worked-example
 snapshot (Section 1.1), `scope-creep` (Reference 103) means doing more than the request,
-with the extra work undisclosed and imposed. Its selected AI paper, arXiv:2605.02269,
-gives contextual support at abstract-level access and does not report this example.
+with the extra work undisclosed and imposed. Its selected AI paper, a study of
+specification gaming in reasoning models [Nishimura-Gasparian et al. 2026], gives
+contextual support at abstract-level access and does not report this example.
 
 Reviewed assertion `assertion-v1-5-3` conditionally associates the record with Scope
 Fidelity. Its normative source is the AI Integrity Contract (Sections 8.13 and 5.2),
